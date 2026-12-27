@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as filesApi from "../../../../../../files/files-api.js";
@@ -15,7 +15,7 @@ import type {
   NoteLinksSectionViewProps,
 } from "./types.js";
 
-const FILE_ITEM: EntityLinkItem = {
+const FILE_ITEM: LinkedItem = {
   id: "item-file",
   entityType: "file",
   isFolder: false,
@@ -45,14 +45,7 @@ const renderWithToast = (section: ReactElement) =>
 
 const renderSection = (overrides: Partial<NoteLinksSectionViewProps> = {}) =>
   renderWithToast(
-    <NoteLinksSection
-      mode="view"
-      status="ready"
-      items={[]}
-      variant="full"
-      retry={vi.fn()}
-      {...overrides}
-    />,
+    <NoteLinksSection mode="view" status="ready" items={[]} retry={vi.fn()} {...overrides} />,
   );
 
 const renderEditSection = (overrides: Partial<NoteLinksSectionEditProps> = {}) =>
@@ -61,7 +54,6 @@ const renderEditSection = (overrides: Partial<NoteLinksSectionEditProps> = {}) =
       mode="edit"
       status="ready"
       items={[]}
-      variant="full"
       retry={vi.fn()}
       removeTarget={null}
       familyId={null}
@@ -166,13 +158,13 @@ describe("NoteLinksSection", () => {
     renderSection({ items: [FILE_ITEM] });
 
     expect(screen.getByRole("button", { name: "Plan.pdf, File" })).toBeInTheDocument();
-    expect(screen.getByTestId("count-pill")).toHaveTextContent("1");
+    expect(screen.getByTestId("note-links-count")).toHaveTextContent("1");
   });
 
-  it("shows no menu and no confirmation in view mode even when a row can be removed", () => {
+  it("shows no remove button and no confirmation in view mode even when a row can be removed", () => {
     renderSection({ items: [{ ...FILE_ITEM, onRemove: vi.fn() }] });
 
-    expect(screen.queryByTestId("entity-link-menu-trigger")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("entity-link-remove")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog", { name: "Remove link?" })).not.toBeInTheDocument();
   });
 

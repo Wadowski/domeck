@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as filesApi from "../../../../files/files-api.js";
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import type {
   EventLinkAction,
   EventLinksSectionEditProps,
@@ -12,21 +12,21 @@ import type {
 } from "./types.js";
 import { EventLinksSection } from "./event-links-section.js";
 
-const FILE_ITEM: EntityLinkItem = {
+const FILE_ITEM: LinkedItem = {
   id: "item-file",
   entityType: "file",
   isFolder: false,
   title: "Plan.pdf",
   onActivate: vi.fn(),
 };
-const FOLDER_ITEM: EntityLinkItem = {
+const FOLDER_ITEM: LinkedItem = {
   id: "item-folder",
   entityType: "file",
   isFolder: true,
   title: "Taxes",
   onActivate: vi.fn(),
 };
-const EVENT_ITEM: EntityLinkItem = {
+const EVENT_ITEM: LinkedItem = {
   id: "item-event",
   entityType: "calendar-event",
   title: "Checkup",
@@ -44,14 +44,7 @@ const LINK_ACTION: EventLinkAction = {
 
 const renderSection = (overrides: Partial<EventLinksSectionViewProps> = {}) =>
   render(
-    <EventLinksSection
-      mode="view"
-      status="ready"
-      items={[]}
-      variant="full"
-      retry={vi.fn()}
-      {...overrides}
-    />,
+    <EventLinksSection mode="view" status="ready" items={[]} retry={vi.fn()} {...overrides} />,
   );
 
 const renderEditSection = (overrides: Partial<EventLinksSectionEditProps> = {}) =>
@@ -60,7 +53,6 @@ const renderEditSection = (overrides: Partial<EventLinksSectionEditProps> = {}) 
       mode="edit"
       status="ready"
       items={[]}
-      variant="full"
       retry={vi.fn()}
       linkAction={LINK_ACTION}
       removeAction={null}
@@ -100,30 +92,28 @@ describe("EventLinksSection", () => {
     expect(retry).toHaveBeenCalledTimes(1);
   });
 
-  it("groups the files and the event of the event under their own headings", () => {
+  it("lists events before files without group headings", () => {
     renderSection({ items: [FILE_ITEM, FOLDER_ITEM, EVENT_ITEM] });
 
-    const list = screen.getByTestId("entity-link-list");
-    expect(within(list).getByText("Files")).toBeInTheDocument();
-    expect(within(list).getByText("Event")).toBeInTheDocument();
-    expect(within(list).getByRole("button", { name: "Plan.pdf, File" })).toBeInTheDocument();
-    expect(within(list).getByRole("button", { name: "Taxes, Folder" })).toBeInTheDocument();
-    expect(within(list).getByRole("button", { name: "Checkup, Event" })).toBeInTheDocument();
+    const list = screen.getByRole("list", { name: "Linked items" });
+    expect(
+      within(list)
+        .getAllByRole("button")
+        .map((row) => row.getAttribute("aria-label")),
+    ).toEqual(["Checkup, Event", "Plan.pdf, File", "Taxes, Folder"]);
+    expect(screen.queryByText("Files")).toBeNull();
   });
 
-  it("shows the number of links as a pill beside the heading", () => {
+  it("shows the number of links beside the heading", () => {
     renderSection({ items: [FILE_ITEM, FOLDER_ITEM, EVENT_ITEM] });
 
-    expect(screen.getByTestId("count-pill")).toHaveTextContent("3");
-    expect(screen.getByText("Linked items").nextElementSibling).toBe(
-      screen.getByTestId("count-pill"),
-    );
+    expect(screen.getByText("Linked items").nextElementSibling).toHaveTextContent("3");
   });
 
-  it("shows no count pill while the links are empty", () => {
+  it("shows no count while the links are empty", () => {
     renderSection();
 
-    expect(screen.queryByTestId("count-pill")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("event-links-count")).toBeNull();
   });
 
   it("does not show the empty text when there are links", () => {
@@ -139,12 +129,6 @@ describe("EventLinksSection", () => {
     fireEvent.click(screen.getByRole("button", { name: "Plan.pdf, File" }));
 
     expect(onActivate).toHaveBeenCalledTimes(1);
-  });
-
-  it("renders the compact variant on the phone page", () => {
-    renderSection({ items: [FILE_ITEM], variant: "compact" });
-
-    expect(screen.getByTestId("entity-link-list")).toBeInTheDocument();
   });
 
   it("offers the Link an entity control in the empty state when linking is allowed", () => {
@@ -187,7 +171,28 @@ describe("EventLinksSection", () => {
   });
 
   describe("removing a link", () => {
-    const REMOVABLE_ITEM: EntityLinkItem = { ...FILE_ITEM, onRemove: vi.fn() };
+    it("returns focus to the link control after a pick is removed", () => {
+      const onRemove = vi.fn();
+      const section = (items: readonly LinkedItem[]) => (
+        <EventLinksSection
+          mode="edit"
+          status="ready"
+          items={items}
+          retry={vi.fn()}
+          linkAction={LINK_ACTION}
+          removeAction={null}
+        />
+      );
+      const { rerender } = render(section([{ ...FILE_ITEM, onRemove }]));
+
+      fireEvent.click(screen.getByTestId("entity-link-remove"));
+      rerender(section([]));
+
+      expect(onRemove).toHaveBeenCalledOnce();
+      expect(screen.getByTestId("event-links-add")).toHaveFocus();
+    });
+
+    const REMOVABLE_ITEM: LinkedItem = { ...FILE_ITEM, onRemove: vi.fn() };
 
     beforeEach(() => {
       HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
@@ -199,17 +204,20 @@ describe("EventLinksSection", () => {
       };
     });
 
-    it("shows no menu and no confirmation in view mode even when a row can be removed", () => {
+    it("shows no remove button and no confirmation in view mode even when a row can be removed", () => {
       renderSection({ items: [REMOVABLE_ITEM] });
 
-      expect(screen.queryByTestId("entity-link-menu-trigger")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("entity-link-remove")).not.toBeInTheDocument();
       expect(screen.queryByRole("dialog", { name: "Remove link?" })).not.toBeInTheDocument();
     });
 
-    it("shows a menu on a removable row and none on the others", () => {
+    it("shows a remove button on a removable row and none on the others", () => {
       renderEditSection({ items: [REMOVABLE_ITEM, EVENT_ITEM] });
 
-      expect(screen.getAllByTestId("entity-link-menu-trigger")).toHaveLength(1);
+      expect(screen.getAllByRole("button", { name: "Remove link to Plan.pdf, File" })).toHaveLength(
+        1,
+      );
+      expect(screen.getAllByTestId("entity-link-remove")).toHaveLength(1);
     });
 
     it("asks for confirmation naming the link when a removal is requested", () => {

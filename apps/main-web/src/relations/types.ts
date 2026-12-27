@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { LinkableEntityType } from "@offgrid/contracts";
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import type { webRelationsClient } from "../api/web-api-client.js";
 import type { AsyncStatus } from "../async-resource/types.js";
 import type { Drive, RemoveLinkTarget } from "../files/types.js";
@@ -58,7 +58,7 @@ export type LinkEntityState = {
 };
 
 export type EntityLinkItemsState = EntityLinksState & {
-  readonly items: readonly EntityLinkItem[];
+  readonly items: readonly LinkedItem[];
   readonly removeTarget: RemoveLinkTarget | null;
   readonly cancelRemove: () => void;
 };

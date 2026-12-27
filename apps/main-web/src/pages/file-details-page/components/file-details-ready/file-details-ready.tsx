@@ -144,7 +144,6 @@ export const FileDetailsReady = ({
       {tab === "links" ? (
         <FileLinks
           links={links}
-          variant="full"
           mode="edit"
           fileId={file.id}
           familyId={screen.drive?.familyId}

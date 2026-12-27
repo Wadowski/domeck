@@ -29,7 +29,6 @@ export const EventDetailsBody = ({
   event,
   timeZone,
   onSaveReminders,
-  linksVariant,
   layout,
 }: EventDetailsBodyProps) => {
   const { t } = useTranslation();
@@ -101,7 +100,6 @@ export const EventDetailsBody = ({
       <EventLinksSection
         status={links.status}
         items={links.items}
-        variant={linksVariant}
         retry={links.retry}
         mode="view"
       />

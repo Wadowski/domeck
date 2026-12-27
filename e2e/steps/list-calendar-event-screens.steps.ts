@@ -187,7 +187,7 @@ Then(
   /^the event card offers no way to remove the event "([^"]*)"$/,
   async ({ page }, title: string) => {
     await expect(linkedEventRow(page, title)).toBeVisible();
-    await expect(eventCardOf(page).getByTestId("entity-link-menu-trigger")).toHaveCount(0);
+    await expect(eventCardOf(page).getByTestId("entity-link-remove")).toHaveCount(0);
   },
 );
 

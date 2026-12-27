@@ -123,7 +123,7 @@ export const ListDetailBody = ({ listId }: ListDetailBodyProps) => {
         />
       )}
       {readyList === null ? null : (
-        <ListLinksSection listId={readyList.id} links={links} variant="full" canEdit={canEdit} />
+        <ListLinksSection listId={readyList.id} links={links} compact={false} canEdit={canEdit} />
       )}
       {renaming && loadedList !== null ? (
         <RenameListDialog
