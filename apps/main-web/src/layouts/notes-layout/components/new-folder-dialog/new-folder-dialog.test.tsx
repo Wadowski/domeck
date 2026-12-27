@@ -13,12 +13,15 @@ vi.mock("../../../../toasts/use-toast.js", () => ({
   useToast: () => ({ showToast: vi.fn(), dismissToast: vi.fn() }),
 }));
 
+const FOCUSABLE_SELECTOR = "select, input, button, textarea";
+
 const KOWALSKI: NotesFamily = { id: "family-1", name: "Kowalski" };
 const NOWAK: NotesFamily = { id: "family-2", name: "Nowak" };
 
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal ??= function showModal(this: HTMLDialogElement) {
     this.setAttribute("open", "");
+    this.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
   };
   HTMLDialogElement.prototype.close ??= function close(this: HTMLDialogElement) {
     this.removeAttribute("open");
@@ -67,6 +70,12 @@ describe("NewFolderDialog", () => {
     expect(screen.getByTestId("new-folder-destination")).toHaveValue(KOWALSKI.id);
   });
 
+  it("focuses the folder name when the dialog opens, not the Create in select above it", () => {
+    renderDialog();
+
+    expect(screen.getByTestId("new-folder-name")).toHaveFocus();
+  });
+
   it("offers Personal and every family in the Create in select", () => {
     renderDialog();
 
@@ -74,7 +83,7 @@ describe("NewFolderDialog", () => {
     expect(options.map((option) => option.textContent)).toEqual(["Personal", "Kowalski", "Nowak"]);
   });
 
-  it("creates at the top level of another owner when that owner is chosen, and restores the parent when the first owner is chosen again", async () => {
+  it("creates at the top level of another owner when that owner is chosen", async () => {
     renderDialog({ owner: "personal", parentId: "folder-1", parentName: "Recipes" });
     expect(screen.getByText("In: Recipes")).toBeInTheDocument();
 
