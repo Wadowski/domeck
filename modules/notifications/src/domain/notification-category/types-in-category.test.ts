@@ -10,6 +10,10 @@ describe("typesInCategory", () => {
     expect(typesInCategory("calendar")).toEqual(["event-invited", "event-reminder"]);
   });
 
+  it("returns the two meal notice types for meals", () => {
+    expect(typesInCategory("meals")).toEqual(["meal-reminder", "meal-prep-reminder"]);
+  });
+
   it("lists the account-security types", () => {
     expect(typesInCategory("account-security")).toEqual([
       "password-changed",
