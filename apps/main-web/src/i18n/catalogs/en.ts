@@ -1486,6 +1486,9 @@ export const en = {
       trashed: "Folder moved to the trash",
       inFolder: "In: {{name}}",
       inRoot: "In: Top level",
+      inFolderOfOwner: "In: {{name}} - {{owner}}",
+      destination: "Create in",
+      newIn: "New folder in {{name}}",
       menu: {
         label: "Folder actions",
         newSubfolder: "New subfolder",

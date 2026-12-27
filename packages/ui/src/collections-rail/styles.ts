@@ -42,6 +42,13 @@ export const railSectionHeaderStyle: CSSProperties = {
   minWidth: 0,
 };
 
+export const railSectionTrailingStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: tokens.space[1],
+  flexShrink: 0,
+};
+
 export const railSectionTitleStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",

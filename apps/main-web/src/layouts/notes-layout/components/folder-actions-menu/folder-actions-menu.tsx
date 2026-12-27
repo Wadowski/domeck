@@ -12,7 +12,7 @@ import type { FolderActionsMenuProps, FolderDialog } from "./types.js";
 
 const noop = (): void => undefined;
 
-export const FolderActionsMenu = ({ folder, owner }: FolderActionsMenuProps) => {
+export const FolderActionsMenu = ({ folder, owner, ownerName }: FolderActionsMenuProps) => {
   const { t } = useTranslation();
   const [dialog, setDialog] = useState<FolderDialog | null>(null);
   const close = () => setDialog(null);
@@ -56,6 +56,7 @@ export const FolderActionsMenu = ({ folder, owner }: FolderActionsMenuProps) => 
           owner={owner}
           parentId={folder.id}
           parentName={folder.name}
+          destination={{ kind: "fixed", folderName: folder.name, ownerName }}
           onCreated={noop}
           onClose={close}
         />

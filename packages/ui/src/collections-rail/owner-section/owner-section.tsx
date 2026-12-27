@@ -16,6 +16,7 @@ export const OwnerSection = ({
   heading,
   icon,
   count,
+  headerAction,
   status,
   treeLabel,
   leadingLinks,
@@ -26,7 +27,13 @@ export const OwnerSection = ({
   renderLink,
   onRetry,
 }: OwnerSectionProps) => (
-  <RailSection icon={icon} heading={heading} count={count} testId={testIds.section}>
+  <RailSection
+    icon={icon}
+    heading={heading}
+    count={count}
+    action={headerAction}
+    testId={testIds.section}
+  >
     {status === "failed" ? <RailError onRetry={onRetry} testId={testIds.error} /> : null}
     {status === "ready" ? (
       <div style={ownerSectionListStyle}>

@@ -25,6 +25,7 @@ export type RailSectionProps = {
   readonly heading: ReactNode;
   readonly count?: number;
   readonly countLabel?: ReactNode;
+  readonly action?: ReactNode;
   readonly children: ReactNode;
   readonly testId?: string;
 };

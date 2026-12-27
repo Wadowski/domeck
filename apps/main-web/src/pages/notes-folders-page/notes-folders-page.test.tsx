@@ -23,6 +23,7 @@ const renderPage = (
 ) => {
   const refreshOwner = vi.fn(async () => undefined);
   const openNewFolder = vi.fn();
+  const openNewFolderIn = vi.fn();
   const personal = { ...READY, ...overrides };
   const context: NotesOutletContext = {
     rail: {
@@ -39,6 +40,7 @@ const renderPage = (
       retry: vi.fn(async () => undefined),
     },
     openNewFolder,
+    openNewFolderIn,
   };
   render(
     <MemoryRouter initialEntries={["/notes"]}>
@@ -49,7 +51,7 @@ const renderPage = (
       </Routes>
     </MemoryRouter>,
   );
-  return { refreshOwner, openNewFolder };
+  return { refreshOwner, openNewFolder, openNewFolderIn };
 };
 
 describe("NotesFoldersPage", () => {
@@ -92,11 +94,34 @@ describe("NotesFoldersPage", () => {
     expect(openNewFolder).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the empty state without an action in a family section with no folders", () => {
-    renderPage({}, [{ id: "family-1", name: "Kowalski" }]);
+  it("shows the empty state with a New folder action in a family section with no folders", () => {
+    const { openNewFolderIn } = renderPage({}, [{ id: "family-1", name: "Kowalski" }]);
     const empty = screen.getByTestId("folders-empty-family-1");
     expect(empty).toHaveTextContent("No folders yet");
-    expect(within(empty).queryByRole("button")).toBeNull();
+    fireEvent.click(screen.getByTestId("folders-empty-family-1-action"));
+    expect(openNewFolderIn).toHaveBeenCalledWith("family-1");
+  });
+
+  it("keeps the family heading New folder button as the dialog's return focus when its empty state opens the dialog", () => {
+    const { openNewFolderIn } = renderPage({ folders: [] }, [{ id: "family-1", name: "Kowalski" }]);
+    let focusedWhenOpened: Element | null = null;
+    openNewFolderIn.mockImplementation(() => {
+      focusedWhenOpened = document.activeElement;
+    });
+
+    fireEvent.click(screen.getByTestId("folders-empty-family-1-action"));
+
+    expect(focusedWhenOpened).toBe(screen.getByTestId("folders-new-folder-in-family-1"));
+  });
+
+  it("opens the new folder dialog for the personal section and each family section from their headings", () => {
+    const { openNewFolderIn } = renderPage({}, [{ id: "family-1", name: "Kowalski" }]);
+
+    fireEvent.click(screen.getByTestId("folders-new-folder-in-personal"));
+    fireEvent.click(screen.getByTestId("folders-new-folder-in-family-1"));
+
+    expect(openNewFolderIn).toHaveBeenNthCalledWith(1, "personal");
+    expect(openNewFolderIn).toHaveBeenNthCalledWith(2, "family-1");
   });
 
   it("shows the rows and no empty state when the personal section has folders", () => {

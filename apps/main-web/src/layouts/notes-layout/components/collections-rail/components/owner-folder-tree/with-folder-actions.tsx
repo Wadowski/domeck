@@ -14,12 +14,13 @@ export const withFolderActions = (
   nodes: readonly TreeNode[],
   folders: readonly NoteFolder[],
   owner: NoteOwner,
+  ownerName: string,
 ): TreeNode[] =>
   nodes.map((node) => {
     const folder = folders.find((candidate) => candidate.id === node.id);
     return {
       ...node,
-      children: withFolderActions(node.children ?? [], folders, owner),
+      children: withFolderActions(node.children ?? [], folders, owner, ownerName),
       caption:
         folder === undefined ? (
           node.caption
@@ -27,7 +28,7 @@ export const withFolderActions = (
           <>
             {node.caption}
             <span onClick={stopRowSelection}>
-              <FolderActionsMenu folder={folder} owner={owner} />
+              <FolderActionsMenu folder={folder} owner={owner} ownerName={ownerName} />
             </span>
           </>
         ),

@@ -1,7 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CollectionsRail, NoteSelection, SharedWithMeState } from "../../../../notes/types.js";
+import type {
+  CollectionsRail,
+  NoteOwner,
+  NoteSelection,
+  SharedWithMeState,
+} from "../../../../notes/types.js";
 
 export type RailFamily = {
   readonly id: string;
@@ -14,4 +19,5 @@ export type CollectionsRailProps = {
   readonly shared: SharedWithMeState;
   readonly selection: NoteSelection;
   readonly onNewFolder: () => void;
+  readonly onNewFolderIn: (owner: NoteOwner) => void;
 };

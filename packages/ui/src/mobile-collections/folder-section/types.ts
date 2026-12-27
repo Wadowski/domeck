@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 export type FolderSectionProps = {
   readonly heading: ReactNode;
+  readonly headingAction?: ReactNode;
   readonly rows: ReactNode[];
   readonly empty?: ReactNode;
   readonly testId?: string;
