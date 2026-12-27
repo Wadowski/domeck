@@ -4,11 +4,15 @@
 import { MultiSelect } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
 import { calendarAccentColor } from "../../../../calendars/calendar-accents.js";
+import { useCalendarSections } from "../../../../calendars/use-calendar-sections.js";
+import { useCollapsedCalendarSections } from "../../../../calendars/use-collapsed-calendar-sections.js";
 import { calendarMultiSelectDotStyle } from "./styles.js";
 import type { CalendarMultiSelectProps } from "./types.js";
 
 export const CalendarMultiSelect = ({ calendars, hidden, onChange }: CalendarMultiSelectProps) => {
   const { t } = useTranslation();
+  const sections = useCalendarSections(calendars);
+  const { collapsed, toggleSection } = useCollapsedCalendarSections();
   const selectedCount = calendars.filter((calendar) => !hidden.has(calendar.id)).length;
   const summary =
     hidden.size === 0
@@ -29,14 +33,21 @@ export const CalendarMultiSelect = ({ calendars, hidden, onChange }: CalendarMul
       groupLabel={t("calendar.mobileViews.calendarFilter")}
       triggerLabel={t("calendar.mobileViews.calendarFilterSummary", { summary })}
       summary={summary}
-      options={calendars.map((calendar) => ({
-        value: calendar.id,
-        label: calendar.name,
-        adornment: (
-          <span
-            style={calendarMultiSelectDotStyle(calendarAccentColor(calendar.color).background)}
-          />
-        ),
+      sections={sections.map((section) => ({
+        key: section.key,
+        title: section.title,
+        expanded: !collapsed.has(section.key),
+        onToggle: () => toggleSection(section.key),
+        testId: `calendar-section-${section.key}`,
+        options: section.calendars.map((calendar) => ({
+          value: calendar.id,
+          label: calendar.name,
+          adornment: (
+            <span
+              style={calendarMultiSelectDotStyle(calendarAccentColor(calendar.color).background)}
+            />
+          ),
+        })),
       }))}
       selected={selected}
       onChange={(next) => {

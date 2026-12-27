@@ -48,7 +48,11 @@ export { ChoiceChips } from "./choice-chips/choice-chips.js";
 export type { ChoiceChip } from "./choice-chips/types.js";
 export { DisclosureSection } from "./disclosure-section/disclosure-section.js";
 export { MultiSelect } from "./multi-select/multi-select.js";
-export type { MultiSelectOption, MultiSelectProps } from "./multi-select/types.js";
+export type {
+  MultiSelectOption,
+  MultiSelectProps,
+  MultiSelectSection,
+} from "./multi-select/types.js";
 export { Avatar } from "./avatar/avatar.js";
 export { Text } from "./text/text.js";
 export { IconTile } from "./icon-tile/icon-tile.js";
