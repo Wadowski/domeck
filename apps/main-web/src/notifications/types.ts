@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import type { NotificationCategory } from "@offgrid/contracts";
 import type { ParseKeys } from "i18next";
 import type { InboxFilters } from "./inbox-store/types.js";
 
@@ -23,8 +24,7 @@ export type DatedItem = { readonly createdAt: string };
 
 export type NotificationsLayout = "desktop" | "phone" | "popover";
 
-export type NotificationFilterOption =
-  "all" | "unread" | "calendar" | "meals" | "account-security" | "notes";
+export type NotificationFilterOption = "all" | "unread" | NotificationCategory;
 
 export type NotificationFilterOptionDefinition = {
   readonly id: NotificationFilterOption;

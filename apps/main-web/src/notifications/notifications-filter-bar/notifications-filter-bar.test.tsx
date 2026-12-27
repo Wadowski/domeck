@@ -27,6 +27,15 @@ describe("NotificationsFilterBar", () => {
     expect(screen.getByText("Newest first")).toBeInTheDocument();
   });
 
+  it("offers the Lists filter", () => {
+    const onSelect = vi.fn();
+    renderBar("desktop", onSelect);
+
+    fireEvent.click(screen.getByTestId("notifications-filter-lists"));
+
+    expect(onSelect).toHaveBeenCalledWith("lists");
+  });
+
   it("hides the sort label and keeps the chips in one scrolling row on phone", () => {
     renderBar("phone");
 
