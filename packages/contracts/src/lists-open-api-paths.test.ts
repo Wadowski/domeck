@@ -47,6 +47,12 @@ describe("listsOpenApiPaths", () => {
     ).toEqual(["200", "400", "401", "403", "404"]);
   });
 
+  it("answers the assignees with 200, 400, 401 and 404", () => {
+    expect(
+      Object.keys(documented[toOpenApiPath(listsRoutes.listAssignees)].get.responses).sort(),
+    ).toEqual(["200", "400", "401", "404"]);
+  });
+
   it("answers the shopping calendar event with 201, 400, 401, 403, 404, 422 and 502", () => {
     expect(
       Object.keys(documented[toOpenApiPath(listsRoutes.listCalendarEvent)].post.responses).sort(),

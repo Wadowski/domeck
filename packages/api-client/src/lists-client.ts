@@ -15,6 +15,7 @@ import type {
   UpdateListShareRequest,
 } from "@offgrid/contracts";
 import {
+  listAssigneeListSchema,
   listCalendarEventSchema,
   listCountsSchema,
   listItemPageSchema,
@@ -103,6 +104,16 @@ export const createListsClient = (client: ApiClient) => ({
       await client.request(
         "GET",
         listRoute(listId, listsRoutes.listMentionables),
+        undefined,
+        familyHeaders(familyId),
+      ),
+    ),
+
+  listListAssignees: async (listId: string, familyId?: string) =>
+    listAssigneeListSchema.parse(
+      await client.request(
+        "GET",
+        listRoute(listId, listsRoutes.listAssignees),
         undefined,
         familyHeaders(familyId),
       ),
