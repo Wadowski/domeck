@@ -10,7 +10,7 @@ Feature: Planner view switch
   Background:
     Given a signed-in person
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place on a desktop
     Given there is a meal "Planner oats" to find
     And the person has planned the meal for "2026-03-02" as "breakfast"
@@ -20,7 +20,7 @@ Feature: Planner view switch
     Then the nutrition totals are shown
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place on a phone
     Given there is a meal "Planner oats" to find
     And the person has planned the meal for "2026-03-02" as "breakfast"
@@ -30,7 +30,7 @@ Feature: Planner view switch
     Then the nutrition totals are shown
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place when there is nothing planned on a desktop
     Given there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02"
@@ -40,7 +40,7 @@ Feature: Planner view switch
     Then the screen says no meals are planned
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place when there is nothing planned on a phone
     Given another signed-in person
     And the two people are in one family
@@ -52,7 +52,7 @@ Feature: Planner view switch
     Then the screen says no meals are planned
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place while the plan and totals load on a desktop
     Given the planned meals are slow to load
     And the nutrition totals are slow to load
@@ -63,7 +63,7 @@ Feature: Planner view switch
     Then the nutrition screen shows that it is loading
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place while the plan and totals load on a phone
     Given another signed-in person
     And the two people are in one family
@@ -76,7 +76,7 @@ Feature: Planner view switch
     Then the nutrition screen shows that it is loading
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place without a family on a desktop
     Given there is a meal "Planner oats" to find
     And the person has planned the meal for "2026-03-02" as "breakfast"
@@ -86,7 +86,7 @@ Feature: Planner view switch
     Then the nutrition totals are shown
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place without a family on a phone
     Given there is a meal "Planner oats" to find
     And the person has planned the meal for "2026-03-02" as "breakfast"
