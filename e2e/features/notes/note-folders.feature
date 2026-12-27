@@ -134,3 +134,45 @@ Feature: Note folders
     When Anna tries to move the note "Pancakes" to the family of Cara
     Then Anna is told she is not allowed to move the note
     And Anna sees the note "Pancakes" in her personal notes
+
+  @ui @screen:notes-new-family-folder-dialog
+  Scenario: A family with no folders gets its first folder from its section in the rail
+    Given I am signed in as "Anna Kowalska", a regular member with no notes
+    And Anna and Ben belong to the family "Kowalski" with no folders
+    When Anna opens the notes page on a desktop screen
+    And Anna chooses New folder for the family "Kowalski"
+    Then the New folder dialog creates in "Kowalski"
+    When Anna creates the folder "Trips" in it
+    Then the family section for "Kowalski" lists the folder "Trips"
+    And Ben sees the folder "Trips" in the family "Kowalski"
+
+  @ui @screen:notes-mobile-new-family-folder
+  Scenario: A family with no folders gets its first folder from the Folders screen
+    Given I am signed in as "Anna Kowalska", a regular member with no notes
+    And Anna and Ben belong to the family "Kowalski" with no folders
+    When Anna opens the notes page on a phone
+    And Anna taps New folder in the empty state under the family "Kowalski"
+    Then the New folder dialog creates in "Kowalski"
+    When Anna creates the folder "Trips" in it
+    Then the Folders screen lists the family "Kowalski" with the folder "Trips"
+    And Ben sees the folder "Trips" in the family "Kowalski"
+
+  @ui
+  Scenario: A family that already has a folder gets another from its section heading on the Folders screen
+    Given I am signed in as "Anna Kowalska", a regular member with no notes
+    And Anna belongs to the family "Kowalski" with a folder "Groceries"
+    When Anna opens the notes page on a phone
+    And Anna taps New folder in the heading of the family "Kowalski"
+    Then the New folder dialog creates in "Kowalski"
+    When Anna creates the folder "Trips" in it
+    Then the Folders screen lists the family "Kowalski" with the folder "Trips"
+
+  @ui
+  Scenario: The New folder button of the collections rail creates a folder in a family chosen in the dialog
+    Given I am signed in as "Anna Kowalska", a regular member with no notes
+    And Anna and Ben belong to the family "Kowalski" with no folders
+    When Anna opens the notes page on a desktop screen
+    And Anna chooses the New folder button of the collections rail
+    And Anna chooses "Kowalski" in the Create in field of the New folder dialog
+    And Anna creates the folder "Trips" in it
+    Then the family section for "Kowalski" lists the folder "Trips"
