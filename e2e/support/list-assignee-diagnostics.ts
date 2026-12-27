@@ -43,12 +43,14 @@ export const logListAssigneeDiagnostics = async (
   }
 };
 
-export const watchAssigneeResponses = (page: Page, listId: string) => {
+export const watchAssigneeResponses = (world: ScenarioWorld, page: Page, listId: string) => {
   const entries: Promise<string>[] = [];
+  let firstBearer: string | undefined;
   page.on("response", (response: Response) => {
     const url = response.url();
     if (url.includes(`/lists/${listId}/`) && /\/(assignees|mentionables)$/.test(url)) {
       const headers = response.request().headers();
+      firstBearer ??= headers.authorization;
       const sent = `auth=${Boolean(headers.authorization)} cookie=${Boolean(headers.cookie)}`;
       entries.push(
         response.text().then(
@@ -65,6 +67,15 @@ export const watchAssigneeResponses = (page: Page, listId: string) => {
       .catch(() => undefined);
     for (const entry of await Promise.all(entries)) {
       process.stdout.write(`[OG-373 diagnostics ${label}] page ${entry}\n`);
+    }
+    const own = await ownSessionOf(world);
+    process.stdout.write(`[OG-373 diagnostics ${label}] test user id=${own.userId}\n`);
+    if (firstBearer !== undefined) {
+      const me = await world.api.get("/api/me", { headers: { authorization: firstBearer } });
+      const profile = me.ok() ? ((await me.json()) as { id: string; displayName: string }) : null;
+      process.stdout.write(
+        `[OG-373 diagnostics ${label}] browser identity ${me.status()} id=${profile?.id ?? "none"} name=${profile?.displayName ?? "none"}\n`,
+      );
     }
   };
 };

@@ -311,7 +311,7 @@ When(
 When(/^Ben opens the list "([^"]*)" on a phone$/, async ({ page, world }, title: string) => {
   const stored = storedListNamed(world, title);
   const owner = await sessionOf(world, ANNA);
-  const flush = watchAssigneeResponses(page, stored.id);
+  const flush = watchAssigneeResponses(world, page, stored.id);
   await openPhonePath(page, `/lists/${SHARED_VIEW_PREFIX}${owner.userId}/${stored.id}`);
   await expect(page.getByTestId("lists-mobile-detail")).toBeVisible();
   await flush("phone first-load");
