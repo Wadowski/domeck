@@ -7,7 +7,6 @@ import { startCalendarTestDatabase } from "../../../test/start-calendar-test-dat
 import type { CalendarTestDatabase } from "../../../test/types.js";
 import type { MealPlanItemEventInput } from "../../types.js";
 import { runReminderTick } from "../../workers/reminder-dispatch/run-reminder-tick.js";
-import { removeCalendarEvent } from "../calendar-events/remove-calendar-event.js";
 import { updateCalendarEvent } from "../calendar-events/update-calendar-event.js";
 import { createMealPlanCalendar } from "../calendars/create-meal-plan-calendar.js";
 import { reconcileAllMealPlanEvents } from "./reconcile-all-meal-plan-events.js";
@@ -192,7 +191,8 @@ describe("meal reminder facts", { timeout: 60_000 }, () => {
   const deleteAndReconcile = async (now: Date) => {
     await sync({ prep: undefined });
     const deleted = await mealEventId();
-    await removeCalendarEvent(db.db, userId, deleted);
+    await db.admin.query("DELETE FROM calendar.event_reminder WHERE event_id = $1", [deleted]);
+    await db.admin.query("DELETE FROM calendar.calendar_event WHERE event_id = $1", [deleted]);
     expect(await startRemindersOf(deleted)).toEqual([]);
     expect(await reconcileAllMealPlanEvents(db.db, now)).toBe(1);
     const recreated = await mealEventId();
