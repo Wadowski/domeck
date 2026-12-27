@@ -38,16 +38,6 @@ await i18n.init({
           fourth: "Fourth",
         },
         entityLinks: {
-          group: {
-            "calendar-event_one": "Event",
-            "calendar-event_other": "Events",
-            file_one: "File",
-            file_other: "Files",
-            note_one: "Note",
-            note_other: "Notes",
-            list_one: "List",
-            list_other: "Lists",
-          },
           type: {
             "calendar-event": "Event",
             file: "File",
@@ -57,8 +47,6 @@ await i18n.init({
           },
           rowLabel: "{{title}}, {{type}}",
           remove: {
-            menuLabel: "Link actions for {{title}}",
-            action: "Remove link",
             buttonLabel: "Remove link to {{title}}, {{type}}",
           },
         },

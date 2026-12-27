@@ -2,13 +2,6 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { cssVar } from "./css-var.js";
-import type {
-  EntityLinkTone,
-  EntityLinkType,
-  EntityLinkTypeTextId,
-  EntityLinkVariant,
-} from "./entity-link-row/types.js";
-import type { EntityLinkGroupTextId } from "./entity-link-list/types.js";
 import type { FileKind } from "./files/types.js";
 import type { LinkedItemTone, LinkedItemType, LinkedItemTypeTextId } from "./linked-items/types.js";
 import type {
@@ -140,79 +133,6 @@ export const FLOATING_PANEL_Z_INDEX = 20;
 export const PROGRESS_BAR_HEIGHT = "0.375rem";
 
 export const TOAST_Z_INDEX = 60;
-
-export const ENTITY_LINK_TILE_SIZE_BY_VARIANT: Readonly<
-  Record<EntityLinkVariant, { readonly tile: string; readonly glyph: string }>
-> = {
-  compact: { tile: "1.5rem", glyph: "0.875rem" },
-  full: { tile: "1.75rem", glyph: "1rem" },
-};
-
-export const ENTITY_LINK_ROW_PADDING_BY_VARIANT: Readonly<Record<EntityLinkVariant, string>> = {
-  compact: cssVar("space-1"),
-  full: cssVar("space-2"),
-};
-
-const tintOf = (token: string, percent: number): string =>
-  `color-mix(in srgb, ${cssVar(token)} ${percent}%, transparent)`;
-
-export const ENTITY_LINK_TONE_COLORS: Readonly<
-  Record<EntityLinkTone, { readonly background: string; readonly color: string }>
-> = {
-  event: { background: tintOf("color-secondary", 10), color: cssVar("color-secondary") },
-  folder: { background: tintOf("color-primary", 10), color: cssVar("color-primary") },
-  file: { background: tintOf("color-primary", 10), color: cssVar("color-primary") },
-  note: { background: tintOf("app-notes-to", 10), color: cssVar("app-notes-to") },
-  list: { background: tintOf("app-smart-lists-to", 10), color: cssVar("app-smart-lists-to") },
-};
-
-export const ENTITY_LINK_GROUP_COLORS: Readonly<Record<EntityLinkType, string>> = {
-  "calendar-event": cssVar("color-secondary"),
-  file: cssVar("color-primary"),
-  note: cssVar("app-notes-to"),
-  list: cssVar("app-smart-lists-to"),
-};
-
-export const ENTITY_LINK_GROUP_ICONS: Readonly<Record<EntityLinkType, string>> = {
-  "calendar-event": "event",
-  file: "description",
-  note: "sticky_note_2",
-  list: "checklist",
-};
-
-export const ENTITY_LINK_TRAILING_ICON = "arrow_outward";
-
-export const ENTITY_LINK_TRAILING_ICON_SIZE = "0.9375rem";
-
-export const ENTITY_LINK_TONE_ICONS: Readonly<Record<EntityLinkTone, string>> = {
-  event: "event",
-  folder: "folder",
-  file: "description",
-  note: "sticky_note_2",
-  list: "checklist",
-};
-
-export const ENTITY_LINK_TYPE_TEXT_IDS: Readonly<Record<EntityLinkTone, EntityLinkTypeTextId>> = {
-  event: "entityLinks.type.calendar-event",
-  folder: "entityLinks.type.folder",
-  file: "entityLinks.type.file",
-  note: "entityLinks.type.note",
-  list: "entityLinks.type.list",
-};
-
-export const ENTITY_LINK_GROUP_TEXT_IDS: Readonly<Record<EntityLinkType, EntityLinkGroupTextId>> = {
-  "calendar-event": "entityLinks.group.calendar-event",
-  file: "entityLinks.group.file",
-  note: "entityLinks.group.note",
-  list: "entityLinks.group.list",
-};
-
-export const ENTITY_LINK_GROUP_ORDER: readonly EntityLinkType[] = [
-  "calendar-event",
-  "file",
-  "note",
-  "list",
-];
 
 export const LINKED_ITEM_ICON_SIZE = "1rem";
 
