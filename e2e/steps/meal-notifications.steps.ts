@@ -9,8 +9,8 @@ import { createFamilyAs } from "../support/factories/files.js";
 import {
   listOwnNotifications,
   waitForOwnNotifications,
-  type NotificationItem,
 } from "../support/factories/notifications.js";
+import type { NotificationItem } from "../support/factories/notifications.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { personOf } from "../support/food-meal-helpers.js";
 import { knownPlanItem } from "../support/food-meal-plan-helpers.js";
