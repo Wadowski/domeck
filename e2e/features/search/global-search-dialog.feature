@@ -314,7 +314,6 @@ Feature: Global search dialog
     Then I see a group "Lists" with "Dentist supplies"
     And I see no group "Events"
 
-  @wip
   Scenario: Anna finds another person's meal by title and opens it
     Given I am signed in as "Anna Kowalska", a regular member
     And "Piotr Nowak" has created the meal "Lentil soup"
@@ -323,7 +322,6 @@ Feature: Global search dialog
     When I choose the meal result "Lentil soup"
     Then the meal "Lentil soup" opens
 
-  @wip
   Scenario: Anna does not see an archived meal
     Given I am signed in as "Anna Kowalska", a regular member
     And "Piotr Nowak" has created the meal "Lentil soup"
@@ -332,7 +330,7 @@ Feature: Global search dialog
     Then I see a group "Meals" with "Lentil soup"
     And I see no result "Lentil stew"
 
-  @wip @ui
+  @ui
   Scenario: Anna finds a meal in the Meals tab on a phone
     Given I am signed in as "Anna Kowalska" on a phone
     And "Piotr Nowak" has created the meal "Lentil soup"
