@@ -7,6 +7,7 @@ import { sessionOf } from "../support/factories/calendar-events.js";
 import { updateListItemAs } from "../support/factories/lists.js";
 import { ensureSignedIn } from "../support/ensure-signed-in.js";
 import { test } from "../support/fixtures.js";
+import { logListAssigneeDiagnostics } from "../support/list-assignee-diagnostics.js";
 import { listedItemOf } from "../support/list-items-of.js";
 import { openListsAs } from "../support/list-browsers/open-lists-as.js";
 import { itemRowOf } from "../support/list-pages/item-row-of.js";
@@ -92,9 +93,13 @@ Then(/^the item "([^"]*)" has no assignee$/, async ({ page }, text: string) => {
   );
 });
 
-Then(/^the item "([^"]*)" shows as assigned without a name$/, async ({ page }, text: string) => {
-  await expect(itemRowOf(page, text).getByTestId("list-item-assignee")).toHaveAttribute(
-    "aria-label",
-    `Assigned, change assignee of ${text}`,
-  );
-});
+Then(
+  /^the item "([^"]*)" shows as assigned without a name$/,
+  async ({ page, world }, text: string) => {
+    await logListAssigneeDiagnostics(world, "Groceries", "desktop no-access");
+    await expect(itemRowOf(page, text).getByTestId("list-item-assignee")).toHaveAttribute(
+      "aria-label",
+      `Assigned, change assignee of ${text}`,
+    );
+  },
+);
