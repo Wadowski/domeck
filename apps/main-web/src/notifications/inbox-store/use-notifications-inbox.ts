@@ -45,6 +45,8 @@ export const useNotificationsInbox = (idle = false): NotificationsInbox => {
     [dispatchInbox, loadWithFilters],
   );
 
+  const reloadFromEmpty = useCallback(() => setFilters(latestState.current.filters), [setFilters]);
+
   useEffect(() => {
     if (!idle) {
       void reload();
@@ -65,14 +67,14 @@ export const useNotificationsInbox = (idle = false): NotificationsInbox => {
           setSharedNotesSignal((count) => count + 1);
         }
         if (signal.kind === "notifications-changed") {
-          setFilters(latestState.current.filters);
+          reloadFromEmpty();
         }
       },
       onReset: () => void reload(),
       onError: () => dispatchInbox({ type: "streamFailed" }),
     });
     return () => controller.abort();
-  }, [idle, reload, setFilters, dispatchInbox]);
+  }, [idle, reload, reloadFromEmpty, dispatchInbox]);
 
   const loadMore = useCallback(async () => {
     const { nextCursor, filters } = latestState.current;
