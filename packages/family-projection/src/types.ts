@@ -76,3 +76,10 @@ export type FamilyMemberRoleHandler = (
   db: ModuleDatabase,
   event: FamilyMemberRoleEvent,
 ) => Promise<void>;
+
+export interface FamilyMemberSnapshot {
+  readonly familyId: string;
+  readonly userId: string;
+  readonly sourceVersion: number;
+  readonly isAdmin: boolean;
+}

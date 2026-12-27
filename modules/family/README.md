@@ -44,6 +44,8 @@ Errors use the shared codes from [packages/http](../../packages/http/README.md):
 - `family-member-removed-v1` (version 1): `{ userId }`, written when a member is removed. Defined in [packages/contracts/src/family-member-removed-v1.ts](../../packages/contracts/src/family-member-removed-v1.ts).
 - `family-member-added-v1` (version 1): `{ userId, role }`, written when a member joins by invitation. Defined in [packages/contracts/src/family-member-added-v1.ts](../../packages/contracts/src/family-member-added-v1.ts).
 
+- `family-member-synced-v1` (version 1): `{ userId, role }`, owned by the family. Written only by the one-time migration `*_family_member_sync`, once for each current member, with the member's `membership_version` as `sourceVersion` ([ADR 0086](../../docs/adr/0086-food-member-state-resync.md)). Defined in [packages/contracts/src/family-member-synced-v1.ts](../../packages/contracts/src/family-member-synced-v1.ts). No route or handler writes it.
+
 Membership events carry a per-membership `sourceVersion`, counted in `family.membership_version`. That table keeps its rows after a removal, so a person who rejoins continues the count and an older event can never look newer. Role changes do not move this version, because no projection needs them. The calendar module reads the added and removed events.
 
 ## Consumed events

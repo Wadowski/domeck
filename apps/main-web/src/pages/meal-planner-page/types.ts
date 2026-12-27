@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FoodMealPlanScopeFilter } from "@offgrid/contracts";
-import type { AsyncStatus } from "../../async-resource/types.js";
 import type {
   AddMealPlanItemInput,
   EnergyByItem,
   MealPlanMember,
   PlanFoodType,
   PlannerItem,
+  RefusableAsyncStatus,
 } from "../../food/types.js";
 
 export type PlannerDialog =
@@ -46,7 +46,7 @@ export type PlannerFamily = {
   readonly familyId: string | null;
   readonly userId: string;
   readonly members: readonly MealPlanMember[];
-  readonly membersStatus: AsyncStatus;
+  readonly membersStatus: RefusableAsyncStatus;
   readonly reloadMembers: () => Promise<void>;
   readonly scope: FoodMealPlanScopeFilter;
   readonly setScope: (scope: FoodMealPlanScopeFilter) => void;
