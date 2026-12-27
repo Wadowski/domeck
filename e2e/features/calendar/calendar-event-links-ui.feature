@@ -34,7 +34,7 @@ Feature: Linked items in the event details
     When Anna opens the event "Dentist" in the details on a desktop
     Then Anna sees "No linked items yet" in the linked items section
 
-  Scenario: A linked file and a linked event are listed in two groups
+  Scenario: A linked file and a linked event are listed with their types
     Given Anna is signed in
     And Anna and Ben are both members of the family "Home"
     And Anna has a file "Plan.pdf" in the family drive of "Home"
@@ -43,7 +43,7 @@ Feature: Linked items in the event details
     And Anna has linked the file "Plan.pdf" to the event "Dentist"
     And Anna has linked the event "Checkup" to the event "Dentist"
     When Anna opens the event "Dentist" in the details on a desktop
-    Then Anna sees the file "Plan.pdf" under "File" and the event "Checkup" under "Event"
+    Then Anna sees "Plan.pdf" listed as "File" and "Checkup" listed as "Event"
 
   Scenario: I open a linked file from the event and land on its file details
     Given Anna is signed in
@@ -187,6 +187,18 @@ Feature: Linked items in the event details
     When Anna opens the edit form of the event "Dentist" on a desktop
     Then Anna sees a link item control in the linked items section
     And Anna sees a remove control in the linked items section
+
+  @a11y @wip
+  Scenario: I remove a linked item with the keyboard
+    Given Anna is signed in
+    And Anna and Ben are both members of the family "Home"
+    And Anna has a file "Plan.pdf" in the family drive of "Home"
+    And Anna has an event "Dentist" in a family calendar of "Home"
+    And Anna has linked the file "Plan.pdf" to the event "Dentist"
+    When Anna opens the edit form of the event "Dentist" on a desktop
+    And Anna removes the linked file "Plan.pdf" with the keyboard
+    Then Anna sees "No linked items yet" in the linked items section
+    And Anna's focus is on the link item control
 
   Scenario: A file that is already linked to the event shows as linked and cannot be chosen again
     Given Anna is signed in
