@@ -32,6 +32,22 @@ export const noticeCopy = (type: NotificationType): NoticeCopy => {
         iconName: "calendar_clock",
         actionId: "notifications.actions.viewEvent",
       };
+    case "meal-reminder":
+      return {
+        titleId: "notifications.types.meal-reminder.title",
+        bodyId: "notifications.types.meal-reminder.body",
+        iconName: "restaurant",
+        actionId: "notifications.actions.openPlanner",
+        fallbackTitleId: "notifications.types.meal-reminder.titleFallback",
+      };
+    case "meal-prep-reminder":
+      return {
+        titleId: "notifications.types.meal-prep-reminder.title",
+        bodyId: "notifications.types.meal-prep-reminder.body",
+        iconName: "skillet",
+        actionId: "notifications.actions.openPlanner",
+        fallbackTitleId: "notifications.types.meal-prep-reminder.titleFallback",
+      };
     case "note-shared":
       return {
         titleId: "notifications.types.note-shared.title",

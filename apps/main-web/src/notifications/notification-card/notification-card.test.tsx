@@ -123,6 +123,27 @@ describe("NotificationCard", () => {
     );
   });
 
+  it.each([
+    ["meal-reminder", "A planned meal is coming up."],
+    ["meal-prep-reminder", "A prep step for a planned meal is due."],
+  ] as const)("names the meal in the title of a %s and offers Open planner", (type, body) => {
+    const title = `Dinner: ${"Slow cooked stew ".repeat(11)}`.slice(0, 200).trim();
+    renderCard(notice({ type, category: "meals", data: { title } }));
+
+    expect(screen.getByTestId("notification-card-title")).toHaveTextContent(title);
+    expect(screen.getByTestId("notification-card-body")).toHaveTextContent(body);
+    expect(screen.getByRole("button", { name: "Open planner" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["meal-reminder", "Meal reminder"],
+    ["meal-prep-reminder", "Time to prepare"],
+  ] as const)("falls back to a title without a name for a %s", (type, title) => {
+    renderCard(notice({ type, category: "meals", data: {} }));
+
+    expect(screen.getByTestId("notification-card-title")).toHaveTextContent(title);
+  });
+
   it("does not nest the View Event action inside the activator", () => {
     renderCard(notice({ type: "event-invited" }));
 
@@ -143,6 +164,7 @@ describe("NotificationCard", () => {
 
   it.each([
     ["calendar", "Calendar"],
+    ["meals", "Meals"],
     ["account-security", "Account & security"],
   ] as const)("labels a %s notice as %s", (category, label) => {
     renderCard(notice({ category }));

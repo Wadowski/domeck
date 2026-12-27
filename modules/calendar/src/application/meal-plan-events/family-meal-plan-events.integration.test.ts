@@ -128,6 +128,7 @@ describe("family meal plan events", { timeout: 60_000 }, () => {
 
     expect(await startsOf(anna)).toEqual(bothStarts);
     expect(await startsOf(ben)).toEqual([]);
+    expect(await remindersOf(ben)).toBe(0);
   });
 
   it("moves the events and reminders when the meal is given to another member", async () => {
@@ -139,7 +140,7 @@ describe("family meal plan events", { timeout: 60_000 }, () => {
     expect(await startsOf(anna)).toEqual([]);
     expect(await remindersOf(anna)).toBe(0);
     expect(await startsOf(ben)).toEqual(bothStarts);
-    expect(await remindersOf(ben)).toBe(1);
+    expect(await remindersOf(ben)).toBe(2);
   });
 
   it("removes only the events of the member who is unassigned", async () => {
@@ -275,7 +276,7 @@ describe("family meal plan events", { timeout: 60_000 }, () => {
     await deliver();
 
     expect(await startsOf(ben)).toEqual(earlierStarts);
-    expect(await remindersOf(ben)).toBe(1);
+    expect(await remindersOf(ben)).toBe(2);
     expect(await startsOf(anna)).toEqual([...earlierStarts, ...bothStarts]);
   });
 

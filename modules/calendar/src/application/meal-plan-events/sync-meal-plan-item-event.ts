@@ -8,6 +8,9 @@ import { slotStartingAt } from "../../domain/scheduling/slot-starting-at.js";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";
 import { MEAL_PLAN_MEAL_SUB_KEY, MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { MEAL_PLAN_MODULE } from "../../domain/meal-plan-calendar.js";
+import { publishMealReminderWithdrawn } from "../../events/event-reminders/publish-meal-reminder-withdrawn.js";
+import { insertStartReminder } from "../../infrastructure/reminders/insert-start-reminder.js";
+import { rescheduleOwnReminders } from "../../infrastructure/reminders/reschedule-own-reminders.js";
 import { findEvent } from "../../infrastructure/calendar-events/find-event.js";
 import { insertEvent } from "../../infrastructure/calendar-events/insert-event.js";
 import { updateEventForSource } from "../../infrastructure/calendar-events/update-event-for-source.js";
@@ -73,9 +76,25 @@ export const syncMealPlanItemEvent = async (
       startsAt,
       endsAt,
     });
+    await insertStartReminder(
+      tx,
+      { eventId, userId: input.userId, startsAt },
+      startsAt <= now ? now : null,
+    );
   } else {
     eventId = current.eventId;
     await updateEventForSource(tx, { eventId, title, startsAt, endsAt });
+    const isEventOffStart = current.startsAt.getTime() !== startsAt.getTime();
+    if (isEventOffStart) {
+      await rescheduleOwnReminders(
+        tx,
+        { eventId, userId: input.userId, startsAt },
+        { now, notifyPastStart: false },
+      );
+    }
+    if (isEventOffStart || existing?.plannedDate !== input.date) {
+      await publishMealReminderWithdrawn(tx, { eventId, userId: input.userId });
+    }
   }
 
   await writeSourceLink(tx, {

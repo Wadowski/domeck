@@ -1678,6 +1678,7 @@ export const en = {
   notifications: {
     categories: {
       calendar: "Calendar",
+      meals: "Meals",
       "account-security": "Account & security",
       notes: "Notes",
       lists: "Lists",
@@ -1686,6 +1687,7 @@ export const en = {
       all: "All",
       unread: "Unread",
       calendar: "Calendar",
+      meals: "Meals",
       "account-security": "Account & security",
       notes: "Notes",
       lists: "Lists",
@@ -1753,6 +1755,16 @@ export const en = {
         title: "Event reminder",
         body: "An event you set a reminder for is coming up.",
       },
+      "meal-reminder": {
+        title: "{{name}}",
+        titleFallback: "Meal reminder",
+        body: "A planned meal is coming up.",
+      },
+      "meal-prep-reminder": {
+        title: "{{name}}",
+        titleFallback: "Time to prepare",
+        body: "A prep step for a planned meal is due.",
+      },
       "note-shared": {
         title: "A note was shared with you",
         body: "Someone shared a note with you. Open your shared notes to read it.",
@@ -1771,6 +1783,7 @@ export const en = {
     actions: {
       viewEvent: "View Event",
       openNote: "Open note",
+      openPlanner: "Open planner",
     },
     card: {
       unread: "unread",

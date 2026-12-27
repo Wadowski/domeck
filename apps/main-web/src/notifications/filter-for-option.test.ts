@@ -9,6 +9,7 @@ describe("filterForOption", () => {
     expect(filterForOption("all")).toEqual({ unread: false });
     expect(filterForOption("unread")).toEqual({ unread: true });
     expect(filterForOption("calendar")).toEqual({ category: "calendar", unread: false });
+    expect(filterForOption("meals")).toEqual({ category: "meals", unread: false });
     expect(filterForOption("account-security")).toEqual({
       category: "account-security",
       unread: false,

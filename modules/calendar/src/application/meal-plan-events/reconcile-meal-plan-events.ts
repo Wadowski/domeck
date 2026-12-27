@@ -3,7 +3,6 @@
 
 import { randomUUID } from "node:crypto";
 import { withUserContext, type ModuleTransaction } from "@offgrid/db";
-import { PREP_SUB_KEY_PREFIX } from "../../constants.js";
 import { MEAL_PLAN_MODULE } from "../../domain/meal-plan-calendar.js";
 import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { insertEvent } from "../../infrastructure/calendar-events/insert-event.js";
@@ -50,13 +49,11 @@ export const reconcileMealPlanEvents = async (
       startsAt: link.startsAt,
       endsAt: link.endsAt,
     });
-    if (link.subKey.startsWith(PREP_SUB_KEY_PREFIX)) {
-      await insertStartReminder(
-        tx,
-        { eventId, userId, startsAt: link.startsAt },
-        link.startsAt <= now ? now : null,
-      );
-    }
+    await insertStartReminder(
+      tx,
+      { eventId, userId, startsAt: link.startsAt },
+      link.startsAt <= now ? now : null,
+    );
     await writeSourceLink(tx, { ...link, eventId, calendarId });
     recreated += 1;
   }
