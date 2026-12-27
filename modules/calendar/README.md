@@ -57,7 +57,7 @@ Decision record: [ADR 0029](../../docs/adr/0029-event-guest-access.md).
 
 ## Meal plan events
 
-`src/events/meal-plan` subscribes to the food module's plan item events and keeps events in the person's Meal plan calendar ([ADR 0067](../../docs/adr/0067-system-created-calendars.md)). Each planned meal has one meal event at the planned time, in the owner's zone (UTC when unset). It has a reminder at its start, unless the start has passed when the event is created ([ADR 0086](../../docs/adr/0086-meal-reminder-notices.md)). A changed start reschedules that reminder without notifying for a time already passed. A person can change or remove the reminder of one event, and plan updates do not bring it back.
+`src/events/meal-plan` subscribes to the food module's plan item events and keeps events in the person's Meal plan calendar ([ADR 0067](../../docs/adr/0067-system-created-calendars.md)). Each planned meal has one meal event at the planned time, in the owner's zone (UTC when unset). It has a reminder at its start, unless the start has passed when the event is created ([ADR 0087](../../docs/adr/0087-meal-reminder-notices.md)). A changed start reschedules that reminder without notifying for a time already passed. A person can change or remove the reminder of one event, and plan updates do not bring it back.
 
 Each prep step of the pinned meal version that has a lead time has one more event, titled `<label> for <food type>: <meal title>` and cut to 200 characters ([ADR 0080](../../docs/adr/0080-meal-plan-prep-events.md)).
 

@@ -8,7 +8,7 @@ import { applyMigrationsBefore } from "../test/apply-migrations-before.js";
 import { startTestDatabase } from "../test/start-test-database.js";
 import type { TestDatabase } from "../test/types.js";
 
-const MIGRATION_NAME = "20270105000000_calendar_meal_start_reminders";
+const MIGRATION_NAME = "20270106000000_calendar_meal_start_reminders";
 const UPCOMING = "2099-03-01T18:00:00.000Z";
 const PAST = "2020-03-01T18:00:00.000Z";
 
