@@ -9,7 +9,8 @@ import { loadMoreOf } from "../support/share-targets/load-more-of.js";
 import { revealShareTarget } from "../support/share-targets/reveal-share-target.js";
 import { waitForSettledResults } from "../support/share-targets/wait-for-settled-results.js";
 import { userIdOf } from "../support/user-id-of.js";
-import { MEMBER_READY_TIMEOUT_MS } from "../support/timing.js";
+import { waitUntilShareTarget } from "../support/note-share/wait-until-share-target.js";
+import { sessionOf } from "../support/factories/calendar-events.js";
 import { openIn } from "./desktop-note-editor.steps.js";
 
 const { When, Then } = createBdd(test);
@@ -100,23 +101,18 @@ When(/^(?:Anna|Ben) searches for people named "([^"]*)"$/, async ({ page }, quer
 });
 
 When(
-  /^(?:Anna|Ben) chooses "([^"]*)" in the share dialog$/,
-  async ({ page, world }, name: string) => {
+  /^(Anna|Ben) chooses "([^"]*)" in the share dialog$/,
+  async ({ page, world }, sharer: string, name: string) => {
     const dialog = dialogOf(page);
-    const userId = await userIdOf(world, name);
     const query = await dialog.locator('input[name="share-person-search"]').inputValue();
-    let option: Locator | undefined;
-    await expect(async () => {
-      try {
-        option = await revealShareTarget(dialog, userId);
-      } catch (error) {
-        await searchAgainFor(page, query);
-        throw error;
-      }
-    }).toPass({ timeout: MEMBER_READY_TIMEOUT_MS });
-    if (option === undefined) {
-      throw new Error("The share dialog did not offer the person.");
-    }
+    await waitUntilShareTarget(
+      world,
+      await sessionOf(world, sharer),
+      await userIdOf(world, name),
+      name,
+    );
+    await searchAgainFor(page, query);
+    const option = await revealShareTarget(dialog, await userIdOf(world, name));
     await option.click();
     await expect(option).toHaveAttribute("aria-pressed", "true");
   },

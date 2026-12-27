@@ -4,8 +4,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { createFamilyAs } from "../support/factories/files.js";
-import { createNoteAs, headersFor } from "../support/factories/notes.js";
-import { eventually } from "../support/eventually.js";
+import { createNoteAs } from "../support/factories/notes.js";
 import { shareNoteAs, removeNoteShareAs } from "../support/factories/note-shares.js";
 import { signedInPerson, type SignedInPerson } from "../support/factories/notifications.js";
 import type { NotesWorld, ShareLevel, StoredNote } from "../support/factories/types.js";
@@ -15,6 +14,7 @@ import { MEMBER_READY_TIMEOUT_MS } from "../support/timing.js";
 import { webBaseUrl } from "../support/stack.js";
 import { expectEmptyState } from "../support/expect-empty-state.js";
 import { signInThroughUi } from "../support/web-session.js";
+import { waitUntilShareTarget } from "../support/note-share/wait-until-share-target.js";
 
 const { Given, When, Then } = createBdd(test);
 
@@ -77,56 +77,6 @@ const writeNote = async (
   return note;
 };
 
-const SHARE_TARGET_PAGE_SIZE = 100;
-
-const isListedAsShareTarget = async (
-  world: ScenarioWorld,
-  sharer: SignedInPerson,
-  sharee: SignedInPerson,
-): Promise<boolean> => {
-  let cursor: string | null = null;
-  for (;;) {
-    const response = await world.api.get("/api/notes/share-targets", {
-      headers: headersFor(sharer.session),
-      params:
-        cursor === null
-          ? { limit: SHARE_TARGET_PAGE_SIZE }
-          : { limit: SHARE_TARGET_PAGE_SIZE, cursor },
-      failOnStatusCode: false,
-    });
-    if (!response.ok()) {
-      throw new Error(`listing the share targets failed with status ${response.status()}`);
-    }
-    const body = (await response.json()) as {
-      users: { userId: string }[];
-      nextCursor: string | null;
-    };
-    if (body.users.some((user) => user.userId === sharee.userId)) {
-      return true;
-    }
-    if (body.nextCursor === null) {
-      return false;
-    }
-    cursor = body.nextCursor;
-  }
-};
-
-const waitUntilShareTarget = async (
-  world: ScenarioWorld,
-  sharer: SignedInPerson,
-  sharee: SignedInPerson,
-  target: string,
-): Promise<void> => {
-  await eventually(
-    async () => {
-      if (!(await isListedAsShareTarget(world, sharer, sharee))) {
-        throw new Error(`${target} is not yet listed as a share target`);
-      }
-    },
-    { timeout: MEMBER_READY_TIMEOUT_MS, interval: 200 },
-  );
-};
-
 const shareOf = async (
   world: ScenarioWorld,
   owner: string,
@@ -137,7 +87,7 @@ const shareOf = async (
   const note = await writeNote(world, owner, title);
   const sharer = await personOf(world, owner);
   const sharee = await personOf(world, target);
-  await waitUntilShareTarget(world, sharer, sharee, target);
+  await waitUntilShareTarget(world, sharer.session, sharee.userId, target);
   const response = await shareNoteAs(world.api, sharer.session, note.id, {
     sharedWithUserId: sharee.userId,
     accessType: LEVELS[level] ?? "view",
