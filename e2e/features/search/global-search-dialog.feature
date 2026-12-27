@@ -330,7 +330,7 @@ Feature: Global search dialog
     Then I see a group "Meals" with "Lentil soup"
     And I see no result "Lentil stew"
 
-  @ui
+  @ui @screen:global-search-meals
   Scenario: Anna finds a meal in the Meals tab on a phone
     Given I am signed in as "Anna Kowalska" on a phone
     And "Piotr Nowak" has created the meal "Lentil soup"
