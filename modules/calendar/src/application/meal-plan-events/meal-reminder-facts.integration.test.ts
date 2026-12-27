@@ -7,6 +7,7 @@ import { startCalendarTestDatabase } from "../../../test/start-calendar-test-dat
 import type { CalendarTestDatabase } from "../../../test/types.js";
 import type { MealPlanItemEventInput } from "../../types.js";
 import { runReminderTick } from "../../workers/reminder-dispatch/run-reminder-tick.js";
+import { removeCalendarEvent } from "../calendar-events/remove-calendar-event.js";
 import { updateCalendarEvent } from "../calendar-events/update-calendar-event.js";
 import { createMealPlanCalendar } from "../calendars/create-meal-plan-calendar.js";
 import { reconcileAllMealPlanEvents } from "./reconcile-all-meal-plan-events.js";
@@ -173,6 +174,44 @@ describe("meal reminder facts", { timeout: 60_000 }, () => {
     await sync({ sourceVersion: 2, prep: undefined, startTime: "19:00" });
     await reconcileAllMealPlanEvents(db.db, beforeEverything);
 
+    expect(await tick()).toBe(0);
+  });
+
+  const startRemindersOf = async (eventId: string) => {
+    const { rows } = await db.admin.query<{
+      offset_minutes: number;
+      remind_at: Date;
+      skipped_at: Date | null;
+    }>(
+      "SELECT offset_minutes, remind_at, skipped_at FROM calendar.event_reminder WHERE event_id = $1",
+      [eventId],
+    );
+    return rows;
+  };
+
+  const deleteAndReconcile = async (now: Date) => {
+    await sync({ prep: undefined });
+    const deleted = await mealEventId();
+    await removeCalendarEvent(db.db, userId, deleted);
+    expect(await startRemindersOf(deleted)).toEqual([]);
+    expect(await reconcileAllMealPlanEvents(db.db, now)).toBe(1);
+    const recreated = await mealEventId();
+    expect(recreated).not.toBe(deleted);
+    return startRemindersOf(recreated);
+  };
+
+  it("recreates a deleted meal event with a start reminder", async () => {
+    expect(await deleteAndReconcile(beforeEverything)).toEqual([
+      { offset_minutes: 0, remind_at: new Date("2030-03-01T18:00:00Z"), skipped_at: null },
+    ]);
+  });
+
+  it("skips the start reminder of a recreated meal event that has already started", async () => {
+    const now = new Date(afterEverything);
+
+    expect(await deleteAndReconcile(now)).toEqual([
+      { offset_minutes: 0, remind_at: new Date("2030-03-01T18:00:00Z"), skipped_at: now },
+    ]);
     expect(await tick()).toBe(0);
   });
 

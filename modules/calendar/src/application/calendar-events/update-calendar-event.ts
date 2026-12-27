@@ -80,12 +80,6 @@ export const updateCalendarEvent = (
     if (link !== null) {
       await keepMovedTime(tx, link, current, record);
     }
-    if (
-      link?.sourceType === MEAL_PLAN_SOURCE_TYPE &&
-      record.startsAt.getTime() !== current.startsAt.getTime()
-    ) {
-      await publishMealReminderWithdrawn(tx, link);
-    }
     if (input.reminderOffsetsMinutes !== undefined || Object.keys(window).length > 0) {
       await replaceEventReminders(tx, {
         eventId: record.eventId,
@@ -96,6 +90,12 @@ export const updateCalendarEvent = (
           (await findOwnReminderOffsets(tx, record.eventId, userId)),
         now,
       });
+    }
+    if (
+      link?.sourceType === MEAL_PLAN_SOURCE_TYPE &&
+      record.startsAt.getTime() !== current.startsAt.getTime()
+    ) {
+      await publishMealReminderWithdrawn(tx, link);
     }
     if (link === null) {
       await publishCalendarEventUpdated(tx, record);
