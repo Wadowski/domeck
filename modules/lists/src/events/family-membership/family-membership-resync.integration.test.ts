@@ -76,8 +76,10 @@ describe("family list creation after membership events were pruned", { timeout: 
       listType: "shopping",
     });
 
-  it("refuses a family list for a member whose membership never reached the lists module", async () => {
-    await expect(createFamilyList(annaId)).rejects.toThrow();
+  it("creates a family list through the family context before any membership event is delivered", async () => {
+    const list = await createFamilyList(annaId);
+
+    expect(list).toMatchObject({ ownerFamilyId: familyId });
   });
 
   it("accepts a family list once the re-sent membership of the member is delivered", async () => {
