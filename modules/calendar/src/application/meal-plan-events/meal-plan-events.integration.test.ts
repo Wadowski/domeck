@@ -126,6 +126,7 @@ describe("meal plan calendar events", { timeout: 60_000 }, () => {
 
     await db.db.$transaction((tx) => syncMealPlanItemEvent(tx, itemInput(userId, itemId)));
 
+    await inUserContext(userId, (client) => client.query("DELETE FROM calendar.event_reminder"));
     await inUserContext(userId, (client) =>
       client.query("DELETE FROM calendar.calendar_event WHERE title = 'Breakfast: Porridge'"),
     );

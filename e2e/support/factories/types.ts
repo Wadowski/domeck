@@ -30,6 +30,8 @@ export type NoticeType =
   | "recovery-code-regenerated"
   | "event-invited"
   | "event-reminder"
+  | "meal-reminder"
+  | "meal-prep-reminder"
   | "note-shared";
 
 export type ListedCalendar = {

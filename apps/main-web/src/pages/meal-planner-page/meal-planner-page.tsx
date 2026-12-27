@@ -3,7 +3,7 @@
 
 import { Text } from "@offgrid/ui";
 import { useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AsyncResourceView } from "../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../async-resource/to-async-resource.js";
 import { PLANNER_LIBRARY_PROBE_LIMIT, PLANNER_WIDE_MEDIA_QUERY } from "../../food/constants.js";
@@ -32,17 +32,16 @@ import { PlannedMealActions } from "./components/planned-meal-actions/planned-me
 import { PlannerHeader } from "./components/planner-header/planner-header.js";
 import { PlannerSkeleton } from "./components/planner-skeleton/planner-skeleton.js";
 import { WeekGrid } from "./components/week-grid/week-grid.js";
-import { initialPlannerDate } from "../../food/initial-planner-date.js";
 import { plannerPageStyle } from "./styles.js";
 import type { AddMealValues, PlannerDialog } from "./types.js";
+import { usePlannerAnchor } from "./use-planner-anchor.js";
 import { usePlannerFamily } from "./use-planner-family.js";
 
 export const MealPlannerPage = () => {
   const wide = useMediaQuery(PLANNER_WIDE_MEDIA_QUERY);
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const [searchParams] = useSearchParams();
-  const [anchor, setAnchor] = useState(() => initialPlannerDate(searchParams.get("date")));
+  const [anchor, setAnchor] = usePlannerAnchor();
   const [dialog, setDialog] = useState<PlannerDialog>(null);
   const days = weekDates(anchor);
   const from = days[0] ?? anchor;

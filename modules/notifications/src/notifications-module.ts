@@ -11,6 +11,7 @@ import {
 import { registerNotificationRoutes } from "./http/register-notification-routes.js";
 import { registerNoteSharedSubscriber } from "./events/note-shared/register-note-shared-subscriber.js";
 import { registerNoteShareRemovedSubscriber } from "./events/note-share-removed/register-note-share-removed-subscriber.js";
+import { registerMealReminderSubscriber } from "./events/meal-reminders/register-meal-reminder-subscriber.js";
 import { registerFactSubscribers } from "./events/register-fact-subscribers.js";
 import { registerUserNameSubscribers } from "./events/user-names/register-user-name-subscribers.js";
 import { createNotificationHubProvider } from "./infrastructure/realtime/create-notification-hub-provider.js";
@@ -44,6 +45,7 @@ export const createNotificationsModule = (options: NotificationsModuleOptions = 
       const realtimeChannel = createRealtimeChannel(provideRealtimeHub(context.logger));
       const channels = [realtimeChannel, ...(options.channels ?? [])];
       registerFactSubscribers(context, channels);
+      registerMealReminderSubscriber(context, channels, provideRealtimeHub(context.logger));
       registerUserNameSubscribers(context);
       registerNoteSharedSubscriber(context, channels);
       registerNoteShareRemovedSubscriber(context, provideRealtimeHub(context.logger));

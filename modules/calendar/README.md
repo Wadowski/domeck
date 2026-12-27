@@ -57,7 +57,7 @@ Decision record: [ADR 0029](../../docs/adr/0029-event-guest-access.md).
 
 ## Meal plan events
 
-`src/events/meal-plan` subscribes to the food module's plan item events and keeps events in the person's Meal plan calendar ([ADR 0067](../../docs/adr/0067-system-created-calendars.md)). Each planned meal has one meal event at the planned time, in the owner's zone (UTC when unset).
+`src/events/meal-plan` subscribes to the food module's plan item events and keeps events in the person's Meal plan calendar ([ADR 0067](../../docs/adr/0067-system-created-calendars.md)). Each planned meal has one meal event at the planned time, in the owner's zone (UTC when unset). It has a reminder at its start, unless the start has passed when the event is created ([ADR 0088](../../docs/adr/0088-meal-reminder-notices.md)). A changed start reschedules that reminder without notifying for a time already passed. A person can change or remove the reminder of one event, and plan updates do not bring it back.
 
 Each prep step of the pinned meal version that has a lead time has one more event, titled `<label> for <food type>: <meal title>` and cut to 200 characters ([ADR 0080](../../docs/adr/0080-meal-plan-prep-events.md)).
 
@@ -65,7 +65,7 @@ Each prep step of the pinned meal version that has a lead time has one more even
 - A start from 22:00 up to 07:00 local time moves, so the event ends at 22:00 before. The meal event does not move.
 - It has a reminder at its start. When the start has passed as the event is created or retimed, the title begins with "Start now: " and the reminder fires at the next tick.
 - A changed plan item adds, moves or deletes prep events, and a removed one deletes them all. The same or an older source version changes nothing.
-- The nightly reconcile job recreates a deleted event. A recreated prep event whose start has passed does not notify again.
+- The nightly reconcile job recreates a deleted event with a reminder at its start. A recreated event whose start has passed does not notify again.
 
 A person may move a meal or prep event ([ADR 0081](../../docs/adr/0081-moving-meal-plan-events.md)). The food data does not change. A changed start or end is kept on the source link with `time_overridden`, so later plan updates and the reconcile job use it, while the title and the planned date still follow the plan. Moving a meal event does not move its prep events. Removing the planned meal deletes moved events too.
 
@@ -99,7 +99,7 @@ All plan item events go to one subscription, `calendar-meal-plan-events-from-ite
 
 ## Events
 
-`calendar-event-created-v1` and `calendar-event-updated-v1` carry the full state of the event after the change, so a projection can upsert it. Their payload holds `title`, `location` and `description`. Their envelope `sourceVersion` is the row's `version`. `calendar-event-removed-v1` carries only `eventId` and `calendarId`, and its `sourceVersion` is the deleted row's `version + 1`. `calendar-event-guest-invited-v1` carries `eventId`, `guestUserId` and `calendarId`, and no title or other personal data. `calendar-reminder-due-v1` carries `eventId` and `userId` only, and no offset or time. Outbox rows keep these copies for the retention period, 7 days by default (`OFFGRID_OUTBOX_RETENTION_DAYS`). The server's prune job deletes an outbox row only after it is older than that period and every registered subscriber has passed it. It does not touch the calendar tables ([privacy statement](../../docs/privacy.md)).
+`calendar-event-created-v1` and `calendar-event-updated-v1` carry the full state of the event after the change, so a projection can upsert it. Their payload holds `title`, `location` and `description`. Their envelope `sourceVersion` is the row's `version`. `calendar-event-removed-v1` carries only `eventId` and `calendarId`, and its `sourceVersion` is the deleted row's `version + 1`. `calendar-event-guest-invited-v1` carries `eventId`, `guestUserId` and `calendarId`, and no title or other personal data. `calendar-reminder-due-v1` carries `eventId` and `userId` only, and no offset or time. `calendar-meal-reminder-due-v1` carries `eventId`, `userId`, `itemId`, the planned `date`, `kind` (`meal` or `prep`) and `title`, the meal plan's current title of the event. `calendar-meal-reminder-withdrawn-v1` carries `eventId` and `userId`; it is published when a meal or prep event is removed, or its start or planned date changes, so its delivered notices can be removed. Outbox rows keep these copies for the retention period, 7 days by default (`OFFGRID_OUTBOX_RETENTION_DAYS`). The server's prune job deletes an outbox row only after it is older than that period and every registered subscriber has passed it. It does not touch the calendar tables ([privacy statement](../../docs/privacy.md)).
 
 `user-time-zone-updated-v1` is published by every successful `PUT /calendar/time-zone`, in the same transaction, with `userId` and `timeZone` and the row's `version` as `sourceVersion`. It is the full state, so a consumer applies any newer version, also after a gap. A time zone saved before this event existed has no event.
 
@@ -127,6 +127,7 @@ A reminder fires a fixed number of minutes before the event's start. Each person
 - The worker (`src/workers/reminder-dispatch/`) runs every 30 seconds in the server process, and skips a tick while the previous one is still running. Each tick claims due rows with `calendar.claim_due_reminders` and publishes `calendar-reminder-due-v1` for each, in one transaction. The claim is row-locked, so two server instances never fire the same row, and it skips rows whose owner can no longer see the event and rows with no user owner.
 - The claim is raw SQL, in `src/infrastructure/reminders/claim-due-reminders.ts` with `$queryRaw`. It is the only cross-user read the worker makes. The worker runs outside any user context, so row-level security cannot scope the read, and Prisma cannot call a set-returning function through its model API. The function is `SECURITY DEFINER`, is `REVOKE`d from `PUBLIC`, returns only the three ids, and is reviewed with each change to the reminder tables (ADR 0030).
 - `calendar-reminder-due-v1` carries `eventId` and `userId` only. Notifications maps it to an `event-reminder` inbox item for its creator. The fact is not delivered through a calendar-specific channel.
+- A reminder that the owner of a meal or prep event has on it publishes `calendar-meal-reminder-due-v1` instead, which notifications maps to a meal notice. A guest's own reminder on such an event publishes `calendar-reminder-due-v1`.
 - Known gaps: an event move reschedules only the editing user's rows, so a guest's reminders keep their old times until they set them again. The event modals set reminders: the new and edit modals hold a Reminders group, and a read-only guest saves their own from the event details.
 
 Decision record: [ADR 0030](../../docs/adr/0030-calendar-reminder-dispatch.md).

@@ -1,4 +1,4 @@
-# 0088. Assignee names are shown to everyone who can see a list
+# 0089. Assignee names are shown to everyone who can see a list
 
 - **Status:** Accepted
 

@@ -23,8 +23,8 @@ export const NotificationCard = ({
 }: NotificationCardProps) => {
   const copy = noticeCopy(notice.type);
   const isUnread = notice.readAt === null;
-  const authorName = notice.data.mentionedByDisplayName;
-  const titleValues = authorName === undefined ? undefined : { name: authorName };
+  const titleName = notice.data.mentionedByDisplayName ?? notice.data.title;
+  const titleValues = titleName === undefined ? undefined : { name: titleName };
   const titleId =
     copy.fallbackTitleId !== undefined && titleValues === undefined
       ? copy.fallbackTitleId

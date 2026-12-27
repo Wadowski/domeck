@@ -4,5 +4,5 @@
 import { z } from "zod";
 
 export const streamSignalSchema = z.strictObject({
-  kind: z.enum(["shared-notes-changed"]),
+  kind: z.enum(["shared-notes-changed", "notifications-changed"]),
 });

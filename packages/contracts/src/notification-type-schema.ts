@@ -8,6 +8,8 @@ export const NOTIFICATION_TYPES = [
   "recovery-code-regenerated",
   "event-invited",
   "event-reminder",
+  "meal-reminder",
+  "meal-prep-reminder",
   "note-shared",
   "note-mentioned",
   "list-mentioned",

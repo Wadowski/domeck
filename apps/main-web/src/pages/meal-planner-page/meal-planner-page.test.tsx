@@ -3,7 +3,7 @@
 
 import { ApiError } from "@offgrid/api-client";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { Link, MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "../../toasts/index.js";
 import { MealPlannerPage } from "./meal-planner-page.js";
@@ -97,6 +97,7 @@ const renderPlanner = (width = 1280) => {
   return render(
     <MemoryRouter initialEntries={["/meals/planner?date=2026-03-02"]}>
       <ToastProvider placement="bottom-start">
+        <Link to="/meals/planner?date=2026-03-10">Later week</Link>
         <MealPlannerPage />
       </ToastProvider>
     </MemoryRouter>,
@@ -152,6 +153,15 @@ describe("MealPlannerPage", () => {
   afterEach(() => {
     cleanup();
     vi.resetAllMocks();
+  });
+
+  it("follows a new date in the address while it is open", async () => {
+    renderPlanner();
+    await waitFor(() => expect(slot("breakfast")).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole("link", { name: "Later week" }));
+
+    await waitFor(() => expect(slot("breakfast", "2026-03-10")).toBeInTheDocument());
   });
 
   it("shows the planned meal in its row with the default time of the type", async () => {

@@ -17,6 +17,11 @@ export const NOTIFICATION_FILTER_OPTIONS: readonly NotificationFilterOptionDefin
     filters: { category: "calendar", unread: false },
   },
   {
+    id: "meals",
+    labelId: "notifications.filters.meals",
+    filters: { category: "meals", unread: false },
+  },
+  {
     id: "account-security",
     labelId: "notifications.filters.account-security",
     filters: { category: "account-security", unread: false },

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
+import { publishMealReminderWithdrawn } from "../../events/event-reminders/publish-meal-reminder-withdrawn.js";
 import { deleteEvents } from "../../infrastructure/calendar-events/delete-events.js";
 import {
   deleteSourceLinks,
@@ -24,4 +26,7 @@ export const removeSourceEvents = async (
     links.map((link) => link.eventId),
   );
   await deleteSourceLinks(tx, links);
+  for (const link of links.filter(({ sourceType }) => sourceType === MEAL_PLAN_SOURCE_TYPE)) {
+    await publishMealReminderWithdrawn(tx, link);
+  }
 };
