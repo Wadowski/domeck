@@ -24,6 +24,12 @@ const sources: RegisteredSearchSource[] = [
     load: async () => ({ items: [], hasMore: false }),
     open: () => undefined,
   },
+  {
+    id: "meals",
+    labelTextId: "shell.search.groups.meals",
+    load: async () => ({ items: [], hasMore: false }),
+    open: () => undefined,
+  },
 ];
 
 const states: SearchSourceStates = {
@@ -31,6 +37,7 @@ const states: SearchSourceStates = {
   notes: { status: "loading", items: [], hasMore: false },
   files: { status: "error", items: [], hasMore: false },
   lists: { status: "idle", items: [], hasMore: false },
+  meals: { status: "ready", items: [], hasMore: true },
 };
 
 describe("groupResults", () => {
@@ -56,6 +63,13 @@ describe("groupResults", () => {
         status: "error",
         items: [],
         hasMore: false,
+      },
+      {
+        sourceId: "meals",
+        labelTextId: "shell.search.groups.meals",
+        status: "ready",
+        items: [],
+        hasMore: true,
       },
     ]);
   });

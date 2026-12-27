@@ -137,7 +137,7 @@ const searchDialogOf = (page: Page): Locator => page.getByTestId("search-dialog"
 
 const searchFieldOf = (page: Page): Locator =>
   searchDialogOf(page).getByRole("combobox", {
-    name: "Search events, notes, files and lists",
+    name: "Search events, notes, files, lists and meals",
   });
 
 const groupOf = (page: Page, name: string): Locator =>

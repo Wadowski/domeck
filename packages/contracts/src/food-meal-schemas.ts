@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { z } from "zod";
-import { MAX_STEPS_PER_VERSION } from "./constants.js";
+import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH, MAX_STEPS_PER_VERSION } from "./constants.js";
 import { foodMealVersionNutritionSchema } from "./food-meal-nutrition-schemas.js";
 import { foodIngredientIdSchema } from "./food-ingredient-schemas.js";
 import { foodMealTypeCodesSchema } from "./food-meal-type-schemas.js";
@@ -195,7 +195,7 @@ const codeFilterSchema = (maxCodes: number) =>
   z.preprocess(splitCodeFilterValues, z.array(referenceCodeSchema).max(maxCodes).optional());
 
 export const foodMealSearchQuerySchema = z.strictObject({
-  q: z.string().trim().min(1).max(100).optional(),
+  q: z.string().trim().min(1).max(FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH).optional(),
   type: codeFilterSchema(MAX_TYPE_FILTERS),
   diet: codeFilterSchema(MAX_DIET_FILTERS),
   excludeAllergen: codeFilterSchema(MAX_ALLERGEN_FILTERS),
