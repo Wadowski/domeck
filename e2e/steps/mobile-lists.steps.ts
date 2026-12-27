@@ -419,7 +419,7 @@ Then(/^the assignee sheet offers "([^"]*)"$/, async ({ page, world }, name: stri
 Then(
   /^the item "([^"]*)" shows the assignee "([^"]*)" as text$/,
   async ({ page, world }, text: string, name: string) => {
-    await logListAssigneeDiagnostics(world, page, "Groceries", "phone view-only");
+    await logListAssigneeDiagnostics(world, "Groceries", "phone view-only");
     await expect(itemRowOf(page, text).getByTestId("list-item-assignee-status")).toContainText(
       name,
     );
