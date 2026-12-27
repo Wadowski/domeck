@@ -86,7 +86,7 @@ describe("ListEventSection", () => {
   it("shows a skeleton while the links load", () => {
     renderSection([]);
 
-    expect(screen.getByTestId("entity-link-list-skeleton")).toBeInTheDocument();
+    expect(screen.getByTestId("list-event-links-skeleton")).toBeInTheDocument();
   });
 
   it("explains the shopping trip when no event is linked", async () => {
@@ -114,7 +114,7 @@ describe("ListEventSection", () => {
     const row = await screen.findByRole("button", { name: "Weekly shop, Event" });
     expect(screen.queryByText("Recipe")).toBeNull();
     expect(screen.queryByText("Receipt.pdf")).toBeNull();
-    expect(screen.queryByTestId("entity-link-menu-trigger")).toBeNull();
+    expect(screen.queryByTestId("entity-link-remove")).toBeNull();
 
     fireEvent.click(row);
 
