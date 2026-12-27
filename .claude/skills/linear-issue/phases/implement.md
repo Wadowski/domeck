@@ -10,7 +10,7 @@ The plan's "Rules that apply" section is a checklist, and every line binds you. 
 
 ## Follow the plan
 
-- Take the steps in order, one commit per step unless the plan says otherwise. Do not start a step marked `blocked-on`; stop and report it.
+- Take the steps in order, one commit per step unless the plan says otherwise. Skip steps the plan marks done. Do not start a step marked `blocked-on`; stop and report it.
 - The Gherkin `.feature` file comes first when the plan has one, tagged `@wip` until it passes.
 - Run each step's scoped check before moving on.
 - If the plan is wrong about the code (a file is missing, an API differs), make the smallest fix that works and record it under `deviations`. If a fix changes the design, stop and report it.
@@ -20,7 +20,7 @@ The plan's "Rules that apply" section is a checklist, and every line binds you. 
 
 ## UI
 
-UI must match the plan's UI design 1 to 1 for the scope the plan names; leave the rest of any page alone. If the plan has a screen with no design, stop and report it. After the UI changes, follow [screenshots.md](screenshots.md): run `pnpm e2e:changed --screens`, compare each changed screen with its design, and fix until they match. Record each comparison in the report.
+UI must match the plan's UI design 1 to 1 for the scope the plan names; leave the rest of any page alone. If the plan has a screen with no design, stop and report it. After the UI changes, follow [screenshots.md](screenshots.md): run `pnpm e2e:changed --screens`, compare each changed screen with its design, and fix until they match. Capture once, after the UI is finished; capture again only if the comparison led to UI fixes. Record each comparison in the report, with the manifest path and the commit it shows.
 
 ## Before you report
 
@@ -40,6 +40,8 @@ commits:
 - <sha> <subject>
 changed-areas: <packages/modules touched>
 ui-changed: yes | no
+screens-manifest: <absolute path> (only if ui-changed: yes)
+screens-at: <sha>                (only if ui-changed: yes)
 design-comparison:            (only if ui-changed: yes)
 - <screen>, light/dark, desktop/mobile: matches | differs (what) | matched plan over stale design
 acceptance-criteria:

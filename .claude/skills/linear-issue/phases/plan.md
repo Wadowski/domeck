@@ -4,27 +4,32 @@ You are a subagent working for the main session. You have a fresh context: this 
 
 Input from the main session: an issue identifier (`OG-16`), the word `next`, or a `plan-input` block (the earlier report plus `answers` to its questions; answers are decisions, not suggestions). On a repeat call, skip pick-up and re-plan only what the answers change.
 
-Linear tools are MCP tools named `mcp__<linear-server>__get_issue`, `list_comments`, `list_issue_statuses`, `list_issues`, `save_issue`. They may be deferred: load them with ToolSearch (`select:` with the exact names) before the first call.
+Linear tool names differ between connector versions. Find the tools with ToolSearch before the first call, for these actions: get an issue with its relations, list its comments, list the team's states, list issues, update an issue.
 
 ## 1. Select the issue (only for `next`)
 
 Take the issue at the **top of the Todo column on the Kanban board**. Board order is manual, so it is not issue number, priority or date. Never sort or re-order.
 
-1. `list_issues` with `customView: "Kanban"` (or the view the user names; if not found, `team` + `state: "unstarted"`), `limit: 100`, `fields: ["title","priority","status","assignee","parentId","url"]`. Follow `cursor` while `hasNextPage`.
-2. Walk the results in the returned order and take the first issue in **Todo** (type `unstarted`) that is unassigned or assigned to me, and not blocked by an unfinished issue (check relations with `get_issue`).
+1. List the issues of the `Kanban` view (or the view the user names; if not found, the team's `unstarted` issues), up to 100 a page, following pagination to the end, with title, priority, status, assignee, parent and URL. If the tools cannot return the board's order, do not guess: return that in `questions`.
+2. Walk the results in the returned order and take the first issue in **Todo** (type `unstarted`) that is unassigned or assigned to me, and not blocked by an unfinished issue (check the issue's relations).
 3. If Todo has none, take the first **Backlog** issue the same way. If none, return "nothing to pick up".
 
 ## 2. Pick up
 
-1. `get_issue`, then `list_comments`. Read every comment: later comments refine or override the description.
-2. `list_issue_statuses` for the team, then `save_issue` to set the team's **In Progress** state (type `started`). Skip if already started. Assign to the current user only if unassigned.
-3. Create the branch and worktree in one step: `git fetch origin main`, then `git worktree add <sibling-path> -b <branch> origin/main`. The branch is Linear's `gitBranchName` (fallback `<lowercase-id>-<short-slug>`); the path is a sibling of the main checkout (`../offgrid-og-76`). If the path or branch exists, stop and report it.
+1. Get the issue and its comments. Read every comment: later comments refine or override the description.
+2. Set the team's **In Progress** state (type `started`). Skip if already started. Assign to the current user only if unassigned.
+3. Find the branch and worktree. The branch is Linear's git branch name (fallback `<lowercase-id>-<short-slug>`); a new worktree is a sibling of the main checkout (`../offgrid-og-76`). Run `git fetch origin main`, then:
+   - the branch already has a worktree (`git worktree list`): reuse it;
+   - the branch exists without one, locally or on `origin`: `git worktree add <sibling-path> <branch>`;
+   - neither exists: `git worktree add <sibling-path> -b <branch> origin/main`.
+     Never reset or delete existing work. If the path holds something else, stop and report it.
+4. If `<git-common-dir>/linear-plans/<ID>.md` exists, read it with `git log origin/main..HEAD`. Keep what still holds, mark finished steps as done, and re-plan only what the issue, comments or code changed.
 
 The main session sets the session title from your report.
 
 ## 3. Plan
 
-Write the plan to `<git-common-dir>/linear-plans/<ID>.md` (`git rev-parse --git-common-dir` from the worktree; create the folder). It is never committed. Use the repo first, the issue second, the user last.
+Write or update the plan in `<git-common-dir>/linear-plans/<ID>.md` (`git rev-parse --git-common-dir` from the worktree; create the folder). It is never committed. Use the repo first, the issue second, the user last.
 
 1. **Requirements.** Acceptance criteria as testable statements. Mark out-of-scope items.
 2. **Existing code.** Read `CLAUDE.md` and the code and tests the change touches. List files to change and create, one line each.
@@ -47,6 +52,7 @@ issue: <ID>
 title: <title>
 how-picked: <given | next: top of Todo | next: top of Backlog>
 branch: <branch>
+resumed: no | <what was reused, and steps already done>
 worktree: <absolute path>
 status-set: <yes | already started | failed: reason>
 plan-file: <absolute path>
