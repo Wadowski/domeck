@@ -9,6 +9,7 @@ export type OwnerSectionProps = {
   readonly heading: ReactNode;
   readonly icon: string;
   readonly count?: number;
+  readonly headerAction?: ReactNode;
   readonly collections: OwnerCollections;
   readonly selection: NoteSelection;
   readonly treeLabel: string;

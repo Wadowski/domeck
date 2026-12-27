@@ -36,6 +36,7 @@ const buildShared = (): SharedWithMeState => ({
 
 const renderRail = (props: Partial<CollectionsRailProps> = {}) => {
   const onNewFolder = vi.fn();
+  const onNewFolderIn = vi.fn();
   render(
     <MemoryRouter>
       <Rail
@@ -44,11 +45,12 @@ const renderRail = (props: Partial<CollectionsRailProps> = {}) => {
         shared={buildShared()}
         selection={{ owner: "personal", folder: "all", noteId: null, tags: [] }}
         onNewFolder={onNewFolder}
+        onNewFolderIn={onNewFolderIn}
         {...props}
       />
     </MemoryRouter>,
   );
-  return { onNewFolder };
+  return { onNewFolder, onNewFolderIn };
 };
 
 describe("CollectionsRail", () => {
@@ -111,6 +113,27 @@ describe("CollectionsRail", () => {
   it("shows the empty line when the personal section has no folders", () => {
     renderRail();
     expect(screen.getByText("No folders yet")).toBeTruthy();
+  });
+
+  it("opens the new folder dialog in the personal section from its header button", () => {
+    const { onNewFolderIn } = renderRail();
+    fireEvent.click(screen.getByTestId("rail-new-folder-in-personal"));
+    expect(onNewFolderIn).toHaveBeenCalledWith("personal");
+  });
+
+  it("opens the new folder dialog in each family section from its header button, with no folders too", () => {
+    const { onNewFolderIn } = renderRail({
+      families: [
+        { id: "family-1", name: "Kowalski" },
+        { id: "family-2", name: "Nowak" },
+      ],
+    });
+
+    fireEvent.click(screen.getByTestId("rail-new-folder-in-family-1"));
+    fireEvent.click(screen.getByTestId("rail-new-folder-in-family-2"));
+
+    expect(onNewFolderIn).toHaveBeenNthCalledWith(1, "family-1");
+    expect(onNewFolderIn).toHaveBeenNthCalledWith(2, "family-2");
   });
 });
 

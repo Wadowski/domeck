@@ -249,7 +249,23 @@ export type NotesOutletContext = {
   readonly families: readonly NotesFamily[];
   readonly shared: SharedWithMeState;
   readonly openNewFolder: () => void;
+  readonly openNewFolderIn: (owner: NoteOwner) => void;
 };
+
+export type NewNoteFolderDialog = {
+  readonly sectionOwner: NoteOwner | null;
+};
+
+export type NewNoteFolderDialogState = {
+  readonly dialog: NewNoteFolderDialog | null;
+  readonly open: () => void;
+  readonly openIn: (owner: NoteOwner) => void;
+  readonly close: () => void;
+};
+
+export type FolderDestination =
+  | { readonly kind: "choose"; readonly families: readonly NotesFamily[] }
+  | { readonly kind: "fixed"; readonly folderName: string; readonly ownerName: string };
 
 export type ComposeStatus = "idle" | "saving" | "failed";
 

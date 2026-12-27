@@ -37,6 +37,7 @@ const context = {
   families: [],
   shared: { status: "ready", groups: [], refresh: vi.fn(), retry: vi.fn() },
   openNewFolder: vi.fn(),
+  openNewFolderIn: vi.fn(),
 } as unknown as NotesOutletContext;
 
 const renderActions = (overrides: { includeSetTime?: boolean; onFlush?: () => void } = {}) =>

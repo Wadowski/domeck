@@ -17,6 +17,7 @@ import {
 import { toNotesPath } from "../../../../notes/to-notes-path.js";
 import { toRailOwner } from "../../../../notes/to-rail-owner.js";
 import { toTodoCount } from "../../../../notes/to-todo-count.js";
+import { SectionNewFolderButton } from "../section-new-folder-button/section-new-folder-button.js";
 import { OwnerSection } from "./components/owner-section/owner-section.js";
 import { RailLink } from "./components/rail-link/rail-link.js";
 import { SharedWithMeSection } from "./components/shared-with-me-section/shared-with-me-section.js";
@@ -34,6 +35,7 @@ export const CollectionsRail = ({
   shared,
   selection,
   onNewFolder,
+  onNewFolderIn,
 }: CollectionsRailProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -87,6 +89,13 @@ export const CollectionsRail = ({
         owner={PERSONAL_OWNER}
         heading={<Text variant="label" element="span" textId="notes.rail.personal" />}
         icon="person"
+        headerAction={
+          <SectionNewFolderButton
+            name={t("notes.rail.personal")}
+            testId="rail-new-folder-in-personal"
+            onClick={() => onNewFolderIn(PERSONAL_OWNER)}
+          />
+        }
         collections={personal}
         selection={selection}
         treeLabel={t("notes.rail.personal")}
@@ -104,6 +113,13 @@ export const CollectionsRail = ({
             owner={family.id}
             heading={<Text variant="label" element="span" value={family.name} />}
             icon="family_restroom"
+            headerAction={
+              <SectionNewFolderButton
+                name={family.name}
+                testId={`rail-new-folder-in-${family.id}`}
+                onClick={() => onNewFolderIn(family.id)}
+              />
+            }
             count={collections.counts.all}
             collections={collections}
             selection={selection}

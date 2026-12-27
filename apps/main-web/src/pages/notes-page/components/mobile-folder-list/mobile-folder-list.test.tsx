@@ -50,6 +50,7 @@ const context: NotesOutletContext = {
     retry: vi.fn(async () => undefined),
   },
   openNewFolder: vi.fn(),
+  openNewFolderIn: vi.fn(),
 };
 
 const renderList = (folder = "all", outletContext: NotesOutletContext = context) =>

@@ -30,6 +30,7 @@ vi.mock("react-router-dom", async (importOriginal) => {
       rail: { owners: {} },
       families: [],
       openNewFolder: () => undefined,
+      openNewFolderIn: () => undefined,
     }),
   };
 });

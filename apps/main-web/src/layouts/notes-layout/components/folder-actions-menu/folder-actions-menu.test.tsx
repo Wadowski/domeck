@@ -13,10 +13,10 @@ vi.mock("../../../../api/web-api-client.js", () => ({
 
 const folder = { id: "folder-1", name: "Recipes", parentId: null, noteCount: 2 } as never;
 
-const renderMenu = () =>
+const renderMenu = (ownerName = "Personal") =>
   render(
     <ToastProvider placement="bottom-start">
-      <FolderActionsMenu folder={folder} owner="personal" />
+      <FolderActionsMenu folder={folder} owner="personal" ownerName={ownerName} />
     </ToastProvider>,
   );
 
@@ -44,6 +44,16 @@ describe("FolderActionsMenu", () => {
 
     expect(screen.getByTestId("rename-folder-dialog")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Recipes")).toBeInTheDocument();
+  });
+
+  it("opens the new subfolder dialog with the parent folder and its owner named", () => {
+    renderMenu("Kowalski");
+
+    fireEvent.click(screen.getByTestId("folder-actions-folder-1"));
+    fireEvent.click(screen.getByTestId("folder-action-new-subfolder"));
+
+    expect(screen.getByText("In: Recipes - Kowalski")).toBeInTheDocument();
+    expect(screen.queryByTestId("new-folder-destination")).toBeNull();
   });
 
   it("asks before moving the folder to the trash", () => {
