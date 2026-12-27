@@ -91,7 +91,7 @@ Feature: The phone lists screens with the collections, the list and the list det
     And Anna has shared the list "Groceries" with Ben as view only with the item "Milk"
     And Anna has assigned the item "Milk" to herself
     When Ben opens the list "Groceries" on a phone
-    Then the item "Milk" shows the assignee "Anna Kowalska" as text
+    Then the item "Milk" shows the assignee "Anna" as text
     And Ben has no way to assign the item "Milk" on a phone
 
   @screen:lists-mobile-assignee-sheet
