@@ -82,7 +82,7 @@ Feature: The phone lists screens with the collections, the list and the list det
     And Anna has assigned the item "Milk" to herself
     When Anna opens the list "Groceries" on a phone
     And Anna opens the assignee sheet of the item "Milk"
-    And Anna removes the assignment of the item "Milk"
+    And Anna removes the assignment in the open assignee sheet
     Then the item "Milk" has no assignee
 
   Scenario: A view-only person sees the assignee name on a phone

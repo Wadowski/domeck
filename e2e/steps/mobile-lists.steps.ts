@@ -404,7 +404,7 @@ Then(
   },
 );
 
-When(/^Anna removes the assignment of the item "([^"]*)"$/, async ({ page }, text: string) => {
+When("Anna removes the assignment in the open assignee sheet", async ({ page }) => {
   const option = page.getByTestId("mobile-assignee-option-unassigned");
   await expect(option).toBeVisible();
   await option.click();
