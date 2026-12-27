@@ -46,6 +46,7 @@ export type { SegmentedControlOption } from "./segmented-control/types.js";
 export { FilterChip } from "./filter-chip/filter-chip.js";
 export { ChoiceChips } from "./choice-chips/choice-chips.js";
 export type { ChoiceChip } from "./choice-chips/types.js";
+export { DisclosureSection } from "./disclosure-section/disclosure-section.js";
 export { MultiSelect } from "./multi-select/multi-select.js";
 export type { MultiSelectOption, MultiSelectProps } from "./multi-select/types.js";
 export { Avatar } from "./avatar/avatar.js";
