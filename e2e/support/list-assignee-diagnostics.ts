@@ -7,9 +7,6 @@ import type { ScenarioWorld } from "./fixtures.js";
 import { ownSessionOf } from "./own-session.js";
 import { storedListNamed } from "./stored-list-named.js";
 
-// Temporary CI diagnostics for OG-373: logs what the server returns for a list's assignees and
-// audience as the signed-in account, and the responses the web page itself receives after a reload.
-// Remove once the CI failures are understood.
 const ASSIGNEE_ROUTE = /\/(assignees|mentionables)$/;
 
 export const logListAssigneeDiagnostics = async (

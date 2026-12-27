@@ -25,6 +25,7 @@ export type OwnerSectionProps = {
   readonly heading: ReactNode;
   readonly icon: string;
   readonly count?: number;
+  readonly headerAction?: ReactNode;
   readonly status: RailStatus;
   readonly treeLabel: string;
   readonly leadingLinks: readonly RailSectionLink[];

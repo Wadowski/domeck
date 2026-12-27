@@ -13,9 +13,11 @@ export const OwnerSection = ({
   heading,
   icon,
   count,
+  headerAction,
   collections,
   selection,
   treeLabel,
+  ownerName,
   onSelectFolder,
   onRetry,
   testId,
@@ -35,11 +37,17 @@ export const OwnerSection = ({
       heading={heading}
       icon={icon}
       count={count}
+      headerAction={headerAction}
       status={collections.status}
       treeLabel={treeLabel}
       leadingLinks={[]}
       trailingLinks={[]}
-      nodes={withFolderActions(toFolderTreeNodes(collections.folders), collections.folders, owner)}
+      nodes={withFolderActions(
+        toFolderTreeNodes(collections.folders),
+        collections.folders,
+        owner,
+        ownerName,
+      )}
       selectedFolderId={isSelectedOwner ? selection.folder : null}
       onSelectFolder={onSelectFolder}
       renderLink={(to, linkProps) => <Link to={to} {...linkProps} />}

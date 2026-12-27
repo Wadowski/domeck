@@ -4,7 +4,12 @@
 import { cssVar } from "../css-var.js";
 import { MaterialIcon } from "../material-icon/material-icon.js";
 import { Text } from "../text/text.js";
-import { railSectionHeaderStyle, railSectionStyle, railSectionTitleStyle } from "./styles.js";
+import {
+  railSectionHeaderStyle,
+  railSectionStyle,
+  railSectionTitleStyle,
+  railSectionTrailingStyle,
+} from "./styles.js";
 import type { RailSectionProps } from "./types.js";
 
 export const RailSection = ({
@@ -12,6 +17,7 @@ export const RailSection = ({
   heading,
   count,
   countLabel,
+  action,
   children,
   testId,
 }: RailSectionProps) => (
@@ -21,10 +27,13 @@ export const RailSection = ({
         <MaterialIcon name={icon} size="18px" color={cssVar("color-muted")} />
         {heading}
       </div>
-      {countLabel ??
-        (count === undefined ? null : (
-          <Text variant="caption" element="span" value={String(count)} />
-        ))}
+      <div style={railSectionTrailingStyle}>
+        {countLabel ??
+          (count === undefined ? null : (
+            <Text variant="caption" element="span" value={String(count)} />
+          ))}
+        {action ?? null}
+      </div>
     </div>
     {children}
   </section>

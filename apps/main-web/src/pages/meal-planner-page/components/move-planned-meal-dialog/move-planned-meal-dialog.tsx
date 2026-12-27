@@ -35,7 +35,7 @@ export const MovePlannedMealDialog = ({
     ...(foodType === item.foodType ? {} : { foodType }),
     ...(date === item.date || date === "" ? {} : { date }),
   };
-  const { saving, failed, send } = useDialogSubmit(() => onMove(change), close);
+  const { saving, failed, refused, send } = useDialogSubmit(() => onMove(change), close);
 
   return (
     <Dialog
@@ -80,7 +80,11 @@ export const MovePlannedMealDialog = ({
             labelTextId: `food.planner.foodTypes.${type}`,
           }))}
         />
-        {failed ? <Text variant="error" role="alert" textId="food.planner.moveFailed" /> : null}
+        {refused ? (
+          <Text variant="error" role="alert" textId="food.planner.changeRefused" />
+        ) : failed ? (
+          <Text variant="error" role="alert" textId="food.planner.moveFailed" />
+        ) : null}
         <DialogActions
           narrow={narrow}
           textId="food.planner.save"

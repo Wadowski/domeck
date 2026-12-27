@@ -6,6 +6,7 @@ import type { NoteFolder, NoteOwner } from "../../../../notes/types.js";
 export type FolderActionsMenuProps = {
   readonly folder: NoteFolder;
   readonly owner: NoteOwner;
+  readonly ownerName: string;
 };
 
 export type FolderDialog = "newSubfolder" | "rename" | "trash";

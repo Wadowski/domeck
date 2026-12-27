@@ -535,6 +535,35 @@ Given("the family members cannot be loaded", async ({ page }) => {
   await page.route(FAMILY_ACCESS_URL, (route) => route.abort());
 });
 
+Given("the family plan is refused for the person", async ({ page }) => {
+  await page.route(FAMILY_ACCESS_URL, (route) =>
+    route.fulfill({
+      status: 403,
+      json: { code: "ACCESS_DENIED", message: "You do not have access to this family plan." },
+    }),
+  );
+});
+
+Then("the planner says the family plan is not available to the person", async ({ page }) => {
+  await expect(
+    page.getByText("You don't have access to the family plan. Your own plan still works.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
+When("the person saves the planned meal", async ({ page }) => {
+  await page.getByTestId("planner-add-dialog").getByTestId("planner-add-save").click();
+});
+
+Then("the add dialog offers no family plan", async ({ page }) => {
+  await expect(
+    page
+      .getByTestId("planner-add-dialog")
+      .getByRole("button", { name: "Family plan", exact: true }),
+  ).toHaveCount(0);
+});
+
 When("the person shows the {string} plans", async ({ page }, scope: string) => {
   await page
     .getByRole("group", { name: "Plans to show" })

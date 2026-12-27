@@ -51,6 +51,7 @@ const renderList = (shared: SharedWithMeState, sharerId = "user-anna") => {
     families: [],
     shared,
     openNewFolder: vi.fn(),
+    openNewFolderIn: vi.fn(),
   } as unknown as NotesOutletContext;
   render(
     <MemoryRouter initialEntries={[`/notes/shared/${sharerId}`]}>

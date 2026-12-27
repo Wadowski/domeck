@@ -12,7 +12,8 @@ export const useFamilyPlanChoice = (family: PlannerFamily | undefined): FamilyPl
     family?.scope === "family" ? "family" : "personal",
   );
   const [selection, setSelection] = useState<AssigneeSelection>({});
-  const planChoice = family?.myAccess === "view" ? undefined : family;
+  const planChoice =
+    family?.myAccess === "view" || family?.membersStatus === "refused" ? undefined : family;
   const chosenFamily = target === "family" ? planChoice : undefined;
   const assignees = chosenFamily === undefined ? [] : toAssigneeRequests(selection);
 
