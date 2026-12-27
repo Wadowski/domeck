@@ -1,6 +1,6 @@
 # 0086. Assignee names are shown to everyone who can see a list
 
-- **Status:** Proposed
+- **Status:** Accepted
 
 ## Context
 

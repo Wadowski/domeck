@@ -68,7 +68,6 @@ Feature: The phone lists screens with the collections, the list and the list det
     And Anna assigns the item "Milk" to "Ben Kowalski"
     Then the item "Milk" is assigned to "Ben Kowalski"
 
-  @wip
   Scenario: Anna assigns an item to herself and removes the assignment on a phone
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal shopping list "Groceries" with the item "Milk"
@@ -80,7 +79,6 @@ Feature: The phone lists screens with the collections, the list and the list det
     And Anna removes the assignment of the item "Milk"
     Then the item "Milk" has no assignee
 
-  @wip
   Scenario: A view-only person sees the assignee name on a phone
     Given I am signed in as "Ben Kowalski", a regular member
     And Ben belongs to a family of his own
@@ -90,7 +88,6 @@ Feature: The phone lists screens with the collections, the list and the list det
     Then the item "Milk" shows the assignee "Anna Kowalska" as text
     And Ben has no way to assign the item "Milk" on a phone
 
-  @wip
   @screen:lists-mobile-assignee-sheet
   Scenario: The assignee sheet of an unshared list offers Anna
     Given I am signed in as "Anna Kowalska", a regular member

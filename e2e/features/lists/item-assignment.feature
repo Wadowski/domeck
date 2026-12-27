@@ -22,7 +22,6 @@ Feature: Assigning items
     When Anna assigns the item "Milk" to Ben
     Then Ben has no unread inbox items
 
-  @wip
   Scenario: I assign an item on a list I have not shared to myself
     Given Anna is signed in
     And Anna has a personal shopping list "Groceries" with the item "Milk"
@@ -30,7 +29,6 @@ Feature: Assigning items
     And Anna assigns the item "Milk" to herself
     Then Anna sees the item "Milk" assigned to herself
 
-  @wip
   Scenario: I remove the assignee from an item
     Given Anna is signed in
     And Anna has a personal shopping list "Groceries" with the item "Milk"
@@ -39,7 +37,6 @@ Feature: Assigning items
     And Anna removes the assignee of the item "Milk"
     Then the item "Milk" has no assignee
 
-  @wip
   Scenario: A person I shared a list with for editing assigns an item to me
     Given Anna is signed in
     And Anna has a personal shopping list "Groceries" with the item "Milk" shared with Ben for editing
@@ -47,7 +44,6 @@ Feature: Assigning items
     And Anna opens the list "Groceries"
     Then Anna sees the item "Milk" assigned to herself
 
-  @wip
   Scenario: I assign an item on a family list to myself
     Given Anna is signed in
     And Anna and Ben are both members of the family "Home"
@@ -56,7 +52,6 @@ Feature: Assigning items
     And Anna assigns the item "Milk" to herself
     Then Anna sees the item "Milk" assigned to herself
 
-  @wip
   Scenario: A person who can only view a list sees who an item is assigned to
     Given Anna is signed in
     And Ben has a personal shopping list "Groceries" with the item "Milk"
@@ -65,7 +60,6 @@ Feature: Assigning items
     When Anna opens the shared list "Groceries"
     Then Anna reads the assignee of the item "Milk" as "Ben"
 
-  @wip
   Scenario: An item assigned to a person who no longer has access still shows as assigned
     Given Anna is signed in
     And Anna has a personal shopping list "Groceries" with the item "Milk" shared with Ben for editing

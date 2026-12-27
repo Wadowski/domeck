@@ -404,8 +404,10 @@ Then(
   },
 );
 
-When("Anna removes the assignment of the item {string}", async ({ page }) => {
-  await page.getByTestId("mobile-assignee-option-unassigned").click();
+When(/^Anna removes the assignment of the item "([^"]*)"$/, async ({ page }, text: string) => {
+  const option = page.getByTestId("mobile-assignee-option-unassigned");
+  await expect(option).toBeVisible();
+  await option.click();
 });
 
 Then(/^the assignee sheet offers "([^"]*)"$/, async ({ page, world }, name: string) => {
