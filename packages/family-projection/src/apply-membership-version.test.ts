@@ -17,8 +17,12 @@ describe("applyMembershipVersion", () => {
     expect(applyMembershipVersion(null, change(1, true))).toEqual({ isMember: true });
   });
 
-  it("stores a first event beyond version 1 as not a member", () => {
-    expect(applyMembershipVersion(null, change(3, true))).toEqual({ isMember: false });
+  it("stores a first event beyond version 1 as what it says", () => {
+    expect(applyMembershipVersion(null, change(3, true))).toEqual({ isMember: true });
+  });
+
+  it("stores a first removal beyond version 1 as not a member", () => {
+    expect(applyMembershipVersion(null, change(3, false))).toEqual({ isMember: false });
   });
 
   it("applies the next version of an existing row", () => {

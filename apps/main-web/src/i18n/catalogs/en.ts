@@ -793,16 +793,6 @@ export const en = {
     },
   },
   entityLinks: {
-    group: {
-      "calendar-event_one": "Event",
-      "calendar-event_other": "Events",
-      file_one: "File",
-      file_other: "Files",
-      note_one: "Note",
-      note_other: "Notes",
-      list_one: "List",
-      list_other: "Lists",
-    },
     type: {
       "calendar-event": "Event",
       file: "File",
@@ -812,8 +802,7 @@ export const en = {
     },
     rowLabel: "{{title}}, {{type}}",
     remove: {
-      menuLabel: "Link actions for {{title}}",
-      action: "Remove link",
+      buttonLabel: "Remove link to {{title}}, {{type}}",
       title: "Remove link?",
       body: "{{title}} will no longer be linked here. Neither item is deleted.",
       cancel: "Cancel",
@@ -1138,6 +1127,7 @@ export const en = {
     heading: "Lists",
     event: {
       action: "Create calendar event",
+      sectionLabel: "Linked events",
       emptyTitle: "Plan a shopping trip",
       emptyBody:
         "Creates a calendar event linked to this list. You can open it from the list and from the event.",

@@ -704,11 +704,8 @@ describe("NewEventModal link picks in create mode", () => {
   const linkedItems = () => within(screen.getByTestId("event-links-section"));
 
   const removeFromLinks = (title: string) => {
-    fireEvent.click(linkedItems().getByRole("button", { name: `Link actions for ${title}` }));
     fireEvent.click(
-      within(screen.getByRole("menu", { name: `Link actions for ${title}` })).getByTestId(
-        "entity-link-remove-action",
-      ),
+      linkedItems().getByRole("button", { name: new RegExp(`^Remove link to ${title}, `) }),
     );
   };
 

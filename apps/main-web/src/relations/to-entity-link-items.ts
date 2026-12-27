@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import { toRemoveHandler } from "./to-remove-handler.js";
 import type { EntityLinkActions, EntityLinkRecord } from "./types.js";
 
 export const toEntityLinkItems = (
   links: readonly EntityLinkRecord[],
   actions: EntityLinkActions,
-): EntityLinkItem[] =>
-  links.flatMap((link): EntityLinkItem[] => {
+): LinkedItem[] =>
+  links.flatMap((link): LinkedItem[] => {
     const end = link.end;
     if (end === undefined) {
       return [];

@@ -75,7 +75,6 @@ export const EventDetailsModal = ({
             event={event}
             timeZone={timeZone}
             onSaveReminders={onSaveReminders}
-            linksVariant="full"
             layout="dialog"
           />
         ) : (

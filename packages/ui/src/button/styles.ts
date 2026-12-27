@@ -49,6 +49,11 @@ export const buttonSizeStyles: Record<ButtonSize, CSSProperties> = {
     minHeight: "1.75rem",
     padding: "0",
   },
+  "icon-row": {
+    minWidth: "var(--og-linked-item-action-size, 1.5rem)",
+    minHeight: "var(--og-linked-item-action-size, 1.5rem)",
+    padding: "0",
+  },
 };
 
 export const buttonAlignStyles: Record<ButtonAlign, CSSProperties> = {

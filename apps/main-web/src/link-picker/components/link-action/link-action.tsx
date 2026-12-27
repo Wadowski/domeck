@@ -4,6 +4,7 @@
 import { Button, MaterialIcon, Text } from "@offgrid/ui";
 import { useRef, useState } from "react";
 import { LinkPicker } from "../../link-picker.js";
+import { linkActionIconColor, linkActionTextStyle } from "./styles.js";
 import type { LinkActionProps } from "./types.js";
 
 export const LinkAction = ({
@@ -28,13 +29,13 @@ export const LinkAction = ({
       <Button
         ref={buttonRef}
         type="button"
-        variant="secondary"
-        fullWidth
+        variant="ghost"
+        size="small"
         data-testid={testId}
         onClick={() => setOpen(true)}
       >
-        <MaterialIcon name="add" size="20px" color="currentColor" />
-        <Text variant="action" textId="linkPicker.action" />
+        <MaterialIcon name="add" size="1rem" color={linkActionIconColor} />
+        <Text variant="label" textId="linkPicker.action" style={linkActionTextStyle} />
       </Button>
       {open ? (
         <LinkPicker

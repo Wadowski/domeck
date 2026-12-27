@@ -28,8 +28,7 @@ const rowTitled = (scope: Locator, title: string): Locator =>
 
 const askToRemove = async (scope: Locator, page: Page, title: string): Promise<void> => {
   const row = rowTitled(scope, title);
-  await row.getByTestId("entity-link-menu-trigger").click();
-  await page.getByTestId("entity-link-remove-action").click();
+  await row.getByTestId("entity-link-remove").click();
   await expect(confirmationOf(page)).toBeVisible({ timeout: LOAD_TIMEOUT_MS });
 };
 

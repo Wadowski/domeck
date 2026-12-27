@@ -39,7 +39,6 @@ export const EventDetailsPage = ({
             event={event}
             timeZone={timeZone}
             onSaveReminders={onSaveReminders}
-            linksVariant="compact"
             layout="page"
           />
         ) : (

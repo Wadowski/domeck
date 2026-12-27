@@ -1,12 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { EntityLinkList, EntityLinkListSkeleton, Text } from "@offgrid/ui";
+import { LinkedItemList, LinkedItemsSkeleton, Text } from "@offgrid/ui";
+import { useTranslation } from "react-i18next";
 import { AsyncResourceFailed } from "../../../../async-resource/async-resource-failed/async-resource-failed.js";
 import { CALENDAR_PROBLEM_TEXT_IDS } from "../../../../lists/constants.js";
 import { ListEventButton } from "../list-event-button/list-event-button.js";
 import { ListEventDialog } from "../list-event-dialog/list-event-dialog.js";
-import { listEventBarStyle, listEventMessageStyle, listEventSectionStyle } from "./styles.js";
+import {
+  listEventBarStyle,
+  listEventLinksStyle,
+  listEventMessageStyle,
+  listEventSectionStyle,
+} from "./styles.js";
 import type { ListEventSectionProps } from "./types.js";
 
 export const ListEventSection = ({
@@ -17,9 +23,8 @@ export const ListEventSection = ({
   creation,
   links,
 }: ListEventSectionProps) => {
+  const { t } = useTranslation();
   const events = links.items.filter((item) => item.entityType === "calendar-event");
-  const variant = compact ? "compact" : "full";
-
   const nothingToShow =
     links.status === "loading" || (links.status === "ready" && events.length === 0);
 
@@ -27,15 +32,17 @@ export const ListEventSection = ({
     return null;
   }
 
+  const showsRows = links.status === "loading" || events.length > 0;
+
   const renderLinks = () => {
     if (links.status === "loading") {
-      return <EntityLinkListSkeleton rows={1} variant={variant} />;
+      return <LinkedItemsSkeleton rows={1} testId="list-event-links-skeleton" />;
     }
     if (links.status === "failed") {
       return <AsyncResourceFailed errorTextId="lists.event.loadFailed" onRetry={links.retry} />;
     }
     if (events.length > 0) {
-      return <EntityLinkList items={events} variant={variant} mode="view" />;
+      return <LinkedItemList items={events} mode="view" />;
     }
     if (compact) {
       return null;
@@ -51,10 +58,11 @@ export const ListEventSection = ({
   return (
     <>
       <section
-        style={compact ? listEventSectionStyle : listEventBarStyle}
+        style={compact ? listEventSectionStyle(showsRows) : listEventBarStyle(showsRows)}
         data-testid="list-event-section"
+        aria-label={t("lists.event.sectionLabel")}
       >
-        {renderLinks()}
+        {compact ? renderLinks() : <div style={listEventLinksStyle}>{renderLinks()}</div>}
         {creation.calendarProblem === null ? null : (
           <Text
             variant="error"

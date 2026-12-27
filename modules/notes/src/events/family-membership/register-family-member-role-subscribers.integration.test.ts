@@ -109,13 +109,13 @@ describe("family member role subscriber", { timeout: 60_000 }, () => {
     expect(await stored()).toEqual({ source_version: 2, is_admin: false });
   });
 
-  it("stores a person whose first event is not version 1 as not an admin", async () => {
+  it("stores a person whose first event is not version 1 with the admin flag of that event", async () => {
     const bus = createBus();
     await publishJoin(2, "admin");
 
     await bus.deliverPending();
 
-    expect(await stored()).toEqual({ source_version: 2, is_admin: false });
+    expect(await stored()).toEqual({ source_version: 2, is_admin: true });
   });
 
   it("halts on a gap and records the error", async () => {

@@ -81,9 +81,8 @@ When(
     await linksSectionOf(page)
       .getByTestId("entity-link-row")
       .filter({ hasText: targetTitle })
-      .getByTestId("entity-link-menu-trigger")
+      .getByTestId("entity-link-remove")
       .click();
-    await page.getByTestId("entity-link-remove-action").click();
     await page.getByTestId("remove-link-confirm").click();
   },
 );
@@ -132,13 +131,9 @@ Then(
     const sectionHeadingRowBox = await requiredBox(
       section.locator("#note-links-heading").locator("xpath=.."),
     );
+    const headingTextBox = await requiredBox(section.locator("#note-links-heading"));
     const list = section.getByRole("list").first();
     const listBox = await requiredBox(list);
-    const labelId = await list.getAttribute("aria-labelledby");
-    const groupHeadingRowBox = await requiredBox(
-      page.locator(`[id="${labelId ?? ""}"]`).locator("xpath=.."),
-    );
-    expectLeftEdgeAligned(groupHeadingRowBox.x, sectionHeadingRowBox.x);
     expectLeftEdgeAligned(listBox.x, sectionHeadingRowBox.x);
     const rows = section.getByTestId("entity-link-row");
     const rowCount = await rows.count();
@@ -146,6 +141,10 @@ Then(
       const rowBox = await requiredBox(rows.nth(index));
       expectLeftEdgeAligned(rowBox.x, listBox.x);
       expectSpansWidthOf(rowBox.width, listBox.width);
+      const iconBox = await requiredBox(
+        rows.nth(index).locator(".material-symbols-outlined").first(),
+      );
+      expectLeftEdgeAligned(iconBox.x, headingTextBox.x);
     }
   },
 );
@@ -157,7 +156,7 @@ Then(
     await expect(linksSectionOf(page).getByTestId("entity-link-title").first()).toBeVisible({
       timeout: LOAD_TIMEOUT_MS,
     });
-    await expect(linksSectionOf(page).getByTestId("entity-link-menu-trigger")).toHaveCount(0);
+    await expect(linksSectionOf(page).getByTestId("entity-link-remove")).toHaveCount(0);
   },
 );
 
@@ -186,7 +185,7 @@ Then(
   /^Anna sees a remove control on the links of the note "([^"]*)"$/,
   async ({ page, world }, noteTitle: string) => {
     storedNoteOf(world, noteTitle);
-    await expect(linksSectionOf(page).getByTestId("entity-link-menu-trigger").first()).toBeVisible({
+    await expect(linksSectionOf(page).getByTestId("entity-link-remove").first()).toBeVisible({
       timeout: LOAD_TIMEOUT_MS,
     });
   },

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -23,19 +23,19 @@ vi.mock("../../../../link-picker/link-picker.js", () => ({
   ),
 }));
 
-const note: EntityLinkItem = {
+const note: LinkedItem = {
   onActivate: vi.fn(),
   id: "link-note",
   entityType: "note",
   title: "Holiday menu",
 };
-const file: EntityLinkItem = {
+const file: LinkedItem = {
   onActivate: vi.fn(),
   id: "link-file",
   entityType: "file",
   title: "Recipe.pdf",
 };
-const event: EntityLinkItem = {
+const event: LinkedItem = {
   onActivate: vi.fn(),
   id: "link-event",
   entityType: "calendar-event",
@@ -68,7 +68,7 @@ const renderSection = (
     <ListLinksSection
       listId="l1"
       links={buildLinks(links)}
-      variant="full"
+      compact={false}
       canEdit
       {...overrides}
     />,
@@ -98,7 +98,7 @@ describe("ListLinksSection", () => {
   it("shows a skeleton and no button while the links load", async () => {
     renderSection({ status: "loading" });
 
-    expect(await screen.findByTestId("entity-link-list-skeleton")).toBeInTheDocument();
+    expect(await screen.findByTestId("list-links-skeleton")).toBeInTheDocument();
     expect(screen.queryByTestId("list-links-add")).toBeNull();
   });
 
@@ -120,21 +120,21 @@ describe("ListLinksSection", () => {
     expect(screen.getByTestId("list-links-add")).toHaveAccessibleName("Link an entity");
   });
 
-  it("groups the links by type with a count", () => {
+  it("lists the links in one list with a count", () => {
     renderSection({ items: [note, file, event] });
 
-    expect(screen.getByTestId("count-pill")).toHaveTextContent("3");
-    expect(screen.getAllByRole("list")).toHaveLength(3);
+    expect(screen.getByTestId("list-links-count")).toHaveTextContent("3");
+    expect(screen.getByRole("list", { name: "Linked items" }).children).toHaveLength(3);
   });
 
-  it("is named Links and has no heading in the compact variant", () => {
-    renderSection({}, { variant: "compact" });
+  it("is named Links and has no heading on a phone", () => {
+    renderSection({}, { compact: true });
 
     expect(screen.getByTestId("list-links-section")).toHaveAccessibleName("Links");
     expect(screen.queryByText("Linked items")).toBeNull();
   });
 
-  it("gives a view-only person no button, menu or confirmation", () => {
+  it("gives a view-only person no add, remove or confirmation", () => {
     renderSection(
       { items: [{ ...note, onRemove: vi.fn() }], removeTarget: REMOVE_TARGET },
       { canEdit: false },
@@ -142,7 +142,7 @@ describe("ListLinksSection", () => {
 
     expect(screen.getByRole("button", { name: "Holiday menu, Note" })).toBeInTheDocument();
     expect(screen.queryByTestId("list-links-add")).toBeNull();
-    expect(screen.queryByTestId("entity-link-menu-trigger")).toBeNull();
+    expect(screen.queryByTestId("entity-link-remove")).toBeNull();
     expect(screen.queryByRole("dialog", { name: "Remove link?" })).toBeNull();
   });
 

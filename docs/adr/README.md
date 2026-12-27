@@ -101,4 +101,5 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0084](0084-food-member-nutrition-totals.md)                        | Food: member nutrition totals computed on read, with servings, visibility and partial rules      | Proposed                  |
 | [0085](0085-family-meal-plan-events.md)                             | Calendar: family meal events per assigned member and cleanup on departure                        | Accepted                  |
 | [0086](0086-food-member-state-resync.md)                            | Food: one-time re-sync of family members, display names and time zones                           | Accepted                  |
-| [0087](0087-list-assignee-names-for-viewers.md)                     | Assignee names are shown to everyone who can see a list                                          | Accepted                  |
+| [0087](0087-resync-projections-after-pruned-events.md)              | Resync projections after pruned events: re-sent memberships and names, first events stored as is | Accepted                  |
+| [0088](0088-list-assignee-names-for-viewers.md)                     | Assignee names are shown to everyone who can see a list                                          | Accepted                  |
