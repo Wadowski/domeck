@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ParseKeys } from "i18next";
-import type { webFamilyClient, webListsClient } from "../../api/web-api-client.js";
+import type { webListsClient } from "../../api/web-api-client.js";
 import type { AsyncStatus } from "../../async-resource/types.js";
 
 export type ListItem = Awaited<ReturnType<typeof webListsClient.listListItems>>["items"][number];
@@ -48,17 +48,20 @@ export type ListItemWriter = {
 
 export type ListDetail = Awaited<ReturnType<typeof webListsClient.getList>>;
 
-export type ListItemShare = Awaited<
-  ReturnType<typeof webListsClient.listListShares>
->["shares"][number];
-
-export type ListFamilyMember = Awaited<
-  ReturnType<typeof webFamilyClient.listFamilyMembers>
->[number];
-
 export type ListItemAssigneeOption = {
   readonly value: string;
   readonly label: string;
+};
+
+export type ListAssigneePerson = {
+  readonly userId: string;
+  readonly displayName: string | null;
+};
+
+export type LoadedListAssignees = {
+  readonly listId: string | null;
+  readonly people: readonly ListAssigneePerson[];
+  readonly assignees: readonly ListAssigneePerson[];
 };
 
 export type ListDetailResource =
