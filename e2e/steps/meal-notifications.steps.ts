@@ -44,8 +44,8 @@ const REMINDER_TIMEOUT_MS = 45_000;
 const REMINDER_SCENARIO_TIMEOUT_MS = 90_000;
 const MEAL_NOTICE_TYPES = ["meal-reminder", "meal-prep-reminder"];
 
-const noticeTypeOf = (prepWord: string | undefined): string =>
-  prepWord === undefined ? "meal-reminder" : "meal-prep-reminder";
+const noticeTypeOf = (prepWord: string | null): string =>
+  prepWord === null ? "meal-reminder" : "meal-prep-reminder";
 
 const signInToWeb = async (page: Page, world: ScenarioWorld): Promise<void> => {
   const person = personOf(world, "food");
@@ -261,14 +261,14 @@ Given("the meal event {string} has become due", async ({ world, $testInfo }, tit
 
 Then(
   /^the person gets a meal (prep )?notification naming "([^"]*)"$/,
-  async ({ world, $testInfo }, prepWord: string | undefined, title: string) => {
+  async ({ world, $testInfo }, prepWord: string | null, title: string) => {
     await waitForMealNotice(world, $testInfo, noticeTypeOf(prepWord), title);
   },
 );
 
 Then(
   /^the meal (prep )?notification is listed under Meals and not under Calendar$/,
-  async ({ world }, prepWord: string | undefined) => {
+  async ({ world }, prepWord: string | null) => {
     const { session } = personOf(world, "food");
     const meals = await listOwnNotifications(world.api, session, { category: "meals" });
     const calendar = await listOwnNotifications(world.api, session, { category: "calendar" });
