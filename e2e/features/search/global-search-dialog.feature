@@ -326,7 +326,7 @@ Feature: Global search dialog
     Given I am signed in as "Anna Kowalska", a regular member
     And "Piotr Nowak" has created the meal "Lentil soup"
     And "Piotr Nowak" has an archived meal "Lentil stew"
-    When I search for the meals of this scenario
+    When I search for both lentil meals
     Then I see a group "Meals" with "Lentil soup"
     And I see no result "Lentil stew"
 
@@ -334,7 +334,29 @@ Feature: Global search dialog
   Scenario: Anna finds a meal in the Meals tab on a phone
     Given I am signed in as "Anna Kowalska" on a phone
     And "Piotr Nowak" has created the meal "Lentil soup"
+    And I have a note with the same title as the meal "Lentil soup"
     And I have opened the search sheet
     When I search for the meal "Lentil soup"
-    And I open the "Meals" tab
+    Then I see a group "Notes" with "Lentil soup"
+    When I open the "Meals" tab
     Then I see a group "Meals" with "Lentil soup"
+    And I see no group "Notes"
+
+  Scenario: Anna retries the meal search after it failed
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the meal "Lentil soup"
+    And I have a note with the same title as the meal "Lentil soup"
+    And the meal search is unavailable
+    When I search for the meal "Lentil soup"
+    Then the "Meals" group shows an error
+    And the "Notes" group shows "Lentil soup"
+    When the meal search becomes available
+    And I choose "Retry" in the "Meals" group
+    Then the "Meals" group shows "Lentil soup"
+
+  Scenario: A query too long for the meal search shows no meals and no meal error
+    Given I am signed in as "Anna Kowalska", a regular member
+    And my family has an event with a title too long for the meal search next week
+    When I search for that whole event title
+    Then I see a group "Events" with "Family gathering"
+    And I see no group "Meals"

@@ -83,6 +83,17 @@ export const createDiscoveryMeal = async (
   return meal;
 };
 
+export const archiveDiscoveryMeal = async (
+  world: ScenarioWorld,
+  meal: DiscoveryMeal,
+): Promise<void> => {
+  const response = await world.api.post(`${MEALS_PATH}/${meal.id}/archive`, {
+    headers: bearer(personOf(world, "food")),
+    failOnStatusCode: false,
+  });
+  expect(response.ok(), `${meal.title} is archived`).toBe(true);
+};
+
 export const searchDiscovery = async (page: Page, text: string): Promise<void> => {
   await page.getByLabel("Search meals", { exact: true }).fill(text);
 };

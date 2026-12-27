@@ -1,13 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH } from "@offgrid/contracts";
 import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import type { Session } from "../support/factories/instance-admin.js";
 import { eventually } from "../support/eventually.js";
-import { createDiscoveryMeal, discoveryMeal, scenarioTag } from "../support/discovery-meals.js";
-import { MEALS_PATH, bearer, personOf } from "../support/food-meal-helpers.js";
+import {
+  archiveDiscoveryMeal,
+  createDiscoveryMeal,
+  discoveryMeal,
+  scenarioTag,
+} from "../support/discovery-meals.js";
+import { MEALS_PATH } from "../support/food-meal-helpers.js";
 import { ownSessionOf } from "../support/own-session.js";
 import {
   createFamilyAs,
@@ -31,6 +37,8 @@ const { Given, When, Then } = createBdd(test);
 
 const FILES_SEARCH_ROUTE = "**/api/files/search**";
 const EVENTS_SEARCH_ROUTE = "**/api/calendar/events**";
+const MEALS_SEARCH_ROUTE = `**${MEALS_PATH}**`;
+const LONG_EVENT_TITLE = "Family gathering ".padEnd(FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH + 1, "x");
 const NOTES_SEARCH_PATH = "/api/notes?q=";
 const PERSONAL_NOTE_SCOPE = "personal";
 const NOTE_ROUTE_PATTERN = /\/notes\/personal\/all\/[^/]+$/;
@@ -198,7 +206,14 @@ const trashItem = async (world: ScenarioWorld, id: string): Promise<void> => {
   }
 };
 
+const mealCreatorNames = new WeakMap<ScenarioWorld, string>();
+
 const createMealBy = async (world: ScenarioWorld, displayName: string, title: string) => {
+  const creatorName = mealCreatorNames.get(world) ?? displayName;
+  if (creatorName !== displayName) {
+    throw new Error(`Meals are already created by ${creatorName}, not by ${displayName}.`);
+  }
+  mealCreatorNames.set(world, creatorName);
   world.people ??= {};
   if (world.people.food === undefined) {
     const { account, session } = await accountSessionOf(world.api, displayName);
@@ -750,12 +765,7 @@ Given(
 Given(
   /^"([^"]*)" has an archived meal "([^"]*)"$/,
   async ({ world }, displayName: string, title: string) => {
-    const meal = await createMealBy(world, displayName, title);
-    const response = await world.api.post(`${MEALS_PATH}/${meal.id}/archive`, {
-      headers: bearer(personOf(world, "food")),
-      failOnStatusCode: false,
-    });
-    expect(response.ok(), `${title} is archived`).toBe(true);
+    await archiveDiscoveryMeal(world, await createMealBy(world, displayName, title));
   },
 );
 
@@ -767,7 +777,7 @@ When("I search for the meal {string}", async ({ page, world }, title: string) =>
   await searchFieldOf(page).fill(discoveryMeal(world, title).title);
 });
 
-When("I search for the meals of this scenario", async ({ page, world }) => {
+When("I search for both lentil meals", async ({ page, world }) => {
   trackSearchRequests(page);
   await openSearchWithShortcut(page);
   await searchFieldOf(page).fill(scenarioTag(world));
@@ -781,4 +791,38 @@ Then("the meal {string} opens", async ({ page, world }, title: string) => {
   const meal = discoveryMeal(world, title);
   await expect(page).toHaveURL(new RegExp(`/meals/${meal.id}$`));
   await expect(page.getByRole("heading", { level: 1, name: meal.title })).toBeVisible();
+});
+
+Given(
+  "I have a note with the same title as the meal {string}",
+  async ({ world }, title: string) => {
+    await createNoteTitled(world.api, await sessionOf(world), discoveryMeal(world, title).title);
+  },
+);
+
+Given("the meal search is unavailable", async ({ page }) => {
+  await page.route(MEALS_SEARCH_ROUTE, (route) =>
+    route.fulfill({ status: 500, contentType: "application/json", body: "{}" }),
+  );
+});
+
+When("the meal search becomes available", async ({ page }) => {
+  await expect(groupOf(page, "Meals").getByRole("button", { name: "Retry" })).toBeVisible();
+  await page.unroute(MEALS_SEARCH_ROUTE);
+});
+
+Given(
+  "my family has an event with a title too long for the meal search next week",
+  async ({ world }) => {
+    await createEventAt(
+      world,
+      LONG_EVENT_TITLE,
+      eventStartingIn(NEXT_WEEK_DAYS, EVENT_START_HOUR_UTC),
+    );
+  },
+);
+
+When("I search for that whole event title", async ({ page }) => {
+  await openSearchWithShortcut(page);
+  await searchFieldOf(page).fill(LONG_EVENT_TITLE);
 });
