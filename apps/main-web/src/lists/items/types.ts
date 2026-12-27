@@ -63,6 +63,11 @@ export type LoadedListPeople = {
   readonly people: readonly ListAssigneePerson[];
 };
 
+export type LoadedAssignedPeople = {
+  readonly listId: string | null;
+  readonly people: readonly ListAssigneePerson[] | null;
+};
+
 export type ListDetailResource =
   | { readonly status: "loading" }
   | { readonly status: "ready"; readonly list: ListDetail }

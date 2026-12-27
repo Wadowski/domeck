@@ -4,8 +4,8 @@
 import { webListsClient } from "../../api/web-api-client.js";
 import type { ListAssigneePerson } from "./types.js";
 
-export const readAssignedPeople = (listId: string): Promise<ListAssigneePerson[]> =>
+export const readAssignedPeople = (listId: string): Promise<ListAssigneePerson[] | null> =>
   webListsClient.listListAssignees(listId).then(
     (page) => page.users,
-    () => [],
+    () => null,
   );
