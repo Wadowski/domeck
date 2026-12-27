@@ -58,10 +58,9 @@ export type ListAssigneePerson = {
   readonly displayName: string | null;
 };
 
-export type LoadedListAssignees = {
+export type LoadedListPeople = {
   readonly listId: string | null;
   readonly people: readonly ListAssigneePerson[];
-  readonly assignees: readonly ListAssigneePerson[];
 };
 
 export type ListDetailResource =

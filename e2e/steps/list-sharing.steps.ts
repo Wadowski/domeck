@@ -86,7 +86,13 @@ When(
 
 When(/^Anna stops sharing the list "([^"]*)" with Ben$/, async ({ page, world }, title: string) => {
   await openShareDialogFor(page, world, title);
+  const removed = page.waitForResponse(
+    (response) =>
+      response.request().method() === "DELETE" &&
+      new URL(response.url()).pathname.includes("/shares/"),
+  );
   await shareDialogOf(page).getByRole("button", { name: "Remove Ben" }).click();
+  expect((await removed).ok()).toBe(true);
 });
 
 Then(

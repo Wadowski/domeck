@@ -4,12 +4,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSession } from "../../session/use-session.js";
 import { useListsChanged } from "../use-lists-changed.js";
-import { readListAssignees } from "./read-list-assignees.js";
+import { readAssignedPeople } from "./read-assigned-people.js";
+import { readAudiencePeople } from "./read-audience-people.js";
 import { toAssigneeCaller } from "./to-assignee-caller.js";
 import { toAssigneeOptions } from "./to-assignee-options.js";
-import type { ListItemAssigneeOption, LoadedListAssignees } from "./types.js";
+import type { ListItemAssigneeOption, LoadedListPeople } from "./types.js";
 
-const NOTHING_LOADED: LoadedListAssignees = { listId: null, people: [], assignees: [] };
+const NOTHING_LOADED: LoadedListPeople = { listId: null, people: [] };
 
 export const useListAssignees = (
   listId: string | null,
@@ -17,7 +18,8 @@ export const useListAssignees = (
   assigneeUserIds: readonly string[],
 ): readonly ListItemAssigneeOption[] => {
   const session = useSession();
-  const [loaded, setLoaded] = useState<LoadedListAssignees>(NOTHING_LOADED);
+  const [audience, setAudience] = useState<LoadedListPeople>(NOTHING_LOADED);
+  const [assigned, setAssigned] = useState<LoadedListPeople>(NOTHING_LOADED);
   const [revision, setRevision] = useState(0);
   const reload = useCallback(() => setRevision((current) => current + 1), []);
   const assigneeKey = [...new Set(assigneeUserIds)].sort().join(",");
@@ -29,18 +31,34 @@ export const useListAssignees = (
       return;
     }
     let active = true;
-    void readListAssignees(listId, familyId).then((next) => {
+    void readAudiencePeople(listId, familyId).then((people) => {
       if (active) {
-        setLoaded({ listId, ...next });
+        setAudience({ listId, people });
       }
     });
     return () => {
       active = false;
     };
-  }, [listId, familyId, revision, assigneeKey]);
+  }, [listId, familyId, revision]);
+
+  useEffect(() => {
+    if (listId === null) {
+      return;
+    }
+    let active = true;
+    void readAssignedPeople(listId).then((people) => {
+      if (active) {
+        setAssigned({ listId, people });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [listId, revision, assigneeKey]);
 
   return useMemo(() => {
-    const current = loaded.listId === listId ? loaded : NOTHING_LOADED;
-    return toAssigneeOptions(toAssigneeCaller(session), current.people, current.assignees);
-  }, [session, listId, loaded]);
+    const people = audience.listId === listId ? audience.people : [];
+    const assignees = assigned.listId === listId ? assigned.people : [];
+    return toAssigneeOptions(toAssigneeCaller(session), people, assignees);
+  }, [session, listId, audience, assigned]);
 };

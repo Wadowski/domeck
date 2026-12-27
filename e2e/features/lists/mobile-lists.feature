@@ -68,14 +68,20 @@ Feature: The phone lists screens with the collections, the list and the list det
     And Anna assigns the item "Milk" to "Ben Kowalski"
     Then the item "Milk" is assigned to "Ben Kowalski"
 
-  Scenario: Anna assigns an item to herself and removes the assignment on a phone
+  Scenario: Anna assigns an item to herself on a phone
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal shopping list "Groceries" with the item "Milk"
     When Anna opens the list "Groceries" on a phone
     And Anna opens the assignee sheet of the item "Milk"
     And Anna assigns the item "Milk" to "Anna Kowalska"
     Then the item "Milk" is assigned to "Anna Kowalska"
-    When Anna opens the assignee sheet of the item "Milk"
+
+  Scenario: Anna removes the assignment of an item on a phone
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal shopping list "Groceries" with the item "Milk"
+    And Anna has assigned the item "Milk" to herself
+    When Anna opens the list "Groceries" on a phone
+    And Anna opens the assignee sheet of the item "Milk"
     And Anna removes the assignment of the item "Milk"
     Then the item "Milk" has no assignee
 

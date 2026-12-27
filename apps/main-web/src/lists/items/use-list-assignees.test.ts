@@ -98,6 +98,7 @@ describe("useListAssignees", () => {
 
     await waitFor(() => expect(result.current).toEqual([ANNA, { value: "cara", label: "Cara" }]));
     expect(webListsClient.listListAssignees).toHaveBeenCalledTimes(2);
+    expect(webListsClient.listListMentionables).toHaveBeenCalledTimes(1);
   });
 
   it("loads again when the lists change", async () => {

@@ -50,10 +50,8 @@ When(
 
 When(/^Anna assigns the item "([^"]*)" to herself$/, async ({ page, world }, text: string) => {
   await ensureSignedIn(page, world);
-  if ((await itemRowOf(page, text).count()) === 0) {
-    const { list } = await listedItemOf(world, await sessionOf(world, ANNA), text);
-    await openListDetail(page, world, list.title);
-  }
+  const { list } = await listedItemOf(world, await sessionOf(world, ANNA), text);
+  await openListDetail(page, world, list.title);
   await assignTo(page, world, text, ANNA);
 });
 
@@ -72,10 +70,8 @@ When(/^Anna removes the assignee of the item "([^"]*)"$/, async ({ page }, text:
 Then(
   /^Anna sees the item "([^"]*)" assigned to herself$/,
   async ({ page, world }, text: string) => {
-    if ((await itemRowOf(page, text).count()) === 0) {
-      const { list } = await listedItemOf(world, await sessionOf(world, ANNA), text);
-      await openListDetail(page, world, list.title);
-    }
+    const { list } = await listedItemOf(world, await sessionOf(world, ANNA), text);
+    await openListDetail(page, world, list.title);
     await expectAssignedTo(page, text, ANNA);
   },
 );
