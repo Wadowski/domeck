@@ -4,7 +4,7 @@
 @module:shell
 Feature: Global search dialog
 
-  One search box finds events, notes, files and lists the signed-in person may see.
+  One search box finds events, notes, files, lists and meals the signed-in person may see.
   Results are grouped by type. Choosing a result opens it. Everything here is
   reached by keyboard and by touch.
 
@@ -313,3 +313,30 @@ Feature: Global search dialog
     And I open the "Lists" tab
     Then I see a group "Lists" with "Dentist supplies"
     And I see no group "Events"
+
+  @wip
+  Scenario: Anna finds another person's meal by title and opens it
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the meal "Lentil soup"
+    When I search for the meal "Lentil soup"
+    Then I see a group "Meals" with "Lentil soup"
+    When I choose the meal result "Lentil soup"
+    Then the meal "Lentil soup" opens
+
+  @wip
+  Scenario: Anna does not see an archived meal
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the meal "Lentil soup"
+    And "Piotr Nowak" has an archived meal "Lentil stew"
+    When I search for the meals of this scenario
+    Then I see a group "Meals" with "Lentil soup"
+    And I see no result "Lentil stew"
+
+  @wip @ui
+  Scenario: Anna finds a meal in the Meals tab on a phone
+    Given I am signed in as "Anna Kowalska" on a phone
+    And "Piotr Nowak" has created the meal "Lentil soup"
+    And I have opened the search sheet
+    When I search for the meal "Lentil soup"
+    And I open the "Meals" tab
+    Then I see a group "Meals" with "Lentil soup"

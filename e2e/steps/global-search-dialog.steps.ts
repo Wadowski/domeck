@@ -6,6 +6,8 @@ import { createBdd } from "playwright-bdd";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import type { Session } from "../support/factories/instance-admin.js";
 import { eventually } from "../support/eventually.js";
+import { createDiscoveryMeal, discoveryMeal, scenarioTag } from "../support/discovery-meals.js";
+import { MEALS_PATH, bearer, personOf } from "../support/food-meal-helpers.js";
 import { ownSessionOf } from "../support/own-session.js";
 import {
   createFamilyAs,
@@ -76,6 +78,7 @@ const trackSearchRequests = (page: Page): void => {
     if (
       request.url().includes("/api/files/search") ||
       request.url().includes("/api/calendar/events") ||
+      request.url().includes(MEALS_PATH) ||
       request.url().includes(NOTES_SEARCH_PATH)
     ) {
       searchRequestCounts.set(page, (searchRequestCounts.get(page) ?? 0) + 1);
@@ -193,6 +196,20 @@ const trashItem = async (world: ScenarioWorld, id: string): Promise<void> => {
   if (response.status !== 200) {
     throw new Error(`The item could not be moved to the trash (${response.status}).`);
   }
+};
+
+const createMealBy = async (world: ScenarioWorld, displayName: string, title: string) => {
+  world.people ??= {};
+  if (world.people.food === undefined) {
+    const { account, session } = await accountSessionOf(world.api, displayName);
+    world.people.food = {
+      userId: session.userId,
+      email: account.email,
+      password: account.password,
+      session,
+    };
+  }
+  return createDiscoveryMeal(world, title);
 };
 
 const PHONE_VIEWPORT = { width: 390, height: 844 };
@@ -719,4 +736,47 @@ Then(
 
 Then("the open search dialog has no accessibility violations", async ({ page }) => {
   expect(await blockingViolationDescriptions(page)).toEqual([]);
+});
+
+Given(
+  /^"([^"]*)" has created the meal "([^"]*)"$/,
+  async ({ world }, displayName: string, title: string) => {
+    await createMealBy(world, displayName, title);
+  },
+);
+
+Given(
+  /^"([^"]*)" has an archived meal "([^"]*)"$/,
+  async ({ world }, displayName: string, title: string) => {
+    const meal = await createMealBy(world, displayName, title);
+    const response = await world.api.post(`${MEALS_PATH}/${meal.id}/archive`, {
+      headers: bearer(personOf(world, "food")),
+      failOnStatusCode: false,
+    });
+    expect(response.ok(), `${title} is archived`).toBe(true);
+  },
+);
+
+When("I search for the meal {string}", async ({ page, world }, title: string) => {
+  trackSearchRequests(page);
+  if (!(await searchDialogOf(page).isVisible())) {
+    await openSearchWithShortcut(page);
+  }
+  await searchFieldOf(page).fill(discoveryMeal(world, title).title);
+});
+
+When("I search for the meals of this scenario", async ({ page, world }) => {
+  trackSearchRequests(page);
+  await openSearchWithShortcut(page);
+  await searchFieldOf(page).fill(scenarioTag(world));
+});
+
+When("I choose the meal result {string}", async ({ page }, title: string) => {
+  await optionNamed(searchDialogOf(page), title).click();
+});
+
+Then("the meal {string} opens", async ({ page, world }, title: string) => {
+  const meal = discoveryMeal(world, title);
+  await expect(page).toHaveURL(new RegExp(`/meals/${meal.id}$`));
+  await expect(page.getByRole("heading", { level: 1, name: meal.title })).toBeVisible();
 });
