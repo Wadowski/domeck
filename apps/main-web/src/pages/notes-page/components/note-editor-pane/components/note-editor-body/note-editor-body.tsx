@@ -4,7 +4,6 @@
 import { Text } from "@offgrid/ui";
 import { type KeyboardEvent, useState } from "react";
 import { useHidePhoneTabBar } from "../../../../../../layouts/app-shell/phone-chrome/use-hide-phone-tab-bar.js";
-import { useIsNarrow } from "../../../../../../media/use-is-narrow.js";
 import { handleRawBlur } from "../../../../../../notes/editor/handle-raw-blur.js";
 import { handleRawKeyDown } from "../../../../../../notes/editor/handle-raw-key-down.js";
 import { handleMentionKeyDown } from "../../../../../../mentions/handle-mention-key-down.js";
@@ -75,7 +74,6 @@ export const NoteEditorBody = ({
   const shareButton = canManage ? <ShareButton onClick={() => setShareOpen(true)} /> : null;
   const linksMode = readOnly === false ? "edit" : "view";
   const links = useNoteLinkItems(noteId, familyId, linksMode);
-  const isNarrow = useIsNarrow();
   const keyboardInset = useKeyboardInset(phone && readOnly === false);
   const keyboardOpen = keyboardInset > 0;
   useHidePhoneTabBar(keyboardOpen);
@@ -243,7 +241,6 @@ export const NoteEditorBody = ({
           mode="edit"
           status={links.status}
           items={links.items}
-          variant={isNarrow ? "compact" : "full"}
           retry={links.retry}
           removeTarget={links.removeTarget}
           familyId={familyId}
@@ -265,7 +262,6 @@ export const NoteEditorBody = ({
           mode="view"
           status={links.status}
           items={links.items}
-          variant={isNarrow ? "compact" : "full"}
           retry={links.retry}
         />
       )}
