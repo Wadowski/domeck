@@ -99,6 +99,7 @@ export const CollectionsRail = ({
         collections={personal}
         selection={selection}
         treeLabel={t("notes.rail.personal")}
+        ownerName={t("notes.rail.personal")}
         onSelectFolder={(folderId) =>
           navigate(toNotesPath({ owner: PERSONAL_OWNER, folder: folderId }))
         }
@@ -124,6 +125,7 @@ export const CollectionsRail = ({
             collections={collections}
             selection={selection}
             treeLabel={family.name}
+            ownerName={family.name}
             onSelectFolder={(folderId) =>
               navigate(toNotesPath({ owner: family.id, folder: folderId }))
             }

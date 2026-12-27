@@ -17,6 +17,7 @@ export const OwnerSection = ({
   collections,
   selection,
   treeLabel,
+  ownerName,
   onSelectFolder,
   onRetry,
   testId,
@@ -45,7 +46,7 @@ export const OwnerSection = ({
         toFolderTreeNodes(collections.folders),
         collections.folders,
         owner,
-        treeLabel,
+        ownerName,
       )}
       selectedFolderId={isSelectedOwner ? selection.folder : null}
       onSelectFolder={onSelectFolder}
