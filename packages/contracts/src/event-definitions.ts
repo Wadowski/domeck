@@ -4,6 +4,8 @@
 import { calendarEventCreatedV1 } from "./calendar-event-created-v1.js";
 import { calendarEventGuestInvitedV1 } from "./calendar-event-guest-invited-v1.js";
 import { calendarReminderDueV1 } from "./calendar-reminder-due-v1.js";
+import { calendarMealReminderDueV1 } from "./calendar-meal-reminder-due-v1.js";
+import { calendarMealReminderWithdrawnV1 } from "./calendar-meal-reminder-withdrawn-v1.js";
 import { calendarEventRemovedV1 } from "./calendar-event-removed-v1.js";
 import { calendarEventUpdatedV1 } from "./calendar-event-updated-v1.js";
 import { driveCreatedV1 } from "./drive-created-v1.js";
@@ -84,6 +86,8 @@ export const eventDefinitions: readonly AnyEventDefinition[] = [
   calendarEventGuestInvitedV1,
   calendarEventRemovedV1,
   calendarReminderDueV1,
+  calendarMealReminderDueV1,
+  calendarMealReminderWithdrawnV1,
   calendarEventUpdatedV1,
   familyCreatedV1,
   familyMemberAddedV1,
