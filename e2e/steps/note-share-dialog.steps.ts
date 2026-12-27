@@ -24,11 +24,18 @@ const SHARE_TARGETS_PATH = "/notes/share-targets";
 
 const searchAgainFor = async (page: Page, query: string): Promise<void> => {
   const input = dialogOf(page).locator('input[name="share-person-search"]');
+  // Clearing the input changes the debounced query, so the empty search reaches
+  // the network. Typing the same text straight back would leave the debounced
+  // value unchanged and send no request.
+  const cleared = page.waitForResponse(
+    (response) => response.request().method() === "GET" && isShareTargetsRequest(response.url()),
+  );
+  await input.fill("");
+  expect((await cleared).ok()).toBe(true);
   const searched = page.waitForResponse(
     (response) =>
       response.request().method() === "GET" && isShareTargetsRequest(response.url(), query),
   );
-  await input.fill("");
   await input.fill(query);
   expect((await searched).ok()).toBe(true);
   await waitForSettledResults(dialogOf(page));
