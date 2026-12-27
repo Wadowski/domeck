@@ -64,15 +64,6 @@ const folderNamedIn = async (
   return { id: folder.id, ownerName: ANNA, familyId };
 };
 
-const familyFolderNames = async (world: ScenarioWorld, family: string, who: string) => {
-  const folders = await listNoteFoldersAs(
-    world.api,
-    await sessionOf(world, who),
-    familyIdNamed(world, family),
-  );
-  return folders.map((folder) => folder.name);
-};
-
 Given(
   /^Anna and Ben belong to the family "([^"]*)" with no folders$/,
   async ({ world }, family: string) => {
@@ -92,7 +83,7 @@ When(
   },
 );
 
-When("Anna chooses the New folder button of the collections rail", async ({ page }) => {
+When("Anna starts a new folder without picking a section", async ({ page }) => {
   await railOf(page).getByTestId("rail-new-folder").click();
 });
 
@@ -110,14 +101,11 @@ When(
   },
 );
 
-When(
-  /^Anna chooses "([^"]*)" in the Create in field of the New folder dialog$/,
-  async ({ page, world }, family: string) => {
-    await dialogOf(page)
-      .getByTestId("new-folder-destination")
-      .selectOption(familyIdNamed(world, family));
-  },
-);
+When(/^Anna chooses to create it in "([^"]*)"$/, async ({ page, world }, family: string) => {
+  await dialogOf(page)
+    .getByTestId("new-folder-destination")
+    .selectOption(familyIdNamed(world, family));
+});
 
 Then(
   /^the New folder dialog creates in "([^"]*)"$/,
@@ -130,29 +118,20 @@ Then(
   },
 );
 
-When(/^Anna creates the folder "([^"]*)" in it$/, async ({ page, world }, name: string) => {
-  const destination = await dialogOf(page).getByTestId("new-folder-destination").inputValue();
-  const familyId = destination === PERSONAL_OWNER ? null : destination;
-  await dialogOf(page).getByTestId("new-folder-name").fill(name);
-  await dialogOf(page).getByTestId("new-folder-submit").click();
-  await expect(dialogOf(page)).toBeHidden();
-  notesOf(world).folders = {
-    ...notesOf(world).folders,
-    [name]: await eventually(() => folderNamedIn(world, name, familyId), {
-      timeout: POLL_TIMEOUT_MS,
-      interval: POLL_INTERVAL_MS,
-    }),
-  };
-});
-
-Then(
-  /^Ben sees the folder "([^"]*)" in the family "([^"]*)"$/,
-  async ({ world }, name: string, family: string) => {
-    await eventually(
-      async () => {
-        expect(await familyFolderNames(world, family, BEN)).toContain(name);
-      },
-      { timeout: POLL_TIMEOUT_MS, interval: POLL_INTERVAL_MS },
-    );
+When(
+  /^Anna creates the folder "([^"]*)" in the New folder dialog$/,
+  async ({ page, world }, name: string) => {
+    const destination = await dialogOf(page).getByTestId("new-folder-destination").inputValue();
+    const familyId = destination === PERSONAL_OWNER ? null : destination;
+    await dialogOf(page).getByTestId("new-folder-name").fill(name);
+    await dialogOf(page).getByTestId("new-folder-submit").click();
+    await expect(dialogOf(page)).toBeHidden();
+    notesOf(world).folders = {
+      ...notesOf(world).folders,
+      [name]: await eventually(() => folderNamedIn(world, name, familyId), {
+        timeout: POLL_TIMEOUT_MS,
+        interval: POLL_INTERVAL_MS,
+      }),
+    };
   },
 );
