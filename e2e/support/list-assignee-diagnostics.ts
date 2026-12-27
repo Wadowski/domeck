@@ -29,10 +29,12 @@ export const watchAssigneeResponses = (page: Page, listId: string) => {
   page.on("response", (response: Response) => {
     const url = response.url();
     if (url.includes(`/lists/${listId}/`) && /\/(assignees|mentionables)$/.test(url)) {
+      const headers = response.request().headers();
+      const sent = `auth=${Boolean(headers.authorization)} cookie=${Boolean(headers.cookie)}`;
       entries.push(
         response.text().then(
-          (body) => `${response.status()} ${url} ${body}`,
-          () => `${response.status()} ${url} <no body>`,
+          (body) => `${response.status()} ${sent} ${url} ${body}`,
+          () => `${response.status()} ${sent} ${url} <no body>`,
         ),
       );
     }
