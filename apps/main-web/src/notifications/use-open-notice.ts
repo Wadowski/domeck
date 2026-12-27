@@ -4,6 +4,7 @@
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useOpenEventRoute } from "../calendar-events/use-open-event-route.js";
+import { PLANNER_PATH } from "../food/constants.js";
 import type { NotificationItem } from "./inbox-store/types.js";
 import { noteTargetPath } from "./note-target-path.js";
 
@@ -15,7 +16,11 @@ export const useOpenNotice = (
   return useCallback(
     async (notice: NotificationItem) => {
       await markRead(notice.id);
-      const eventId = notice.data.eventId;
+      const { eventId, date } = notice.data;
+      if (notice.category === "meals" && date !== undefined) {
+        navigate(`${PLANNER_PATH}?date=${date}`);
+        return;
+      }
       if (eventId !== undefined) {
         openEvent(eventId);
         return;

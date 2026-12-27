@@ -91,6 +91,16 @@ describe("useNotificationsInbox", () => {
     expect(result.current.items).toEqual([]);
   });
 
+  it("reloads the first page when notices are removed on the server", async () => {
+    const { result } = await renderInbox(pageOf([notice("a")]));
+
+    act(() => streamOptions().onSignal?.({ kind: "notifications-changed" }));
+
+    await waitFor(() => expect(result.current.items).toEqual([]));
+    expect(mocks.list).toHaveBeenCalledTimes(2);
+    expect(result.current.sharedNotesSignal).toBe(0);
+  });
+
   it("marks one notice read and reverts it with an error when the request fails", async () => {
     mocks.markRead.mockRejectedValueOnce(new Error("offline"));
     const { result } = await renderInbox(pageOf([notice("a")]));

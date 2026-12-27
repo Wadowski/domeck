@@ -3,7 +3,7 @@
 
 import { Text } from "@offgrid/ui";
 import { useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { AsyncResourceView } from "../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../async-resource/to-async-resource.js";
 import { PLANNER_LIBRARY_PROBE_LIMIT, PLANNER_WIDE_MEDIA_QUERY } from "../../food/constants.js";
@@ -42,7 +42,16 @@ export const MealPlannerPage = () => {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [searchParams] = useSearchParams();
-  const [anchor, setAnchor] = useState(() => initialPlannerDate(searchParams.get("date")));
+  const requestedDate = searchParams.get("date");
+  const { key: navigationKey } = useLocation();
+  const [followedKey, setFollowedKey] = useState(navigationKey);
+  const [anchor, setAnchor] = useState(() => initialPlannerDate(requestedDate));
+  if (followedKey !== navigationKey) {
+    setFollowedKey(navigationKey);
+    if (requestedDate !== null) {
+      setAnchor(initialPlannerDate(requestedDate));
+    }
+  }
   const [dialog, setDialog] = useState<PlannerDialog>(null);
   const days = weekDates(anchor);
   const from = days[0] ?? anchor;
