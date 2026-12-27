@@ -27,7 +27,7 @@ Owner: module team (food)
 - Access: `GET /food/meal-plan-access` lists the members and whether each can `view` or `edit`, and `PUT /food/meal-plan-access/:userId` sets it (family admin only).
 - Tables (migration `20270103000000_food_family_meal_plans`): `meal_plan_access` and `meal_plan_item_assignee`, both scope `family`. Row-level security enforces membership and view-only access.
 - Nutrition totals (OG-351, [ADR 0084](../../docs/adr/0084-food-member-nutrition-totals.md)): `GET /food/nutrition?member=&from=&to=` (at most 62 days, names by `Accept-Language`) returns, for every date of the range, the totals and meals of the caller or a current member of the active family (anyone else is 404). It counts the family plan items the member eats, and the caller's personal items only when the member is the caller. Skipped items are left out. A meal counts the member's assignee `servings`, or 1. A total is partial when a counted meal has no value, or part of a value, for the nutrient; `partialMeals` names the meals that lack a macro value. The reply also holds the period totals, `daysWithMeals`, `mealCount`, the allergens and, per diet type, how many meals fit it. Nothing is stored apart from the per-version nutrition cache.
-- Family member projection, read-only: `family_membership`, `family_member_role` (both from family events), `user_directory` (display name from identity events, and `avatar_file_id`, which stays empty until an avatar source and event exist) and `user_time_zone` (from `user-time-zone-updated-v1`; no API returns it). Only co-members can read the names and time zones. The outbox keeps events for 7 days by default, so on an upgraded install a person who joined earlier can be missing and is refused until a membership event for them arrives.
+- Family member projection, read-only: `family_membership`, `family_member_role` (both from family events), `user_directory` (display name from identity events, and `avatar_file_id`, which stays empty until an avatar source and event exist) and `user_time_zone` (from `user-time-zone-updated-v1`; no API returns it). Only co-members can read the names and time zones. The outbox keeps events for 7 days by default, so on an upgraded install a person who joined earlier can be missing and is refused. The one-time sync in ADR 0086 fixes that, as described in Upgrade sync below.
 
 ## Published events
 
@@ -43,6 +43,33 @@ Owner: module team (food)
 ## Consumed events
 
 `family-member-added-v1`, `family-member-updated-v1` and `family-member-removed-v1` (family), `user-created-v1` and `user-profile-updated-v1` (identity), `user-time-zone-updated-v1` (calendar) and `ingredient-updated-v1` (own, for nutrition). The time zone is applied for any newer version, also after a gap.
+
+`family-member-synced-v1` (subscriber `food-family-member-sync`) and `user-profile-synced-v1` (subscriber `food-user-profile-sync`) are the one-time re-sync events of [ADR 0086](../../docs/adr/0086-food-member-state-resync.md). A snapshot is applied for membership when nothing is stored or the stored version is at most the snapshot's, so a removal is never brought back, and for the role when nothing is stored or the stored version is lower. A name uses the same rule as `user-profile-updated-v1`. The sync subscribers keep the default dead-letter policy, so none halts. The old subscribers ignore the sync events.
+
+## Upgrade sync
+
+[ADR 0086](../../docs/adr/0086-food-member-state-resync.md) re-announces the family membership, role, display name and time zone of existing accounts once, in the migrations `*_family_member_sync`, `*_identity_user_profile_sync` and `*_calendar_user_time_zone_sync`. The migrations run before the new server replaces the old one. Fresh installs publish nothing.
+
+To check an installed server, run these as the `postgres` superuser in the database container. Each query prints the ids of the rows food does not know, and no personal data. An empty result means the sync has reached food.
+
+```sql
+SELECT fm.family_id, fm.user_id, f.is_member
+  FROM family.family_member fm
+  LEFT JOIN food.family_membership f USING (family_id, user_id)
+ WHERE f.is_member IS DISTINCT FROM true;
+
+SELECT u.user_id
+  FROM identity.user_account u
+  LEFT JOIN food.user_directory d USING (user_id)
+ WHERE d.user_id IS NULL;
+
+SELECT z.user_id
+  FROM calendar.user_time_zone z
+  LEFT JOIN food.user_time_zone f USING (user_id)
+ WHERE f.user_id IS NULL;
+```
+
+If the first query returns no rows on the affected install, and saving on the New meal screen still answers 403, the cause is different from the one ADR 0086 fixes. Stop and report it with the failing URL and response body. A time zone with no row is expected for a person who never set one.
 
 ## Boundaries
 

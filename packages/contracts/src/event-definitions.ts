@@ -47,8 +47,10 @@ import { familyCreatedV1 } from "./family-created-v1.js";
 import { familyMemberAddedV1 } from "./family-member-added-v1.js";
 import { familyMemberRemovedV1 } from "./family-member-removed-v1.js";
 import { familyMemberUpdatedV1 } from "./family-member-updated-v1.js";
+import { familyMemberSyncedV1 } from "./family-member-synced-v1.js";
 import { userCreatedV1 } from "./user-created-v1.js";
 import { userProfileUpdatedV1 } from "./user-profile-updated-v1.js";
+import { userProfileSyncedV1 } from "./user-profile-synced-v1.js";
 import { passwordChangedV1 } from "./password-changed-v1.js";
 import { recoveryCodeRegeneratedV1 } from "./recovery-code-regenerated-v1.js";
 import { userTimeZoneUpdatedV1 } from "./user-time-zone-updated-v1.js";
@@ -85,10 +87,12 @@ export const eventDefinitions: readonly AnyEventDefinition[] = [
   calendarEventUpdatedV1,
   familyCreatedV1,
   familyMemberAddedV1,
+  familyMemberSyncedV1,
   familyMemberUpdatedV1,
   familyMemberRemovedV1,
   userCreatedV1,
   userProfileUpdatedV1,
+  userProfileSyncedV1,
   userTimeZoneUpdatedV1,
   passwordChangedV1,
   recoveryCodeRegeneratedV1,

@@ -94,4 +94,22 @@ describe("OwnerSection", () => {
     expect(screen.getByTestId("rail-personal")).toBeInTheDocument();
     expect(screen.queryByTestId("rail-all")).toBeNull();
   });
+
+  it("renders the header action in the section heading, with or without folders", () => {
+    const { rerender } = renderWithI18n(
+      <OwnerSection {...props({ headerAction: <button data-testid="header-action" /> })} />,
+    );
+    expect(screen.getByTestId("rail-personal")).toContainElement(
+      screen.getByTestId("header-action"),
+    );
+
+    rerender(
+      <OwnerSection
+        {...props({ nodes: [], headerAction: <button data-testid="header-action" /> })}
+      />,
+    );
+    expect(screen.getByTestId("rail-personal")).toContainElement(
+      screen.getByTestId("header-action"),
+    );
+  });
 });

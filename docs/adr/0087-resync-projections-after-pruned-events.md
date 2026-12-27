@@ -1,4 +1,4 @@
-# 0086. Resync projections after pruned events: re-sent memberships and names, and a first event beyond version 1 is stored as it says
+# 0087. Resync projections after pruned events: re-sent memberships and names, and a first event beyond version 1 is stored as it says
 
 - **Status:** Accepted
 

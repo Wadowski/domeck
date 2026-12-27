@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Dialog, Text } from "@offgrid/ui";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DiscardChangesDialog } from "../discard-changes-dialog/discard-changes-dialog.js";
 import { useDiscardGuard } from "../discard-changes-dialog/use-discard-guard.js";
 import { FolderForm } from "../folder-form/folder-form.js";
@@ -24,6 +24,10 @@ export const NewFolderDialog = ({
     dirty,
     close: () => dialogRef.current?.close(),
   });
+
+  useEffect(() => {
+    dialogRef.current?.querySelector<HTMLInputElement>("input[name='name']")?.focus();
+  }, []);
 
   const submit = async (name: string) => {
     const created = await create(name);

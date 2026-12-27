@@ -1486,6 +1486,9 @@ export const en = {
       trashed: "Folder moved to the trash",
       inFolder: "In: {{name}}",
       inRoot: "In: Top level",
+      inFolderOfOwner: "In: {{name}} - {{owner}}",
+      destination: "Create in",
+      newIn: "New folder in {{name}}",
       menu: {
         label: "Folder actions",
         newSubfolder: "New subfolder",
@@ -2047,6 +2050,8 @@ export const en = {
       membersFailed: "The family members could not be loaded.",
       retry: "Try again",
       viewOnly: "You can view the family plan. Ask a family member with edit rights to change it.",
+      familyRefused: "You don't have access to the family plan. Your own plan still works.",
+      changeRefused: "You can't change the family plan.",
       nothingPlanned: "Nothing planned",
       actions: {
         title: "{{meal}}",
@@ -2063,6 +2068,7 @@ export const en = {
       moveToDay: "Move to day",
       loading: "Loading the meal planner",
       loadFailed: "The meal planner could not be loaded.",
+      loadRefused: "You don't have access to this meal plan.",
       foodTypes: {
         breakfast: "Breakfast",
         lunch: "Lunch",

@@ -19,7 +19,7 @@ Owner: module team (calendar)
 - `calendar.source_departure`: the family members who have left, as seen in the order of the meal events, with scope `family`. See Meal plan events below.
 - `calendar.location`: named places.
 
-Migrations live in [packages/db/prisma/migrations](../../packages/db/prisma/migrations) as `*_calendar_init`, `*_calendar_color_and_default`, `*_calendar_family_membership`, `*_calendar_events`, `*_calendar_user_time_zone` and `*_calendar_event_range_index`. The last one adds the `(starts_at, ends_at)` index that the view query uses. `*_calendar_event_guests` and `*_calendar_event_reminders` follow. `*_calendar_family_default` lets a family default calendar exist and backfills one for each existing family. `*_calendar_source_audience` adds the two tables for family meal events.
+Migrations live in [packages/db/prisma/migrations](../../packages/db/prisma/migrations) as `*_calendar_init`, `*_calendar_color_and_default`, `*_calendar_family_membership`, `*_calendar_events`, `*_calendar_user_time_zone` and `*_calendar_event_range_index`. The last one adds the `(starts_at, ends_at)` index that the view query uses. `*_calendar_event_guests` and `*_calendar_event_reminders` follow. `*_calendar_family_default` lets a family default calendar exist and backfills one for each existing family. `*_calendar_source_audience` adds the two tables for family meal events. `*_calendar_user_time_zone_sync` re-announces every saved time zone once, as `user-time-zone-updated-v1` with the row's `version` ([ADR 0086](../../docs/adr/0086-food-member-state-resync.md)); no route writes it.
 
 ## Routes
 
