@@ -112,7 +112,7 @@ Then("Anna sees no link item control in the linked items section", async ({ page
 
 Then("Anna sees no remove control in the linked items section", async ({ page }) => {
   await settleLinks(page);
-  await expect(linksOf(page).getByTestId("entity-link-menu-trigger")).toHaveCount(0);
+  await expect(linksOf(page).getByTestId("entity-link-remove")).toHaveCount(0);
 });
 
 Then("Anna sees a link item control in the linked items section", async ({ page }) => {
@@ -122,7 +122,7 @@ Then("Anna sees a link item control in the linked items section", async ({ page 
 
 Then("Anna sees a remove control in the linked items section", async ({ page }) => {
   await settleLinks(page);
-  await expect(linksOf(page).getByTestId("entity-link-menu-trigger").first()).toBeVisible();
+  await expect(linksOf(page).getByTestId("entity-link-remove").first()).toBeVisible();
 });
 
 When(
@@ -283,9 +283,10 @@ When(
   "Anna removes the linked item {string} in the new event modal",
   async ({ page }, title: string) => {
     await linksOf(page)
-      .getByRole("button", { name: `Link actions for ${title}`, exact: true })
+      .getByTestId("entity-link-row")
+      .filter({ hasText: title })
+      .getByTestId("entity-link-remove")
       .click();
-    await page.getByTestId("entity-link-remove-action").click();
   },
 );
 

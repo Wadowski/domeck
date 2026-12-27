@@ -12,6 +12,7 @@ import {
   accountOf,
   detailsOf,
   goToDetails,
+  linkItemControl,
   linksOf,
   newEventModalOf,
   openDetails,
@@ -84,7 +85,7 @@ Then(/^Anna sees "([^"]*)" in the linked items section$/, async ({ page }, text:
 });
 
 Then(
-  /^Anna sees the file "([^"]*)" under "File" and the event "([^"]*)" under "Event"$/,
+  /^Anna sees "([^"]*)" listed as "File" and "([^"]*)" listed as "Event"$/,
   async ({ page }, file: string, event: string) => {
     const list = linksOf(page).getByTestId("entity-link-list");
     await expect(list.getByRole("button", { name: `${file}, File`, exact: true })).toBeVisible({
@@ -172,3 +173,22 @@ When(
     await settleLinks(page);
   },
 );
+
+When(
+  /^Anna removes the linked file "([^"]*)" with the keyboard$/,
+  async ({ page }, name: string) => {
+    await linksOf(page)
+      .getByRole("button", { name: `Remove link to ${name}, File`, exact: true })
+      .focus();
+    await page.keyboard.press("Enter");
+    await page.getByTestId("remove-link-confirm").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("remove-link-dialog")).toHaveCount(0, {
+      timeout: LOAD_TIMEOUT_MS,
+    });
+  },
+);
+
+Then("Anna's focus is on the link item control", async ({ page }) => {
+  await expect(linkItemControl(page)).toBeFocused({ timeout: LOAD_TIMEOUT_MS });
+});

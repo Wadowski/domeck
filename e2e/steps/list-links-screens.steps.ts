@@ -61,7 +61,7 @@ const openListAs = async (
 
 const expectLinksSettled = async (page: Page): Promise<void> => {
   await expect(sectionOf(page)).toBeVisible({ timeout: LOAD_TIMEOUT_MS });
-  await expect(page.getByTestId("entity-link-list-skeleton")).toHaveCount(0, {
+  await expect(page.getByTestId(/^list-(event-)?links-skeleton$/)).toHaveCount(0, {
     timeout: LOAD_TIMEOUT_MS,
   });
 };
@@ -104,8 +104,7 @@ const chooseInPicker = async (page: Page, type: string, title: string): Promise<
 
 const removeRow = async (page: Page, scope: Locator, title: string): Promise<void> => {
   const row = scope.getByTestId("entity-link-row").filter({ hasText: title });
-  await row.getByTestId("entity-link-menu-trigger").click({ timeout: LOAD_TIMEOUT_MS });
-  await page.getByTestId("entity-link-remove-action").click();
+  await row.getByTestId("entity-link-remove").click({ timeout: LOAD_TIMEOUT_MS });
   await page.getByTestId("remove-link-confirm").click();
   await expect(page.getByTestId("remove-link-dialog")).toHaveCount(0, {
     timeout: LOAD_TIMEOUT_MS,
@@ -310,7 +309,7 @@ Then(
 
 Then("the linked items of the list offer no changes", async ({ page }) => {
   await expect(page.getByTestId("list-links-add")).toHaveCount(0);
-  await expect(sectionOf(page).getByTestId("entity-link-menu-trigger")).toHaveCount(0);
+  await expect(sectionOf(page).getByTestId("entity-link-remove")).toHaveCount(0);
 });
 
 Then(/^the event card of the list shows "([^"]*)"$/, async ({ page }, title: string) => {

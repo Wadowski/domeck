@@ -188,7 +188,7 @@ Feature: Linked items in the event details
     Then Anna sees a link item control in the linked items section
     And Anna sees a remove control in the linked items section
 
-  @a11y @wip
+  @a11y
   Scenario: I remove a linked item with the keyboard
     Given Anna is signed in
     And Anna and Ben are both members of the family "Home"
