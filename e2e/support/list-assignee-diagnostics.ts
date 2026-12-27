@@ -1,15 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { Page } from "@playwright/test";
+import { expect, type Page, type Response } from "@playwright/test";
 import { headersFor } from "./factories/notes.js";
 import type { ScenarioWorld } from "./fixtures.js";
 import { ownSessionOf } from "./own-session.js";
 import { storedListNamed } from "./stored-list-named.js";
 
 // Temporary CI diagnostics for OG-373: logs what the server returns for a list's assignees and
-// audience, as the signed-in account, and what the browser page gets for the same URL. Remove once
-// the CI failures are understood.
+// audience as the signed-in account, and the responses the web page itself receives after a reload.
+// Remove once the CI failures are understood.
+const ASSIGNEE_ROUTE = /\/(assignees|mentionables)$/;
+
 export const logListAssigneeDiagnostics = async (
   world: ScenarioWorld,
   page: Page,
@@ -25,10 +27,23 @@ export const logListAssigneeDiagnostics = async (
     process.stdout.write(
       `[OG-373 diagnostics ${label}] api ${path} ${response.status()} ${await response.text()}\n`,
     );
-    const browser = await page.evaluate(async (url: string) => {
-      const reply = await fetch(url, { credentials: "include" });
-      return `${reply.status} ${await reply.text()}`;
-    }, `/api/lists/${list.id}/${path}`);
-    process.stdout.write(`[OG-373 diagnostics ${label}] browser ${path} ${browser}\n`);
+  }
+
+  const pageResponses: Promise<string>[] = [];
+  page.on("response", (response: Response) => {
+    const url = response.url();
+    if (url.includes(`/lists/${list.id}/`) && ASSIGNEE_ROUTE.test(url)) {
+      pageResponses.push(
+        response.text().then(
+          (body) => `${response.status()} ${url} ${body}`,
+          () => `${response.status()} ${url} <no body>`,
+        ),
+      );
+    }
+  });
+  await page.reload();
+  await expect.poll(() => pageResponses.length).toBeGreaterThanOrEqual(2);
+  for (const entry of await Promise.all(pageResponses)) {
+    process.stdout.write(`[OG-373 diagnostics ${label}] page ${entry}\n`);
   }
 };
