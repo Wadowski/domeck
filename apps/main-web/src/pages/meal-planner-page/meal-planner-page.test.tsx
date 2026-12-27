@@ -592,21 +592,16 @@ describe("MealPlannerPage", () => {
       expect(screen.getByTestId("planner-day-total-2026-03-02")).toHaveTextContent("840 kcal"),
     );
   });
-  it("tells a person the family plan is not available and still lets them plan for themselves", async () => {
+  it("tells a person the family plan is not available in the all and family plans, and still lets them plan for themselves", async () => {
     signInToFamily("edit");
     mocks.listMealPlanAccess.mockRejectedValue(new ApiError(403, "ACCESS_DENIED", "refused"));
     renderPlanner();
     await screen.findByTestId("meal-planner-week");
+    const notice = "You don't have access to the family plan. Your own plan still works.";
 
+    expect((await screen.findByText(notice)).parentElement).toHaveAttribute("role", "status");
     showPlans("Family");
-
-    expect(
-      (
-        await screen.findByText(
-          "You don't have access to the family plan. Your own plan still works.",
-        )
-      ).parentElement,
-    ).toHaveAttribute("role", "status");
+    expect(screen.getByText(notice).parentElement).toHaveAttribute("role", "status");
   });
 
   it("offers no family plan in the add dialog when the family plan is refused", async () => {

@@ -19,8 +19,8 @@ describe("user-profile-synced-v1 payload", () => {
   });
 
   it("refuses a user id that is not a uuid", () => {
-    expect(userProfileSyncedV1.schema.safeParse({ userId: "nope", displayName: "Ada" }).success).toBe(
-      false,
-    );
+    expect(
+      userProfileSyncedV1.schema.safeParse({ userId: "nope", displayName: "Ada" }).success,
+    ).toBe(false);
   });
 });

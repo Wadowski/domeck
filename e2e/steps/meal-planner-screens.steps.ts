@@ -3,7 +3,8 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { discoveryMeal } from "../support/discovery-meals.js";
+import { discoveryMeal, rememberDiscoveryMeal } from "../support/discovery-meals.js";
+import { OATS, ensureOats } from "../support/ensure-oats.js";
 import { blockingViolationDescriptions } from "../support/accessibility.js";
 import { createFamilyAs } from "../support/factories/files.js";
 import { joinFamilyWithInvitation } from "../support/family-sessions.js";
@@ -533,6 +534,52 @@ Given("the other person lets the person only view the family plan", async ({ wor
 
 Given("the family members cannot be loaded", async ({ page }) => {
   await page.route(FAMILY_ACCESS_URL, (route) => route.abort());
+});
+
+Given("the family plan is refused for the person", async ({ page }) => {
+  await page.route(FAMILY_ACCESS_URL, (route) =>
+    route.fulfill({
+      status: 403,
+      json: { code: "ACCESS_DENIED", message: "You do not have access to this family plan." },
+    }),
+  );
+});
+
+When(
+  "the person creates the meal {string} from the planner",
+  async ({ page, world }, title: string) => {
+    await ensureOats(world);
+    await page.unroute(MEAL_SEARCH_URL);
+    await page.getByTestId("planner-create-meal").click();
+    await page.getByLabel("Title", { exact: true }).fill(title);
+    await page.getByLabel("Search ingredients", { exact: true }).fill(OATS);
+    await page.getByRole("button", { name: OATS, exact: true }).first().click();
+    await page.getByRole("button", { name: "Save meal", exact: true }).click();
+    await page.waitForURL(/\/meals\/(?!new$)[^/]+$/);
+    const id = new URL(page.url()).pathname.split("/").pop() ?? "";
+    rememberDiscoveryMeal(world, title, { id, title });
+    await openPlanner(page, world, openedDate.get(page) ?? todayDate(), DESKTOP_VIEWPORT);
+  },
+);
+
+Then("the planner says the family plan is not available to the person", async ({ page }) => {
+  await expect(
+    page.getByText("You don't have access to the family plan. Your own plan still works.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
+When("the person saves the planned meal", async ({ page }) => {
+  await page.getByTestId("planner-add-dialog").getByTestId("planner-add-save").click();
+});
+
+Then("the add dialog offers no family plan", async ({ page }) => {
+  await expect(
+    page
+      .getByTestId("planner-add-dialog")
+      .getByRole("button", { name: "Family plan", exact: true }),
+  ).toHaveCount(0);
 });
 
 When("the person shows the {string} plans", async ({ page }, scope: string) => {

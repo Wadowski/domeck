@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { applyFamilyMemberSnapshot } from "./apply-family-member-snapshot.js";
 import { fakeTransaction } from "../test/fake-transaction.js";
+import type { StoredRole } from "../test/types.js";
 import type {
   FamilyMemberRoleStore,
   FamilyMemberSnapshot,
@@ -15,11 +16,6 @@ import type {
 
 const familyId = randomUUID();
 const userId = randomUUID();
-
-interface StoredRole {
-  readonly isAdmin: boolean;
-  readonly sourceVersion: number;
-}
 
 const memoryStores = (
   storedMembership: StoredMembership | null = null,
