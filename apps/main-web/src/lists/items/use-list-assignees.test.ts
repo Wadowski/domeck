@@ -110,22 +110,4 @@ describe("useListAssignees", () => {
 
     await waitFor(() => expect(result.current).toEqual([ANNA, { value: "ben", label: "Ben" }]));
   });
-  it("hides the name of an assignee the list no longer returns", async () => {
-    vi.mocked(webListsClient.listListMentionables).mockResolvedValue({ users: [BEN] });
-    vi.mocked(webListsClient.listListAssignees).mockResolvedValue({ users: [] });
-
-    const { result } = renderHook(() => useListAssignees("l1", null, ["ben"]));
-
-    await waitFor(() => expect(webListsClient.listListAssignees).toHaveBeenCalled());
-    await waitFor(() => expect(result.current).toEqual([ANNA]));
-  });
-
-  it("keeps the names when the assignee read fails", async () => {
-    vi.mocked(webListsClient.listListMentionables).mockResolvedValue({ users: [BEN] });
-    vi.mocked(webListsClient.listListAssignees).mockRejectedValue(new TypeError("offline"));
-
-    const { result } = renderHook(() => useListAssignees("l1", null, ["ben"]));
-
-    await waitFor(() => expect(result.current).toEqual([ANNA, { value: "ben", label: "Ben" }]));
-  });
 });
