@@ -3,14 +3,10 @@
 
 import type { PlanScopeFilterProps } from "../plan-scope-filter/types.js";
 
-export type PlannerHeaderProps = {
-  readonly addAllowed: boolean;
-  readonly scopeFilter: PlanScopeFilterProps | undefined;
+export type PlannerToolbarProps = {
   readonly wide: boolean;
   readonly from: string;
   readonly to: string;
-  readonly date: string;
+  readonly scopeFilter: PlanScopeFilterProps | undefined;
   readonly onStep: (days: number) => void;
-  readonly onToday: () => void;
-  readonly onAdd: () => void;
 };

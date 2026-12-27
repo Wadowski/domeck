@@ -326,6 +326,8 @@ describe("MealPlannerPage", () => {
     renderPlanner();
 
     expect(await screen.findByText("You have no meals yet.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Meal planner" })).toBeInTheDocument();
+    expect(screen.getByTestId("segmented-option-plan")).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByTestId("planner-add")).not.toBeInTheDocument();
   });
 
