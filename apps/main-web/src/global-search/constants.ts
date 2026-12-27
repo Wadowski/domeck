@@ -17,6 +17,7 @@ export const SEARCH_TAB_TEXT_IDS = {
   files: "shell.search.tabs.files",
   notes: "shell.search.tabs.notes",
   lists: "shell.search.tabs.lists",
+  meals: "shell.search.tabs.meals",
 } as const satisfies Record<SearchTab, string>;
 
 export const SEARCH_ERROR_TEXT_IDS = {
@@ -24,6 +25,7 @@ export const SEARCH_ERROR_TEXT_IDS = {
   files: "shell.search.error.files",
   notes: "shell.search.error.notes",
   lists: "shell.search.error.lists",
+  meals: "shell.search.error.meals",
 } as const satisfies Record<SearchSourceId, string>;
 
 export const SEARCH_FAILED_TEXT_IDS = {
@@ -31,6 +33,7 @@ export const SEARCH_FAILED_TEXT_IDS = {
   files: "shell.search.failed.files",
   notes: "shell.search.failed.notes",
   lists: "shell.search.failed.lists",
+  meals: "shell.search.failed.meals",
 } as const satisfies Record<SearchSourceId, string>;
 
 export const SEARCH_LIST_TYPE_TEXT_IDS = {
