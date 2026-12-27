@@ -2,11 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import {
-  calendarMealReminderDueV1,
-  calendarMealReminderWithdrawnV1,
-  type AnyEventDefinition,
-} from "@offgrid/contracts";
+import { calendarMealReminderDueV1, calendarMealReminderWithdrawnV1 } from "@offgrid/contracts";
+import type { AnyEventDefinition } from "@offgrid/contracts";
 import { rawSqlExecutor, withUserContext } from "@offgrid/db";
 import { createEventBus, publish, replayEvents } from "@offgrid/event-bus";
 import { createMemoryErrorSink, currentTraceId, resolveTraceId } from "@offgrid/observability";

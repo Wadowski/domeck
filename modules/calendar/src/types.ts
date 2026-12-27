@@ -241,6 +241,18 @@ export interface MealPlanPrepContext {
   readonly now: Date;
 }
 
+export interface EventReminderTarget {
+  readonly eventId: string;
+  readonly userId: string;
+}
+
+export interface MealReminderDue extends EventReminderTarget {
+  readonly itemId: string;
+  readonly date: string;
+  readonly kind: "meal" | "prep";
+  readonly title: string;
+}
+
 export interface StartReminder {
   readonly eventId: string;
   readonly userId: string;

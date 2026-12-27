@@ -12,6 +12,7 @@ import {
 import { mealPlanPrepTitle } from "../../domain/meal-plan-prep-title.js";
 import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { applySleepWindow } from "../../domain/scheduling/apply-sleep-window.js";
+import { publishMealReminderWithdrawn } from "../../events/event-reminders/publish-meal-reminder-withdrawn.js";
 import { findEvent } from "../../infrastructure/calendar-events/find-event.js";
 import { insertEvent } from "../../infrastructure/calendar-events/insert-event.js";
 import { updateEventForSource } from "../../infrastructure/calendar-events/update-event-for-source.js";
@@ -86,6 +87,10 @@ export const syncMealPlanPrepStepEvent = async (
         { now, notifyPastStart: isNewStart },
       );
     }
+  }
+
+  if (current !== null && (isEventOffStart || link?.plannedDate !== context.plannedDate)) {
+    await publishMealReminderWithdrawn(tx, { eventId, userId });
   }
 
   await writeSourceLink(tx, {

@@ -10,7 +10,9 @@ import { withUserContext, type ModuleDatabase, type ModuleTransaction } from "@o
 import { assertNotGuestWrite } from "../event-guests/assert-not-guest-write.js";
 import { EventMoveOwnerMismatchError } from "../errors/event-move-owner-mismatch-error.js";
 import { allDayBounds, lastDayOf, localDate } from "../../domain/all-day-bounds.js";
+import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";
+import { publishMealReminderWithdrawn } from "../../events/event-reminders/publish-meal-reminder-withdrawn.js";
 import { publishCalendarEventUpdated } from "../../events/calendar-events/publish-calendar-event-updated.js";
 import { findCalendar } from "../../infrastructure/calendars/find-calendar.js";
 import { findEvent } from "../../infrastructure/calendar-events/find-event.js";
@@ -77,6 +79,12 @@ export const updateCalendarEvent = (
     });
     if (link !== null) {
       await keepMovedTime(tx, link, current, record);
+    }
+    if (
+      link?.sourceType === MEAL_PLAN_SOURCE_TYPE &&
+      record.startsAt.getTime() !== current.startsAt.getTime()
+    ) {
+      await publishMealReminderWithdrawn(tx, link);
     }
     if (input.reminderOffsetsMinutes !== undefined || Object.keys(window).length > 0) {
       await replaceEventReminders(tx, {
