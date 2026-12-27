@@ -79,7 +79,8 @@ Then(
 
 Then(
   /^Anna reads the assignee of the item "([^"]*)" as "([^"]*)"$/,
-  async ({ page }, text: string, name: string) => {
+  async ({ world, page }, text: string, name: string) => {
+    await logListAssigneeDiagnostics(world, page, "Groceries", "desktop view-only");
     await expect(itemRowOf(page, text).getByTestId("list-item-assignee-status")).toContainText(
       name,
     );
