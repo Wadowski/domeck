@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { Page, Response } from "@playwright/test";
+import { expect, type Page, type Response } from "@playwright/test";
 import type { ScenarioWorld } from "./fixtures.js";
 import { headersFor } from "./factories/notes.js";
 import { ownSessionOf } from "./own-session.js";
@@ -38,7 +38,10 @@ export const watchAssigneeResponses = (page: Page, listId: string) => {
     }
   });
   return async (label: string): Promise<void> => {
-    await page.waitForLoadState("networkidle");
+    await expect
+      .poll(() => entries.length, { timeout: 10_000 })
+      .toBeGreaterThanOrEqual(2)
+      .catch(() => undefined);
     for (const entry of await Promise.all(entries)) {
       process.stdout.write(`[OG-373 diagnostics ${label}] page ${entry}\n`);
     }
