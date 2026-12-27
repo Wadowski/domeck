@@ -13,14 +13,12 @@ Feature: Calendar sections per family
     And I also have a family named "The Browns"
     And each of my two families has a calendar named "Chores"
 
-  @wip
   Scenario: The sidebar groups calendars by owner
     When I open the month calendar on a desktop screen
     Then the calendar sidebar shows the sections "Personal", "The Browns" and "The Smiths"
     And the sidebar section "The Browns" lists "Chores"
     And the sidebar section "The Smiths" lists "Chores"
 
-  @wip
   Scenario: A collapsed section stays collapsed after a reload
     When I open the month calendar on a desktop screen
     And I collapse the sidebar section "The Smiths"
@@ -28,7 +26,6 @@ Feature: Calendar sections per family
     Then the sidebar section "The Smiths" is collapsed
     And the sidebar section "The Browns" lists "Chores"
 
-  @wip
   Scenario: Hiding one family's calendar keeps the other family's events
     Given the "Chores" calendar of "The Smiths" has the event "Smith bins" today
     And the "Chores" calendar of "The Browns" has the event "Brown bins" today
@@ -41,7 +38,6 @@ Feature: Calendar sections per family
     Then "Chores" stays unticked in the sidebar section "The Smiths"
     And I do not see the event "Smith bins" on the month calendar
 
-  @wip
   Scenario: The phone calendar filter groups and collapses calendars
     Given the "Chores" calendar of "The Smiths" has the event "Smith bins" today
     And the "Chores" calendar of "The Browns" has the event "Brown bins" today
@@ -52,7 +48,6 @@ Feature: Calendar sections per family
     Then I see the event "Brown bins" in the agenda
     And I do not see the event "Smith bins" in the agenda
 
-  @wip
   Scenario: The manage calendars screen groups and collapses calendars
     When I open the manage calendars screen
     Then the manage calendars screen shows the sections "Personal", "The Browns" and "The Smiths"
@@ -60,7 +55,6 @@ Feature: Calendar sections per family
     Then the manage calendars section "The Browns" is collapsed
     And the manage calendars section "The Smiths" lists "Chores"
 
-  @wip
   Scenario: The new event picker says which family a calendar belongs to
     When I start a new event from the calendar
     Then the calendar picker offers "Chores · The Browns" under "The Browns"
@@ -68,7 +62,12 @@ Feature: Calendar sections per family
     When I choose the calendar "Chores · The Smiths" in the picker
     Then the calendar picker shows "Chores · The Smiths"
 
-  @wip @a11y
+  Scenario: A long family name does not widen the manage calendars screen on a phone
+    Given I also have a family named "The Extraordinarily Long Named Household of Browns and Smiths"
+    When I open the manage calendars screen
+    Then the manage calendars screen has no horizontal scroll on a phone
+
+  @a11y
   Scenario: The calendar sections have no serious accessibility violations in light and dark theme
     When I check the calendar sidebar, the calendar filter and the manage calendars screen for accessibility in light and dark theme
     Then no serious accessibility violations are found
