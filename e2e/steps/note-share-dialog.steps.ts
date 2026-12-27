@@ -9,6 +9,7 @@ import { loadMoreOf } from "../support/share-targets/load-more-of.js";
 import { revealShareTarget } from "../support/share-targets/reveal-share-target.js";
 import { waitForSettledResults } from "../support/share-targets/wait-for-settled-results.js";
 import { userIdOf } from "../support/user-id-of.js";
+import { MEMBER_READY_TIMEOUT_MS } from "../support/timing.js";
 import { openIn } from "./desktop-note-editor.steps.js";
 
 const { When, Then } = createBdd(test);
@@ -19,6 +20,18 @@ const MAX_RESULT_PAGES = 100;
 const NO_PEOPLE_FOUND = "No people found.";
 const SHARE_BUTTON_NAME = "Share";
 const SHARE_TARGETS_PATH = "/notes/share-targets";
+
+const searchAgainFor = async (page: Page, query: string): Promise<void> => {
+  const input = dialogOf(page).locator('input[name="share-person-search"]');
+  const searched = page.waitForResponse(
+    (response) =>
+      response.request().method() === "GET" && isShareTargetsRequest(response.url(), query),
+  );
+  await input.fill("");
+  await input.fill(query);
+  expect((await searched).ok()).toBe(true);
+  await waitForSettledResults(dialogOf(page));
+};
 
 const levelValueOf = (label: string): string => (label === "Can edit" ? "edit" : "view");
 
@@ -89,7 +102,21 @@ When(/^(?:Anna|Ben) searches for people named "([^"]*)"$/, async ({ page }, quer
 When(
   /^(?:Anna|Ben) chooses "([^"]*)" in the share dialog$/,
   async ({ page, world }, name: string) => {
-    const option = await revealShareTarget(dialogOf(page), await userIdOf(world, name));
+    const dialog = dialogOf(page);
+    const userId = await userIdOf(world, name);
+    const query = await dialog.locator('input[name="share-person-search"]').inputValue();
+    let option: Locator | undefined;
+    await expect(async () => {
+      try {
+        option = await revealShareTarget(dialog, userId);
+      } catch (error) {
+        await searchAgainFor(page, query);
+        throw error;
+      }
+    }).toPass({ timeout: MEMBER_READY_TIMEOUT_MS });
+    if (option === undefined) {
+      throw new Error("The share dialog did not offer the person.");
+    }
     await option.click();
     await expect(option).toHaveAttribute("aria-pressed", "true");
   },
