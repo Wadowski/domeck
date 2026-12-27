@@ -121,11 +121,13 @@ describe("NotificationsPage", () => {
     expect(screen.getByTestId("notifications-filter-unread")).toHaveTextContent(/^Unread$/);
   });
 
-  it("reloads with the chip's filter when a chip is selected", async () => {
+  it("reloads with the chosen category or chip filter", async () => {
     renderPage();
     await waitFor(() => expect(mocks.list).toHaveBeenCalledTimes(1));
 
-    fireEvent.click(screen.getByTestId("notifications-filter-calendar"));
+    fireEvent.change(screen.getByTestId("notifications-filter-category"), {
+      target: { value: "calendar" },
+    });
 
     await waitFor(() =>
       expect(mocks.list).toHaveBeenLastCalledWith({ limit: 20, category: "calendar" }),
@@ -273,17 +275,19 @@ describe("NotificationsPage on a phone", () => {
     expect(await screen.findByText("Home route")).toBeInTheDocument();
   });
 
-  it("filters from the chip row and keeps the selected chip's total", async () => {
+  it("filters by category and keeps the category selected", async () => {
     mocks.list.mockResolvedValueOnce(pageOf([notice("a")], { total: 7 }));
     renderPhonePageFrom(["/notifications"], 0);
     await waitFor(() => expect(cardCount()).toBe(1));
 
-    fireEvent.click(screen.getByTestId("notifications-filter-calendar"));
+    fireEvent.change(screen.getByTestId("notifications-filter-category"), {
+      target: { value: "calendar" },
+    });
 
     await waitFor(() =>
       expect(mocks.list).toHaveBeenLastCalledWith({ limit: 20, category: "calendar" }),
     );
-    expect(screen.getByTestId("notifications-filter-calendar")).toHaveTextContent(/^Calendar/);
+    expect(screen.getByTestId("notifications-filter-category")).toHaveValue("calendar");
   });
 
   it("marks all notices read from the mobile header", async () => {
