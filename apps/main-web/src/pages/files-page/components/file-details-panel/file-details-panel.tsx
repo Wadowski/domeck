@@ -93,7 +93,6 @@ export const FileDetailsPanel = ({
           {tab === "links" ? (
             <FileLinks
               links={links}
-              variant="compact"
               mode="edit"
               fileId={view.file.id}
               familyId={toFileDriveFamilyId(drives, view.file.driveId)}
