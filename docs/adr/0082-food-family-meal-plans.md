@@ -1,6 +1,7 @@
 # 0082. Food: family meal plans with assignees, per-member view access and family member projections
 
 - **Status:** Proposed
+- **Status note:** The "we do not build a re-publish mechanism" limit in Consequences is reversed for existing data by [ADR 0086](0086-food-member-state-resync.md).
 
 ## Context
 

@@ -481,3 +481,30 @@ Feature: Meal planner screens
     And the person shows the "Family" plans
     Then the planner says the family plan can only be viewed
     And the family planner has no serious accessibility violations
+
+  @ui @wip
+  Scenario: A person with a family creates a meal from the planner and adds it to their own plan
+    Given a signed-in person
+    And there are no meals yet
+    And another signed-in person
+    And the two people are in one family
+    When the person opens the meal planner for the week of "2026-03-02" on a desktop
+    And the person creates the meal "Planner oats" from the planner
+    And the person adds "Planner oats" to "2026-03-03" as "lunch"
+    Then the week view shows "Planner oats" in the "lunch" row on "2026-03-03"
+
+  @ui @wip @screen:meal-planner-refused
+  Scenario: A person who is refused the family plan is told why and still plans for themselves
+    Given a signed-in person
+    And there is a meal "Planner oats" to find
+    And another signed-in person
+    And the two people are in one family
+    And the family plan is refused for the person
+    When the person opens the meal planner for the week of "2026-03-02" on a desktop
+    Then the planner says the family plan is not available to the person
+    When the person shows the "Family" plans
+    Then the planner says the family plan is not available to the person
+    When the person starts to add "Planner oats" to "2026-03-03" as "lunch"
+    Then the add dialog offers no family plan
+    When the person adds "Planner oats" to "2026-03-03" as "lunch"
+    Then the meal on "2026-03-03" at "lunch" is marked "Only you"
