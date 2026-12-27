@@ -10,12 +10,15 @@ import type { ListItemAssigneeMenuProps } from "./types.js";
 export const ListItemAssigneeMenu = ({ item, assignees, onSelect }: ListItemAssigneeMenuProps) => {
   const { t } = useTranslation();
   const assignee = assignees.find((candidate) => candidate.value === item.assigneeUserId);
+  const assigned = item.assigneeUserId !== null;
   return (
     <Menu
       label={
-        assignee === undefined
-          ? t("lists.items.assignee.assign", { text: item.text })
-          : t("lists.items.assignee.change", { name: assignee.label, text: item.text })
+        assignee !== undefined
+          ? t("lists.items.assignee.change", { name: assignee.label, text: item.text })
+          : assigned
+            ? t("lists.items.assignee.changeUnknown", { text: item.text })
+            : t("lists.items.assignee.assign", { text: item.text })
       }
       items={toAssigneeActions(
         assignees,
@@ -25,7 +28,7 @@ export const ListItemAssigneeMenu = ({ item, assignees, onSelect }: ListItemAssi
       )}
       triggerTestId="list-item-assignee"
       menuTestId="list-item-assignee-menu"
-      triggerContent={<ListItemAssigneeBadge name={assignee?.label} />}
+      triggerContent={<ListItemAssigneeBadge assigned={assigned} name={assignee?.label} />}
       triggerIconOnly
     />
   );

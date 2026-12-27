@@ -1165,6 +1165,7 @@ export const en = {
       itemSheetTitle: "{{text}}",
       assignAction: "Assign",
       assignedAction: "Assigned to {{name}}",
+      assignedUnknownAction: "Assigned",
       assigneeSheetTitle: "Assign {{text}}",
       collectionsLoadFailed: "Could not load collections",
       collectionsEmpty: "No lists yet",
@@ -1291,7 +1292,10 @@ export const en = {
       assignee: {
         none: "Unassigned",
         assign: "Assign {{text}}",
+        assigned: "Assigned",
+        assignedTo: "Assigned to {{name}}",
         change: "Assigned to {{name}}, change assignee of {{text}}",
+        changeUnknown: "Assigned, change assignee of {{text}}",
       },
       status: {
         open: "Open",

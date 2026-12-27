@@ -4,6 +4,7 @@
 import { Button, Checkbox, MaterialIcon, Text, VisuallyHidden, cssVar } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
 import { ListItemAssigneeBadge } from "../../../lists-detail-pane/components/list-item-assignee-badge/list-item-assignee-badge.js";
+import { ListItemAssigneeStatus } from "../../../lists-detail-pane/components/list-item-assignee-status/list-item-assignee-status.js";
 import { ListItemTextEditor } from "../../../lists-detail-pane/components/list-item-text-editor/list-item-text-editor.js";
 import {
   mobileItemDoneTextStyle,
@@ -26,6 +27,10 @@ export const MobileItemRow = ({
 }: MobileItemRowProps) => {
   const { t } = useTranslation();
   const assignee = assignees.find((candidate) => candidate.value === item.assigneeUserId);
+  const assigned = item.assigneeUserId !== null;
+  const assignedStatus = assigned ? (
+    <ListItemAssigneeStatus name={assignee?.label} placement="phone" />
+  ) : null;
 
   if (isEditing) {
     return (
@@ -67,19 +72,23 @@ export const MobileItemRow = ({
           }
         />
       </span>
-      {readOnly ? null : (
+      {readOnly ? (
+        assignedStatus
+      ) : (
         <Button
           variant="ghost"
           size="icon"
           data-testid="list-item-assignee"
           aria-label={
-            assignee === undefined
-              ? t("lists.items.assignee.assign", { text: item.text })
-              : t("lists.items.assignee.change", { name: assignee.label, text: item.text })
+            assignee !== undefined
+              ? t("lists.items.assignee.change", { name: assignee.label, text: item.text })
+              : assigned
+                ? t("lists.items.assignee.changeUnknown", { text: item.text })
+                : t("lists.items.assignee.assign", { text: item.text })
           }
           onClick={() => onOpenAssignee(item)}
         >
-          <ListItemAssigneeBadge name={assignee?.label} />
+          <ListItemAssigneeBadge assigned={assigned} name={assignee?.label} />
         </Button>
       )}
       {readOnly ? null : (

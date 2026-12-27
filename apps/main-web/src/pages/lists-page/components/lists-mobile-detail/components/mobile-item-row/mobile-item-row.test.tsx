@@ -3,6 +3,7 @@
 
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import type { ListItem } from "../../../../../../lists/items/types.js";
 import { buildListItem } from "../../../../../../lists/items/test/list-item-fixtures.js";
 import { MobileItemRow } from "./mobile-item-row.js";
 
@@ -67,5 +68,27 @@ describe("MobileItemRow", () => {
     expect(screen.getByTestId("list-item-checkbox")).toBeDisabled();
     expect(screen.queryByTestId("list-item-actions")).toBeNull();
     expect(screen.queryByTestId("list-item-assignee")).toBeNull();
+  });
+
+  it("shows the name of the assignee to a read-only viewer on a phone", () => {
+    renderRow({ assigneeUserId: "u2" as ListItem["assigneeUserId"] }, true);
+
+    expect(screen.getByTestId("list-item-assignee-status")).toHaveTextContent("Ben Kowalski");
+  });
+
+  it("shows Assigned without a name when the assignee is not in the options", () => {
+    renderRow({ assigneeUserId: "u9" as ListItem["assigneeUserId"] }, true);
+
+    expect(screen.getByTestId("list-item-assignee-status")).toHaveTextContent("Assigned");
+    expect(screen.getByTestId("list-item-assignee-status")).not.toHaveTextContent("Ben");
+  });
+
+  it("names an assignee it cannot resolve as assigned in the assignee control", () => {
+    renderRow({ assigneeUserId: "u9" as ListItem["assigneeUserId"] });
+
+    expect(screen.getByTestId("list-item-assignee")).toHaveAttribute(
+      "aria-label",
+      "Assigned, change assignee of Milk",
+    );
   });
 });
