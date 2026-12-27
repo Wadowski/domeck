@@ -96,7 +96,7 @@ Then(/^the item "([^"]*)" has no assignee$/, async ({ page }, text: string) => {
 Then(
   /^the item "([^"]*)" shows as assigned without a name$/,
   async ({ page, world }, text: string) => {
-    await logListAssigneeDiagnostics(world, "Groceries", "desktop no-access");
+    await logListAssigneeDiagnostics(world, page, "Groceries", "desktop no-access");
     await expect(itemRowOf(page, text).getByTestId("list-item-assignee")).toHaveAttribute(
       "aria-label",
       `Assigned, change assignee of ${text}`,
