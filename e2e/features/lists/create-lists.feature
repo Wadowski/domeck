@@ -30,3 +30,17 @@ Feature: Creating lists
     When Ben opens his lists
     Then Ben sees no list "Groceries"
 
+  @wip
+  Scenario: A family member creates a family list and another member opens it
+    Given Anna is signed in
+    And Anna and Ben are both members of the family "Home"
+    When Anna creates the family shopping list "Groceries" for "Home" in the web app
+    Then Ben opens the list "Groceries" in his own browser
+
+  @wip
+  Scenario: A family list is created on a phone
+    Given Anna is signed in
+    And Anna and Ben are both members of the family "Home"
+    When Anna creates the family shopping list "Groceries" for "Home" on a phone
+    Then Ben opens the list "Groceries" in his own browser
+

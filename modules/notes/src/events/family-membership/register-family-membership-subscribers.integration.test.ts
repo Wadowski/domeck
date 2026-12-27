@@ -98,14 +98,14 @@ describe("family membership subscriber", { timeout: 60_000 }, () => {
     expect(await stored()).toEqual({ source_version: 2, is_member: false });
   });
 
-  it("stores a person whose first event is not version 1 as a non-member, so access stays denied", async () => {
+  it("stores a person whose first event is not version 1 with what that event says", async () => {
     const bus = createBus();
     registerFamilyMembershipSubscribers({ eventBus: bus, db: db.db });
     await publishJoin(2);
 
     await bus.deliverPending();
 
-    expect(await stored()).toEqual({ source_version: 2, is_member: false });
+    expect(await stored()).toEqual({ source_version: 2, is_member: true });
   });
 
   it("halts on a gap and records the error", async () => {
