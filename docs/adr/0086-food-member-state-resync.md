@@ -21,6 +21,7 @@ The user decided to remove that limit for the existing data. The sync must reach
 - The name handler reuses the existing `userNameChangeOf` and `applyFoodUserNameChange`, which accept gaps and skip duplicate and stale versions. So `packages/user-projection` does not change.
 - Both new subscriptions keep the default dead-letter behaviour, so no subscriber halts.
 - The new subscribers use new names. Old servers that are still running during the migration cannot advance their cursors past these events, so new names start at cursor 0 and keep the events.
+- Event names are an exception to the `<entity>-<created|updated|removed>-v1` rule of [events.md](../../.claude/rules/events.md). `family-member-synced-v1` and `user-profile-synced-v1` describe a one-time snapshot, not a creation, update or removal, and they must stay distinct from `family-member-updated-v1` and `user-profile-updated-v1`. Released names cannot be renamed, so the exception is recorded here.
 
 Rejected:
 
@@ -37,6 +38,8 @@ Rejected:
 - Display names and time zones of accounts that existed before the upgrade reach food, so family members are no longer unnamed.
 - Access returns a few seconds after the new server starts, because projections are eventually consistent.
 - Removal, name and time zone changes are safe under redelivery because of the version checks. A role change made in the seconds between the migration and the server replacement can be overwritten by an older snapshot when no role row existed yet. The window is seconds.
+- If an admin is demoted in that window, the old server's role subscriber consumes the update while food has no role row, so the change does nothing. The snapshot then writes `is_admin = true`, and that stays until the role changes again. Operators fix it by changing the role again.
+- The time zone sync reuses `user-time-zone-updated-v1`, which the existing `food-user-time-zone` cursor consumes. The outbox assigns sequence numbers at insert, not at commit, so an old server that publishes during the migration transaction could move its cursor past rows that are not yet visible. The window is small; the time zone query in the food README checks for the result.
 - A food subscriber that is already halted stays halted for later changes. Operators check `outbox.dead_letter` and the `food-*` cursors. A sync event that fails repeatedly is dead-lettered, not retried later; recovery then needs a new migration.
 - The name events hold display names in the outbox until pruned, as `user-created-v1` does. Only co-members can read them in food, and no log carries a payload.
 - Operators can check the upgrade gap with the queries in [modules/food/README.md](../../modules/food/README.md).
