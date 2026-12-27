@@ -10,6 +10,7 @@ import type {
 } from "./entity-link-row/types.js";
 import type { EntityLinkGroupTextId } from "./entity-link-list/types.js";
 import type { FileKind } from "./files/types.js";
+import type { LinkedItemTone, LinkedItemType, LinkedItemTypeTextId } from "./linked-items/types.js";
 import type {
   FileTableColumn,
   FileTableLabelTextId,
@@ -207,6 +208,41 @@ export const ENTITY_LINK_GROUP_TEXT_IDS: Readonly<Record<EntityLinkType, EntityL
 };
 
 export const ENTITY_LINK_GROUP_ORDER: readonly EntityLinkType[] = [
+  "calendar-event",
+  "file",
+  "note",
+  "list",
+];
+
+export const LINKED_ITEM_ICON_SIZE = "1rem";
+
+export const LINKED_ITEM_SKELETON_WIDTHS: readonly string[] = ["11.25rem", "8.125rem"];
+
+export const LINKED_ITEM_TONE_COLORS: Readonly<Record<LinkedItemTone, string>> = {
+  event: cssVar("color-secondary"),
+  folder: cssVar("color-primary"),
+  file: cssVar("color-primary"),
+  note: cssVar("color-file-image"),
+  list: cssVar("color-warn"),
+};
+
+export const LINKED_ITEM_TONE_ICONS: Readonly<Record<LinkedItemTone, string>> = {
+  event: "event",
+  folder: "folder",
+  file: "description",
+  note: "sticky_note_2",
+  list: "checklist",
+};
+
+export const LINKED_ITEM_TYPE_TEXT_IDS: Readonly<Record<LinkedItemTone, LinkedItemTypeTextId>> = {
+  event: "entityLinks.type.calendar-event",
+  folder: "entityLinks.type.folder",
+  file: "entityLinks.type.file",
+  note: "entityLinks.type.note",
+  list: "entityLinks.type.list",
+};
+
+export const LINKED_ITEM_TYPE_ORDER: readonly LinkedItemType[] = [
   "calendar-event",
   "file",
   "note",

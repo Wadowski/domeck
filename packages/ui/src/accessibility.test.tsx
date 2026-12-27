@@ -12,6 +12,7 @@ import {
   Checkbox,
   EmptyState,
   EntityLinkList,
+  LinkedItems,
   FileCard,
   FilterChip,
   FileRow,
@@ -365,6 +366,47 @@ describe("accessibility", () => {
         <main>
           <EntityLinkList items={items} variant="full" mode="view" />
           <EntityLinkList items={items} variant="compact" mode="view" />
+        </main>,
+      );
+
+      const results = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
+
+      expect(results.violations).toEqual([]);
+    },
+    AXE_RUN_TIMEOUT_MS,
+  );
+
+  it.each(["light", "dark"] as const)(
+    "has no axe violations for linked items in the %s theme",
+    async (theme) => {
+      document.documentElement.setAttribute("data-theme", theme);
+      const items = [
+        { id: "1", entityType: "calendar-event" as const, title: "Dentist", onActivate: vi.fn() },
+        { id: "2", entityType: "file" as const, title: "Invoice.pdf", onRemove: vi.fn() },
+      ];
+      const { container } = renderWithI18n(
+        <main>
+          <LinkedItems
+            status="ready"
+            items={items}
+            mode="edit"
+            testIdPrefix="accessibility-links"
+            heading={{ id: "accessibility-links-heading", textId: "test.sectionHeading" }}
+            emptyTextId="test.emptyTitle"
+            failedTextId="test.loadFailed"
+            retryTextId="test.retry"
+            onRetry={() => undefined}
+          />
+          <LinkedItems
+            status="failed"
+            items={[]}
+            mode="view"
+            testIdPrefix="accessibility-failed-links"
+            emptyTextId="test.emptyTitle"
+            failedTextId="test.loadFailed"
+            retryTextId="test.retry"
+            onRetry={() => undefined}
+          />
         </main>,
       );
 

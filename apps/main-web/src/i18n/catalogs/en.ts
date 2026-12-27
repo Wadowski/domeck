@@ -814,6 +814,7 @@ export const en = {
     remove: {
       menuLabel: "Link actions for {{title}}",
       action: "Remove link",
+      buttonLabel: "Remove link to {{title}}, {{type}}",
       title: "Remove link?",
       body: "{{title}} will no longer be linked here. Neither item is deleted.",
       cancel: "Cancel",

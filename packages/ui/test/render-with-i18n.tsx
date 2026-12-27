@@ -56,7 +56,17 @@ await i18n.init({
             list: "List",
           },
           rowLabel: "{{title}}, {{type}}",
-          remove: { menuLabel: "Link actions for {{title}}", action: "Remove link" },
+          remove: {
+            menuLabel: "Link actions for {{title}}",
+            action: "Remove link",
+            buttonLabel: "Remove link to {{title}}, {{type}}",
+          },
+        },
+        linkedItemsTest: {
+          heading: "Linked items",
+          empty: "Nothing linked",
+          failed: "Links could not be loaded",
+          retry: "Try again",
         },
         files: {
           kind: {

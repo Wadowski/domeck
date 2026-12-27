@@ -6,7 +6,7 @@ import type { ButtonHTMLAttributes, ElementType, Ref } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "dashed" | "selected";
 
-export type ButtonSize = "medium" | "small" | "icon" | "icon-small";
+export type ButtonSize = "medium" | "small" | "icon" | "icon-small" | "icon-row";
 
 export type ButtonAlign = "center" | "start";
 
