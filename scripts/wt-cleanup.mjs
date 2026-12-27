@@ -25,6 +25,13 @@ export const planCleanup = (worktrees, branch, mainPath) => {
   };
 };
 
+export const mergedPullArgs = (branch) => [
+  "api",
+  `repos/{owner}/{repo}/pulls?state=closed&head={owner}:${encodeURIComponent(branch)}`,
+  "--jq",
+  "[.[] | select(.merged_at)] | length",
+];
+
 const git = (cwd, args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 
 const main = () => {
@@ -38,11 +45,10 @@ const main = () => {
   const mainPath = dirname(commonDir(process.cwd()));
   const report = [];
   if (!skipRemote) {
-    const merged = execFileSync(
-      "gh",
-      ["pr", "list", "--head", branch, "--state", "merged", "--json", "number", "--jq", "length"],
-      { cwd: mainPath, encoding: "utf8" },
-    ).trim();
+    const merged = execFileSync("gh", mergedPullArgs(branch), {
+      cwd: mainPath,
+      encoding: "utf8",
+    }).trim();
     if (merged === "0") {
       console.error(`wt-cleanup: no merged pull request for ${branch}; nothing removed`);
       return 1;

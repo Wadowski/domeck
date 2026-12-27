@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseWorktrees, planCleanup } from "./wt-cleanup.mjs";
+import { mergedPullArgs, parseWorktrees, planCleanup } from "./wt-cleanup.mjs";
 
 const porcelain = [
   "worktree /work/offgrid\nHEAD aaa\nbranch refs/heads/main",
@@ -25,4 +25,10 @@ test("planCleanup removes a linked worktree and refuses the main checkout", () =
   });
   assert.equal(planCleanup(worktrees, "main", "/work/offgrid").checkedOutInMain, true);
   assert.equal(planCleanup(worktrees, "gone", "/work/offgrid").removeWorktree, null);
+});
+
+test("mergedPullArgs asks the REST API for merged pull requests of the branch", () => {
+  const [command, path] = mergedPullArgs("dev/og-9-a&b");
+  assert.equal(command, "api");
+  assert.equal(path, "repos/{owner}/{repo}/pulls?state=closed&head={owner}:dev%2Fog-9-a%26b");
 });

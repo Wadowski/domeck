@@ -58,9 +58,9 @@ None (no user-visible behaviour).
 
 ## Checklist
 
-- [x] Tests added or updated, and `pnpm test` passes
+- [x] Tests added or updated, `pnpm verify` passes locally, and integration tests are left to the CI `test` job
 - [x] `pnpm lint`, `pnpm typecheck`, `pnpm format:check` and `pnpm check:boundaries` pass
-- [x] E2E smoke passes, or the change has no user-visible behaviour
+- [x] E2E scenarios are left to CI (`e2e-smoke`), or the change has no user-visible behaviour
 - [x] No `@wip` tag is left on finished work
 - [x] ADR written if a decision changed
 - [x] Docs updated
@@ -72,7 +72,7 @@ None.
 
 ## How it was tested
 
-`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm dco:check` run locally.
+`pnpm verify` run locally.
 
 ## Risks and privacy impact
 
@@ -83,10 +83,10 @@ None.
 
 The [linear-issue](../.claude/skills/linear-issue/SKILL.md) skill runs the whole path from a Linear issue to a merged pull request:
 
-1. A planning subagent picks up the issue, creates the branch and worktree, and writes a plan that includes the rules that apply (`pnpm rules:for`). You approve the plan.
+1. A planning subagent picks up the issue, creates or resumes the branch and worktree, and writes a plan that includes the rules that apply (`pnpm rules:for`). You approve the plan, or abandon the issue.
 2. An implementation subagent follows the plan and ends with `pnpm verify`.
-3. The main session runs the reviewers once in parallel, fixes all Blocking findings in one pass, and opens the pull request. UI screenshots are captured once (`pnpm e2e:changed --screens`) and uploaded to the issue as one contact sheet per screen.
-4. CI failures are fixed by Auto-fix. You reply "merge", and `pnpm wt:cleanup <branch>` removes the worktree and branch afterwards.
+3. The main session runs the reviewers once in parallel, fixes all Blocking findings in one pass, and opens the pull request. UI screenshots are captured locally for review (`pnpm e2e:changed --screens`), and CI posts one contact sheet per screen to the issue for the feature files the pull request changes.
+4. The session watches the pull request and fixes CI failures. You reply "merge"; `pnpm wt:cleanup <branch>` removes the worktree and branch, and the issues this one blocked move to Todo once nothing else blocks them.
 
 Rules marked `[lint]` in [.claude/rules](../.claude/rules/) are enforced by `pnpm check:rules`, which compares the lines your branch adds with `origin/main`. The other rules are checked by the reviewers.
 

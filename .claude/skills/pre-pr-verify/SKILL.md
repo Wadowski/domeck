@@ -25,9 +25,9 @@ The Definition of Done is in [CLAUDE.md](../../../CLAUDE.md). Run this from the 
 3. **Checks, while the reviewers run.** Start `pnpm verify` as a background command in the same message. It runs lint and format on the changed files, typecheck, tests, boundaries, agent config, telemetry, licence headers, DCO, `@wip` tags, `check:rules`, and `lint:features`, `check:contracts` and `build` when they apply. It prints only failures and `verify: pass`. If the implement step already passed on this exact tree the result is cached and costs nothing.
    - **No local e2e.** Do not run `pnpm e2e:changed`, `pnpm e2e`, `pnpm e2e:smoke`, `pnpm e2e:affected` or `playwright test` for correctness. CI runs the smoke and affected scenarios in concurrent shards once the PR is open, and the session fixes failures from there. The one exception is the UI screen capture below.
    - `pnpm check:wip-tags` (part of verify) fails on a changed feature with `@wip` that the PR body does not list. List each open `@wip` scenario in the PR body with the reason.
-   - **UI screens, when the diff touches `apps/main-web/` or `packages/ui/`.** After verify passes, `pnpm e2e:changed --screens` captures once, scoped to the changed screens, as [screenshots.md](../linear-issue/phases/screenshots.md) says. Never take screenshots any other way. Upload happens at PR time, per that file. `e2e/artifacts/screens/manifest.json` lists every changed screen.
+   - **UI screens, when the diff touches `apps/main-web/` or `packages/ui/`.** Reuse the manifest the implement step captured if it is still good; otherwise, after verify passes, capture once. Both as [screenshots.md](../linear-issue/phases/screenshots.md) says. `e2e/artifacts/screens/manifest.json` lists every changed screen.
 
-4. **UI reviewer.** When step 3 captured screens, launch `ui-screenshot-reviewer` (background) as soon as the manifest exists, without waiting for the other reviewers.
+4. **UI reviewer.** When the diff has UI changes, launch `ui-screenshot-reviewer` (background) with the base and the manifest path as soon as the manifest exists, without waiting for the other reviewers.
 
 5. **Collect.** Wait for every background job. A failing check or a reviewer finding does not cancel the others; gather all of them.
 
