@@ -12,3 +12,13 @@ export type CreateCalendarInput = ReturnType<typeof createCalendarRequestSchema.
 export type UpdateCalendarInput = ReturnType<typeof updateCalendarRequestSchema.parse>;
 
 export type CalendarSaveStatus = "idle" | "submitting" | "failed";
+
+export type CalendarSection = {
+  readonly key: string;
+  readonly familyName: string | undefined;
+  readonly calendars: readonly Calendar[];
+};
+
+export type TitledCalendarSection = CalendarSection & {
+  readonly title: string;
+};
