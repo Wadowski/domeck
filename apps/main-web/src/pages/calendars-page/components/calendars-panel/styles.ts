@@ -16,11 +16,3 @@ export const calendarsHeaderStyle: CSSProperties = {
   justifyContent: "space-between",
   gap: tokens.space[3],
 };
-
-export const calendarListStyle: CSSProperties = {
-  display: "grid",
-  gap: tokens.space[2],
-  listStyle: "none",
-  margin: 0,
-  padding: 0,
-};

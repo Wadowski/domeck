@@ -7,11 +7,11 @@ import { AsyncResourceView } from "../../../../async-resource/async-resource-vie
 import { toAsyncResource } from "../../../../async-resource/to-async-resource.js";
 import { CalendarListSkeleton } from "../../../../calendars/components/calendar-list-skeleton/calendar-list-skeleton.js";
 import type { ShellContext } from "../../../../types.js";
-import { calendarListStyle, calendarsHeaderStyle, calendarsPageStyle } from "./styles.js";
-import { CalendarRow } from "../calendar-row/calendar-row.js";
+import { calendarsHeaderStyle, calendarsPageStyle } from "./styles.js";
+import { CalendarSectionList } from "./components/calendar-section-list/calendar-section-list.js";
 
 export const CalendarsPanel = () => {
-  const { calendars: calendarsState, families } = useOutletContext<ShellContext>();
+  const { calendars: calendarsState } = useOutletContext<ShellContext>();
   const navigate = useNavigate();
   const { calendars, listStatus, refreshCalendars } = calendarsState;
 
@@ -35,18 +35,7 @@ export const CalendarsPanel = () => {
         errorTextId="calendar.calendars.loadFailed"
         onRetry={refreshCalendars}
       >
-        {(items) => (
-          <ul style={calendarListStyle} data-testid="calendar-list">
-            {items.map((calendar) => (
-              <li key={calendar.id}>
-                <CalendarRow
-                  calendar={calendar}
-                  familyName={families.find((family) => family.id === calendar.familyId)?.name}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
+        {(items) => <CalendarSectionList calendars={items} />}
       </AsyncResourceView>
     </div>
   );

@@ -3,6 +3,7 @@
 
 import { useTranslation } from "react-i18next";
 import { SelectFieldFrame } from "./components/select-field-frame/select-field-frame.js";
+import { SelectOptions } from "./components/select-options/select-options.js";
 import { selectAccentStyle, selectFieldDecoratedStyle, selectStyle } from "./styles.js";
 import type { SelectProps, Translate } from "./types.js";
 
@@ -20,6 +21,7 @@ const selectElementStyle = (
 
 export const Select = ({
   options,
+  optionGroups,
   accent,
   variant = "default",
   labelTextId,
@@ -38,11 +40,15 @@ export const Select = ({
       style={selectElementStyle(variant, accent, swatch, tint)}
       {...rest}
     >
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.labelTextId === undefined ? option.label : translate(option.labelTextId)}
-        </option>
-      ))}
+      {optionGroups === undefined ? (
+        <SelectOptions options={options} />
+      ) : (
+        optionGroups.map((group) => (
+          <optgroup key={group.key} label={group.label}>
+            <SelectOptions options={group.options} />
+          </optgroup>
+        ))
+      )}
     </select>
   );
 

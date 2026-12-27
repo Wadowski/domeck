@@ -41,3 +41,5 @@ export type FormAlertTextId =
   | "calendar.eventModal.saveFailed"
   | "calendar.eventModal.linksFailed"
   | "calendar.guests.partialFailure";
+
+export type FormatFamilyCalendar = (calendarName: string, familyName: string) => string;

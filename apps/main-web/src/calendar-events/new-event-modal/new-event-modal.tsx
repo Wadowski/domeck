@@ -4,11 +4,14 @@
 import { Button, Dialog, MaterialIcon, Select, Text, VisuallyHidden } from "@offgrid/ui";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { DiscardChangesDialog } from "../../forms/discard-changes-dialog/discard-changes-dialog.js";
 import { useDiscardGuard } from "../../forms/discard-changes-dialog/use-discard-guard.js";
 import { hasUnsavedEventChanges } from "./has-unsaved-event-changes.js";
 import { calendarAccentColor, calendarTintBackground } from "../../calendars/calendar-accents.js";
 import { toPickerCalendars } from "./to-picker-calendars.js";
+import { toCalendarOptionGroups } from "./to-calendar-option-groups.js";
+import { useCalendarSections } from "../../calendars/use-calendar-sections.js";
 import { useIsNarrow } from "../../media/use-is-narrow.js";
 import { webCalendarClient } from "../../api/web-api-client.js";
 import { useSession } from "../../session/use-session.js";
@@ -80,7 +83,9 @@ export const NewEventModal = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const narrow = useIsNarrow();
   const session = useSession();
+  const { t } = useTranslation();
   const offeredCalendars = toPickerCalendars(calendars, editing);
+  const offeredSections = useCalendarSections(offeredCalendars);
   const defaultCalendarId =
     offeredCalendars.find((calendar) => calendar.id === initialCalendarId)?.id ??
     offeredCalendars[0]?.id ??
@@ -377,13 +382,18 @@ export const NewEventModal = ({
   const selectedAccent =
     selectedCalendar === undefined ? undefined : calendarAccentColor(selectedCalendar.color);
 
+  const calendarOptionGroups = toCalendarOptionGroups(
+    (calendar, family) => t("calendar.event.calendarOfFamily", { calendar, family }),
+    offeredSections,
+  );
+
   const calendarPicker = narrow ? (
     <Select
       variant="field"
       labelTextId="calendar.event.calendar"
       value={calendarId}
       onChange={(event) => chooseCalendar(event.target.value)}
-      options={offeredCalendars.map((calendar) => ({ value: calendar.id, label: calendar.name }))}
+      optionGroups={calendarOptionGroups}
       swatch={selectedAccent?.background}
       tint={
         selectedAccent === undefined ? undefined : calendarTintBackground(selectedAccent.background)
@@ -394,7 +404,7 @@ export const NewEventModal = ({
       labelTextId="calendar.event.calendar"
       value={calendarId}
       onChange={(event) => chooseCalendar(event.target.value)}
-      options={offeredCalendars.map((calendar) => ({ value: calendar.id, label: calendar.name }))}
+      optionGroups={calendarOptionGroups}
       accent={selectedAccent}
     />
   );

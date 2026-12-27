@@ -12,7 +12,7 @@ import {
   colorDotStyle,
 } from "./styles.js";
 
-export const CalendarRow = ({ calendar, familyName }: CalendarRowProps) => (
+export const CalendarRow = ({ calendar }: CalendarRowProps) => (
   <NavLink
     to={`/calendar/${calendar.id}`}
     className="og-focusable"
@@ -27,11 +27,6 @@ export const CalendarRow = ({ calendar, familyName }: CalendarRowProps) => (
       <span style={calendarRowNameStyle}>
         <Text variant="body" value={calendar.name} />
       </span>
-      {calendar.familyId === null ? (
-        <Text variant="caption" textId="calendar.calendars.personal" />
-      ) : (
-        <Text variant="caption" value={familyName ?? ""} />
-      )}
     </span>
     {calendar.isDefault && (
       <Tag tone="accent">

@@ -18,6 +18,26 @@ export type SelectOption = {
   readonly value: string;
 } & (StaticSelectOptionLabel | TextIdSelectOptionLabel);
 
+export type SelectOptionGroup = {
+  readonly key: string;
+  readonly label: string;
+  readonly options: readonly SelectOption[];
+};
+
+type FlatSelectContent = {
+  readonly options: readonly SelectOption[];
+  readonly optionGroups?: never;
+};
+
+type GroupedSelectContent = {
+  readonly optionGroups: readonly SelectOptionGroup[];
+  readonly options?: never;
+};
+
+export type SelectOptionsProps = {
+  readonly options: readonly SelectOption[];
+};
+
 export type SelectAccent = {
   readonly background: string;
   readonly color: string;
@@ -31,11 +51,10 @@ export type SelectProps = Omit<
 > & {
   readonly labelTextId?: ParseKeys;
   readonly labelValues?: Readonly<Record<string, string | number>>;
-  readonly options: readonly SelectOption[];
   readonly accent?: SelectAccent;
   readonly variant?: SelectVariant;
   readonly swatch?: string;
   readonly tint?: string;
-};
+} & (FlatSelectContent | GroupedSelectContent);
 
 export type Translate = (key: string, values?: SelectProps["labelValues"]) => string;

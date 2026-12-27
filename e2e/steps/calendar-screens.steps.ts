@@ -4,6 +4,7 @@
 import { expect, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { blockingViolationDescriptions } from "../support/accessibility.js";
+import { calendarSectionTitled } from "../support/calendar-section.js";
 import { createCalendar, listCalendars } from "../support/factories/calendar.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { accountSessionOf, bearer, memberSessionOf } from "../support/family-sessions.js";
@@ -135,7 +136,8 @@ When(
 Then(
   "the calendars list shows {string} owned by {string}",
   async ({ page }, name: string, family: string) => {
-    await expect(rowNamed(page, name)).toContainText(family);
+    const section = calendarSectionTitled(page, page.getByTestId("calendar-list"), family);
+    await expect(section.getByTestId(CALENDAR_ROW).filter({ hasText: name })).toBeVisible();
   },
 );
 
