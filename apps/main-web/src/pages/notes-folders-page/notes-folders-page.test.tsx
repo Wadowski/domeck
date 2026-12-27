@@ -102,6 +102,18 @@ describe("NotesFoldersPage", () => {
     expect(openNewFolderIn).toHaveBeenCalledWith("family-1");
   });
 
+  it("keeps the family heading New folder button as the dialog's return focus when its empty state opens the dialog", () => {
+    const { openNewFolderIn } = renderPage({ folders: [] }, [{ id: "family-1", name: "Kowalski" }]);
+    let focusedWhenOpened: Element | null = null;
+    openNewFolderIn.mockImplementation(() => {
+      focusedWhenOpened = document.activeElement;
+    });
+
+    fireEvent.click(screen.getByTestId("folders-empty-family-1-action"));
+
+    expect(focusedWhenOpened).toBe(screen.getByTestId("folders-new-folder-in-family-1"));
+  });
+
   it("opens the new folder dialog for the personal section and each family section from their headings", () => {
     const { openNewFolderIn } = renderPage({}, [{ id: "family-1", name: "Kowalski" }]);
 

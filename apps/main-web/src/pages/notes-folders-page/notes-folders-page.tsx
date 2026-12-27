@@ -36,6 +36,11 @@ import { FolderActionsMenu } from "../../layouts/notes-layout/components/folder-
 import { SectionNewFolderButton } from "../../layouts/notes-layout/components/section-new-folder-button/section-new-folder-button.js";
 import { folderRowActionsStyle, folderRowFrameStyle, notesFoldersPageStyle } from "./styles.js";
 
+const openFromEmptyState = (headingButtonTestId: string, open: () => void) => (): void => {
+  document.querySelector<HTMLElement>(`[data-testid="${headingButtonTestId}"]`)?.focus();
+  open();
+};
+
 export const NotesFoldersPage = () => {
   const { t } = useTranslation();
   const { rail, families, shared, openNewFolder, openNewFolderIn } =
@@ -57,7 +62,7 @@ export const NotesFoldersPage = () => {
       action={{
         textId: "notes.empty.folders.action",
         testId: "folders-empty-personal-action",
-        onClick: openNewFolder,
+        onClick: openFromEmptyState("folders-new-folder-in-personal", openNewFolder),
       }}
       role="status"
     />
@@ -73,7 +78,9 @@ export const NotesFoldersPage = () => {
       action={{
         textId: "notes.empty.folders.action",
         testId: `folders-empty-${familyId}-action`,
-        onClick: () => openNewFolderIn(familyId),
+        onClick: openFromEmptyState(`folders-new-folder-in-${familyId}`, () =>
+          openNewFolderIn(familyId),
+        ),
       }}
       role="status"
     />
