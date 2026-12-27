@@ -58,6 +58,12 @@ describe("family membership projection", { timeout: 60_000 }, () => {
     expect(await stored()).toEqual({ source_version: 1, is_member: true });
   });
 
+  it("stores a first join beyond version 1 as a member", async () => {
+    await apply(3, true);
+
+    expect(await stored()).toEqual({ source_version: 3, is_member: true });
+  });
+
   it("refuses a change that arrives before an earlier change it depends on", async () => {
     await apply(1, true);
 

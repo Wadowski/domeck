@@ -17,18 +17,12 @@ export const applyFamilyMemberRoleChange = async (
     return;
   }
   const stored = await store.findSourceVersion(tx, change.familyId, change.userId);
-  const outcome = classifySourceVersion(stored, change.sourceVersion);
+  const outcome = stored === null ? "apply" : classifySourceVersion(stored, change.sourceVersion);
   if (outcome === "duplicate" || outcome === "stale") {
     return;
   }
-  if (outcome === "gap" && stored !== null) {
+  if (outcome === "gap") {
     throw new FamilyMemberChangeOutOfOrderError();
   }
-  await store.write(
-    tx,
-    change.familyId,
-    change.userId,
-    outcome === "apply" && change.isAdmin,
-    change.sourceVersion,
-  );
+  await store.write(tx, change.familyId, change.userId, change.isAdmin, change.sourceVersion);
 };

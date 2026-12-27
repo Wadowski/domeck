@@ -9,12 +9,15 @@ export const applyMembershipVersion = (
   stored: StoredMembership | null,
   change: MembershipChange,
 ): MembershipVersionDecision => {
-  const outcome = classifySourceVersion(stored?.sourceVersion ?? null, change.sourceVersion);
+  if (stored === null) {
+    return { isMember: change.isMember };
+  }
+  const outcome = classifySourceVersion(stored.sourceVersion, change.sourceVersion);
   if (outcome === "duplicate" || outcome === "stale") {
     return "skip";
   }
-  if (outcome === "gap" && stored !== null) {
+  if (outcome === "gap") {
     throw new MembershipChangeOutOfOrderError();
   }
-  return { isMember: outcome === "apply" && change.isMember };
+  return { isMember: change.isMember };
 };
