@@ -55,6 +55,13 @@ export const NOTIFICATION_CATEGORY_BY_TYPE: Record<NotificationType, Notificatio
   "list-mentioned": "lists",
 };
 
+export const MEAL_REMINDER_SUBSCRIPTION = "meal-reminders";
+
+export const MEAL_NOTICE_TYPE_BY_KIND = {
+  meal: "meal-reminder",
+  prep: "meal-prep-reminder",
+} as const satisfies Record<string, NotificationType>;
+
 type FactEvent = EventDefinition<string, number, z.ZodObject>;
 
 type PayloadKey<Event extends FactEvent> = keyof z.infer<Event["schema"]> & string;
@@ -109,3 +116,5 @@ export const FACT_NOTICES = [
 ] as const;
 
 export const SHARED_NOTES_CHANGED_SIGNAL: StreamSignal = { kind: "shared-notes-changed" };
+
+export const NOTIFICATIONS_CHANGED_SIGNAL: StreamSignal = { kind: "notifications-changed" };

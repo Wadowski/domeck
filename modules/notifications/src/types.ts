@@ -67,6 +67,11 @@ export interface InboxNotice {
   readonly createdAt: Date;
 }
 
+export interface MealNoticeKey {
+  readonly userId: string;
+  readonly eventId: string;
+}
+
 export interface NotificationChannel {
   readonly name: string;
   deliver(notice: InboxNotice): Promise<void>;
