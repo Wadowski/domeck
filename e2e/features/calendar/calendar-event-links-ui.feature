@@ -189,6 +189,28 @@ Feature: Linked items in the event details
     And Anna sees a remove control in the linked items section
 
   @a11y
+  Scenario: I open a linked item with the keyboard
+    Given Anna is signed in
+    And Anna and Ben are both members of the family "Home"
+    And Anna has a file "Plan.pdf" in the family drive of "Home"
+    And Anna has an event "Dentist" in a family calendar of "Home"
+    And Anna has linked the file "Plan.pdf" to the event "Dentist"
+    When Anna opens the event "Dentist" in the details on a desktop
+    And Anna opens the linked file "Plan.pdf" with the keyboard
+    Then Anna sees the file details of "Plan.pdf"
+
+  @a11y
+  Scenario: I link an item with the keyboard
+    Given Anna is signed in
+    And Anna and Ben are both members of the family "Home"
+    And Anna has a file "Plan.pdf" in the family drive of "Home"
+    And Anna has an event "Dentist" in a family calendar of "Home"
+    When Anna opens the edit form of the event "Dentist" on a desktop
+    And Anna links the file "Plan.pdf" in the edit form with the keyboard
+    Then Anna sees the linked items section listing the file "Plan.pdf"
+    And Anna's focus is on the link item control
+
+  @a11y
   Scenario: I remove a linked item with the keyboard
     Given Anna is signed in
     And Anna and Ben are both members of the family "Home"

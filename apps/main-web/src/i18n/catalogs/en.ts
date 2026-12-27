@@ -1127,6 +1127,7 @@ export const en = {
     heading: "Lists",
     event: {
       action: "Create calendar event",
+      sectionLabel: "Linked events",
       emptyTitle: "Plan a shopping trip",
       emptyBody:
         "Creates a calendar event linked to this list. You can open it from the list and from the event.",

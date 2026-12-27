@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { LinkedItemList, LinkedItemsSkeleton, Text } from "@offgrid/ui";
+import { useTranslation } from "react-i18next";
 import { AsyncResourceFailed } from "../../../../async-resource/async-resource-failed/async-resource-failed.js";
 import { CALENDAR_PROBLEM_TEXT_IDS } from "../../../../lists/constants.js";
 import { ListEventButton } from "../list-event-button/list-event-button.js";
@@ -22,6 +23,7 @@ export const ListEventSection = ({
   creation,
   links,
 }: ListEventSectionProps) => {
+  const { t } = useTranslation();
   const events = links.items.filter((item) => item.entityType === "calendar-event");
   const nothingToShow =
     links.status === "loading" || (links.status === "ready" && events.length === 0);
@@ -58,6 +60,7 @@ export const ListEventSection = ({
       <section
         style={compact ? listEventSectionStyle(showsRows) : listEventBarStyle(showsRows)}
         data-testid="list-event-section"
+        aria-label={t("lists.event.sectionLabel")}
       >
         {compact ? renderLinks() : <div style={listEventLinksStyle}>{renderLinks()}</div>}
         {creation.calendarProblem === null ? null : (

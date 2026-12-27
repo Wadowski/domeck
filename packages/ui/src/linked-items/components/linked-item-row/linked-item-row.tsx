@@ -15,17 +15,12 @@ import { MaterialIcon } from "../../../material-icon/material-icon.js";
 import { Text } from "../../../text/text.js";
 import { VisuallyHidden } from "../../../visually-hidden/visually-hidden.js";
 import { toLinkedItemTone } from "../../to-linked-item-tone.js";
-import {
-  linkedItemMainStyle,
-  linkedItemRowStyle,
-  linkedItemSubtitleStyle,
-  linkedItemTitleStyle,
-} from "./styles.js";
+import { linkedItemMainStyle, linkedItemRowStyle, linkedItemTitleStyle } from "./styles.js";
 import type { LinkedItemRowProps } from "./types.js";
 
 export const LinkedItemRow = ({ item, mode, onRemoveRequest }: LinkedItemRowProps) => {
   const { t } = useTranslation();
-  const { id, entityType, isFolder, title, subtitle, onActivate, onRemove } = item;
+  const { id, entityType, isFolder, title, onActivate, onRemove } = item;
   const tone = toLinkedItemTone(entityType, isFolder);
   const typeTextId = LINKED_ITEM_TYPE_TEXT_IDS[tone];
   const labelValues = { title, type: t(typeTextId) };
@@ -61,14 +56,6 @@ export const LinkedItemRow = ({ item, mode, onRemoveRequest }: LinkedItemRowProp
           style={linkedItemTitleStyle}
           data-testid="entity-link-title"
         />
-        {subtitle === undefined ? null : (
-          <Text
-            variant="caption"
-            value={subtitle}
-            style={linkedItemSubtitleStyle}
-            data-testid="entity-link-subtitle"
-          />
-        )}
       </div>
       {mode === "edit" && onRemove !== undefined ? (
         <Button
@@ -77,7 +64,8 @@ export const LinkedItemRow = ({ item, mode, onRemoveRequest }: LinkedItemRowProp
           size="icon-row"
           aria-label={t("entityLinks.remove.buttonLabel", labelValues)}
           data-testid="entity-link-remove"
-          onClick={() => {
+          onClick={(event) => {
+            event.currentTarget.focus();
             onRemoveRequest?.(id);
             onRemove();
           }}

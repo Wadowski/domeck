@@ -4,15 +4,13 @@
 import { CrossFade } from "../cross-fade/cross-fade.js";
 import { Text } from "../text/text.js";
 import { LinkedItemList } from "./components/linked-item-list/linked-item-list.js";
+import { LinkedItemsHeading } from "./components/linked-items-heading/linked-items-heading.js";
 import { LinkedItemsFailed } from "./components/linked-items-failed/linked-items-failed.js";
 import { LinkedItemsSkeleton } from "./components/linked-items-skeleton/linked-items-skeleton.js";
 import {
   linkedItemsAddStyle,
   linkedItemsBodyStyle,
-  linkedItemsCountStyle,
   linkedItemsEmptyStyle,
-  linkedItemsHeadingStyle,
-  linkedItemsHeadingTextStyle,
   linkedItemsStyle,
 } from "./styles.js";
 import type { LinkedItemsProps } from "./types.js";
@@ -30,29 +28,17 @@ export const LinkedItems = ({
   onRetry,
   addAction,
 }: LinkedItemsProps) => {
-  const { addRef, markRemoved } = useRefocusAfterRemoval(items);
+  const { addRef, markRemoved, forgetRemoval } = useRefocusAfterRemoval(items);
   const hasItems = status === "ready" && items.length > 0;
 
   return (
-    <div style={linkedItemsStyle}>
+    <div style={linkedItemsStyle} onFocus={forgetRemoval}>
       {heading === undefined ? null : (
-        <div style={linkedItemsHeadingStyle}>
-          <Text
-            variant="label"
-            id={heading.id}
-            tabIndex={heading.focusable === true ? -1 : undefined}
-            textId={heading.textId}
-            style={linkedItemsHeadingTextStyle}
-          />
-          {hasItems ? (
-            <Text
-              variant="label"
-              value={String(items.length)}
-              style={linkedItemsCountStyle}
-              data-testid={`${testIdPrefix}-count`}
-            />
-          ) : null}
-        </div>
+        <LinkedItemsHeading
+          heading={heading}
+          count={hasItems ? items.length : null}
+          testIdPrefix={testIdPrefix}
+        />
       )}
       <CrossFade
         isLoading={status === "loading"}

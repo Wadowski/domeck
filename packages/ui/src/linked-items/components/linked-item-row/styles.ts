@@ -26,19 +26,10 @@ export const linkedItemMainStyle = (isActivatable: boolean): CSSProperties => ({
   cursor: isActivatable ? "pointer" : "default",
 });
 
-const linkedItemEllipsisStyle: CSSProperties = {
+export const linkedItemTitleStyle: CSSProperties = {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
   minWidth: 0,
-};
-
-export const linkedItemTitleStyle: CSSProperties = {
-  ...linkedItemEllipsisStyle,
   flex: 1,
-};
-
-export const linkedItemSubtitleStyle: CSSProperties = {
-  ...linkedItemEllipsisStyle,
-  color: cssVar("color-muted"),
 };

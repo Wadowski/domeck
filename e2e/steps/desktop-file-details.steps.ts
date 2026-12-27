@@ -178,9 +178,7 @@ Then(/^the Links tab shows the count (\d+)$/, async ({ page }, count: string) =>
 When(/^Anna opens the linked event "([^"]*)"$/, async ({ page }, title: string) => {
   await page
     .getByTestId(LINKS_LIST_TESTID)
-    .getByRole("listitem")
-    .filter({ hasText: title })
-    .getByRole("button")
+    .getByRole("button", { name: `${title}, Event`, exact: true })
     .click();
 });
 

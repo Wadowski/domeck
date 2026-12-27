@@ -131,6 +131,7 @@ Then(
     const sectionHeadingRowBox = await requiredBox(
       section.locator("#note-links-heading").locator("xpath=.."),
     );
+    const headingTextBox = await requiredBox(section.locator("#note-links-heading"));
     const list = section.getByRole("list").first();
     const listBox = await requiredBox(list);
     expectLeftEdgeAligned(listBox.x, sectionHeadingRowBox.x);
@@ -140,6 +141,10 @@ Then(
       const rowBox = await requiredBox(rows.nth(index));
       expectLeftEdgeAligned(rowBox.x, listBox.x);
       expectSpansWidthOf(rowBox.width, listBox.width);
+      const iconBox = await requiredBox(
+        rows.nth(index).locator(".material-symbols-outlined").first(),
+      );
+      expectLeftEdgeAligned(iconBox.x, headingTextBox.x);
     }
   },
 );

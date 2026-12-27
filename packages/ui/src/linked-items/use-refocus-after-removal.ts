@@ -23,5 +23,9 @@ export const useRefocusAfterRemoval = (items: readonly LinkedItem[]) => {
     removedId.current = id;
   };
 
-  return { addRef, markRemoved };
+  const forgetRemoval = () => {
+    removedId.current = null;
+  };
+
+  return { addRef, markRemoved, forgetRemoval };
 };

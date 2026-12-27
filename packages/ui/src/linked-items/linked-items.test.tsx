@@ -118,6 +118,57 @@ describe("LinkedItems", () => {
     expect(screen.getByRole("button", { name: "Add" })).not.toHaveFocus();
   });
 
+  it("forgets a cancelled removal, so a later disappearance does not move focus", () => {
+    const props = { mode: "edit" as const, addAction: <button type="button">Add</button> };
+    const { rerender } = renderWithI18n(linkedItems(props));
+    const remove = screen.getByRole("button", { name: "Remove link to Packing, Note" });
+    fireEvent.click(remove);
+    remove.blur();
+    remove.focus();
+    remove.blur();
+
+    rerender(linkedItems({ ...props, items: ITEMS.filter((item) => item.id !== "2") }));
+
+    expect(screen.getByRole("button", { name: "Add" })).not.toHaveFocus();
+  });
+
+  it("focuses the remove button when it is used, so a cancel can return there", () => {
+    renderWithI18n(linkedItems({ mode: "edit" }));
+    const remove = screen.getByRole("button", { name: "Remove link to Packing, Note" });
+
+    fireEvent.click(remove);
+
+    expect(remove).toHaveFocus();
+  });
+
+  it("ignores other keys on an item", () => {
+    const onActivate = vi.fn();
+    renderWithI18n(
+      linkedItems({ items: [{ id: "1", entityType: "note", title: "Packing", onActivate }] }),
+    );
+    const row = screen.getByRole("button", { name: "Packing, Note" });
+
+    fireEvent.keyDown(row, { key: "a" });
+    fireEvent.keyDown(row, { key: "Tab" });
+    fireEvent.keyDown(row, { key: "Escape" });
+
+    expect(onActivate).not.toHaveBeenCalled();
+  });
+
+  it("keeps the full text of a long title available on the shortened title", () => {
+    const title = "Very long scanned warranty certificate for the kitchen dishwasher, signed.pdf";
+    renderWithI18n(linkedItems({ items: [{ id: "1", entityType: "file", title }] }));
+
+    expect(screen.getByTestId("entity-link-title")).toHaveAttribute("title", title);
+  });
+
+  it("names a list as a list and marks it with the checklist icon", () => {
+    renderWithI18n(linkedItems());
+    const row = screen.getByRole("button", { name: "Groceries, List" });
+
+    expect(row.querySelector('[data-icon="checklist"]')).not.toBeNull();
+  });
+
   it("says when nothing is linked and keeps the add control", () => {
     renderWithI18n(linkedItems({ items: [], addAction: <button type="button">Add</button> }));
 

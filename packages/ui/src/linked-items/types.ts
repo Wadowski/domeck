@@ -24,12 +24,11 @@ export type LinkedItem = {
   readonly entityType: LinkedItemType;
   readonly isFolder?: boolean;
   readonly title: string;
-  readonly subtitle?: string;
   readonly onActivate?: () => void;
   readonly onRemove?: () => void;
 };
 
-export type LinkedItemsHeading = {
+export type LinkedItemsHeadingContent = {
   readonly id: string;
   readonly textId: ParseKeys;
   readonly focusable?: boolean;
@@ -40,7 +39,7 @@ export type LinkedItemsProps = {
   readonly items: readonly LinkedItem[];
   readonly mode: LinkedItemsMode;
   readonly testIdPrefix: string;
-  readonly heading?: LinkedItemsHeading;
+  readonly heading?: LinkedItemsHeadingContent;
   readonly emptyTextId: ParseKeys;
   readonly failedTextId: ParseKeys;
   readonly retryTextId: ParseKeys;

@@ -115,6 +115,7 @@ describe("ListEventSection", () => {
     expect(screen.queryByText("Recipe")).toBeNull();
     expect(screen.queryByText("Receipt.pdf")).toBeNull();
     expect(screen.queryByTestId("entity-link-remove")).toBeNull();
+    expect(screen.getByRole("region", { name: "Linked events" })).toContainElement(row);
 
     fireEvent.click(row);
 
