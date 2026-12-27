@@ -24,7 +24,6 @@ Feature: Notifications popover on a desktop
 
   # The popover shares the filter bar and inbox store with the notifications page. Filtering
   # by "Unread" and "Account & security" is covered there by "Filter the inbox by source or read state".
-  @wip
   Scenario: The notifications popover offers every filter
     Given Anna is signed in
     And Anna belongs to a family of her own

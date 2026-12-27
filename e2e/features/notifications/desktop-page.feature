@@ -17,7 +17,6 @@ Feature: Notifications page on a desktop
     When Anna opens the notifications page on a desktop screen
     Then the notifications page on a desktop lists her 3 notices
 
-  @wip
   Scenario: The notifications page offers every filter
     Given Anna is signed in
     And Anna belongs to a family of her own

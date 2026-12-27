@@ -18,7 +18,6 @@ Feature: Meal notifications
       | page    |
       | modal   |
 
-  @wip
   Scenario Outline: Each surface offers the Lists filter and says when there is nothing to show
     Given a signed-in person
     When the person selects the Lists filter in the notifications <surface>
