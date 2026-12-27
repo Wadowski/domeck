@@ -10,11 +10,12 @@ import { addPlanDays, toPlanDate, weekDates } from "../../food/meal-plan-week.js
 import { toNutritionView } from "../../food/to-nutrition-view.js";
 import { useFoodReferenceData } from "../../food/use-food-reference-data.js";
 import { useMemberNutrition } from "../../food/use-member-nutrition.js";
+import { PlannerViewHeader } from "../../layouts/planner-view-header/planner-view-header.js";
+import { TodayButton } from "../../layouts/today-button/today-button.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
 import { useSession } from "../../session/use-session.js";
 import { NoMealsCard } from "./components/no-meals-card/no-meals-card.js";
 import { NutritionControls } from "./components/nutrition-controls/nutrition-controls.js";
-import { NutritionHeader } from "./components/nutrition-header/nutrition-header.js";
 import { NutritionReport } from "./components/nutrition-report/nutrition-report.js";
 import { NutritionSkeleton } from "./components/nutrition-skeleton/nutrition-skeleton.js";
 import { nutritionPageStyle } from "./styles.js";
@@ -54,10 +55,16 @@ export const NutritionPage = () => {
 
   return (
     <div style={nutritionPageStyle} data-testid="nutrition-page">
-      <NutritionHeader
+      <PlannerViewHeader
         wide={wide}
         date={date}
-        onToday={() => select({ date: toPlanDate(new Date()) })}
+        view="nutrition"
+        actions={
+          <TodayButton
+            testId="nutrition-today"
+            onClick={() => select({ date: toPlanDate(new Date()) })}
+          />
+        }
       />
       <NutritionControls
         wide={wide}
