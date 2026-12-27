@@ -504,7 +504,8 @@ Feature: Meal planner screens
     Then the planner says the family plan is not available to the person
     When the person shows the "Family" plans
     Then the planner says the family plan is not available to the person
-    When the person starts to add "Planner oats" to "2026-03-03" as "lunch"
+    When the person shows the "All" plans
+    And the person starts to add "Planner oats" to "2026-03-03" as "lunch"
     Then the add dialog offers no family plan
     And the meal "Planner oats" is ready to be added
     When the person saves the planned meal
