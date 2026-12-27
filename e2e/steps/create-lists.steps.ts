@@ -3,16 +3,23 @@
 
 import { expect, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { eventsState } from "../support/factories/calendar-events.js";
+import { eventsState, familyIdNamed } from "../support/factories/calendar-events.js";
 import { createFamilyOfOwn } from "../support/factories/family-of-own.js";
 import { ensureSignedIn } from "../support/ensure-signed-in.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
+import { openListsAs as openListsInOwnBrowser } from "../support/list-browsers/open-lists-as.js";
+import { openListDetail } from "../support/list-pages/open-list-detail.js";
 import { listCardTitled, openDesktopPath, startNewList } from "../support/list-screens.js";
+import { submitNewList } from "../support/list-ui/submit-new-list.js";
 import { signInThroughUi, type WebAccount } from "../support/web-session.js";
+import { waitUntilFamilyListReadable } from "../support/wait-until-family-list-readable.js";
+import { webBaseUrl } from "../support/stack.js";
 
 const { When, Then } = createBdd(test);
 
 const TYPE_LABELS: Record<string, string> = { general: "General", shopping: "Shopping" };
+
+const PHONE_VIEWPORT = { width: 375, height: 812 };
 
 const annaAccountOf = async (world: ScenarioWorld): Promise<WebAccount> => {
   const anna = world.people?.anna;
@@ -73,3 +80,26 @@ Then(/^Ben sees no list "([^"]*)"$/, async ({ page }, title: string) => {
   await expect(page.getByTestId("lists-list-skeleton")).toHaveCount(0);
   await expect(listCardTitled(page, title)).toHaveCount(0);
 });
+
+When(
+  /^Anna creates the family shopping list "([^"]*)" for "([^"]*)" on a phone$/,
+  async ({ page, world }, title: string, family: string) => {
+    const familyId = familyIdNamed(world, family);
+    await ensureSignedIn(page, world);
+    await page.setViewportSize(PHONE_VIEWPORT);
+    await page.goto(`${webBaseUrl()}/lists`);
+    const id = await submitNewList(page, title, "shopping", familyId);
+    await waitUntilFamilyListReadable(world, id, familyId, family);
+    world.lists ??= { lists: {} };
+    world.lists.lists[title] = { id, title, ownerName: "Anna", familyId, familyName: family };
+  },
+);
+
+Then(
+  /^Ben opens the list "([^"]*)" in his own browser$/,
+  async ({ browser, world }, title: string) => {
+    const page = await openListsInOwnBrowser(browser, world, "Ben");
+    await openListDetail(page, world, title);
+    await expect(page.getByTestId("list-detail-header")).toContainText(title);
+  },
+);

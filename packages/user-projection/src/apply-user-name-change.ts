@@ -11,7 +11,7 @@ export const applyUserNameChange = async <Tx>(
 ): Promise<void> => {
   await store.setUserContext(tx, change.userId);
   const stored = await store.findSourceVersion(tx, change.userId);
-  const outcome = classifySourceVersion(stored, change.sourceVersion);
+  const outcome = stored === null ? "apply" : classifySourceVersion(stored, change.sourceVersion);
   if (outcome === "gap") {
     throw new Error("user name change arrived before an earlier change");
   }
