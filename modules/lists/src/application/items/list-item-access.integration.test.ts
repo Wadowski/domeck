@@ -146,6 +146,38 @@ describe("list item access by share level", { timeout: 60_000 }, () => {
     expect(created).toMatchObject({ outcome: "found", value: { text: "Milk" } });
   });
 
+  it.each(["personal", "family"] as const)(
+    "lets an edit sharee assign an item to the view sharee and to the owner on a %s list",
+    async (scope) => {
+      const { itemId } = await sharedItem(scope);
+
+      expect(
+        await updateListItem(db.db, editorActor, itemId, {
+          expectedVersion: 1,
+          assigneeUserId: viewer,
+        }),
+      ).toMatchObject({ outcome: "found", value: { assigneeUserId: viewer, version: 2 } });
+      expect(
+        await updateListItem(db.db, editorActor, itemId, {
+          expectedVersion: 2,
+          assigneeUserId: owner,
+        }),
+      ).toMatchObject({ outcome: "found", value: { assigneeUserId: owner, version: 3 } });
+    },
+  );
+
+  it("refuses an edit sharee who assigns an item to a person outside the list's audience", async () => {
+    const { itemId } = await sharedItem();
+
+    expect(
+      await updateListItem(db.db, editorActor, itemId, {
+        expectedVersion: 1,
+        assigneeUserId: stranger,
+      }),
+    ).toEqual({ outcome: "invalid", reason: "assignee" });
+    expect(await storedItems()).toEqual(untouched);
+  });
+
   it("refuses trash and restore of an item by an edit sharee", async () => {
     const { itemId } = await sharedItem();
 
