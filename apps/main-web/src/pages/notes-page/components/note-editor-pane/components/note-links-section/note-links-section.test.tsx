@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as filesApi from "../../../../../../files/files-api.js";
@@ -15,7 +15,7 @@ import type {
   NoteLinksSectionViewProps,
 } from "./types.js";
 
-const FILE_ITEM: EntityLinkItem = {
+const FILE_ITEM: LinkedItem = {
   id: "item-file",
   entityType: "file",
   isFolder: false,

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { EntityLinkMode } from "@offgrid/ui";
+import type { LinkedItemsMode } from "@offgrid/ui";
 import { useMemo } from "react";
 import { toLinkedFileIds } from "../../files/to-linked-file-ids.js";
 import { toLinkedIds } from "../../relations/to-linked-ids.js";
@@ -12,7 +12,7 @@ import type { EventLinkItemsState } from "./types.js";
 export const useEventLinkItems = (
   eventId: string | undefined,
   familyId: string | undefined,
-  mode: EntityLinkMode,
+  mode: LinkedItemsMode,
 ): EventLinkItemsState => {
   const state = useEntityLinkItems(
     "calendar-event",

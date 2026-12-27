@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { EntityLinkItem } from "@offgrid/ui";
+import type { LinkedItem } from "@offgrid/ui";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -23,19 +23,19 @@ vi.mock("../../../../link-picker/link-picker.js", () => ({
   ),
 }));
 
-const note: EntityLinkItem = {
+const note: LinkedItem = {
   onActivate: vi.fn(),
   id: "link-note",
   entityType: "note",
   title: "Holiday menu",
 };
-const file: EntityLinkItem = {
+const file: LinkedItem = {
   onActivate: vi.fn(),
   id: "link-file",
   entityType: "file",
   title: "Recipe.pdf",
 };
-const event: EntityLinkItem = {
+const event: LinkedItem = {
   onActivate: vi.fn(),
   id: "link-event",
   entityType: "calendar-event",
