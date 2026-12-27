@@ -46,11 +46,13 @@ export const logListAssigneeDiagnostics = async (
 export const watchAssigneeResponses = (world: ScenarioWorld, page: Page, listId: string) => {
   const entries: Promise<string>[] = [];
   let firstBearer: string | undefined;
+  let firstRequest: { url: string; headers: Record<string, string> } | undefined;
   page.on("response", (response: Response) => {
     const url = response.url();
     if (url.includes(`/lists/${listId}/`) && /\/(assignees|mentionables)$/.test(url)) {
       const headers = response.request().headers();
       firstBearer ??= headers.authorization;
+      firstRequest ??= { url, headers };
       const sent = `auth=${Boolean(headers.authorization)} cookie=${Boolean(headers.cookie)}`;
       entries.push(
         response.text().then(
@@ -70,6 +72,18 @@ export const watchAssigneeResponses = (world: ScenarioWorld, page: Page, listId:
     }
     const own = await ownSessionOf(world);
     process.stdout.write(`[OG-373 diagnostics ${label}] test user id=${own.userId}\n`);
+    if (firstRequest !== undefined) {
+      const family = firstRequest.headers["x-offgrid-family-id"];
+      const replay = await world.api.get(firstRequest.url, {
+        headers: {
+          authorization: firstRequest.headers.authorization ?? "",
+          ...(family === undefined ? {} : { "x-offgrid-family-id": family }),
+        },
+      });
+      process.stdout.write(
+        `[OG-373 diagnostics ${label}] replay family=${family ?? "none"} ${replay.status()} ${await replay.text()}\n`,
+      );
+    }
     if (firstBearer !== undefined) {
       const me = await world.api.get("/api/me", { headers: { authorization: firstBearer } });
       const profile = me.ok() ? ((await me.json()) as { id: string; displayName: string }) : null;
