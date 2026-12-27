@@ -14,6 +14,6 @@ Owner: platform team
 
 ## Rules
 
-- A duplicate or stale version is skipped. A gap on an existing row throws `MembershipChangeOutOfOrderError`. A first event that is not version 1 stores `isMember: false`.
+- A duplicate or stale version is skipped. A gap on an existing row throws `MembershipChangeOutOfOrderError`. A first event stores its own `isMember` value whatever its version, so a member who left and rejoined is restored (ADR 0086).
 - A membership event with no family is refused.
 - The package has no module code and no I/O of its own. Each module's table access is passed in as the store.
