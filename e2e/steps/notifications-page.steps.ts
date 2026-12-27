@@ -5,6 +5,7 @@ import type { Locator, Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import type { SignedInPerson } from "../support/factories/notifications.js";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
+import { expectFiltersOffered } from "../support/notification-filters.js";
 import { captureScreen } from "../support/screenshots.js";
 import { webBaseUrl } from "../support/stack.js";
 import { signInThroughUi } from "../support/web-session.js";
@@ -68,3 +69,7 @@ Then(
     await captureScreen(page, PAGE_NAME, PHONE_FEATURE);
   },
 );
+
+Then(/^the notifications page offers the filters (.+)$/, async ({ page }, labels: string) => {
+  await expectFiltersOffered(pageOf(page), labels);
+});

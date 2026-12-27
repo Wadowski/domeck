@@ -16,3 +16,10 @@ Feature: Notifications page on a desktop
     And she has a recovery code notice
     When Anna opens the notifications page on a desktop screen
     Then the notifications page on a desktop lists her 3 notices
+
+  @wip
+  Scenario: The notifications page offers every filter
+    Given Anna is signed in
+    And Anna belongs to a family of her own
+    When Anna opens the notifications page on a desktop screen
+    Then the notifications page offers the filters "All", "Unread", "Calendar", "Meals", "Account & security", "Notes" and "Lists"

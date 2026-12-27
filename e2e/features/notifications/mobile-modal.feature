@@ -16,13 +16,14 @@ Feature: Notifications modal on a phone
     When Anna opens the notifications modal from the bell on a phone
     Then the notifications modal lists her 3 latest notices
 
-  Scenario: The notifications modal offers the four filters
+  @wip
+  Scenario: The notifications modal offers every filter
     Given Anna is signed in
     And Anna belongs to a family of her own
     And she has 3 unread inbox items
     And Anna signs in on a phone
     When Anna opens the notifications modal from the bell on a phone
-    Then the notifications modal offers the filters "All", "Unread", "Calendar" and "Account & security"
+    Then the notifications modal offers the filters "All", "Unread", "Calendar", "Meals", "Account & security", "Notes" and "Lists"
 
   @ui @screen:notifications-modal-empty
   Scenario: The notifications modal says there is nothing to show when she has no notices

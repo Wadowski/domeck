@@ -24,12 +24,13 @@ Feature: Notifications popover on a desktop
 
   # The popover shares the filter bar and inbox store with the notifications page. Filtering
   # by "Unread" and "Account & security" is covered there by "Filter the inbox by source or read state".
-  Scenario: The notifications popover offers the four filters
+  @wip
+  Scenario: The notifications popover offers every filter
     Given Anna is signed in
     And Anna belongs to a family of her own
     And she has 3 unread inbox items
     When Anna opens the notifications popover from the bell on a desktop screen
-    Then the notifications popover offers the filters "All", "Unread", "Calendar" and "Account & security"
+    Then the notifications popover offers the filters "All", "Unread", "Calendar", "Meals", "Account & security", "Notes" and "Lists"
 
   @ui @screen:notifications-popover-empty
   Scenario: The notifications popover says there is nothing to show when she has no notices

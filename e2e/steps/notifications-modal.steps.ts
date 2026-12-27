@@ -5,6 +5,7 @@ import type { Locator, Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
 import type { SignedInPerson } from "../support/factories/notifications.js";
+import { chooseFilter, expectFiltersOffered } from "../support/notification-filters.js";
 import { signInThroughUi } from "../support/web-session.js";
 
 const { Given, When, Then } = createBdd(test);
@@ -13,7 +14,6 @@ const PHONE_WIDTH = 375;
 const PHONE_HEIGHT = 812;
 const MODAL_TEST_ID = "notifications-modal";
 const PASSWORD_CHANGED_TITLE = "Your password was changed";
-const FILTER_LIST_PATTERN = /^("[^"]+"(?:(?:, | and )"[^"]+")*)$/;
 
 const annaOf = (world: ScenarioWorld): SignedInPerson => {
   const anna = world.people?.anna;
@@ -24,14 +24,6 @@ const annaOf = (world: ScenarioWorld): SignedInPerson => {
 };
 
 const modalOf = (page: Page): Locator => page.getByTestId(MODAL_TEST_ID);
-
-const filterChipOf = (page: Page, label: string): Locator =>
-  modalOf(page)
-    .getByTestId("notifications-filter-bar")
-    .getByRole("button", { name: new RegExp(`^${label}`) });
-
-const quotedNames = (text: string): string[] =>
-  Array.from(text.matchAll(/"([^"]+)"/g), (match) => match[1] ?? "");
 
 Given("Anna signs in on a phone", async ({ page, world }) => {
   await signInThroughUi(page, {
@@ -55,16 +47,13 @@ Then(
 );
 
 Then(/^the notifications modal offers the filters (.+)$/, async ({ page }, labels: string) => {
-  expect(labels).toMatch(FILTER_LIST_PATTERN);
-  for (const label of quotedNames(labels)) {
-    await expect(filterChipOf(page, label)).toBeVisible();
-  }
+  await expectFiltersOffered(modalOf(page), labels);
 });
 
 When(
   /^Anna selects the "([^"]+)" filter in the notifications modal$/,
   async ({ page }, label: string) => {
-    await filterChipOf(page, label).click();
+    await chooseFilter(modalOf(page), label);
   },
 );
 

@@ -21,6 +21,7 @@ import {
   eventsIn,
   MEAL_PLAN_CALENDAR,
 } from "../support/meal-plan-calendar.js";
+import { chooseFilter } from "../support/notification-filters.js";
 import { captureScreen } from "../support/screenshots.js";
 import { webBaseUrl } from "../support/stack.js";
 import type {
@@ -65,7 +66,7 @@ const showSelectedMealsFilter = async (page: Page, surface: string): Promise<voi
   if (surface !== "page" && !(await target.isVisible())) {
     await page.getByTestId("header-bell").click();
   }
-  await target.getByTestId("notifications-filter-meals").click();
+  await chooseFilter(target, "Meals");
   await expect(target.getByTestId("notifications-empty-state")).toBeVisible();
 };
 
@@ -228,19 +229,23 @@ const renamePlannedMeal = async (world: ScenarioWorld, title: string): Promise<v
 };
 
 When(
-  /^the person selects the Meals filter in the notifications (popover|page|modal)$/,
-  async ({ page, world }, surface: string) => {
+  /^the person selects the (Meals|Lists) filter in the notifications (popover|page|modal)$/,
+  async ({ page, world }, filter: string, surface: string) => {
     await signInToWeb(page, world);
     await openSurface(page, surface);
-    await surfaceOf(page, surface).getByTestId("notifications-filter-meals").click();
+    await chooseFilter(surfaceOf(page, surface), filter);
   },
 );
+
+const expectEmptySurface = async (page: Page, surface: string): Promise<void> => {
+  await expect(surfaceOf(page, surface).getByTestId("notifications-empty-state")).toBeVisible();
+  await expect(surfaceOf(page, surface).getByTestId("notification-card")).toHaveCount(0);
+};
 
 Then(
   /^the notifications (popover|page|modal) says there are no meal notifications$/,
   async ({ page }, surface: string) => {
-    await expect(surfaceOf(page, surface).getByTestId("notifications-empty-state")).toBeVisible();
-    await expect(surfaceOf(page, surface).getByTestId("notification-card")).toHaveCount(0);
+    await expectEmptySurface(page, surface);
     await captureScreen(
       page,
       `meals empty ${surface}`,
@@ -248,6 +253,13 @@ Then(
       () => showSelectedMealsFilter(page, surface),
       { phone: surface === "page" },
     );
+  },
+);
+
+Then(
+  /^the notifications (popover|page|modal) says there are no list notifications$/,
+  async ({ page }, surface: string) => {
+    await expectEmptySurface(page, surface);
   },
 );
 
