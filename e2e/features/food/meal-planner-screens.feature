@@ -488,7 +488,7 @@ Feature: Meal planner screens
     And there are no meals yet
     And another signed-in person
     And the two people are in one family
-    When the person opens the meal planner for the week of "2026-03-02" on a desktop
+    When the person opens the meal planner showing the week of "2026-03-02"
     And the person creates the meal "Planner oats" from the planner
     And the person adds "Planner oats" to "2026-03-03" as "lunch"
     Then the week view shows "Planner oats" in the "lunch" row on "2026-03-03"
