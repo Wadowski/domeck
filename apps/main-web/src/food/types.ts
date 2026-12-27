@@ -123,9 +123,11 @@ export type AssigneeSelection = Readonly<Record<string, string>>;
 
 export type AssigneeRequest = NonNullable<AddFoodMealPlanItemRequest["assignees"]>[number];
 
+export type RefusableAsyncStatus = AsyncStatus | "refused";
+
 export type MealPlanMembers = {
   readonly members: readonly MealPlanMember[];
-  readonly status: AsyncStatus;
+  readonly status: RefusableAsyncStatus;
   readonly reload: () => Promise<void>;
 };
 

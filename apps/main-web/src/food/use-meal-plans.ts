@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { AsyncStatus } from "../async-resource/types.js";
+import { isForbiddenError } from "./is-forbidden-error.js";
 import { listMealPlans } from "./food-api.js";
-import type { FoodMealPlan } from "./types.js";
+import type { FoodMealPlan, RefusableAsyncStatus } from "./types.js";
 
 export const useMealPlans = (range: { from: string; to: string; familyId?: string | null }) => {
   const { from, to, familyId = null } = range;
   const [plans, setPlans] = useState<readonly FoodMealPlan[]>([]);
-  const [status, setStatus] = useState<AsyncStatus>("loading");
+  const [status, setStatus] = useState<RefusableAsyncStatus>("loading");
   const shownRange = useRef("");
   const latestRequest = useRef(0);
   const currentRange = useRef({ from, to, familyId });
@@ -28,10 +28,10 @@ export const useMealPlans = (range: { from: string; to: string; familyId?: strin
         setPlans(list.plans);
         setStatus("ready");
       }
-    } catch {
+    } catch (error) {
       if (request === latestRequest.current) {
         shownRange.current = "";
-        setStatus("failed");
+        setStatus(isForbiddenError(error) ? "refused" : "failed");
       }
     }
   }, []);

@@ -7,6 +7,14 @@ import { noticeStyle } from "../members-failed/styles.js";
 import type { FamilyNoticeProps } from "./types.js";
 
 export const FamilyNotice = ({ status, access, onRetry }: FamilyNoticeProps) => {
+  if (status === "refused") {
+    return (
+      <div role="status" style={noticeStyle}>
+        <MaterialIcon name="lock" size="1.125rem" color="currentColor" />
+        <Text variant="status" element="span" textId="food.planner.familyRefused" />
+      </div>
+    );
+  }
   if (status === "failed") {
     return (
       <MembersFailed role="status" retryTestId="planner-notice-members-retry" onRetry={onRetry} />

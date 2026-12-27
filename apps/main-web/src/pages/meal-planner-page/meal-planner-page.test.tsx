@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { ApiError } from "@offgrid/api-client";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -17,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   moveMealPlanItem: vi.fn(),
   listMealPlanAccess: vi.fn(),
   useSession: vi.fn(),
+  loadProfile: vi.fn(),
 }));
 
 vi.mock("../../food/food-api.js", () => ({
@@ -31,6 +33,8 @@ vi.mock("../../food/food-api.js", () => ({
 }));
 
 vi.mock("../../session/use-session.js", () => ({ useSession: mocks.useSession }));
+
+vi.mock("../../session/load-profile.js", () => ({ loadProfile: mocks.loadProfile }));
 
 const MEAL_ID = "9a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
 const ITEM_ID = "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d";
@@ -138,6 +142,7 @@ describe("MealPlannerPage", () => {
       this.dispatchEvent(new Event("close"));
     };
     mocks.useSession.mockReturnValue({ status: "loading" });
+    mocks.loadProfile.mockResolvedValue(undefined);
     mocks.listMealPlans.mockResolvedValue(plansOf(item));
     mocks.searchFoodMeals.mockResolvedValue({ meals: [libraryMeal], nextCursor: null });
     mocks.getMealVersion.mockResolvedValue({ steps: [] });
@@ -586,5 +591,60 @@ describe("MealPlannerPage", () => {
     await waitFor(() =>
       expect(screen.getByTestId("planner-day-total-2026-03-02")).toHaveTextContent("840 kcal"),
     );
+  });
+  it("tells a person the family plan is not available and still lets them plan for themselves", async () => {
+    signInToFamily("edit");
+    mocks.listMealPlanAccess.mockRejectedValue(new ApiError(403, "ACCESS_DENIED", "refused"));
+    renderPlanner();
+    await screen.findByTestId("meal-planner-week");
+
+    showPlans("Family");
+
+    expect(
+      (
+        await screen.findByText(
+          "You don't have access to the family plan. Your own plan still works.",
+        )
+      ).parentElement,
+    ).toHaveAttribute("role", "status");
+  });
+
+  it("offers no family plan in the add dialog when the family plan is refused", async () => {
+    signInToFamily("edit");
+    mocks.listMealPlanAccess.mockRejectedValue(new ApiError(403, "ACCESS_DENIED", "refused"));
+    renderPlanner();
+
+    fireEvent.click(await screen.findByTestId("planner-add-lunch-2026-03-03"));
+    const dialog = await screen.findByTestId("planner-add-dialog");
+
+    expect(within(dialog).queryByRole("button", { name: "Family plan" })).not.toBeInTheDocument();
+  });
+
+  it("says a family change is refused when the server refuses it", async () => {
+    signInToFamily("edit");
+    mocks.addMealPlanItem.mockRejectedValue(new ApiError(403, "ACCESS_DENIED", "refused"));
+    renderPlanner();
+
+    const dialog = await startAddingFamilyMeal();
+    fireEvent.click(within(dialog).getByTestId("planner-add-save"));
+
+    expect(await within(dialog).findByText("You can't change the family plan.")).toHaveAttribute(
+      "role",
+      "alert",
+    );
+  });
+
+  it("says the meal plan cannot be opened when the plans are refused, and reloads the profile before a retry", async () => {
+    mocks.listMealPlans.mockRejectedValueOnce(new ApiError(403, "ACCESS_DENIED", "refused"));
+    renderPlanner();
+
+    expect(await screen.findByText("You don't have access to this meal plan.")).toHaveAttribute(
+      "role",
+      "alert",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    await waitFor(() => expect(mocks.loadProfile).toHaveBeenCalled());
+    expect(await screen.findByTestId("meal-planner-week")).toBeInTheDocument();
   });
 });
