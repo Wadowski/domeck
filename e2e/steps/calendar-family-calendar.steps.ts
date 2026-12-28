@@ -6,6 +6,7 @@ import { createBdd } from "playwright-bdd";
 import { eventually } from "../support/eventually.js";
 import { bearer } from "../support/family-sessions.js";
 import { eventsState, familyIdNamed, sessionOf } from "../support/factories/calendar-events.js";
+import { createFamilyAs } from "../support/factories/files.js";
 import type { ListedCalendar } from "../support/factories/types.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { webBaseUrl } from "../support/stack.js";
@@ -15,17 +16,8 @@ const { Given, When, Then } = createBdd(test);
 const POLL_TIMEOUT_MS = 20_000;
 const POLL_INTERVAL_MS = 500;
 
-const createFamilyAs = async (world: ScenarioWorld, who: string, name: string): Promise<string> => {
-  const session = await sessionOf(world, who);
-  const response = await world.api.post("/api/families", {
-    headers: bearer(session),
-    data: { name },
-    failOnStatusCode: false,
-  });
-  expect(response.status(), `${who} could not create the family "${name}"`).toBe(201);
-  const { id } = (await response.json()) as { id: string };
-  world.families.push({ id, name });
-  return id;
+const addFamilyOf = async (world: ScenarioWorld, who: string, name: string): Promise<void> => {
+  world.families.push(await createFamilyAs(world.api, await sessionOf(world, who), name));
 };
 
 const listCalendarsAs = async (world: ScenarioWorld, who: string): Promise<ListedCalendar[]> => {
@@ -58,11 +50,11 @@ const selectedCalendarName = (page: Page): Promise<string | null | undefined> =>
     .evaluate((element) => (element as HTMLSelectElement).selectedOptions[0]?.textContent);
 
 Given("Anna creates the family {string}", async ({ world }, name: string) => {
-  await createFamilyAs(world, "Anna", name);
+  await addFamilyOf(world, "Anna", name);
 });
 
 Given("Ben belongs to his own family", async ({ world }) => {
-  await createFamilyAs(world, "Ben", "Ben's family");
+  await addFamilyOf(world, "Ben", "Ben's family");
 });
 
 Then(

@@ -144,6 +144,7 @@ export const en = {
       newHeading: "Create a calendar",
       newBody: "Choose a name, a color and who the calendar is for.",
       editHeading: "Edit calendar",
+      unknownFamily: "Family",
       owner: "Owner",
       ownerSelf: "Just me",
       personal: "Personal",
@@ -167,6 +168,7 @@ export const en = {
       today: "Today",
     },
     event: {
+      calendarOfFamily: "{{calendar}} · {{family}}",
       new: "New event",
       title: "Title",
       calendar: "Calendar",

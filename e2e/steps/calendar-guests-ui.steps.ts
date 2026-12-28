@@ -3,6 +3,7 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
+import { escapeRegExp } from "../support/escape-reg-exp.js";
 import {
   createGuestAccount,
   createTodayEvent,
@@ -240,7 +241,12 @@ Then("I see the guests section listing Cara", async ({ page, world }) => {
 When(
   "I choose the calendar {string} in the new event modal",
   async ({ page }, calendarName: string) => {
-    await modal(page).locator("select").selectOption({ label: calendarName });
+    const select = modal(page).locator("select");
+    const option = select
+      .locator("option")
+      .filter({ hasText: new RegExp(`^${escapeRegExp(calendarName)}( · .+)?$`) });
+    await expect(option).toHaveCount(1);
+    await select.selectOption((await option.getAttribute("value")) ?? "");
   },
 );
 

@@ -14,6 +14,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { calendarEventSchema, calendarSchema } from "@offgrid/contracts";
 import { webCalendarClient, webNotesClient, webRelationsClient } from "../../api/web-api-client.js";
+import { FamilyListContext } from "../../families/family-list-context.js";
 import * as filesApi from "../../files/files-api.js";
 import type { LinkableEvent } from "../../files/types.js";
 import type { NoteListItem } from "../../notes/types.js";
@@ -797,6 +798,36 @@ describe("NewEventModal link picks in create mode", () => {
     expect(webRelationsClient.createCrossEntityLink).toHaveBeenCalledWith(
       linkFrom("note", "n1"),
       FAMILY_ID,
+    );
+  });
+
+  it.each([
+    { layout: "desktop", narrow: false },
+    { layout: "phone", narrow: true },
+  ])("names the family of each family calendar in the $layout picker", ({ narrow }) => {
+    withMatchMedia(
+      () => narrow,
+      () => {
+        render(
+          <FamilyListContext.Provider value={[{ id: FAMILY_CALENDAR.familyId!, name: "Smiths" }]}>
+            <NewEventModal
+              calendars={[FAMILY_CALENDAR, STUDIO]}
+              timeZone="Europe/Warsaw"
+              onClose={vi.fn()}
+              onSaved={vi.fn()}
+            />
+          </FamilyListContext.Provider>,
+        );
+
+        const picker = screen.getByLabelText("Calendar");
+        expect(within(picker).getByRole("group", { name: "Personal" })).toContainElement(
+          within(picker).getByRole("option", { name: "Studio" }),
+        );
+        expect(within(picker).getByRole("group", { name: "Smiths" })).toContainElement(
+          within(picker).getByRole("option", { name: "Family · Smiths" }),
+        );
+        expect(picker).toHaveValue(FAMILY_CALENDAR.id);
+      },
     );
   });
 });
