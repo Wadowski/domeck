@@ -40,6 +40,7 @@ describe("planned meals follow a published included meal", { timeout: 60_000 }, 
 
   const owner = randomUUID();
   const otherOwner = randomUUID();
+  const viewOnlyLowestId = "00000000-0000-4000-8000-000000000001";
   const familyId = randomUUID();
   const otherFamilyId = randomUUID();
   const personal: MealPlanActor = { userId: owner, familyId: null };
@@ -92,6 +93,12 @@ describe("planned meals follow a published included meal", { timeout: 60_000 }, 
     await db.reset();
     ingredientId = await createTestIngredient(db, "Oats", owner);
     await seedFamilyMember(db, { familyId, userId: owner, displayName: "Owner", isAdmin: true });
+    await seedFamilyMember(db, { familyId, userId: viewOnlyLowestId, displayName: "Viewer" });
+    await db.admin.query(
+      `INSERT INTO food.meal_plan_access (family_id, member_user_id, access_type)
+       VALUES ($1, $2, 'view')`,
+      [familyId, viewOnlyLowestId],
+    );
     await seedFamilyMember(db, {
       familyId: otherFamilyId,
       userId: otherOwner,
@@ -181,6 +188,16 @@ describe("planned meals follow a published included meal", { timeout: 60_000 }, 
     expect(await updatedEventsOf(otherFamilyItemId)).toEqual([
       expect.objectContaining({ family_id: otherFamilyId }),
     ]);
+  });
+
+  it("refreshes the family item as an editor even when a view-only member has the lowest id", async () => {
+    await publishNewSauce();
+
+    const errorSink = await deliver();
+
+    expect(errorSink.list()).toEqual([]);
+    expect(await versionOf(familyItemId)).toBe(2);
+    expect(await labelsOfLatestUpdate(familyItemId)).toEqual(["Chop onion", "Mix", "Serve"]);
   });
 
   it("leaves past, cooked and unrelated plan items unchanged", async () => {

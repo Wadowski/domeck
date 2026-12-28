@@ -13,6 +13,8 @@ export const MAX_MEAL_PLAN_ASSIGNEES = 50;
 
 export const MAX_INGREDIENT_QUANTITY = 99_999_999;
 
+export const MAX_MEAL_SERVINGS = 1000;
+
 export const EVENT_TITLE_MAX_LENGTH = 200;
 
 export const LIST_TITLE_MAX_LENGTH = 200;

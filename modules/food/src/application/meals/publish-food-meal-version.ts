@@ -3,6 +3,7 @@
 
 import { randomUUID } from "node:crypto";
 import type { ModuleDatabase } from "@offgrid/db";
+import { LONG_TRANSACTION_TIMEOUT_MS } from "../../constants.js";
 import { nextVersionNumber } from "../../domain/meals/next-version-number.js";
 import { normalizeName } from "../../domain/names/normalize-name.js";
 import { publishMealVersionPublished } from "../../events/meals/publish-meal-version-published.js";
@@ -26,44 +27,49 @@ export const publishFoodMealVersion = (
   mealId: string,
   request: MealPublishRequest,
 ): Promise<MealVersionRecord> =>
-  runAsActor(db, actorUserId, async (tx) => {
-    await lockMealLinks(tx);
-    const existing = await loadOwnedMeal(tx, actorUserId, mealId);
-    if (existing.archivedAt !== null) {
-      throw new MealArchivedError();
-    }
-    const currentNumber = existing.currentVersion.versionNumber;
-    if (request.basedOnVersion !== currentNumber) {
-      throw new MealVersionConflictError(currentNumber);
-    }
-    await validateMealIngredients(tx, request.content.ingredients);
-    const parts = await resolveMealParts(tx, {
-      mealId,
-      requested: request.content.parts,
-      carriedMealIds: new Set(existing.currentVersion.parts.map((part) => part.mealId)),
-    });
-    const versionId = randomUUID();
-    const movedRows = await updateFoodMealCurrentVersion(
-      tx,
-      mealId,
-      existing.version,
-      versionId,
-      normalizeName(request.content.title),
-    );
-    if (movedRows === 0) {
-      throw new MealVersionConflictError(
-        (await getFoodMeal(tx, mealId)).currentVersion.versionNumber,
+  runAsActor(
+    db,
+    actorUserId,
+    async (tx) => {
+      await lockMealLinks(tx);
+      const existing = await loadOwnedMeal(tx, actorUserId, mealId);
+      if (existing.archivedAt !== null) {
+        throw new MealArchivedError();
+      }
+      const currentNumber = existing.currentVersion.versionNumber;
+      if (request.basedOnVersion !== currentNumber) {
+        throw new MealVersionConflictError(currentNumber);
+      }
+      await validateMealIngredients(tx, request.content.ingredients);
+      const parts = await resolveMealParts(tx, {
+        mealId,
+        requested: request.content.parts,
+        carriedMealIds: new Set(existing.currentVersion.parts.map((part) => part.mealId)),
+      });
+      const versionId = randomUUID();
+      const movedRows = await updateFoodMealCurrentVersion(
+        tx,
+        mealId,
+        existing.version,
+        versionId,
+        normalizeName(request.content.title),
       );
-    }
-    await insertFoodMealVersion(tx, {
-      id: versionId,
-      mealId,
-      versionNumber: nextVersionNumber(currentNumber),
-      content: request.content,
-      parts,
-    });
-    await recomputeNutritionOfVersions(tx, await findVersionsIncludingMeal(tx, mealId));
-    const meal = await getFoodMeal(tx, mealId);
-    await publishMealVersionPublished(tx, actorUserId, meal);
-    return meal.currentVersion;
-  });
+      if (movedRows === 0) {
+        throw new MealVersionConflictError(
+          (await getFoodMeal(tx, mealId)).currentVersion.versionNumber,
+        );
+      }
+      await insertFoodMealVersion(tx, {
+        id: versionId,
+        mealId,
+        versionNumber: nextVersionNumber(currentNumber),
+        content: request.content,
+        parts,
+      });
+      await recomputeNutritionOfVersions(tx, await findVersionsIncludingMeal(tx, mealId));
+      const meal = await getFoodMeal(tx, mealId);
+      await publishMealVersionPublished(tx, actorUserId, meal);
+      return meal.currentVersion;
+    },
+    { timeout: LONG_TRANSACTION_TIMEOUT_MS },
+  );

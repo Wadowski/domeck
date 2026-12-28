@@ -5,8 +5,10 @@ import { z } from "zod";
 import {
   FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH,
   MAX_INGREDIENT_QUANTITY,
+  MAX_MEAL_SERVINGS,
   MAX_STEPS_PER_VERSION,
 } from "./constants.js";
+import { refineMealContent } from "./refine-meal-content.js";
 import { foodMealVersionNutritionSchema } from "./food-meal-nutrition-schemas.js";
 import { foodIngredientIdSchema } from "./food-ingredient-schemas.js";
 import { foodMealTypeCodesSchema } from "./food-meal-type-schemas.js";
@@ -72,7 +74,7 @@ const mealStepInputSchema = z
 
 const mealPartInputSchema = z.strictObject({
   mealId: uuidSchema,
-  servings: z.number().int().min(1).max(1000).optional(),
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS).optional(),
 });
 
 const mealImageInputSchema = z.strictObject({
@@ -93,7 +95,7 @@ const mealTranslationsSchema = z.strictObject({
 const mealVersionContentFields = {
   title: mealTitleSchema,
   description: mealDescriptionSchema.optional(),
-  servings: z.number().int().min(1).max(1000),
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
   prepMinutes: minutesSchema.optional(),
   cookMinutes: minutesSchema.optional(),
   difficulty: foodMealDifficultySchema.optional(),
@@ -113,26 +115,6 @@ export const foodMealVersionParamsSchema = z.strictObject({
   id: foodMealIdSchema,
   v: z.coerce.number().int().min(1),
 });
-
-const refineMealContent = (
-  content: { ingredients: unknown[]; parts: { mealId: string }[] },
-  context: z.RefinementCtx,
-) => {
-  if (content.ingredients.length + content.parts.length === 0) {
-    context.addIssue({
-      code: "custom",
-      path: ["ingredients"],
-      message: "A meal needs at least one ingredient or part.",
-    });
-  }
-  if (new Set(content.parts.map((part) => part.mealId)).size !== content.parts.length) {
-    context.addIssue({
-      code: "custom",
-      path: ["parts"],
-      message: "A meal can be a part only once.",
-    });
-  }
-};
 
 export const createFoodMealRequestSchema = z
   .strictObject(mealVersionContentFields)
@@ -167,8 +149,8 @@ const mealImageSchema = z.strictObject({
 const mealPartSchema = z.strictObject({
   mealId: foodMealIdSchema,
   title: mealTitleSchema,
-  servings: z.number().int().min(1).max(1000),
-  mealServings: z.number().int().min(1).max(1000),
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
+  mealServings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
   archived: z.boolean(),
 });
 
@@ -177,7 +159,7 @@ export const foodMealVersionSchema = z.strictObject({
   versionNumber: versionNumberSchema,
   title: mealTitleSchema,
   description: mealDescriptionSchema.nullable(),
-  servings: z.number().int().min(1).max(1000),
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
   prepMinutes: minutesSchema.nullable(),
   cookMinutes: minutesSchema.nullable(),
   difficulty: foodMealDifficultySchema.nullable(),

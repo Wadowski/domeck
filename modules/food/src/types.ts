@@ -13,6 +13,7 @@ import type {
   foodMealPlanMemberAccessSchema,
   foodMealPlanScopeFilterSchema,
   foodMealPlanScopeSchema,
+  FoodMealComposition,
   FoodMemberNutrition,
   updateFoodMealPlanItemRequestSchema,
   MealPlanItemPrepStep,
@@ -305,6 +306,11 @@ export interface MealVersionContent {
   readonly parts: readonly MealPartRequest[];
 }
 
+export interface MealVersionRef {
+  readonly id: string;
+  readonly servings: number;
+}
+
 export interface MealVersionRecord extends Omit<MealVersionContent, "parts"> {
   readonly id: string;
   readonly mealId: string;
@@ -340,16 +346,11 @@ export interface MealGraphRow extends MealGraphNode {
     };
   }[];
   readonly steps: readonly (MealStep & { readonly sortOrder: number })[];
-  readonly translations: readonly {
-    readonly locale: string;
-    readonly title: string;
-    readonly description: string | null;
-  }[];
-  readonly parts: readonly {
-    readonly sortOrder: number;
-    readonly partMealId: string;
-    readonly servings: number;
-  }[];
+  readonly translations: MealVersionRow["translations"];
+  readonly parts: readonly Pick<
+    MealVersionRow["parts"][number],
+    "sortOrder" | "partMealId" | "servings"
+  >[];
 }
 
 export interface MealPartSummaryRow {
@@ -675,13 +676,7 @@ export type MealGraphIngredientLine = Pick<
   "quantity" | "ingredient"
 >;
 
-export interface MealCompositionGroup {
-  readonly mealId: string;
-  readonly title: string;
-  readonly own: boolean;
-  readonly ingredients: readonly MealIngredientLine[];
-  readonly steps: readonly MealStep[];
-}
+export type MealCompositionGroup = FoodMealComposition["groups"][number];
 
 export interface MealGraphNutritionEntry {
   readonly factor: number;

@@ -88,3 +88,9 @@ export const MEAL_PLAN_ITEMS_ORDER_BY = [{ startTime: "asc" as const }, { id: "a
 export const DEFAULT_MEMBER_SERVINGS = 1;
 
 export const ENERGY_NUTRIENT_CODE = "energy";
+
+export const MIN_QUANTITY = 0.001;
+
+export const MAX_MEAL_GRAPH_FACTOR = 1_000_000;
+
+export const LONG_TRANSACTION_TIMEOUT_MS = 60_000;

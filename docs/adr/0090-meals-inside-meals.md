@@ -18,7 +18,7 @@ A meal version can include other meals as parts. A part is a link from a meal ve
 - Group and step order: depth-first, parts in the order listed, a meal after its own parts, the meal's own content last. A meal reached twice appears at its first position. A prep step's position is its index in the flattened step list.
 - A calendar prep event carries at most 100 early-prep steps. The released event payload keeps its shape and sends the first 100 steps in step order; meal details show all of them. No new event version is added.
 - An archived meal cannot be newly added as a part. A parent that already includes it keeps working, and a fork copies its parts.
-- When an included meal is published, planned meal items from today on that have not been cooked or skipped are bumped and republished, so their early-prep events follow the new steps. This uses the existing `meal-version-published-v1` event and the existing meal plan item updated event; no calendar change is made.
+- When an included meal is published, planned meal items from today on that have not been cooked or skipped are bumped and republished, so their early-prep events follow the new steps. This uses the existing `meal-version-published-v1` event and the existing meal plan item updated event; no calendar change is made. The refresh writes as the family editor with the lowest user id (a family member who is not view-only); a personal item is refreshed as its owner.
 - Search filters for allergens and diet types include the parts of a meal.
 
 ## Consequences
