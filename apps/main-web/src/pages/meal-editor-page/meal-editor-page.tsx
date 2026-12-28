@@ -57,9 +57,9 @@ export const MealEditorPage = () => {
           )
         }
       />
-      {editor.saveFailed ? (
-        <Text variant="error" role="alert" textId="food.mealEditor.saveFailed" />
-      ) : null}
+      {editor.saveErrorTextId === null ? null : (
+        <Text variant="error" role="alert" textId={editor.saveErrorTextId} />
+      )}
       {editor.status === "failed" ? (
         <AsyncResourceFailed errorTextId="food.mealEditor.loadFailed" onRetry={editor.reload} />
       ) : null}

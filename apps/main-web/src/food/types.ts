@@ -173,6 +173,23 @@ export type FoodMealSearchResult = components["schemas"]["FoodMealList"]["meals"
 
 export type FoodMealType = components["schemas"]["FoodMealTypeList"][number];
 
+export type MealPartCandidate = {
+  readonly mealId: string;
+  readonly title: string;
+  readonly servings: number;
+};
+
+export type MealPartSearchInput = {
+  readonly query: string;
+  readonly excludedMealIds: readonly string[];
+};
+
+export type MealPartSearchState = {
+  readonly candidates: readonly MealPartCandidate[];
+  readonly status: AsyncStatus;
+  readonly reload: () => void;
+};
+
 export type MealDiscoveryFilters = {
   readonly query: string;
   readonly typeCodes: readonly string[];

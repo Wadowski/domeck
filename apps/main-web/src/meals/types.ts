@@ -54,6 +54,9 @@ export type MealDetailsPageData = {
 
 export type MealEditorStep = MealDetailStep;
 
+export type MealSaveErrorTextId =
+  "food.mealEditor.saveFailed" | "food.mealEditor.partCycle" | "food.mealEditor.partArchived";
+
 export type MealIngredientLineValues = {
   readonly ingredientId: string;
   readonly displayQuantity: number;

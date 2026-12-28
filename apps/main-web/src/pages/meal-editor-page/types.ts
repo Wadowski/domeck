@@ -2,8 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { Ref } from "react";
-import type { FoodIngredient } from "../../food/types.js";
-import type { DraftIngredientLine, MealDraft, MealEditorStep } from "../../meals/types.js";
+import type { FoodIngredient, MealPartCandidate } from "../../food/types.js";
+import type {
+  DraftIngredientLine,
+  MealDraft,
+  MealEditorStep,
+  MealSaveErrorTextId,
+} from "../../meals/types.js";
 
 export type MealEditorStatus = "loading" | "ready" | "failed";
 
@@ -13,9 +18,12 @@ export type MealEditorState = {
   readonly owned: boolean;
   readonly savedTitle: string | undefined;
   readonly saving: boolean;
-  readonly saveFailed: boolean;
+  readonly saveErrorTextId: MealSaveErrorTextId | null;
   readonly change: (patch: Partial<MealDraft>) => void;
   readonly addIngredient: (ingredient: FoodIngredient) => void;
+  readonly addPart: (candidate: MealPartCandidate) => void;
+  readonly removePart: (index: number) => void;
+  readonly setPartServings: (index: number, servings: string) => void;
   readonly save: () => Promise<void>;
   readonly branch: () => Promise<void>;
   readonly reload: () => void;

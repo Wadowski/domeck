@@ -45,6 +45,8 @@ export const PLANNER_FOOD_TYPES = ["breakfast", "lunch", "dinner", "snack"] as c
 
 export const MEAL_DISCOVERY_SEARCH_DEBOUNCE_MS = 250;
 
+export const MEAL_PART_SEARCH_LIMIT = 20;
+
 export const PREP_TIME_OPTIONS_MINUTES: readonly number[] = [15, 30, 60];
 
 export const MEAL_DISCOVERY_PATH = "/meals";
