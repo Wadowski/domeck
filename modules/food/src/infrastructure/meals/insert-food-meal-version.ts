@@ -48,6 +48,13 @@ export const insertFoodMealVersion = async (
         })),
       },
       translations: { create: toMealTranslationRows(content.translations) },
+      parts: {
+        create: version.parts.map((part, sortOrder) => ({
+          sortOrder,
+          partMealId: part.mealId,
+          servings: part.servings,
+        })),
+      },
     },
   });
 };

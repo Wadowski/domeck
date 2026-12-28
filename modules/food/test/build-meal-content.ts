@@ -18,5 +18,6 @@ export const buildMealContent = (
   steps: [],
   images: [],
   translations: { pl: { title: "Owsianka", description: null } },
+  parts: [],
   ...overrides,
 });

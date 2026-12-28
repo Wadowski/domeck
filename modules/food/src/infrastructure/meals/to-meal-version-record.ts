@@ -1,15 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_LOCALES } from "../../constants.js";
+import type { MealDifficulty, MealVersionRecord, MealVersionRow } from "../../types.js";
 import { toMealImageRecord } from "./to-meal-image-record.js";
+import { toMealPartRecord } from "./to-meal-part-record.js";
 import { toMealStepRecord } from "./to-meal-step-record.js";
-import type {
-  MealDifficulty,
-  MealTranslations,
-  MealVersionRecord,
-  MealVersionRow,
-} from "../../types.js";
+import { toMealTranslations } from "./to-meal-translations.js";
 
 const isMealDifficulty = (value: string): value is MealDifficulty =>
   value === "easy" || value === "medium" || value === "hard";
@@ -23,16 +19,6 @@ const toDifficulty = (value: string | null): MealDifficulty | null => {
   }
   return value;
 };
-
-const toTranslations = (rows: MealVersionRow["translations"]): MealTranslations =>
-  Object.fromEntries(
-    FOOD_LOCALES.flatMap((locale) => {
-      const row = rows.find((candidate) => candidate.locale === locale);
-      return row === undefined
-        ? []
-        : [[locale, { title: row.title, description: row.description }]];
-    }),
-  );
 
 export const toMealVersionRecord = (row: MealVersionRow): MealVersionRecord => ({
   id: row.id,
@@ -59,6 +45,9 @@ export const toMealVersionRecord = (row: MealVersionRow): MealVersionRecord => (
   images: [...row.images]
     .sort((left, right) => left.sortOrder - right.sortOrder)
     .map(toMealImageRecord),
-  translations: toTranslations(row.translations),
+  translations: toMealTranslations(row.translations),
+  parts: [...row.parts]
+    .sort((left, right) => left.sortOrder - right.sortOrder)
+    .map(toMealPartRecord),
   createdAt: row.createdAt,
 });
