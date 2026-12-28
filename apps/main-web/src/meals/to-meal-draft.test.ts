@@ -23,8 +23,12 @@ const editable = (parts: EditableMeal["values"]["parts"]): EditableMeal => ({
 
 describe("toMealDraft", () => {
   it("turns the stored servings of each part into text for the input", () => {
-    const draft = toMealDraft(editable([{ mealId, title: "Stock", servings: 3, archived: true }]));
+    const draft = toMealDraft(
+      editable([{ mealId, title: "Stock", servings: 3, mealServings: 5, archived: true }]),
+    );
 
-    expect(draft.parts).toEqual([{ mealId, title: "Stock", servings: "3", archived: true }]);
+    expect(draft.parts).toEqual([
+      { mealId, title: "Stock", servings: "3", mealServings: 5, archived: true },
+    ]);
   });
 });

@@ -30,12 +30,14 @@ describe("toEditorValues", () => {
     const values = toEditorValues(
       {
         ...version,
-        parts: [{ mealId, title: "Stock", servings: 2, archived: true }],
+        parts: [{ mealId, title: "Stock", servings: 2, mealServings: 5, archived: true }],
       },
       ingredientsById,
     );
 
-    expect(values.parts).toEqual([{ mealId, title: "Stock", servings: 2, archived: true }]);
+    expect(values.parts).toEqual([
+      { mealId, title: "Stock", servings: 2, mealServings: 5, archived: true },
+    ]);
   });
 
   it("copies the title, servings and an empty description", () => {

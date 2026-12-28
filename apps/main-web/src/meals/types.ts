@@ -88,7 +88,7 @@ export type MealIngredientInput = Pick<
 
 export type MealPartValues = Pick<
   FoodMealVersion["parts"][number],
-  "mealId" | "title" | "servings" | "archived"
+  "mealId" | "title" | "servings" | "mealServings" | "archived"
 >;
 
 export type DraftMealPart = Omit<MealPartValues, "servings"> & {

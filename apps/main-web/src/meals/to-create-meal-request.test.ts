@@ -43,7 +43,7 @@ describe("toCreateMealRequest", () => {
     const mealId = "7f1c2d3e-0000-4000-8000-000000000003";
     const request = toCreateMealRequest({
       ...baseValues,
-      parts: [{ mealId, title: "Stock", servings: 3, archived: false }],
+      parts: [{ mealId, title: "Stock", servings: 3, mealServings: 4, archived: false }],
     });
 
     expect(request.parts).toEqual([{ mealId, servings: 3 }]);

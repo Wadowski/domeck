@@ -8,5 +8,6 @@ export const toDraftMealPart = ({ mealId, title, servings }: MealPartCandidate):
   mealId,
   title,
   servings: String(servings),
+  mealServings: servings,
   archived: false,
 });

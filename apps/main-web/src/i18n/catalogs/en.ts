@@ -1944,6 +1944,8 @@ export const en = {
       archivedPartNote: "Still works here. Once removed, it can’t be added again.",
       partServings_one: "{{count}} serving",
       partServings_other: "{{count}} servings",
+      ofServings_one: "of {{count}} serving",
+      ofServings_other: "of {{count}} servings",
       stepsOfPartsNote: "Steps of included meals come first. Add only the extra steps here.",
     },
     mealStepRow: {

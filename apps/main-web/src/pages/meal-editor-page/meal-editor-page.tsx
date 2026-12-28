@@ -78,12 +78,6 @@ export const MealEditorPage = () => {
               disabled={!editor.owned}
               onChange={editor.change}
             />
-            <MealIngredientsEditor
-              draft={editor.draft}
-              owned={editor.owned}
-              onChange={editor.change}
-              onAdd={editor.addIngredient}
-            />
             <MealPartsEditor
               editMealId={mealId}
               draft={editor.draft}
@@ -91,6 +85,12 @@ export const MealEditorPage = () => {
               onAdd={editor.addPart}
               onRemove={editor.removePart}
               onServingsChange={editor.setPartServings}
+            />
+            <MealIngredientsEditor
+              draft={editor.draft}
+              owned={editor.owned}
+              onChange={editor.change}
+              onAdd={editor.addIngredient}
             />
           </div>
           <MealStepsEditor

@@ -24,6 +24,11 @@ export const EditorPartRow = ({
     <li style={editorPartRowStyle} data-testid={`meal-editor-part-${index}`}>
       <div style={editorPartNameStyle}>
         <Text variant="body" element="span" value={part.title} />
+        <Text
+          variant="caption"
+          textId="food.mealEditor.ofServings"
+          values={{ count: part.mealServings }}
+        />
         {part.archived ? (
           <span style={editorPartArchivedStyle}>
             <Text variant="caption" textId="food.mealEditor.archivedPart" />

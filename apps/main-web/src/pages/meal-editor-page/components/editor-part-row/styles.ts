@@ -28,9 +28,12 @@ export const editorPartArchivedStyle: CSSProperties = {
   padding: `0 ${tokens.space[2]}`,
   borderRadius: cssVar("radius-full"),
   background: cssVar("color-surface-high"),
+  color: cssVar("color-muted"),
 };
 
 export const editorPartServingsStyle: CSSProperties = {
+  order: 1,
+  flexBasis: "100%",
   display: "flex",
   alignItems: "center",
   gap: tokens.space[2],

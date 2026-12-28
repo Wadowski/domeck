@@ -31,10 +31,10 @@ describe("toDraftValues", () => {
     const mealId = "7f1c2d3e-0000-4000-8000-000000000005";
     const [part] = toDraftValues({
       ...EMPTY_MEAL_DRAFT,
-      parts: [{ mealId, title: "Stock", servings: "4", archived: false }],
+      parts: [{ mealId, title: "Stock", servings: "4", mealServings: 4, archived: false }],
     }).parts;
 
-    expect(part).toEqual({ mealId, title: "Stock", servings: 4, archived: false });
+    expect(part).toEqual({ mealId, title: "Stock", servings: 4, mealServings: 4, archived: false });
   });
 
   it.each([
