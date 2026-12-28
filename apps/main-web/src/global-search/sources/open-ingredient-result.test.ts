@@ -6,8 +6,8 @@ import type { SearchNavigation, SearchResultItem } from "../types.js";
 import { openIngredientResult } from "./open-ingredient-result.js";
 
 const ingredientItem: SearchResultItem = {
-  sourceId: "meals",
-  key: "meals:ingredient-1",
+  sourceId: "ingredients",
+  key: "ingredients:ingredient-1",
   title: "Rolled oats",
   subtitle: { kind: "text", value: "Grains" },
   iconKind: "ingredient",

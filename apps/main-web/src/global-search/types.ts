@@ -9,7 +9,7 @@ import type { FoodIngredient } from "../food/types.js";
 import type { searchNoteHits } from "../notes/search-note-hits.js";
 import type { searchListHits } from "../lists/search-list-hits.js";
 
-export type SearchSourceId = "events" | "files" | "notes" | "lists" | "meals";
+export type SearchSourceId = "events" | "files" | "notes" | "lists" | "meals" | "ingredients";
 
 export type SearchTab = "all" | SearchSourceId;
 
@@ -57,7 +57,8 @@ export type SearchGroupLabelTextId =
   | "shell.search.groups.files"
   | "shell.search.groups.notes"
   | "shell.search.groups.lists"
-  | "shell.search.groups.meals";
+  | "shell.search.groups.meals"
+  | "shell.search.groups.ingredients";
 
 export type SearchSourceHits<Raw> = {
   readonly items: readonly Raw[];
@@ -147,7 +148,8 @@ export type LiveAnnouncement =
         | "shell.search.failed.files"
         | "shell.search.failed.notes"
         | "shell.search.failed.lists"
-        | "shell.search.failed.meals";
+        | "shell.search.failed.meals"
+        | "shell.search.failed.ingredients";
     };
 
 export type GlobalSearchState = {

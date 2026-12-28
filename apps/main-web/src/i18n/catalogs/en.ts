@@ -50,6 +50,7 @@ export const en = {
         notes: "Notes",
         lists: "Lists",
         meals: "Meals",
+        ingredients: "Ingredients",
       },
       groups: {
         events: "Events",
@@ -57,6 +58,7 @@ export const en = {
         notes: "Notes",
         lists: "Lists",
         meals: "Meals",
+        ingredients: "Ingredients",
       },
       listType: {
         general: "General",
@@ -80,6 +82,7 @@ export const en = {
         notes: "Could not search notes",
         lists: "Could not search lists",
         meals: "Could not search meals",
+        ingredients: "Could not search ingredients",
         retry: "Retry",
       },
       results: "Search results",
@@ -91,6 +94,7 @@ export const en = {
         notes: "Search failed for notes",
         lists: "Search failed for lists",
         meals: "Search failed for meals",
+        ingredients: "Search failed for ingredients",
       },
     },
     privateNode: "Private Node",
