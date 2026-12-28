@@ -669,6 +669,14 @@ export type MealGraphIngredientLine = Pick<
   "quantity" | "ingredient"
 >;
 
+export interface MealCompositionGroup {
+  readonly mealId: string;
+  readonly title: string;
+  readonly own: boolean;
+  readonly ingredients: readonly MealIngredientLine[];
+  readonly steps: readonly MealStep[];
+}
+
 export interface MealGraphNutritionEntry {
   readonly factor: number;
   readonly node: { readonly ingredients: readonly MealGraphIngredientLine[] };
