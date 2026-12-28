@@ -27,3 +27,5 @@ export type ListFolderDeleteState = {
   readonly status: ListFolderDeleteStatus;
   readonly remove: (folderId: string) => Promise<boolean>;
 };
+
+export type ListMoveStatus = "idle" | "saving" | "failed";

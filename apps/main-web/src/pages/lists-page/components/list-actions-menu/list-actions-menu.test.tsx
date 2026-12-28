@@ -18,9 +18,19 @@ beforeAll(() => {
 describe("ListActionsMenu", () => {
   afterEach(cleanup);
 
+  it("offers to move the list to a folder from a menu", () => {
+    const onMove = vi.fn();
+    render(<ListActionsMenu narrow={false} onMove={onMove} onTrash={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "List actions" }));
+
+    fireEvent.click(screen.getByTestId("list-action-move"));
+
+    expect(onMove).toHaveBeenCalledTimes(1);
+  });
+
   it("offers to move the list to the trash from a menu", () => {
     const onTrash = vi.fn();
-    render(<ListActionsMenu narrow={false} onTrash={onTrash} />);
+    render(<ListActionsMenu narrow={false} onMove={vi.fn()} onTrash={onTrash} />);
     fireEvent.click(screen.getByRole("button", { name: "List actions" }));
 
     fireEvent.click(screen.getByTestId("list-action-trash"));
@@ -30,7 +40,7 @@ describe("ListActionsMenu", () => {
 
   it("offers the same action in a sheet on a phone", () => {
     const onTrash = vi.fn();
-    render(<ListActionsMenu narrow onTrash={onTrash} />);
+    render(<ListActionsMenu narrow onMove={vi.fn()} onTrash={onTrash} />);
     fireEvent.click(screen.getByRole("button", { name: "List actions" }));
 
     fireEvent.click(screen.getByTestId("list-action-trash"));
