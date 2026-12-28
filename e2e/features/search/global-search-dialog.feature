@@ -362,7 +362,6 @@ Feature: Global search dialog
     And I see no group "Meals"
     And I see no group "Ingredients"
 
-  @wip
   Scenario: Anna finds another person's ingredient by name and opens it
     Given I am signed in as "Anna Kowalska", a regular member
     And "Piotr Nowak" has created the ingredient "Buckwheat"
@@ -372,7 +371,6 @@ Feature: Global search dialog
     When I choose the ingredient result "Buckwheat"
     Then the ingredient "Buckwheat" opens
 
-  @wip
   Scenario: Anna does not see an archived ingredient
     Given I am signed in as "Anna Kowalska", a regular member
     And "Piotr Nowak" has created the ingredient "Buckwheat flour"
@@ -381,7 +379,7 @@ Feature: Global search dialog
     Then I see a group "Ingredients" with "Buckwheat flour"
     And I see no result "Buckwheat flakes"
 
-  @wip @ui @screen:global-search-ingredients
+  @ui @screen:global-search-ingredients
   Scenario: Anna finds an ingredient in the Ingredients tab on a phone
     Given I am signed in as "Anna Kowalska" on a phone
     And "Piotr Nowak" has created the ingredient "Buckwheat"
