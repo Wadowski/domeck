@@ -36,6 +36,12 @@ export interface MealPlanActor {
   readonly familyId: string | null;
 }
 
+export interface PlannedMealItemRef {
+  readonly id: string;
+  readonly familyId: string | null;
+  readonly userId: string | null;
+}
+
 export type MealPlanOwner =
   | { readonly userId: string; readonly familyId: null }
   | { readonly userId: null; readonly familyId: string };
