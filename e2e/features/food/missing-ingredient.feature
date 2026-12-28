@@ -62,3 +62,39 @@ Feature: Creating a missing ingredient
     And the person searches the ingredient list for a missing "Quinoa"
     And the person follows the offer to create the ingredient
     Then the ingredient name is the searched text
+
+  @ui
+  Scenario: Creating a missing ingredient while editing a saved meal keeps the unsaved changes
+    Given a signed-in person
+    And the person has created the meal "Oat porridge" with the steps "Cook the oats" and "Serve warm"
+    When the person opens the meal in the editor
+    And the person titles the unsaved meal "Quinoa bowl"
+    And the person searches the meal ingredients for a missing "Quinoa"
+    And the person follows the offer to create the ingredient
+    And the person chooses the category "Grains"
+    And the person saves the ingredient
+    Then the unsaved meal is still titled "Quinoa bowl"
+    And the unsaved meal lists the missing ingredient
+
+  @ui
+  Scenario: Cancelling the new ingredient form returns to the unsaved meal
+    Given a signed-in person
+    And the person has created the meal "Oat porridge" with the steps "Cook the oats" and "Serve warm"
+    When the person opens the meal in the editor
+    And the person titles the unsaved meal "Quinoa bowl"
+    And the person searches the meal ingredients for a missing "Quinoa"
+    And the person follows the offer to create the ingredient
+    And the person cancels the ingredient form
+    Then the unsaved meal is still titled "Quinoa bowl"
+    And the unsaved meal does not list the missing ingredient
+
+  @ui
+  Scenario: Saving a new ingredient from the ingredient list returns to the list
+    Given a signed-in person
+    And ingredients "Rice" and "Oats" exist
+    When the person opens the ingredient list
+    And the person searches the ingredient list for a missing "Quinoa"
+    And the person follows the offer to create the ingredient
+    And the person chooses the category "Grains"
+    And the person saves the ingredient
+    Then the person is back on the ingredient list

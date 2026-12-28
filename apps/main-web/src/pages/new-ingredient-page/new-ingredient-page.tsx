@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Text } from "@offgrid/ui";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AsyncResourceFailed } from "../../async-resource/async-resource-failed/async-resource-failed.js";
 import { createFoodIngredient } from "../../food/food-api.js";
@@ -26,6 +26,13 @@ export const NewIngredientPage = () => {
   const { reference, status, reload } = useFoodReferenceData();
   const [saveStatus, setSaveStatus] = useState<IngredientFormStatus>("idle");
   const [errorTextId, setErrorTextId] = useState<IngredientErrorTextId | undefined>(undefined);
+  const isMountedRef = useRef(false);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
   const backTextId = returnsToMealEditor
     ? "food.ingredients.form.backToMeal"
     : "food.ingredients.list.heading";
@@ -51,11 +58,17 @@ export const NewIngredientPage = () => {
       const created = await createFoodIngredient(
         toCreateIngredientRequest(values, reference.nutrients),
       );
+      if (!isMountedRef.current) {
+        return;
+      }
       if (returnsToMealEditor) {
         createdIngredientHandoff.ingredient = created;
       }
       leave();
     } catch (failure) {
+      if (!isMountedRef.current) {
+        return;
+      }
       setErrorTextId(toIngredientErrorTextId(failure));
       setSaveStatus("failed");
     }

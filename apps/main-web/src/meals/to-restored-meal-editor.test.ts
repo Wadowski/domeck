@@ -11,6 +11,7 @@ const draft: MealDraft = {
   ...EMPTY_MEAL_DRAFT,
   title: "Quinoa bowl",
   names: new Map([["rice", "Rice"]]),
+  coverFileId: "file-1",
   ingredients: [
     {
       ingredientId: "rice",
@@ -18,6 +19,7 @@ const draft: MealDraft = {
       unitCode: "g",
       storedUnit: "g",
       optional: false,
+      loaded: { quantity: "1", unitCode: "piece", storedQuantity: 100 },
     },
   ],
   steps: [{ instruction: "Cook", prep: { leadTimeHours: 1.5, prepLabel: "Soak" } }],
@@ -52,6 +54,17 @@ describe("toRestoredMealEditor", () => {
 
   it("restores the snapshot unchanged when no ingredient was created", () => {
     expect(toRestoredMealEditor("meal-1", stateFor(snapshot), undefined)).toEqual(snapshot);
+  });
+
+  it("keeps the cover and the loaded quantities of the draft through the router state", () => {
+    const restored = toRestoredMealEditor("meal-1", stateFor(snapshot), undefined);
+
+    expect(restored?.draft.coverFileId).toBe("file-1");
+    expect(restored?.draft.ingredients[0]?.loaded).toEqual({
+      quantity: "1",
+      unitCode: "piece",
+      storedQuantity: 100,
+    });
   });
 
   it("adds the created ingredient to the restored draft", () => {

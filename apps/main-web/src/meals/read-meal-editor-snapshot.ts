@@ -6,5 +6,9 @@ import type { MealEditorSnapshot } from "./types.js";
 
 export const readMealEditorSnapshot = (state: unknown): MealEditorSnapshot | undefined => {
   const parsed = mealEditorSnapshotSchema.safeParse(state);
-  return parsed.success ? (parsed.data.mealEditorSnapshot as MealEditorSnapshot) : undefined;
+  if (!parsed.success) {
+    return undefined;
+  }
+  const { mealId, draft, owned, baseVersion, savedTitle } = parsed.data.mealEditorSnapshot;
+  return { mealId, draft, owned, baseVersion, savedTitle };
 };

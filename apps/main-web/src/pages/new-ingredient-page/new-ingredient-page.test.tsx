@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createdIngredientHandoff } from "../../food/created-ingredient-handoff.js";
 import type { FoodIngredient, FoodReferenceData } from "../../food/types.js";
@@ -45,6 +45,25 @@ const renderAt = (entries: Parameters<typeof MemoryRouter>[0]["initialEntries"],
       </Routes>
     </MemoryRouter>,
   );
+
+const BrowserBackProbe = () => {
+  const navigate = useNavigate();
+  return (
+    <button type="button" onClick={() => void navigate(-1)}>
+      browser back
+    </button>
+  );
+};
+
+const createInFlight = () => {
+  let resolveCreate: ((ingredient: FoodIngredient) => void) | undefined;
+  mocks.createFoodIngredient.mockReturnValueOnce(
+    new Promise<FoodIngredient>((resolve) => {
+      resolveCreate = resolve;
+    }),
+  );
+  return (ingredient: FoodIngredient) => resolveCreate?.(ingredient);
+};
 
 const fillCategory = () =>
   fireEvent.change(screen.getByTestId("ingredient-category-select"), {
@@ -106,6 +125,49 @@ describe("NewIngredientPage", () => {
       expect(await screen.findByText("meal editor")).toBeInTheDocument();
       expect(createdIngredientHandoff.ingredient).toBeUndefined();
       expect(mocks.createFoodIngredient).not.toHaveBeenCalled();
+    });
+
+    it("does not hand over or navigate when the person leaves while saving", async () => {
+      const finishCreate = createInFlight();
+      render(
+        <MemoryRouter
+          initialEntries={[
+            "/meals/ingredients",
+            "/meals/new",
+            {
+              pathname: "/meals/ingredients/new",
+              state: { ingredientName: "Quinoa", returnsToMealEditor: true },
+            },
+          ]}
+          initialIndex={2}
+        >
+          <Routes>
+            <Route path="/meals/ingredients" element={<div>ingredient list</div>} />
+            <Route path="/meals/new" element={<div>meal editor</div>} />
+            <Route
+              path="/meals/ingredients/new"
+              element={
+                <>
+                  <NewIngredientPage />
+                  <BrowserBackProbe />
+                </>
+              }
+            />
+          </Routes>
+        </MemoryRouter>,
+      );
+      fillCategory();
+      fireEvent.submit(screen.getByTestId("ingredient-form"));
+      fireEvent.click(screen.getByRole("button", { name: "browser back" }));
+      expect(await screen.findByText("meal editor")).toBeInTheDocument();
+
+      await act(async () => {
+        finishCreate(CREATED);
+      });
+
+      expect(screen.getByText("meal editor")).toBeInTheDocument();
+      expect(screen.queryByText("ingredient list")).not.toBeInTheDocument();
+      expect(createdIngredientHandoff.ingredient).toBeUndefined();
     });
 
     it("labels the back button as back to the meal", () => {
