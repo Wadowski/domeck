@@ -3,15 +3,16 @@
 
 import { describe, expect, it } from "vitest";
 import { folderDepth } from "./folder-depth.js";
-import { folderRow } from "../../../test/folder-row.js";
 import { toFolderIndex } from "./to-folder-index.js";
+
+const folder = (folderId: string, parentId: string | null) => ({ folderId, parentId });
 
 describe("folderDepth", () => {
   it("counts a root folder as depth one and each level below it as one more", () => {
     const folders = toFolderIndex([
-      folderRow("root", null),
-      folderRow("child", "root"),
-      folderRow("grandchild", "child"),
+      folder("root", null),
+      folder("child", "root"),
+      folder("grandchild", "child"),
     ]);
 
     expect(folderDepth(folders, "root")).toBe(1);

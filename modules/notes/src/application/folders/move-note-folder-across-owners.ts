@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ModuleTransaction } from "@offgrid/db";
-import { collectFolderSubtree } from "@offgrid/contracts";
-import { folderDepth } from "../../domain/folders/folder-depth.js";
+import {
+  collectFolderSubtree,
+  folderDepth,
+  isFolderVisible,
+  isWithinFolderDepthLimit,
+} from "@offgrid/contracts";
 import { folderSubtreeHeight } from "../../domain/folders/folder-subtree-height.js";
-import { isVisibleFolder } from "../../domain/folders/is-visible-folder.js";
-import { isWithinDepthLimit } from "../../domain/folders/is-within-depth-limit.js";
 import { isWithinEntryLimit } from "../../domain/folders/is-within-entry-limit.js";
 import { countLiveNotesByFolder } from "../../infrastructure/folders/count-live-notes-by-folder.js";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
@@ -31,7 +33,7 @@ export const moveNoteFolderAcrossOwners = async (
   targetFolders: ReadonlyMap<string, NoteFolderRow>,
   parentId: string | null,
 ): Promise<NoteFolderOutcome<NoteFolderMoveValue>> => {
-  if (parentId !== null && !isVisibleFolder(targetFolders, parentId)) {
+  if (parentId !== null && !isFolderVisible(targetFolders, parentId)) {
     return { outcome: "invalid-move" };
   }
   const subtree = collectFolderSubtree(sourceRows, folder.folderId);
@@ -49,7 +51,9 @@ export const moveNoteFolderAcrossOwners = async (
     return { outcome: "invalid-move" };
   }
   const parentDepth = parentId === null ? 0 : folderDepth(targetFolders, parentId);
-  if (!isWithinDepthLimit(parentDepth + 1 + folderSubtreeHeight(sourceRows, folder.folderId))) {
+  if (
+    !isWithinFolderDepthLimit(parentDepth + 1 + folderSubtreeHeight(sourceRows, folder.folderId))
+  ) {
     return { outcome: "too-deep" };
   }
   if (await findSiblingNameTaken(tx, target, parentId, folder.name, null)) {
