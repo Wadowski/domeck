@@ -22,6 +22,8 @@ export const ListCreateControl = ({
 }: ListCreateControlProps) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const defaults = toNewListDefaults(view, folders);
+  const folderName = folders.find((folder) => folder.id === defaults.folderId)?.name ?? null;
 
   const openCreated = (list: ListDetail) => {
     setOpen(false);
@@ -51,7 +53,8 @@ export const ListCreateControl = ({
       )}
       {open ? (
         <CreateListDialog
-          defaults={toNewListDefaults(view, folders)}
+          defaults={defaults}
+          folderName={folderName}
           families={families}
           onCreated={openCreated}
           onClose={() => setOpen(false)}

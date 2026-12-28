@@ -19,6 +19,7 @@ import type { CreateListDialogProps } from "./types.js";
 
 export const CreateListDialog = ({
   defaults,
+  folderName,
   families,
   onCreated,
   onClose,
@@ -58,6 +59,9 @@ export const CreateListDialog = ({
       >
         <div style={createListDialogContentStyle}>
           <Text variant="subheading" textId="lists.create.heading" id="create-list-heading" />
+          {defaults.folderId !== null && folderName !== null && familyId === defaults.familyId ? (
+            <Text variant="caption" textId="lists.folders.createIn" values={{ name: folderName }} />
+          ) : null}
           <ListTitleForm
             copy={NEW_LIST_FORM_COPY}
             status={status}

@@ -4,6 +4,7 @@
 import type { ListListQuery, ListType } from "@offgrid/contracts";
 import type { webListsClient } from "../api/web-api-client.js";
 import type { ListDetail } from "./items/types.js";
+import type { ListFolderDialogTarget } from "./folders/types.js";
 import type { AsyncStatus } from "../async-resource/types.js";
 import type { useListSharedWithMe } from "../list-shares/use-list-shared-with-me.js";
 import type { FamilySummary } from "../types.js";
@@ -95,6 +96,7 @@ export type ListsOutletContext = {
   readonly families: readonly FamilySummary[];
   readonly shared: ReturnType<typeof useListSharedWithMe>;
   readonly folders: ListFoldersState;
+  readonly onNewFolder: (target: ListFolderDialogTarget) => void;
 };
 
 export type ListCardValues = {

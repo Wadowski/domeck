@@ -44,7 +44,13 @@ export const ListsLayout = () => {
     return <Navigate to={LISTS_DEFAULT_PATH} replace />;
   }
 
-  const outletContext: ListsOutletContext = { rail, families, shared, folders };
+  const outletContext: ListsOutletContext = {
+    rail,
+    families,
+    shared,
+    folders,
+    onNewFolder: setNewFolderTarget,
+  };
   const newFolderDialog =
     newFolderTarget === null ? null : (
       <NewListFolderDialog target={newFolderTarget} onClose={() => setNewFolderTarget(null)} />

@@ -7,6 +7,7 @@ import type { FamilySummary } from "../../../../types.js";
 
 export type CreateListDialogProps = {
   readonly defaults: NewListDefaults;
+  readonly folderName: string | null;
   readonly families: readonly FamilySummary[];
   readonly onCreated: (list: ListDetail) => void;
   readonly onClose: () => void;

@@ -74,6 +74,46 @@ describe("ListsCollectionsPage", () => {
     );
   });
 
+  it("offers a New folder button for every owner, also one with no folders", () => {
+    renderWith(contextWith({}));
+
+    expect(screen.getByTestId("lists-collections-new-folder-in-personal")).toBeVisible();
+    expect(screen.getByTestId("lists-collections-new-folder-in-f1")).toBeVisible();
+  });
+
+  it("shows the folders of each owner under its section", () => {
+    renderWith(
+      contextWith({
+        folders: {
+          status: "ready",
+          refresh: vi.fn(),
+          folders: [
+            { id: "p1", name: "Trips", parentId: null, ownerFamilyId: null, listCount: 2 },
+            { id: "f1a", name: "Chores", parentId: null, ownerFamilyId: "f1", listCount: 1 },
+          ],
+        },
+      }),
+    );
+
+    expect(screen.getByTestId("folder-row-p1")).toHaveTextContent("Trips");
+    expect(screen.getByTestId("folder-row-f1a")).toHaveTextContent("Chores");
+  });
+
+  it("retries both the collections and the folders after a folder load failure", () => {
+    const retry = vi.fn();
+    const refresh = vi.fn();
+    renderWith(
+      contextWith({
+        folders: { status: "failed", folders: [], refresh },
+        rail: { status: "ready", counts: COUNTS, refresh: vi.fn(), retry },
+      }),
+    );
+
+    screen.getByTestId("lists-collections-retry").click();
+    expect(refresh).toHaveBeenCalledTimes(1);
+    expect(retry).toHaveBeenCalledTimes(1);
+  });
+
   it("shows a skeleton while the collections load", () => {
     renderWith(
       contextWith({

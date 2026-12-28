@@ -1174,7 +1174,6 @@ export const en = {
       general: "General",
       shopping: "Shopping",
       personal: "Personal",
-      spaces: "Spaces",
       sharedWithMe: "Shared with me",
       trash: "Trash",
       loadFailed: "Could not load collections",

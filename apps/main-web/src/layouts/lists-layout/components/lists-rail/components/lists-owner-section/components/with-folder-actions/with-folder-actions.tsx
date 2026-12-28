@@ -3,19 +3,16 @@
 
 import type { TreeNode } from "@offgrid/ui";
 import { ListFolderActionsMenu } from "../../../../../../../../lists/folders/components/list-folder-actions-menu/list-folder-actions-menu.js";
-import { FOLDER_MAX_DEPTH, folderAncestorIds } from "@offgrid/contracts";
+import { canAddSubfolder } from "../../../../../../../../lists/folders/can-add-subfolder.js";
 import type { ListFolder } from "../../../../../../../../lists/types.js";
-
-const MAX_ANCESTORS_FOR_SUBFOLDER = FOLDER_MAX_DEPTH - 2;
 
 export const withFolderActions = (
   nodes: readonly TreeNode[],
   folders: readonly ListFolder[],
   familyId: string | null,
   ownerName: string,
-): TreeNode[] => {
-  const folderIndex = new Map(folders.map((folder) => [folder.id, { parentId: folder.parentId }]));
-  return nodes.map((node) => {
+): TreeNode[] =>
+  nodes.map((node) => {
     const folder = folders.find((candidate) => candidate.id === node.id);
     return {
       ...node,
@@ -31,13 +28,10 @@ export const withFolderActions = (
                 folder={folder}
                 familyId={familyId}
                 ownerName={ownerName}
-                canAddSubfolder={
-                  folderAncestorIds(folderIndex, folder.id).length <= MAX_ANCESTORS_FOR_SUBFOLDER
-                }
+                canAddSubfolder={canAddSubfolder(folders, folder.id)}
               />
             </span>
           </>
         ),
     };
   });
-};
