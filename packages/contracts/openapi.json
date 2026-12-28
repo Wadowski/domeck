@@ -8453,9 +8453,9 @@
       }
     },
     "/list-folders/{id}": {
-      "patch": {
-        "operationId": "renameListFolder",
-        "summary": "Rename a list folder",
+      "delete": {
+        "operationId": "deleteListFolder",
+        "summary": "Move a list folder to the trash, hiding it, its subfolders and their lists",
         "parameters": [
           {
             "name": "id",
@@ -8469,33 +8469,57 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RenameListFolderRequest"
-              }
-            }
-          }
-        },
         "responses": {
-          "200": {
-            "description": "The renamed folder.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListFolder"
-                }
-              }
-            }
+          "204": {
+            "description": "The folder was moved to the trash."
           },
-          "400": {
-            "description": "VALIDATION_FAILED: a path parameter, query value or body does not match the request schema, the folder would be nested deeper than five levels, or a family scope has no active family.",
+          "401": {
+            "description": "UNAUTHENTICATED: the request has no signed-in person.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: the folder, the parent folder or the list does not exist, is in the trash, or the person cannot see it. Hidden items are never reported as forbidden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/list-folders/{id}/restore": {
+      "post": {
+        "operationId": "restoreListFolder",
+        "summary": "Restore a list folder from the trash, showing its subfolders and lists again",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The restored folder.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListFolder"
                 }
               }
             }
@@ -8521,7 +8545,7 @@
             }
           },
           "409": {
-            "description": "NAME_TAKEN: another live folder with the same parent already has this name.",
+            "description": "NAME_TAKEN or NOT_TRASHED.",
             "content": {
               "application/json": {
                 "schema": {

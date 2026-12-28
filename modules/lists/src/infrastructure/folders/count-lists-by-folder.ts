@@ -9,7 +9,12 @@ export const countListsByFolder = async (
 ): Promise<Map<string, number>> => {
   const groups = await tx.listsList.groupBy({
     by: ["folderId"],
-    where: { folderId: { in: [...folderIds] }, deletedAt: null, archived: false },
+    where: {
+      folderId: { in: [...folderIds] },
+      deletedAt: null,
+      folderTrashedAt: null,
+      archived: false,
+    },
     _count: { _all: true },
   });
   const counts = new Map<string, number>();

@@ -5,10 +5,10 @@ import { randomUUID } from "node:crypto";
 import type { Logger } from "@offgrid/observability";
 import Fastify, { type FastifyInstance } from "fastify";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { seedFamilyMember } from "../../../../test/seed-family-member.js";
-import { startListsTestDatabase } from "../../../../test/start-lists-test-database.js";
-import { truncateOutbox } from "../../../../test/truncate-outbox.js";
-import type { ListsTestDatabase } from "../../../../test/types.js";
+import { seedFamilyMember } from "../../../test/seed-family-member.js";
+import { startListsTestDatabase } from "../../../test/start-lists-test-database.js";
+import { truncateOutbox } from "../../../test/truncate-outbox.js";
+import type { ListsTestDatabase } from "../../../test/types.js";
 import type { ListCalendarPorts, ListsRouteContext } from "../../types.js";
 import { registerListsRoutes } from "../register-lists-routes.js";
 

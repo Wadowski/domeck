@@ -5,4 +5,4 @@ import type { ModuleTransaction } from "@offgrid/db";
 import type { ListRow } from "../../types.js";
 
 export const findListRow = (tx: ModuleTransaction, listId: string): Promise<ListRow | null> =>
-  tx.listsList.findUnique({ where: { listId } });
+  tx.listsList.findFirst({ where: { listId, folderTrashedAt: null } });

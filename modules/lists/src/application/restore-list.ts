@@ -3,7 +3,7 @@
 import type { ModuleDatabase } from "@offgrid/db";
 import { meetsAccess } from "../domain/lists/meets-access.js";
 import { publishListUpdated } from "../events/publish-list-updated.js";
-import { findListRow } from "../infrastructure/lists/find-list-row.js";
+import { findAnyListRow } from "../infrastructure/lists/find-any-list-row.js";
 import { setListTrashed } from "../infrastructure/lists/set-list-trashed.js";
 import { toListRecord } from "../infrastructure/lists/to-list-record.js";
 import type { ListOutcome, ListRecord, ListsActor } from "../types.js";
@@ -17,7 +17,7 @@ export const restoreList = (
   listId: string,
 ): Promise<ListOutcome<ListRecord>> =>
   runAsActor(db, actor, async (tx): Promise<ListOutcome<ListRecord>> => {
-    const existing = await findListRow(tx, listId);
+    const existing = await findAnyListRow(tx, listId);
     if (existing === null) {
       return { outcome: "not-found" };
     }
@@ -28,11 +28,11 @@ export const restoreList = (
     if (!meetsAccess(level, "manage")) {
       return { outcome: "forbidden" };
     }
-    const changed = await setListTrashed(tx, listId, null);
+    const changed = await setListTrashed(tx, listId, null, existing.folderTrashedAt !== null);
     if (changed === 0) {
       return { outcome: "not-found" };
     }
-    const row = await findListRow(tx, listId);
+    const row = await findAnyListRow(tx, listId);
     if (row === null) {
       return { outcome: "not-found" };
     }

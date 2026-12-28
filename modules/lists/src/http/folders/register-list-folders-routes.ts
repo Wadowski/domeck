@@ -6,6 +6,8 @@ import type { ListsRouteContext } from "../../types.js";
 import { registerCreateListFolder } from "./register-create-list-folder.js";
 import { registerListListFolders } from "./register-list-list-folders.js";
 import { registerRenameListFolder } from "./register-rename-list-folder.js";
+import { registerRestoreListFolder } from "./register-restore-list-folder.js";
+import { registerTrashListFolder } from "./register-trash-list-folder.js";
 
 export const registerListFoldersRoutes = (
   api: FastifyInstance,
@@ -14,4 +16,6 @@ export const registerListFoldersRoutes = (
   registerListListFolders(api, context);
   registerCreateListFolder(api, context);
   registerRenameListFolder(api, context);
+  registerTrashListFolder(api, context);
+  registerRestoreListFolder(api, context);
 };

@@ -229,6 +229,7 @@ describe("buildOpenApiDocument calendar paths", () => {
       "/links/{id}",
       "/list-folders",
       "/list-folders/{id}",
+      "/list-folders/{id}/restore",
       "/lists",
       "/lists/counts",
       "/lists/items/{itemId}",

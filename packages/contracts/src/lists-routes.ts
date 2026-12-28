@@ -21,5 +21,6 @@ export const listsRoutes = {
   restoreListItem: "/lists/items/:itemId/restore",
   listFolders: "/list-folders",
   listFolder: "/list-folders/:id",
+  listFolderRestore: "/list-folders/:id/restore",
   listInFolder: "/lists/:id/folder",
 } as const;

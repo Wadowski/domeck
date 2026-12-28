@@ -67,6 +67,7 @@ export interface ListRecord extends ListOwner {
   readonly listType: ListType;
   readonly archived: boolean;
   readonly deletedAt: Date | null;
+  readonly folderTrashedAt: Date | null;
   readonly mentions: readonly MentionCandidate[];
   readonly version: number;
   readonly createdAt: Date;
@@ -106,6 +107,7 @@ export interface ListRow {
   readonly createdAt: Date;
   readonly updatedAt: Date;
   readonly deletedAt: Date | null;
+  readonly folderTrashedAt: Date | null;
 }
 
 export interface ListCursor {
@@ -498,7 +500,8 @@ export interface NewListFolderInput extends ListOwner {
 }
 
 export interface ListFolderChanges {
-  readonly name: string;
+  readonly name?: string;
+  readonly deletedAt?: Date | null;
 }
 
 export interface OwnedListFolder {
@@ -513,7 +516,8 @@ export type ListFolderListQuery = z.output<typeof listFolderListQuerySchema>;
 export type ListFolderFailureOutcome =
   | { readonly outcome: "not-found" }
   | { readonly outcome: "too-deep" }
-  | { readonly outcome: "name-taken" };
+  | { readonly outcome: "name-taken" }
+  | { readonly outcome: "not-trashed" };
 
 export type ListFolderOutcome<Value> =
   { readonly outcome: "found"; readonly value: Value } | ListFolderFailureOutcome;

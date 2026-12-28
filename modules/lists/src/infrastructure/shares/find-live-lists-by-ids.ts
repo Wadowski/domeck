@@ -8,4 +8,6 @@ export const findLiveListsByIds = (
   tx: ModuleTransaction,
   listIds: readonly string[],
 ): Promise<ListRow[]> =>
-  tx.listsList.findMany({ where: { listId: { in: [...listIds] }, deletedAt: null } });
+  tx.listsList.findMany({
+    where: { listId: { in: [...listIds] }, deletedAt: null, folderTrashedAt: null },
+  });

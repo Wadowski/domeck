@@ -5,7 +5,9 @@ import type { ListListQuery, ListVisibility } from "../../types.js";
 import { toScopeWhere } from "./to-scope-where.js";
 
 const toLifecycleWhere = (query: ListListQuery) =>
-  query.trashed ? { deletedAt: { not: null } } : { deletedAt: null, archived: query.archived };
+  query.trashed
+    ? { deletedAt: { not: null } }
+    : { deletedAt: null, folderTrashedAt: null, archived: query.archived };
 
 const toFolderWhere = (query: ListListQuery) =>
   query.folderId === undefined ? {} : { folderId: query.folderId };

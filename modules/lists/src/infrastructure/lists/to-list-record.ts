@@ -14,6 +14,7 @@ export const toListRecord = (row: ListRow, mentions: readonly MentionCandidate[]
   listType: listTypeSchema.parse(row.listType),
   archived: row.archived,
   deletedAt: row.deletedAt,
+  folderTrashedAt: row.folderTrashedAt,
   mentions,
   version: row.version,
   createdAt: row.createdAt,

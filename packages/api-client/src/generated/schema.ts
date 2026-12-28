@@ -1388,10 +1388,26 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
+        delete: operations["deleteListFolder"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/list-folders/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreListFolder"];
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["renameListFolder"];
+        patch?: never;
         trace?: never;
     };
     "/lists/{id}/folder": {
@@ -8911,7 +8927,7 @@ export interface operations {
             };
         };
     };
-    renameListFolder: {
+    deleteListFolder: {
         parameters: {
             query?: never;
             header?: never;
@@ -8920,11 +8936,42 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RenameListFolderRequest"];
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
             };
         };
+    };
+    restoreListFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -8932,14 +8979,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ListFolder"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             401: {

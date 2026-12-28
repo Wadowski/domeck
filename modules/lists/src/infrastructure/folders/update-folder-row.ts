@@ -11,5 +11,5 @@ export const updateFolderRow = (
 ): Promise<ListFolderRow> =>
   tx.listsFolder.update({
     where: { folderId },
-    data: { name: changes.name, updatedAt: new Date() },
+    data: { name: changes.name, deletedAt: changes.deletedAt, updatedAt: new Date() },
   });

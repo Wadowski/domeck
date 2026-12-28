@@ -9,6 +9,7 @@ export const toSuggestionSourceWhere = (
   visibility: SuggestionVisibility,
 ) => ({
   deletedAt: null,
+  folderTrashedAt: null,
   listType,
   listId: { not: currentListId },
   OR: [

@@ -102,6 +102,31 @@ export const listFolderOpenApiPaths = {
       },
     },
   },
+  [toOpenApiPath(listsRoutes.listFolder)]: {
+    delete: {
+      operationId: "deleteListFolder",
+      summary: "Move a list folder to the trash, hiding it, its subfolders and their lists",
+      parameters: [folderIdParameter],
+      responses: {
+        "204": { description: "The folder was moved to the trash." },
+        "401": unauthenticated,
+        "404": notFound,
+      },
+    },
+  },
+  [toOpenApiPath(listsRoutes.listFolderRestore)]: {
+    post: {
+      operationId: "restoreListFolder",
+      summary: "Restore a list folder from the trash, showing its subfolders and lists again",
+      parameters: [folderIdParameter],
+      responses: {
+        "200": { description: "The restored folder.", content: listFolderContent },
+        "401": unauthenticated,
+        "404": notFound,
+        "409": { description: "NAME_TAKEN or NOT_TRASHED.", content: errorContent },
+      },
+    },
+  },
   [toOpenApiPath(listsRoutes.listInFolder)]: {
     put: {
       operationId: "moveListToFolder",

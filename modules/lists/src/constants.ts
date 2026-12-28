@@ -16,6 +16,8 @@ export const FOLDER_NAME_TAKEN_MESSAGE = "A folder with this name already exists
 
 export const FOLDER_TOO_DEEP_MESSAGE = "Folders are nested too deep.";
 
+export const FOLDER_NOT_TRASHED_MESSAGE = "This folder is not in the trash.";
+
 export const NO_FAMILY_MESSAGE = "This needs an active family.";
 
 export const INVALID_CURSOR_MESSAGE = "The cursor is not valid for this list.";
