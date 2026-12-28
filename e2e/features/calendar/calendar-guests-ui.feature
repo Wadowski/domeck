@@ -35,7 +35,7 @@ Feature: Event guests in the calendar screens
     Given I am a user with a family named "The Smiths"
     And the family has a calendar named "Family" with the color "teal"
     When I open the new event modal from the calendar sidebar on a desktop
-    And I choose the calendar "Family · The Smiths" in the new event modal
+    And I choose the calendar "Family" in the new event modal
     Then I see the guest field is unavailable with the hint "Guests can only be invited to personal events."
 
   Scenario: A guest sees the other guests but cannot change them

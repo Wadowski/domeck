@@ -118,7 +118,7 @@ Feature: Linked items in the event details
     And Anna has the family calendar of "Home"
     And Anna signs in the browser
     When I open the new event modal from the calendar sidebar on a desktop
-    And I choose the calendar "Home calendar · Home" in the new event modal
+    And I choose the calendar "Home calendar" in the new event modal
     And Anna links the file "Plan.pdf" in the new event modal
     And Anna creates the event "Dentist" in the new event modal
     And Anna opens the event "Dentist" from the agenda on a desktop
@@ -132,7 +132,7 @@ Feature: Linked items in the event details
     And Anna has the family calendar of "Home"
     And Anna signs in the browser
     When I open the new event modal from the calendar sidebar on a desktop
-    And I choose the calendar "Home calendar · Home" in the new event modal
+    And I choose the calendar "Home calendar" in the new event modal
     And Anna links the event "Checkup" in the new event modal
     And Anna creates the event "Dentist" in the new event modal
     And Anna opens the event "Dentist" from the agenda on a desktop
@@ -146,7 +146,7 @@ Feature: Linked items in the event details
     And Anna has the family calendar of "Home"
     And Anna signs in the browser
     When I open the new event modal from the calendar sidebar on a desktop
-    And I choose the calendar "Home calendar · Home" in the new event modal
+    And I choose the calendar "Home calendar" in the new event modal
     And Anna links the note "Trip plan" in the new event modal
     And Anna creates the event "Dentist" in the new event modal
     And Anna opens the event "Dentist" from the agenda on a desktop
@@ -160,7 +160,7 @@ Feature: Linked items in the event details
     And Anna has the family calendar of "Home"
     And Anna signs in the browser
     When I open the new event modal from the calendar sidebar on a desktop
-    And I choose the calendar "Home calendar · Home" in the new event modal
+    And I choose the calendar "Home calendar" in the new event modal
     And Anna links the event "Checkup" in the new event modal
     And Anna removes the linked item "Checkup" in the new event modal
     And Anna creates the event "Dentist" in the new event modal
