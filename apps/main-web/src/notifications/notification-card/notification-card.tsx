@@ -3,6 +3,8 @@
 
 import { cssVar, IconTile, MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
 import { noticeCopy } from "./notice-copy.js";
+import { noticeCardText } from "./notice-card-text.js";
+import { useNoticeEvent } from "./use-notice-event.js";
 import { NotificationCardAction } from "./components/notification-card-action/notification-card-action.js";
 import { NotificationCardHeader } from "./components/notification-card-header/notification-card-header.js";
 import {
@@ -22,13 +24,9 @@ export const NotificationCard = ({
   onMarkRead,
 }: NotificationCardProps) => {
   const copy = noticeCopy(notice.type);
+  const eventState = useNoticeEvent(copy.namesEvent === true ? notice.data.eventId : undefined);
+  const text = noticeCardText(new Date(), notice, copy, eventState);
   const isUnread = notice.readAt === null;
-  const titleName = notice.data.mentionedByDisplayName ?? notice.data.title;
-  const titleValues = titleName === undefined ? undefined : { name: titleName };
-  const titleId =
-    copy.fallbackTitleId !== undefined && titleValues === undefined
-      ? copy.fallbackTitleId
-      : copy.titleId;
 
   const markReadOnActivate = () => {
     if (isUnread) {
@@ -73,15 +71,15 @@ export const NotificationCard = ({
           <Text
             element="span"
             variant="body"
-            textId={titleId}
-            values={titleValues}
+            textId={text.titleId}
+            values={text.titleValues}
             style={notificationCardTitleStyle(isUnread)}
             data-testid="notification-card-title"
           />
           <Text
             element="span"
             variant="status"
-            textId={copy.bodyId}
+            textId={text.bodyId}
             style={notificationCardBodyStyle}
             data-testid="notification-card-body"
           />
@@ -94,8 +92,8 @@ export const NotificationCard = ({
           </VisuallyHidden>
         </span>
       </button>
-      {copy.actionId === undefined ? null : (
-        <NotificationCardAction actionId={copy.actionId} onActivate={() => onOpen(notice)} />
+      {text.actionId === undefined ? null : (
+        <NotificationCardAction actionId={text.actionId} onActivate={() => onOpen(notice)} />
       )}
     </div>
   );
