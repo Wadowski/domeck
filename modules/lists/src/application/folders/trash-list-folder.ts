@@ -10,7 +10,7 @@ import { runAsActor } from "../run-as-actor.js";
 import { applyFolderVisibility } from "./apply-folder-visibility.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
-import { lockOwnerFolders } from "../../infrastructure/folders/lock-owner-folders.js";
+import { lockFolderChains } from "./lock-folder-chains.js";
 import { isFolderVisible } from "@offgrid/contracts";
 
 export const trashListFolder = (
@@ -23,7 +23,7 @@ export const trashListFolder = (
     if (target === null) {
       return { outcome: "not-found" };
     }
-    await lockOwnerFolders(tx, folderOwner(target));
+    await lockFolderChains(tx, folderOwner(target), [folderId]);
     const owned = await loadOwnedFolder(tx, folderId);
     if (owned === null || !isFolderVisible(owned.folders, folderId)) {
       return { outcome: "not-found" };

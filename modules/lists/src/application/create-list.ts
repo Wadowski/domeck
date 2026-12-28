@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import type { ModuleDatabase } from "@offgrid/db";
 import { FolderNotFoundError } from "./errors/folder-not-found-error.js";
 import { isPlaceableFolder } from "./folders/is-placeable-folder.js";
-import { lockOwnerFolders } from "../infrastructure/folders/lock-owner-folders.js";
+import { lockFolderChains } from "./folders/lock-folder-chains.js";
 import { insertListRow } from "../infrastructure/lists/insert-list-row.js";
 import { toListRecord } from "../infrastructure/lists/to-list-record.js";
 import { publishListCreated } from "../events/publish-list-created.js";
@@ -23,7 +23,7 @@ export const createList = (
   runAsActor(db, actor, async (tx) => {
     const folderId = input.folderId ?? null;
     if (folderId !== null) {
-      await lockOwnerFolders(tx, owner);
+      await lockFolderChains(tx, owner, [folderId]);
     }
     if (!(await isPlaceableFolder(tx, owner, folderId))) {
       throw new FolderNotFoundError();

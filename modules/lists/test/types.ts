@@ -4,6 +4,12 @@
 import type { ModuleDatabase } from "@offgrid/db";
 import type { Client, Pool } from "pg";
 
+export interface HeldTransaction {
+  readonly held: Promise<void>;
+  readonly release: () => void;
+  readonly finished: Promise<void>;
+}
+
 export interface ListsTestDatabase {
   readonly admin: Client;
   readonly pool: Pool;
