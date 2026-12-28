@@ -62,6 +62,7 @@ export interface ListOwner {
 
 export interface ListRecord extends ListOwner {
   readonly id: string;
+  readonly folderId: string | null;
   readonly title: string;
   readonly listType: ListType;
   readonly archived: boolean;
@@ -95,6 +96,7 @@ export interface ListCounts {
 
 export interface ListRow {
   readonly listId: string;
+  readonly folderId: string | null;
   readonly familyId: string | null;
   readonly userId: string | null;
   readonly title: string;

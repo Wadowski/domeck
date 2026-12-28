@@ -16,6 +16,7 @@ export const listListQuerySchema = z.strictObject({
   direction: z.enum(["asc", "desc"]).default("desc"),
   scope: listScopeSchema.optional(),
   familyId: z.uuid().optional(),
+  folderId: z.uuid().optional(),
   listType: listTypeSchema.optional(),
   archived: noteBooleanQuerySchema.default(false),
   trashed: noteBooleanQuerySchema.default(false),

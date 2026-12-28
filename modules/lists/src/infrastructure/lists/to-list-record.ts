@@ -7,6 +7,7 @@ import type { ListRecord, ListRow } from "../../types.js";
 
 export const toListRecord = (row: ListRow, mentions: readonly MentionCandidate[]): ListRecord => ({
   id: row.listId,
+  folderId: row.folderId,
   ownerUserId: row.userId,
   ownerFamilyId: row.familyId,
   title: row.title,

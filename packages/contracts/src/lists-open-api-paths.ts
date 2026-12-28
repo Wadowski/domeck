@@ -164,6 +164,13 @@ const listListParameters = [
     schema: z.toJSONSchema(listListQuerySchema.shape.familyId.unwrap()),
   },
   {
+    name: "folderId",
+    in: "query",
+    required: false,
+    description: "Only the lists directly in this folder.",
+    schema: z.toJSONSchema(listListQuerySchema.shape.folderId.unwrap()),
+  },
+  {
     name: "listType",
     in: "query",
     required: false,

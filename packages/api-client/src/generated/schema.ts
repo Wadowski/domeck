@@ -1362,6 +1362,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/list-folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listListFolders"];
+        put?: never;
+        post: operations["createListFolder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/list-folders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["renameListFolder"];
+        trace?: never;
+    };
+    "/lists/{id}/folder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["moveListToFolder"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/lists/{id}": {
         parameters: {
             query?: never;
@@ -3125,6 +3173,7 @@ export interface components {
                 id: string;
                 ownerUserId: string | null;
                 ownerFamilyId: string | null;
+                folderId: string | null;
                 title: string;
                 listType: "general" | "shopping";
                 archived: boolean;
@@ -3147,6 +3196,7 @@ export interface components {
             id: string;
             ownerUserId: string | null;
             ownerFamilyId: string | null;
+            folderId: string | null;
             title: string;
             listType: "general" | "shopping";
             archived: boolean;
@@ -3169,6 +3219,41 @@ export interface components {
                 count: number;
             }[];
             trash: number;
+        };
+        ListFolder: {
+            id: string;
+            ownerUserId: string | null;
+            ownerFamilyId: string | null;
+            parentId: string | null;
+            name: string;
+            listCount: number;
+            createdAt: string;
+            updatedAt: string;
+            deletedAt: string | null;
+        };
+        ListFolderList: {
+            items: {
+                id: string;
+                ownerUserId: string | null;
+                ownerFamilyId: string | null;
+                parentId: string | null;
+                name: string;
+                listCount: number;
+                createdAt: string;
+                updatedAt: string;
+                deletedAt: string | null;
+            }[];
+        };
+        CreateListFolderRequest: {
+            scope: "personal" | "family";
+            parentId: string | null;
+            name: string;
+        };
+        RenameListFolderRequest: {
+            name: string;
+        };
+        MoveListToFolderRequest: {
+            folderId: string | null;
         };
         ListItemSuggestionPage: {
             items: {
@@ -8734,6 +8819,212 @@ export interface operations {
             };
         };
     };
+    listListFolders: {
+        parameters: {
+            query?: {
+                trashed?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListFolderList"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createListFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateListFolderRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListFolder"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    renameListFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameListFolderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListFolder"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    moveListToFolder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveListToFolderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["List"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     getList: {
         parameters: {
             query?: never;
@@ -9393,6 +9684,7 @@ export interface operations {
                 direction?: "asc" | "desc";
                 scope?: "personal" | "family";
                 familyId?: string;
+                folderId?: string;
                 listType?: "general" | "shopping";
                 archived?: boolean;
                 trashed?: boolean;
