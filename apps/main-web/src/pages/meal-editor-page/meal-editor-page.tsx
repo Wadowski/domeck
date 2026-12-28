@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Button, Card, Skeleton, Text } from "@offgrid/ui";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { AsyncResourceFailed } from "../../async-resource/async-resource-failed/async-resource-failed.js";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
 import { MealScreenHeader } from "../../layouts/meal-screen-header/meal-screen-header.js";
 import { PhoneActionBar } from "../../layouts/phone-action-bar/phone-action-bar.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
+import { readNewMealState } from "../../food/read-new-meal-state.js";
 import { useSession } from "../../session/use-session.js";
 import { MealEditorBackLabel } from "./components/meal-editor-back-label/meal-editor-back-label.js";
 import { MealEditorPrimaryAction } from "./components/meal-editor-primary-action/meal-editor-primary-action.js";
@@ -16,15 +17,22 @@ import { MealIngredientsEditor } from "./components/meal-ingredients-editor/meal
 import { MealPartsEditor } from "./components/meal-parts-editor/meal-parts-editor.js";
 import { MealStepsEditor } from "./components/meal-steps-editor/meal-steps-editor.js";
 import { mealEditorColumnStyle, mealEditorGridStyle, mealEditorPageStyle } from "./styles.js";
+import { toBackTo } from "./to-back-to.js";
 import { useMealEditor } from "./use-meal-editor.js";
 
 export const MealEditorPage = () => {
   const navigate = useNavigate();
   const { mealId } = useParams();
   const session = useSession();
-  const editor = useMealEditor(mealId, session.status === "signedIn" ? session.user.id : undefined);
+  const { state } = useLocation();
+  const newMeal = mealId === undefined ? readNewMealState(state) : undefined;
+  const editor = useMealEditor(
+    mealId,
+    session.status === "signedIn" ? session.user.id : undefined,
+    newMeal,
+  );
   const phone = useMediaQuery(PHONE_CHROME_MEDIA_QUERY);
-  const backTo = mealId === undefined ? "/meals/planner" : `/meals/${mealId}`;
+  const backTo = toBackTo(mealId, newMeal);
   const primaryAction = <MealEditorPrimaryAction editor={editor} />;
 
   return (

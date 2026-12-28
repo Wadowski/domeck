@@ -16,6 +16,12 @@ import type { CreateFolderStatus, FilesErrorTextId } from "../files/types.js";
 
 export type NoteFolder = ReturnType<typeof noteFolderSchema.parse>;
 
+export type TreeFolder = {
+  readonly id: string;
+  readonly name: string;
+  readonly parentId: string | null;
+};
+
 export type NoteTagCount = ReturnType<typeof noteTagCountListSchema.parse>["tags"][number];
 
 export type NoteOwner = string;

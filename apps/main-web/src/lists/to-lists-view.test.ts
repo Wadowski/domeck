@@ -21,10 +21,21 @@ describe("toListsView", () => {
   });
 });
 
+describe("toListsView folders", () => {
+  it("reads a folder view id from its prefix", () => {
+    expect(toListsView("folder-d1")).toEqual({ kind: "folder", id: "d1" });
+    expect(toListsView("folder-")).toBeNull();
+  });
+});
+
 describe("isKnownListsView", () => {
   it("accepts a family of the person and refuses another family", () => {
     expect(isKnownListsView("family-f1", ["f1"])).toBe(true);
     expect(isKnownListsView("family-f2", ["f1"])).toBe(false);
+  });
+
+  it("accepts a folder view of any id", () => {
+    expect(isKnownListsView("folder-d1", [])).toBe(true);
   });
 
   it("accepts a fixed view and refuses an unknown view", () => {

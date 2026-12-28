@@ -15,6 +15,8 @@ const toViewOptions = (view: ReturnType<typeof toListsView>) => {
       return { scope: "personal" } as const;
     case "family":
       return { familyId: view.id };
+    case "folder":
+      return { folderId: view.id };
     case "trash":
       return { trashed: "true" } as const;
     default:

@@ -9,4 +9,5 @@ export const idleSourceStates = (): SearchSourceStates => ({
   notes: { status: "idle", items: [], hasMore: false },
   lists: { status: "idle", items: [], hasMore: false },
   meals: { status: "idle", items: [], hasMore: false },
+  ingredients: { status: "idle", items: [], hasMore: false },
 });

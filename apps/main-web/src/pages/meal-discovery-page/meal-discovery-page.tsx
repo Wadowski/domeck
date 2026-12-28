@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { AsyncResourceView } from "../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../async-resource/to-async-resource.js";
-import { EMPTY_DISCOVERY_FILTERS } from "../../food/constants.js";
+import { EMPTY_DISCOVERY_FILTERS, NEW_MEAL_PATH } from "../../food/constants.js";
 import { countActiveFilters } from "../../food/count-active-filters.js";
 import { toggleCode } from "../../food/toggle-code.js";
 import type { MealDiscoveryFilters } from "../../food/types.js";
@@ -134,7 +134,7 @@ export const MealDiscoveryPage = () => {
               action={{
                 textId: "food.discovery.newMeal",
                 testId: "meal-discovery-new",
-                onClick: () => navigate("/meals/new"),
+                onClick: () => navigate(NEW_MEAL_PATH),
               }}
             />
           )

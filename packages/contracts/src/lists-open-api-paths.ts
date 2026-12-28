@@ -5,6 +5,7 @@ import { z } from "zod";
 import { jsonContent } from "./json-content.js";
 import { listItemSuggestionListQuerySchema } from "./list-item-suggestion-list-query-schema.js";
 import { listListQuerySchema } from "./list-list-query-schema.js";
+import { listFolderOpenApiPaths } from "./list-folders-open-api-paths.js";
 import { listItemParamsSchema } from "./list-item-params-schema.js";
 import { listParamsSchema } from "./list-params-schema.js";
 import { listShareParamsSchema } from "./list-share-params-schema.js";
@@ -163,6 +164,13 @@ const listListParameters = [
     schema: z.toJSONSchema(listListQuerySchema.shape.familyId.unwrap()),
   },
   {
+    name: "folderId",
+    in: "query",
+    required: false,
+    description: "Only the lists directly in this folder.",
+    schema: z.toJSONSchema(listListQuerySchema.shape.folderId.unwrap()),
+  },
+  {
     name: "listType",
     in: "query",
     required: false,
@@ -196,6 +204,7 @@ const listListParameters = [
 ];
 
 export const listsOpenApiPaths = {
+  ...listFolderOpenApiPaths,
   [toOpenApiPath(listsRoutes.list)]: {
     get: {
       operationId: "getList",

@@ -9,3 +9,11 @@ export const plannerPageStyle: CSSProperties = {
   gridTemplateColumns: "minmax(0, 1fr)",
   gap: tokens.space[3],
 };
+
+export const buttonLabelStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: tokens.space[1],
+  whiteSpace: "nowrap",
+  minHeight: "1.5rem",
+};

@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { ScenarioWorld } from "./fixtures.js";
-import type { DiscoveryMeal, FoodKey } from "./types.js";
+import type { DiscoveryIngredient, DiscoveryMeal, FoodKey } from "./types.js";
 import { MEALS_PATH, bearer, personOf } from "./food-meal-helpers.js";
 
 const INGREDIENTS_PATH = "/api/food/ingredients";
@@ -92,6 +92,17 @@ export const archiveDiscoveryMeal = async (
     failOnStatusCode: false,
   });
   expect(response.ok(), `${meal.title} is archived`).toBe(true);
+};
+
+export const archiveDiscoveryIngredient = async (
+  world: ScenarioWorld,
+  ingredient: DiscoveryIngredient,
+): Promise<void> => {
+  const response = await world.api.post(`${INGREDIENTS_PATH}/${ingredient.id}/archive`, {
+    headers: bearer(personOf(world, "food")),
+    failOnStatusCode: false,
+  });
+  expect(response.ok(), `${ingredient.name} is archived`).toBe(true);
 };
 
 export const searchDiscovery = async (page: Page, text: string): Promise<void> => {

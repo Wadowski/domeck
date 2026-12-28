@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { Ref } from "react";
+import type { NavigateOptions } from "react-router-dom";
 import type { FoodIngredient, MealPartCandidate, MealPartSearchState } from "../../food/types.js";
 import type {
   DraftIngredientLine,
@@ -12,6 +13,8 @@ import type {
 } from "../../meals/types.js";
 
 export type MealEditorStatus = "loading" | "ready" | "failed";
+
+export type EditorDestination = { to: string; options?: NavigateOptions };
 
 export type MealEditorState = {
   readonly status: MealEditorStatus;

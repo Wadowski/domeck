@@ -263,6 +263,24 @@ export const appShellCss = `
   max-width: 100%;
 }
 
+.og-header-search .og-button-content,
+.og-header-search .og-button-label {
+  width: 100%;
+  min-width: 0;
+}
+
+.og-header-search .og-button-label > * {
+  flex: none;
+  white-space: nowrap;
+}
+
+.og-header-search .og-header-search-placeholder {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .og-header-search-icon {
   display: none;
   min-width: 2.75rem;

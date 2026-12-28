@@ -9,19 +9,27 @@ import { toListsSelection } from "../../../../lists/to-lists-selection.js";
 import { useTrashList } from "../../../../lists/trash/use-trash-list.js";
 import { useMediaQuery } from "../../../../media/use-media-query.js";
 import { DeleteListDialog } from "../delete-list-dialog/delete-list-dialog.js";
+import { ListMoveDialog } from "../list-move-dialog/list-move-dialog.js";
 import { ListActionsMenu } from "../list-actions-menu/list-actions-menu.js";
 import { ListShareButton } from "../list-share-button/list-share-button.js";
 import { ListShareDialog } from "../list-share-dialog/list-share-dialog.js";
 import { listHeaderActionsStyle } from "./styles.js";
 import type { ListHeaderActionsProps } from "./types.js";
 
-export const ListHeaderActions = ({ listId, ownerFamilyId, ownerName }: ListHeaderActionsProps) => {
+export const ListHeaderActions = ({
+  listId,
+  title,
+  folderId,
+  ownerFamilyId,
+  ownerName,
+}: ListHeaderActionsProps) => {
   const navigate = useNavigate();
   const { view } = toListsSelection(useParams());
   const narrow = useMediaQuery(PHONE_CHROME_MEDIA_QUERY);
   const { pending, trash } = useTrashList();
   const [confirming, setConfirming] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [moving, setMoving] = useState(false);
 
   const confirmTrash = async () => {
     if (await trash(listId)) {
@@ -33,7 +41,22 @@ export const ListHeaderActions = ({ listId, ownerFamilyId, ownerName }: ListHead
   return (
     <div style={listHeaderActionsStyle} data-testid="list-header-actions">
       <ListShareButton onClick={() => setSharing(true)} />
-      <ListActionsMenu narrow={narrow} onTrash={() => setConfirming(true)} />
+      <ListActionsMenu
+        narrow={narrow}
+        onMove={() => setMoving(true)}
+        onTrash={() => setConfirming(true)}
+      />
+      {moving ? (
+        <ListMoveDialog
+          listId={listId}
+          title={title}
+          ownerFamilyId={ownerFamilyId}
+          familyName={ownerFamilyId === null ? null : ownerName}
+          folderId={folderId}
+          narrow={narrow}
+          onClose={() => setMoving(false)}
+        />
+      ) : null}
       {confirming ? (
         <DeleteListDialog
           narrow={narrow}

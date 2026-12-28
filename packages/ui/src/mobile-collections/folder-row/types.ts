@@ -11,4 +11,5 @@ export type FolderRowProps = {
   readonly count?: number;
   readonly testId: string;
   readonly renderLink: MobileListRenderLink;
+  readonly action?: ReactNode;
 };

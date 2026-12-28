@@ -34,7 +34,7 @@ Feature: Planner view switch
   Scenario: The view switch stays in place when there is nothing planned on a desktop
     Given there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02"
-    Then the planner offers to create a meal
+    Then the planner shows an empty week ready for meals
     When the person notes where the view switch is
     And the person switches to the nutrition view
     Then the screen says no meals are planned
@@ -44,7 +44,7 @@ Feature: Planner view switch
   Scenario: The view switch stays in place when there is nothing planned on a phone
     Given there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02" on a phone
-    Then the planner offers to create a meal
+    Then the day view says the day has no meals and offers to add a breakfast
     When the person notes where the view switch is
     And the person switches to the nutrition view
     Then the screen says no meals are planned

@@ -3,6 +3,8 @@
 
 import type {
   ListType,
+  createListFolderRequestSchema,
+  listFolderListQuerySchema,
   NewCalendarEventInput,
   calendarEventSchema,
   crossEntityLinkSchema,
@@ -60,10 +62,12 @@ export interface ListOwner {
 
 export interface ListRecord extends ListOwner {
   readonly id: string;
+  readonly folderId: string | null;
   readonly title: string;
   readonly listType: ListType;
   readonly archived: boolean;
   readonly deletedAt: Date | null;
+  readonly folderTrashedAt: Date | null;
   readonly mentions: readonly MentionCandidate[];
   readonly version: number;
   readonly createdAt: Date;
@@ -93,6 +97,7 @@ export interface ListCounts {
 
 export interface ListRow {
   readonly listId: string;
+  readonly folderId: string | null;
   readonly familyId: string | null;
   readonly userId: string | null;
   readonly title: string;
@@ -102,6 +107,7 @@ export interface ListRow {
   readonly createdAt: Date;
   readonly updatedAt: Date;
   readonly deletedAt: Date | null;
+  readonly folderTrashedAt: Date | null;
 }
 
 export interface ListCursor {
@@ -465,3 +471,53 @@ export type ListCalendarEventOutcome =
   | { readonly outcome: "not-shopping" }
   | { readonly outcome: "invalid" }
   | { readonly outcome: "link-failed" };
+
+export interface ListFolderRow {
+  readonly folderId: string;
+  readonly parentId: string | null;
+  readonly familyId: string | null;
+  readonly userId: string | null;
+  readonly name: string;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+  readonly deletedAt: Date | null;
+}
+
+export interface ListFolderRecord extends ListOwner {
+  readonly id: string;
+  readonly parentId: string | null;
+  readonly name: string;
+  readonly listCount: number;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+  readonly deletedAt: Date | null;
+}
+
+export interface NewListFolderInput extends ListOwner {
+  readonly folderId: string;
+  readonly parentId: string | null;
+  readonly name: string;
+}
+
+export interface ListFolderChanges {
+  readonly name?: string;
+  readonly deletedAt?: Date | null;
+}
+
+export interface OwnedListFolder {
+  readonly target: ListFolderRow;
+  readonly folders: ReadonlyMap<string, ListFolderRow>;
+}
+
+export type CreateListFolderInput = z.output<typeof createListFolderRequestSchema>;
+
+export type ListFolderListQuery = z.output<typeof listFolderListQuerySchema>;
+
+export type ListFolderFailureOutcome =
+  | { readonly outcome: "not-found" }
+  | { readonly outcome: "too-deep" }
+  | { readonly outcome: "name-taken" }
+  | { readonly outcome: "not-trashed" };
+
+export type ListFolderOutcome<Value> =
+  { readonly outcome: "found"; readonly value: Value } | ListFolderFailureOutcome;

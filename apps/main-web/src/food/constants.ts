@@ -74,11 +74,13 @@ export const PLANNER_WIDE_MEDIA_QUERY = "(min-width: 900px)";
 
 export const PLANNER_MEAL_LIMIT = 100;
 
-export const PLANNER_LIBRARY_PROBE_LIMIT = 1;
-
 export const GRID_SKELETON_CELL_COUNT = 40;
 
 export const PLANNER_PATH = "/meals/planner";
+
+export const NEW_MEAL_PATH = "/meals/new";
+
+export const MEAL_TITLE_MAX_LENGTH = 100;
 
 export const NUTRITION_PATH = "/meals/planner/nutrition";
 

@@ -138,12 +138,40 @@ Feature: Meal planner screens
     And the person opens the meal planner for "2026-03-02" on a phone
     Then the day view shows a warning that a prep step is overdue for "Bread"
 
-  @ui @screen:meal-planner-no-meals
-  Scenario: A person with no meals is offered to create one
+  @ui @screen:meal-planner-empty
+  Scenario: A person with no meals sees an empty week
     Given a signed-in person
     And there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02"
-    Then the planner offers to create a meal
+    Then the planner shows an empty week ready for meals
+
+  @ui
+  Scenario: A person with no meals sees an empty day on a phone
+    Given a signed-in person
+    And there are no meals yet
+    When the person opens the meal planner for "2026-03-02" on a phone
+    Then the day view says the day has no meals and offers to add a breakfast
+
+  @ui
+  Scenario: A person can create a meal while the search finds meals
+    Given a signed-in person
+    And there is a meal "Planner oats" to find
+    When the person opens the meal planner for the week of "2026-03-02" on a desktop
+    And the person starts to add a meal to "2026-03-03" as "lunch"
+    And the person searches the meals for "Planner"
+    Then the search lists "Planner oats" and offers to create a new meal
+
+  @ui
+  Scenario: A person creates a meal from a search that finds nothing
+    Given a signed-in person
+    And the person has the ingredient "Planner flakes" with 400 kcal of energy per 100 g
+    When the person opens the meal planner for the week of "2026-03-02" on a desktop
+    And the person starts to add a meal to "2026-03-03" as "lunch"
+    And the person searches the meals for "Planner porridge"
+    And the person chooses to create a new meal
+    Then the editor opens a new meal titled "Planner porridge"
+    When the person adds the ingredient "Planner flakes" to the new meal and saves it
+    Then the meal "Planner porridge" is selected to be added to "2026-03-03" as "lunch"
 
   @ui
   Scenario: A person adds a second meal to a filled slot of the week view

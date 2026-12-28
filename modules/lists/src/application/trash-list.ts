@@ -28,7 +28,7 @@ export const trashList = (
     if (!meetsAccess(level, "manage")) {
       return { outcome: "forbidden" };
     }
-    const changed = await setListTrashed(tx, listId, new Date());
+    const changed = await setListTrashed(tx, listId, new Date(), false);
     if (changed === 0) {
       return { outcome: "not-found" };
     }

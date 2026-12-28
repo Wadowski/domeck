@@ -17,6 +17,9 @@ vi.mock("../../lists/use-lists-rail.js", () => ({
     retry: vi.fn(),
   }),
 }));
+vi.mock("../../lists/folders/use-list-folders.js", () => ({
+  useListFolders: () => ({ status: "ready", folders: [], refresh: vi.fn() }),
+}));
 vi.mock("../../list-shares/use-list-shared-with-me.js", () => ({
   useListSharedWithMe: () => ({ status: "ready", groups: [], refresh: vi.fn(), retry: vi.fn() }),
 }));

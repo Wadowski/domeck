@@ -162,6 +162,11 @@ import { sharedListsGroupListSchema } from "./shared-lists-group-list-schema.js"
 import { listPageSchema } from "./list-page-schema.js";
 import { listSchema } from "./list-schema.js";
 import { listCountsSchema } from "./list-counts-schema.js";
+import { listFolderSchema } from "./list-folder-schema.js";
+import { listFolderListSchema } from "./list-folder-list-schema.js";
+import { createListFolderRequestSchema } from "./create-list-folder-request-schema.js";
+import { renameListFolderRequestSchema } from "./rename-list-folder-request-schema.js";
+import { moveListToFolderRequestSchema } from "./move-list-to-folder-request-schema.js";
 import { listSearchPageSchema } from "./list-search-result-schema.js";
 
 export const openApiComponentSchemas = {
@@ -306,6 +311,11 @@ export const openApiComponentSchemas = {
   ListPage: listPageSchema,
   List: listSchema,
   ListCounts: listCountsSchema,
+  ListFolder: listFolderSchema,
+  ListFolderList: listFolderListSchema,
+  CreateListFolderRequest: createListFolderRequestSchema,
+  RenameListFolderRequest: renameListFolderRequestSchema,
+  MoveListToFolderRequest: moveListToFolderRequestSchema,
   ListItemSuggestionPage: listItemSuggestionPageSchema,
   ListItem: listItemSchema,
   ListItemPage: listItemPageSchema,

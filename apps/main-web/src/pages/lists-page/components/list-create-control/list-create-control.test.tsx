@@ -39,6 +39,7 @@ const renderControl = (view: string) =>
                 phone={false}
                 count={0}
                 families={[{ id: "f1", name: "Kowalski" }]}
+                folders={[]}
               />
               <Location />
             </>
@@ -73,7 +74,7 @@ describe("ListCreateControl", () => {
       expect(screen.getByTestId("location")).toHaveTextContent("/lists/family-f1/l1"),
     );
     expect(webListsClient.createList).toHaveBeenCalledWith(
-      { scope: "family", title: "Camping", listType: "general" },
+      { scope: "family", title: "Camping", listType: "general", folderId: null },
       "f1",
     );
   });

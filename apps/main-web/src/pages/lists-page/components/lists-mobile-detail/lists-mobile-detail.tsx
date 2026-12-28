@@ -168,6 +168,8 @@ export const ListsMobileDetail = ({ listId, view }: ListsMobileDetailProps) => {
               {canManage ? (
                 <ListHeaderActions
                   listId={listId}
+                  title={list.title}
+                  folderId={list.folderId}
                   ownerFamilyId={list.ownerFamilyId}
                   ownerName={familyName}
                 />

@@ -6,6 +6,7 @@ import type {
   AssigneeSelection,
   PlanFoodType,
   PlanScope,
+  PlannerMeal,
 } from "../../../../food/types.js";
 import type { AddMealValues, PlannerFamily } from "../../types.js";
 
@@ -24,6 +25,8 @@ export type AddMealDialogProps = {
   readonly days: readonly string[];
   readonly initialDate: string;
   readonly initialFoodType: PlanFoodType;
+  readonly initialMeal?: PlannerMeal;
+  readonly initialTarget?: PlanScope;
   readonly family: PlannerFamily | undefined;
   readonly onClose: () => void;
   readonly onAdd: (values: AddMealValues) => Promise<void>;

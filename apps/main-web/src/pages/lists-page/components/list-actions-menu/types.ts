@@ -3,5 +3,6 @@
 
 export type ListActionsMenuProps = {
   readonly narrow: boolean;
+  readonly onMove: () => void;
   readonly onTrash: () => void;
 };

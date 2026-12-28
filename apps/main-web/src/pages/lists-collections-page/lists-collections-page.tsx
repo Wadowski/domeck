@@ -16,19 +16,25 @@ import { CollectionsRows } from "./components/collections-rows/collections-rows.
 import { listsCollectionsPageStyle } from "./styles.js";
 
 export const ListsCollectionsPage = () => {
-  const { rail, families, shared } = useOutletContext<ListsOutletContext>();
-  const collectionCount = 4 + families.length;
+  const { rail, families, folders, shared, onNewFolder } = useOutletContext<ListsOutletContext>();
+  const topLevelFolderCount = folders.folders.filter((folder) => folder.parentId === null).length;
+  const collectionCount = 4 + families.length + topLevelFolderCount;
+
+  const retryAll = () => {
+    void rail.retry();
+    void folders.refresh();
+  };
 
   const renderBody = () => {
-    if (rail.status === "loading") {
+    if (rail.status === "loading" || folders.status === "loading") {
       return <FoldersSkeleton testId="lists-collections-skeleton" />;
     }
-    if (rail.status === "failed") {
+    if (rail.status === "failed" || folders.status === "failed") {
       return (
         <FoldersError
           message={<Text variant="error" textId="lists.mobile.collectionsLoadFailed" />}
           retryLabel={<Text variant="action" textId="lists.list.retry" />}
-          onRetry={() => void rail.retry()}
+          onRetry={retryAll}
           testId="lists-collections-error"
           retryTestId="lists-collections-retry"
         />
@@ -36,7 +42,13 @@ export const ListsCollectionsPage = () => {
     }
     return (
       <>
-        <CollectionsRows counts={rail.counts} families={families} shared={shared} />
+        <CollectionsRows
+          counts={rail.counts}
+          families={families}
+          folders={folders.folders}
+          shared={shared}
+          onNewFolder={onNewFolder}
+        />
         {rail.counts.all === 0 ? (
           <EmptyState
             testId="lists-collections-empty"

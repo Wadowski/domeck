@@ -91,6 +91,8 @@ export const ListDetailBody = ({ listId }: ListDetailBodyProps) => {
             canManage ? (
               <ListHeaderActions
                 listId={listId}
+                title={loadedList.title}
+                folderId={loadedList.folderId}
                 ownerFamilyId={loadedList.ownerFamilyId}
                 ownerName={spaceName}
               />

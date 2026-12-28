@@ -5,7 +5,12 @@ import type { ListListQuery, ListVisibility } from "../../types.js";
 import { toScopeWhere } from "./to-scope-where.js";
 
 const toLifecycleWhere = (query: ListListQuery) =>
-  query.trashed ? { deletedAt: { not: null } } : { deletedAt: null, archived: query.archived };
+  query.trashed
+    ? { deletedAt: { not: null } }
+    : { deletedAt: null, folderTrashedAt: null, archived: query.archived };
+
+const toFolderWhere = (query: ListListQuery) =>
+  query.folderId === undefined ? {} : { folderId: query.folderId };
 
 const toTitleWhere = (query: ListListQuery) =>
   query.q === undefined ? {} : { title: { contains: query.q, mode: "insensitive" as const } };
@@ -13,6 +18,7 @@ const toTitleWhere = (query: ListListQuery) =>
 export const toListWhere = (query: ListListQuery, visibility: ListVisibility) => ({
   ...toLifecycleWhere(query),
   ...toTitleWhere(query),
+  ...toFolderWhere(query),
   ...(query.listType === undefined ? {} : { listType: query.listType }),
   ...toScopeWhere(query, visibility),
 });

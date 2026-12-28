@@ -10,7 +10,11 @@ import {
   searchFiles,
   searchLinkableEvents,
 } from "../../../../../../files/files-api.js";
-import { searchFoodMeals } from "../../../../../../food/food-api.js";
+import {
+  listFoodIngredientCategories,
+  searchFoodIngredients,
+  searchFoodMeals,
+} from "../../../../../../food/food-api.js";
 import { searchListHits } from "../../../../../../lists/search-list-hits.js";
 import { searchNoteHits } from "../../../../../../notes/search-note-hits.js";
 import { SearchDialog } from "./search-dialog.js";
@@ -22,6 +26,8 @@ vi.mock("../../../../../../files/files-api.js", () => ({
 }));
 
 vi.mock("../../../../../../food/food-api.js", () => ({
+  listFoodIngredientCategories: vi.fn(),
+  searchFoodIngredients: vi.fn(),
   searchFoodMeals: vi.fn(),
 }));
 
@@ -45,7 +51,7 @@ const renderSearchDialog = (onClose = vi.fn()) =>
 
 const searchFieldOf = (): HTMLInputElement =>
   screen.getByRole("combobox", {
-    name: "Search events, notes, files, lists and meals",
+    name: "Search events, notes, files, lists, meals and ingredients",
   }) as HTMLInputElement;
 
 const DRIVE = { id: "drive-1", name: "Family", familyId: "family-1" };
@@ -95,6 +101,20 @@ const mockNoMeals = (): void => {
   vi.mocked(searchFoodMeals).mockResolvedValue({ meals: [], nextCursor: null } as never);
 };
 
+const INGREDIENT_HIT = {
+  id: "ingredient-1",
+  name: "Dentist oats",
+  categoryCode: "grains",
+};
+
+const mockNoIngredients = (): void => {
+  vi.mocked(searchFoodIngredients).mockResolvedValue({
+    ingredients: [],
+    nextCursor: null,
+  } as never);
+  vi.mocked(listFoodIngredientCategories).mockResolvedValue({ categories: [] } as never);
+};
+
 const mockNoLists = (): void => {
   vi.mocked(searchListHits).mockResolvedValue({ items: [], hasMore: false });
 };
@@ -103,6 +123,7 @@ const mockNoNotes = (): void => {
   vi.mocked(searchNoteHits).mockResolvedValue({ items: [], nextCursor: null, total: 0 } as never);
   mockNoLists();
   mockNoMeals();
+  mockNoIngredients();
 };
 
 const mockResults = (): void => {
@@ -261,6 +282,50 @@ describe("SearchDialog", () => {
 
     expect(await screen.findByTestId("search-group-error")).toHaveTextContent(
       "Could not search meals",
+    );
+    expect(screen.getByText("Dentist visit")).toBeInTheDocument();
+  });
+
+  it("lists matching ingredients with their category in an Ingredients group and opens the chosen ingredient", async () => {
+    mockResults();
+    vi.mocked(searchFoodIngredients).mockResolvedValue({
+      ingredients: [INGREDIENT_HIT],
+      nextCursor: null,
+    } as never);
+    vi.mocked(listFoodIngredientCategories).mockResolvedValue({
+      categories: [{ code: "grains", name: "Grains" }],
+    } as never);
+    render(
+      <MemoryRouter>
+        <SearchDialog onClose={vi.fn()} />
+        <Routes>
+          <Route
+            path="/meals/ingredients/:ingredientId"
+            element={<p data-testid="ingredient-route" />}
+          />
+          <Route path="*" element={null} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.change(searchFieldOf(), { target: { value: "dentist" } });
+    const row = await screen.findByText("Dentist oats");
+    expect(screen.getByRole("group", { name: "Ingredients" })).toBeInTheDocument();
+    expect(screen.getByText("Grains")).toBeInTheDocument();
+
+    fireEvent.click(row);
+
+    expect(screen.getByTestId("ingredient-route")).toBeInTheDocument();
+  });
+
+  it("shows an Ingredients error when the ingredient search fails and keeps the other groups", async () => {
+    mockResults();
+    vi.mocked(searchFoodIngredients).mockRejectedValue(new Error("unavailable"));
+    renderSearchDialog();
+
+    fireEvent.change(searchFieldOf(), { target: { value: "dentist" } });
+
+    expect(await screen.findByTestId("search-group-error")).toHaveTextContent(
+      "Could not search ingredients",
     );
     expect(screen.getByText("Dentist visit")).toBeInTheDocument();
   });

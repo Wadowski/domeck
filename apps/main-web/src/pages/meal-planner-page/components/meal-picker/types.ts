@@ -11,4 +11,5 @@ export type MealPickerProps = PlannerMealsResult & {
   readonly onQueryChange: (query: string) => void;
   readonly onSelect: (mealId: string) => void;
   readonly onRetry: () => Promise<void>;
+  readonly onCreate: () => void;
 };

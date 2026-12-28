@@ -13,9 +13,17 @@ import { CreateListDialog } from "../create-list-dialog/create-list-dialog.js";
 import { LIST_ACCESSORY_LABELS, LIST_ACCESSORY_TEST_IDS } from "./constants.js";
 import type { ListCreateControlProps } from "./types.js";
 
-export const ListCreateControl = ({ view, phone, count, families }: ListCreateControlProps) => {
+export const ListCreateControl = ({
+  view,
+  phone,
+  count,
+  families,
+  folders,
+}: ListCreateControlProps) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const defaults = toNewListDefaults(view, folders);
+  const folderName = folders.find((folder) => folder.id === defaults.folderId)?.name ?? null;
 
   const openCreated = (list: ListDetail) => {
     setOpen(false);
@@ -45,7 +53,8 @@ export const ListCreateControl = ({ view, phone, count, families }: ListCreateCo
       )}
       {open ? (
         <CreateListDialog
-          defaults={toNewListDefaults(view)}
+          defaults={defaults}
+          folderName={folderName}
           families={families}
           onCreated={openCreated}
           onClose={() => setOpen(false)}

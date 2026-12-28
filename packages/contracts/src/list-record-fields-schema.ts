@@ -3,6 +3,7 @@
 
 import { z } from "zod";
 import { fileOwnerFieldsSchema } from "./file-owner-fields-schema.js";
+import { listFolderIdSchema } from "./list-folder-id-schema.js";
 import { listIdSchema } from "./list-id-schema.js";
 import { listMentionSchema } from "./list-mention-schema.js";
 import { listTitleSchema } from "./list-title-schema.js";
@@ -12,6 +13,7 @@ import { timestampSchema } from "./timestamp-schema.js";
 export const listRecordFieldsSchema = {
   id: listIdSchema,
   ...fileOwnerFieldsSchema,
+  folderId: listFolderIdSchema.nullable(),
   title: listTitleSchema,
   listType: listTypeSchema,
   archived: z.boolean(),

@@ -130,6 +130,8 @@ export type FoodKey = "food" | "foodOther";
 
 export type DiscoveryMeal = { id: string; title: string };
 
+export type DiscoveryIngredient = { id: string; name: string };
+
 export type CoverPhoto = { id: string; name: string };
 
 export type ListedItem = {

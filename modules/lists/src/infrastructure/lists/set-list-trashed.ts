@@ -7,11 +7,13 @@ export const setListTrashed = async (
   tx: ModuleTransaction,
   listId: string,
   trashedAt: Date | null,
+  detachFromFolder: boolean,
 ): Promise<number> => {
   const result = await tx.listsList.updateMany({
     where: { listId, deletedAt: trashedAt === null ? { not: null } : null },
     data: {
       deletedAt: trashedAt,
+      ...(detachFromFolder ? { folderId: null, folderTrashedAt: null } : {}),
       version: { increment: 1 },
       updatedAt: new Date(),
     },

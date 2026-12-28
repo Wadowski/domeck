@@ -21,14 +21,12 @@ import { addFieldOf } from "../support/list-screens.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { holdResponseUntilReleased } from "../support/hold-response-until-released.js";
 import { releaseHeld } from "../support/release-held-get.js";
+import { openPhonePath } from "../support/open-phone-path.js";
 import { ownSessionOf } from "../support/own-session.js";
-import { webBaseUrl } from "../support/stack.js";
 import { storedListNamed } from "../support/stored-list-named.js";
 
 const { Given, When, Then } = createBdd(test);
 
-const PHONE_WIDTH = 375;
-const PHONE_HEIGHT = 812;
 const LISTS_PATH = "/lists";
 const TRASH_PATH = "/lists/trash";
 const ALL_VIEW = "all";
@@ -111,11 +109,6 @@ const actionsButtonOf = (page: Page, text: string): Locator =>
 
 const assigneeButtonOf = (page: Page, text: string): Locator =>
   itemRowOf(page, text).getByTestId("list-item-assignee");
-
-const openPhonePath = async (page: Page, path: string): Promise<void> => {
-  await page.setViewportSize({ width: PHONE_WIDTH, height: PHONE_HEIGHT });
-  await page.goto(`${webBaseUrl()}${path}`);
-};
 
 const phoneDetailPathOf = (world: ScenarioWorld, title: string): string => {
   const stored = storedListNamed(world, title);

@@ -7,12 +7,20 @@ import type {
   EnergyByItem,
   MealPlanMember,
   PlanFoodType,
+  PlanScope,
   PlannerItem,
+  PlannerMeal,
   RefusableAsyncStatus,
 } from "../../food/types.js";
 
 export type PlannerDialog =
-  | { kind: "add"; date: string; foodType: PlanFoodType }
+  | {
+      kind: "add";
+      date: string;
+      foodType: PlanFoodType;
+      meal?: PlannerMeal;
+      target?: PlanScope;
+    }
   | { kind: "move"; item: PlannerItem }
   | { kind: "actions"; item: PlannerItem }
   | null;

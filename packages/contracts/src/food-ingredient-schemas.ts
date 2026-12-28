@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { z } from "zod";
+import { FOOD_INGREDIENT_SEARCH_MAX_QUERY_LENGTH } from "./constants.js";
 import { foodUnitCodeSchema } from "./food-unit-list-schema.js";
 import { referenceCodeSchema } from "./food-reference-code-schema.js";
 import { noteBooleanQuerySchema } from "./note-boolean-query-schema.js";
@@ -84,7 +85,7 @@ export const foodIngredientListSchema = z.strictObject({
 });
 
 export const foodIngredientSearchQuerySchema = z.strictObject({
-  q: z.string().trim().min(1).max(100).optional(),
+  q: z.string().trim().min(1).max(FOOD_INGREDIENT_SEARCH_MAX_QUERY_LENGTH).optional(),
   category: referenceCodeSchema.optional(),
   allergen: referenceCodeSchema.optional(),
   dietType: referenceCodeSchema.optional(),

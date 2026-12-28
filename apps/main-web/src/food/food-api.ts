@@ -34,6 +34,8 @@ export const loadFoodReferenceData = async (): Promise<FoodReferenceData> => {
 export const searchFoodIngredients = (query: FoodIngredientSearchQuery, signal?: AbortSignal) =>
   webFoodClient.searchIngredients(query, signal);
 
+export const listFoodIngredientCategories = () => webFoodClient.listCategories();
+
 export const getFoodIngredient = (ingredientId: string) =>
   webFoodClient.getIngredient(ingredientId);
 

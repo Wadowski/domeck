@@ -11,6 +11,7 @@ export const toCreatedListView = (view: string, list: CreatedList): string => {
     (current?.kind === "general" && list.listType === "general") ||
     (current?.kind === "shopping" && list.listType === "shopping") ||
     (current?.kind === "personal" && list.ownerFamilyId === null) ||
-    (current?.kind === "family" && list.ownerFamilyId === current.id);
+    (current?.kind === "family" && list.ownerFamilyId === current.id) ||
+    (current?.kind === "folder" && list.folderId === current.id);
   return belongs ? view : LISTS_DEFAULT_VIEW;
 };
