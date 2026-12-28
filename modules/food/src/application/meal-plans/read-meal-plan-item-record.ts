@@ -7,6 +7,7 @@ import { toMealPlanItemRecord } from "../../infrastructure/meal-plans/to-meal-pl
 import type { MealPlanActor, MealPlanItemRecord } from "../../types.js";
 import { MealPlanItemNotFoundError } from "../errors/meal-plan-item-not-found-error.js";
 import { loadMealPlanAudience } from "./load-meal-plan-audience.js";
+import { loadPlannedPrepSteps } from "./load-planned-prep-steps.js";
 
 export const readMealPlanItemRecord = async (
   tx: ModuleTransaction,
@@ -17,5 +18,8 @@ export const readMealPlanItemRecord = async (
   if (item === null) {
     throw new MealPlanItemNotFoundError();
   }
-  return toMealPlanItemRecord(item, await loadMealPlanAudience(tx, actor));
+  return {
+    ...toMealPlanItemRecord(item, await loadMealPlanAudience(tx, actor)),
+    prepSteps: await loadPlannedPrepSteps(tx, item.mealVersionId),
+  };
 };
