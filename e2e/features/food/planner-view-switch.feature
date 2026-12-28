@@ -30,7 +30,7 @@ Feature: Planner view switch
     Then the nutrition totals are shown
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place when there is nothing planned on a desktop
     Given there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02"
@@ -40,7 +40,7 @@ Feature: Planner view switch
     Then the screen says no meals are planned
     And the view switch has not moved
 
-  @ui @wip
+  @ui
   Scenario: The view switch stays in place when there is nothing planned on a phone
     Given there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02" on a phone

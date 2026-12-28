@@ -167,6 +167,8 @@ export type PlannerMealPick = { date: string; foodType: PlanFoodType; target: Pl
 
 export type NewMealState = { title: string; pick: PlannerMealPick };
 
+export type PlannerAddState = { pick: PlannerMealPick; meal: PlannerMeal };
+
 export type MealPlanItemMove = { foodType?: PlanFoodType; date?: string };
 
 export type PrepStep = { prepLeadTimeMinutes: number | null; prepLabel: string | null };

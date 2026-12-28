@@ -138,21 +138,21 @@ Feature: Meal planner screens
     And the person opens the meal planner for "2026-03-02" on a phone
     Then the day view shows a warning that a prep step is overdue for "Bread"
 
-  @ui @screen:meal-planner-empty @wip
+  @ui @screen:meal-planner-empty
   Scenario: A person with no meals sees an empty week
     Given a signed-in person
     And there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02"
     Then the planner shows an empty week ready for meals
 
-  @ui @wip
+  @ui
   Scenario: A person with no meals sees an empty day on a phone
     Given a signed-in person
     And there are no meals yet
     When the person opens the meal planner for "2026-03-02" on a phone
     Then the day view says the day has no meals and offers to add a breakfast
 
-  @ui @wip
+  @ui
   Scenario: A person creates a meal from a search that finds nothing
     Given a signed-in person
     And the person has the ingredient "Planner flakes" with 400 kcal of energy per 100 g
