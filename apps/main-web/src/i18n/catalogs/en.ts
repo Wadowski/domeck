@@ -1801,6 +1801,7 @@ export const en = {
     },
   },
   food: {
+    archivedBadge: "Archived",
     discovery: {
       back: "Meal planner",
       heading: "Find meals",
@@ -1900,7 +1901,6 @@ export const en = {
       dietHeading: "Diet types",
       ownGroup: "Added in this meal",
       partServings: "{{servings}} of {{total}} servings",
-      archivedPart: "Archived",
     },
     mealEditor: {
       newHeading: "New meal",
@@ -1932,6 +1932,7 @@ export const en = {
       partArchived: "A meal you added is archived.",
       parts: "Included meals",
       searchParts: "Search meals to include",
+      searchingParts: "Searching meals…",
       noParts: "No meals included yet. Search to add one.",
       noPartMatch: "No meals match your search",
       partSearchFailed: "The meals could not be loaded.",
@@ -1940,7 +1941,6 @@ export const en = {
       addPart: "Add {{name}}",
       removePart: "Remove {{name}}",
       servingsOf: "Servings of {{name}} in one batch",
-      archivedPart: "Archived",
       archivedPartNote: "Still works here. Once removed, it can’t be added again.",
       partServings_one: "{{count}} serving",
       partServings_other: "{{count}} servings",

@@ -23,11 +23,7 @@ export type MealDetailStep = {
   readonly prep?: MealStepPrep;
 };
 
-export type MealDetailPart = {
-  readonly servings: number;
-  readonly mealServings: number;
-  readonly archived: boolean;
-};
+export type MealDetailPart = Pick<MealPartValues, "servings" | "mealServings" | "archived">;
 
 export type MealDetailGroup = {
   readonly mealId: string;

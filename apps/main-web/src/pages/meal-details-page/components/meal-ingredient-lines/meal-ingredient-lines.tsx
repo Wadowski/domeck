@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { MealIngredientLine } from "@offgrid/ui";
-import { mealIngredientsListStyle } from "../meal-ingredients-card/styles.js";
+import { mealIngredientsListStyle } from "./styles.js";
 import type { MealIngredientLinesProps } from "./types.js";
 
 export const MealIngredientLines = ({ ingredients }: MealIngredientLinesProps) => (

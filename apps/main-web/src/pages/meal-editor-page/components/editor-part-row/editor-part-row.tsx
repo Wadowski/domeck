@@ -1,15 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { MAX_MEAL_SERVINGS } from "@offgrid/contracts";
 import { Button, MaterialIcon, Text, TextField } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
 import type { EditorPartRowProps } from "../../types.js";
-import {
-  editorPartArchivedStyle,
-  editorPartNameStyle,
-  editorPartRowStyle,
-  editorPartServingsStyle,
-} from "./styles.js";
+import { ArchivedMealBadge } from "../../../../food/components/archived-meal-badge/archived-meal-badge.js";
+import { editorPartNameStyle, editorPartRowStyle, editorPartServingsStyle } from "./styles.js";
 
 export const EditorPartRow = ({
   index,
@@ -29,11 +26,7 @@ export const EditorPartRow = ({
           textId="food.mealEditor.ofServings"
           values={{ count: part.mealServings }}
         />
-        {part.archived ? (
-          <span style={editorPartArchivedStyle}>
-            <Text variant="caption" textId="food.mealEditor.archivedPart" />
-          </span>
-        ) : null}
+        {part.archived ? <ArchivedMealBadge /> : null}
         {part.archived ? (
           <Text variant="caption" textId="food.mealEditor.archivedPartNote" />
         ) : null}
@@ -51,7 +44,7 @@ export const EditorPartRow = ({
           hideLabel
           type="number"
           min={1}
-          max={1000}
+          max={MAX_MEAL_SERVINGS}
           step={1}
           value={part.servings}
           disabled={!owned}

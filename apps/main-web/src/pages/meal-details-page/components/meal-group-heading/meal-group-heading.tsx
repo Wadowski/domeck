@@ -3,12 +3,8 @@
 
 import { Text } from "@offgrid/ui";
 import { Link } from "react-router-dom";
-import {
-  mealGroupArchivedStyle,
-  mealGroupHeadingStyle,
-  mealGroupLinkStyle,
-  mealGroupTitleRowStyle,
-} from "./styles.js";
+import { ArchivedMealBadge } from "../../../../food/components/archived-meal-badge/archived-meal-badge.js";
+import { mealGroupHeadingStyle, mealGroupLinkStyle, mealGroupTitleRowStyle } from "./styles.js";
 import type { MealGroupHeadingProps } from "./types.js";
 
 export const MealGroupHeading = ({ id, group }: MealGroupHeadingProps) => (
@@ -21,11 +17,7 @@ export const MealGroupHeading = ({ id, group }: MealGroupHeadingProps) => (
           <Text variant="label" element="span" value={group.title} />
         </Link>
       )}
-      {group.part?.archived ? (
-        <span style={mealGroupArchivedStyle}>
-          <Text variant="caption" textId="food.mealDetails.archivedPart" />
-        </span>
-      ) : null}
+      {group.part?.archived ? <ArchivedMealBadge /> : null}
     </h3>
     {group.part === undefined ? null : (
       <Text

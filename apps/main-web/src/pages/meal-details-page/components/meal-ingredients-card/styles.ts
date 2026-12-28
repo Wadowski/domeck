@@ -4,12 +4,6 @@
 import { tokens } from "@offgrid/ui";
 import type { CSSProperties } from "react";
 
-export const mealIngredientsListStyle: CSSProperties = {
-  listStyle: "none",
-  padding: 0,
-  margin: 0,
-};
-
 export const mealGroupsStyle: CSSProperties = {
   display: "flex",
   flexDirection: "column",

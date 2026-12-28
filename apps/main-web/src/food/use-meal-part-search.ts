@@ -11,6 +11,7 @@ import type { FoodMealSearchResult, MealPartSearchInput, MealPartSearchState } f
 
 export const useMealPartSearch = (input: MealPartSearchInput): MealPartSearchState => {
   const search = useDebouncedValue(input.query, MEAL_DISCOVERY_SEARCH_DEBOUNCE_MS).trim();
+  const debouncing = input.query.trim() !== search;
   const [meals, setMeals] = useState<readonly FoodMealSearchResult[]>([]);
   const [status, setStatus] = useState<AsyncStatus>("ready");
   const latestSearch = useRef(new AbortController());
@@ -51,5 +52,5 @@ export const useMealPartSearch = (input: MealPartSearchInput): MealPartSearchSta
     [meals, input.excludedMealIds],
   );
 
-  return { candidates, status, reload };
+  return { candidates, status: debouncing ? "loading" : status, reload };
 };

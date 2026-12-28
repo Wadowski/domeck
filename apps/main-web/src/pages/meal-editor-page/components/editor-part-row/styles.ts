@@ -23,14 +23,6 @@ export const editorPartNameStyle: CSSProperties = {
   fontWeight: cssVar("font-weight-semibold"),
 };
 
-export const editorPartArchivedStyle: CSSProperties = {
-  alignSelf: "flex-start",
-  padding: `0 ${tokens.space[2]}`,
-  borderRadius: cssVar("radius-full"),
-  background: cssVar("color-surface-high"),
-  color: cssVar("color-muted"),
-};
-
 export const editorPartServingsStyle: CSSProperties = {
   order: 1,
   flexBasis: "100%",

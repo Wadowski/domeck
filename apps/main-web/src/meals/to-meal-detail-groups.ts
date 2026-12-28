@@ -5,14 +5,8 @@ import type { FoodMealComposition } from "@offgrid/contracts";
 import type { FoodIngredient } from "../food/types.js";
 import { toMealDetailIngredient } from "./to-meal-detail-ingredient.js";
 import { toMealDetailStep } from "./to-meal-detail-step.js";
-import type { FoodMealVersion, MealDetailGroup, MealDetailPart } from "./types.js";
-
-const toPart = (parts: FoodMealVersion["parts"], mealId: string): MealDetailPart | undefined => {
-  const part = parts.find((candidate) => candidate.mealId === mealId);
-  return part === undefined
-    ? undefined
-    : { servings: part.servings, mealServings: part.mealServings, archived: part.archived };
-};
+import { toMealDetailPart } from "./to-meal-detail-part.js";
+import type { FoodMealVersion, MealDetailGroup } from "./types.js";
 
 export const toMealDetailGroups = (
   composition: FoodMealComposition,
@@ -20,7 +14,7 @@ export const toMealDetailGroups = (
   ingredientsById: ReadonlyMap<string, FoodIngredient>,
 ): readonly MealDetailGroup[] =>
   composition.groups.map((group) => {
-    const part = group.own ? undefined : toPart(parts, group.mealId);
+    const part = group.own ? undefined : toMealDetailPart(parts, group.mealId);
     return {
       mealId: group.mealId,
       title: group.title,

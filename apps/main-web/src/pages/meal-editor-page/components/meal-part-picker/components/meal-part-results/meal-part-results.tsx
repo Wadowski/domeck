@@ -21,6 +21,9 @@ export const MealPartResults = ({ search, onAdd }: MealPartResultsProps) => {
       </>
     );
   }
+  if (search.status === "loading") {
+    return <Text variant="caption" textId="food.mealEditor.searchingParts" />;
+  }
   if (search.status === "ready" && search.candidates.length === 0) {
     return <Text variant="caption" textId="food.mealEditor.noPartMatch" />;
   }

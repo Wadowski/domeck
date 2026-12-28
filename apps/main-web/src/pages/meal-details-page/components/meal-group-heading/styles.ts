@@ -23,12 +23,3 @@ export const mealGroupTitleRowStyle: CSSProperties = {
 export const mealGroupLinkStyle: CSSProperties = {
   textDecoration: "none",
 };
-
-export const mealGroupArchivedStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  padding: `0 ${tokens.space[2]}`,
-  borderRadius: "999px",
-  background: "var(--shigh)",
-  color: "var(--muted)",
-};
