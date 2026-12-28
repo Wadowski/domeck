@@ -34,7 +34,7 @@ Changes with no user-visible behaviour, such as documentation or tooling, may sk
 
 - The title is the issue title followed by the Linear key, for example `Add PR template, issue conventions and agent workflow doc (OG-24)`.
 - The body follows [`.github/pull_request_template.md`](../.github/pull_request_template.md). It links the issue with `Closes OG-NN`, which the Linear GitHub integration uses to attach the pull request.
-- Run every gate in [pre-pr-verify](../.claude/skills/pre-pr-verify/SKILL.md) before creating the pull request, not after. The gates are `pnpm verify` (all local checks, in parallel, cached per tree), and the review agents in [.claude/agents](../.claude/agents/): `design-reviewer` (architecture, privacy and security), `quality-reviewer` (code quality and reuse), `gherkin-reviewer` when the diff has feature files, and `ui-screenshot-reviewer` for UI changes. Each Blocking finding is fixed before the pull request is opened. CI runs the smoke and affected end-to-end scenarios in concurrent shards (no local e2e run); the session watches CI and fixes failures on the branch. The required checks are listed in [docs/ci.md](ci.md).
+- Run every gate in [pre-pr-verify](../.claude/skills/pre-pr-verify/SKILL.md) before creating the pull request, not after. The gates are `pnpm verify` (all local checks, in parallel, cached per tree), and the review agents in [.claude/agents](../.claude/agents/): `quality-reviewer` (code quality and reuse, plus basic architecture and privacy), `design-reviewer` (architecture, privacy and security) for migrations, events, access and other risky changes, and `gherkin-reviewer` when the diff has feature files. Each Blocking finding is fixed before the pull request is opened. CI runs the smoke and affected end-to-end scenarios in concurrent shards (no local e2e run); the session watches CI and fixes failures on the branch. The required checks are listed in [docs/ci.md](ci.md).
 - The owner reviews every change ([CODEOWNERS](../.github/CODEOWNERS)).
 
 ### Sample pull request description
@@ -83,10 +83,10 @@ None.
 
 The [linear-issue](../.claude/skills/linear-issue/SKILL.md) skill runs the whole path from a Linear issue to a merged pull request:
 
-1. A planning subagent picks up the issue, creates or resumes the branch and worktree, and writes a plan that includes the rules that apply (`pnpm rules:for`). You approve the plan, or abandon the issue.
-2. An implementation subagent follows the plan and ends with `pnpm verify`.
-3. The main session runs the reviewers once in parallel, fixes all Blocking findings in one pass, and opens the pull request. UI screenshots are captured locally for review (`pnpm e2e:changed --screens`), and CI posts one contact sheet per screen to the issue for the feature files the pull request changes.
-4. The session watches the pull request and fixes CI failures. You reply "merge"; `pnpm wt:cleanup <branch>` removes the worktree and branch, and the issues this one blocked move to Todo once nothing else blocks them.
+1. A small agent picks up the issue, creates or resumes the branch and worktree, and sizes it. The plan (written by a planning agent for a full issue) includes the rules that apply (`pnpm rules:for`). You approve it, or abandon the issue.
+2. Build agents follow the plan, one slice each.
+3. The main session runs `pnpm verify` and the reviewers once in parallel, has all Blocking findings fixed in one pass, and opens the pull request.
+4. The session watches the pull request and has CI failures fixed. CI posts one contact sheet per screen to the issue for the feature files the pull request changes, and those are checked against the design. You reply "merge"; `pnpm wt:cleanup <branch>` removes the worktree and branch, and the issues this one blocked move to Todo once nothing else blocks them.
 
 Rules marked `[lint]` in [.claude/rules](../.claude/rules/) are enforced by `pnpm check:rules`, which compares the lines your branch adds with `origin/main`. The other rules are checked by the reviewers.
 
