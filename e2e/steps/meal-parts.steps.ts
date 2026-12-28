@@ -131,16 +131,16 @@ Then(
   "the meal details of {string} show the group {string}",
   async ({ page }, title: string, group: string) => {
     await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: group, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: group, exact: true }).first()).toBeVisible();
   },
 );
 
 Then(
   "the group {string} lists the ingredient {string} and the step {string}",
   async ({ page }, group: string, ingredient: string, step: string) => {
-    const section = page.getByRole("region", { name: group, exact: true });
-    await expect(section.getByText(ingredient, { exact: true })).toBeVisible();
-    await expect(section.getByText(step, { exact: true })).toBeVisible();
+    const sections = page.getByRole("region", { name: group, exact: true });
+    await expect(sections.getByText(ingredient, { exact: true }).first()).toBeVisible();
+    await expect(sections.getByText(step, { exact: true }).first()).toBeVisible();
   },
 );
 
@@ -148,7 +148,7 @@ Then(
   "the group title {string} opens the meal {string}",
   async ({ page, world }, group: string, title: string) => {
     const mealId = await mealIdByTitle(world, title);
-    await page.getByRole("link", { name: group, exact: true }).click();
+    await page.getByRole("link", { name: group, exact: true }).first().click();
     await expect(page).toHaveURL(new RegExp(`/meals/${mealId}$`));
   },
 );

@@ -23,12 +23,28 @@ export type MealDetailStep = {
   readonly prep?: MealStepPrep;
 };
 
+export type MealDetailPart = {
+  readonly servings: number;
+  readonly mealServings: number;
+  readonly archived: boolean;
+};
+
+export type MealDetailGroup = {
+  readonly mealId: string;
+  readonly title: string;
+  readonly own: boolean;
+  readonly part?: MealDetailPart;
+  readonly ingredients: readonly MealDetailIngredient[];
+  readonly steps: readonly MealDetailStep[];
+};
+
 export type MealDetails = {
   readonly title: string;
   readonly description?: string;
   readonly servings: number;
   readonly ingredients: readonly MealDetailIngredient[];
   readonly steps: readonly MealDetailStep[];
+  readonly groups?: readonly MealDetailGroup[];
 };
 
 export type MealNutrientView = {

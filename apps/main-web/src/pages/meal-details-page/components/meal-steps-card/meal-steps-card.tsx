@@ -3,21 +3,51 @@
 
 import { Card, MealStepRow } from "@offgrid/ui";
 import { MealCardHeading } from "../../../../layouts/meal-card-heading/meal-card-heading.js";
-import { mealStepsListStyle } from "./styles.js";
+import { MealGroupSection } from "../meal-group-section/meal-group-section.js";
+import { mealGroupsStyle, mealStepsListStyle } from "./styles.js";
 import type { MealStepsCardProps } from "./types.js";
+import { toStepGroupStarts } from "./to-step-group-starts.js";
 
-export const MealStepsCard = ({ steps }: MealStepsCardProps) => (
-  <Card variant="outlined" labelledBy="meal-steps-heading" testId="meal-steps-card">
-    <MealCardHeading id="meal-steps-heading" textId="food.mealDetails.stepsHeading" />
-    <ol style={mealStepsListStyle}>
-      {steps.map((step, index) => (
-        <MealStepRow
-          key={`${index}-${step.instruction}`}
-          number={index + 1}
-          instruction={step.instruction}
-          prep={step.prep}
-        />
-      ))}
-    </ol>
-  </Card>
-);
+export const MealStepsCard = ({ steps, groups }: MealStepsCardProps) => {
+  const starts = groups === undefined ? [] : toStepGroupStarts(groups);
+  return (
+    <Card variant="outlined" labelledBy="meal-steps-heading" testId="meal-steps-card">
+      <MealCardHeading id="meal-steps-heading" textId="food.mealDetails.stepsHeading" />
+      {groups === undefined ? (
+        <ol style={mealStepsListStyle}>
+          {steps.map((step, index) => (
+            <MealStepRow
+              key={`${index}-${step.instruction}`}
+              number={index + 1}
+              instruction={step.instruction}
+              prep={step.prep}
+            />
+          ))}
+        </ol>
+      ) : (
+        <div style={mealGroupsStyle}>
+          {groups.map((group, groupIndex) =>
+            group.steps.length === 0 ? null : (
+              <MealGroupSection
+                key={`${group.mealId}-${group.own ? "own" : "part"}`}
+                headingId={`meal-steps-group-${groupIndex}`}
+                group={group}
+              >
+                <ol style={mealStepsListStyle}>
+                  {group.steps.map((step, index) => (
+                    <MealStepRow
+                      key={`${index}-${step.instruction}`}
+                      number={(starts[groupIndex] ?? 1) + index}
+                      instruction={step.instruction}
+                      prep={step.prep}
+                    />
+                  ))}
+                </ol>
+              </MealGroupSection>
+            ),
+          )}
+        </div>
+      )}
+    </Card>
+  );
+};

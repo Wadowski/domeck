@@ -1898,6 +1898,9 @@ export const en = {
       partial: "Partial",
       allergensHeading: "Allergens",
       dietHeading: "Diet types",
+      ownGroup: "Added in this meal",
+      partServings: "{{servings}} of {{total}} servings",
+      archivedPart: "Archived",
     },
     mealEditor: {
       newHeading: "New meal",
