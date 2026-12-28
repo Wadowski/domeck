@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: 2026 Dominik Wadowski
+// SPDX-License-Identifier: FSL-1.1-ALv2
+
+import { mealEditorSnapshotSchema } from "./meal-editor-snapshot-schema.js";
+import type { MealEditorSnapshot } from "./types.js";
+
+export const readMealEditorSnapshot = (state: unknown): MealEditorSnapshot | undefined => {
+  const parsed = mealEditorSnapshotSchema.safeParse(state);
+  return parsed.success ? (parsed.data.mealEditorSnapshot as MealEditorSnapshot) : undefined;
+};
