@@ -6,12 +6,16 @@ import type { CSSProperties } from "react";
 
 export const editorPartRowStyle: CSSProperties = {
   display: "flex",
-  flexWrap: "wrap",
   alignItems: "center",
   gap: tokens.space[2],
   padding: tokens.space[2],
   borderRadius: cssVar("radius-md"),
-  border: `1px solid ${cssVar("color-line")}`,
+  border: `1px solid ${cssVar("color-surface-2")}`,
+  background: cssVar("color-surface-low"),
+};
+
+export const editorPartRowNarrowStyle: CSSProperties = {
+  flexWrap: "wrap",
 };
 
 export const editorPartNameStyle: CSSProperties = {
@@ -24,9 +28,17 @@ export const editorPartNameStyle: CSSProperties = {
 };
 
 export const editorPartServingsStyle: CSSProperties = {
-  order: 1,
-  flexBasis: "100%",
   display: "flex",
   alignItems: "center",
   gap: tokens.space[2],
+  flexShrink: 0,
+};
+
+export const editorPartNarrowServingsStyle: CSSProperties = {
+  order: 1,
+  flexBasis: "100%",
+};
+
+export const editorPartServingsInputStyle: CSSProperties = {
+  width: "64px",
 };

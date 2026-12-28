@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Card, MealStepRow } from "@offgrid/ui";
+import { Fragment } from "react";
 import { MealCardHeading } from "../../../../layouts/meal-card-heading/meal-card-heading.js";
+import { MealGroupDivider } from "../meal-group-section/meal-group-divider.js";
 import { MealGroupSection } from "../meal-group-section/meal-group-section.js";
 import { mealGroupsStyle, mealStepsListStyle } from "./styles.js";
 import type { MealStepsCardProps } from "./types.js";
@@ -26,26 +28,26 @@ export const MealStepsCard = ({ steps, groups }: MealStepsCardProps) => {
         </ol>
       ) : (
         <div style={mealGroupsStyle}>
-          {groups.map((group, groupIndex) =>
-            group.steps.length === 0 ? null : (
-              <MealGroupSection
-                key={`${group.mealId}-${group.own ? "own" : "part"}`}
-                headingId={`meal-steps-group-${groupIndex}`}
-                group={group}
-              >
-                <ol style={mealStepsListStyle}>
-                  {group.steps.map((step, index) => (
-                    <MealStepRow
-                      key={`${index}-${step.instruction}`}
-                      number={(starts[groupIndex] ?? 1) + index}
-                      instruction={step.instruction}
-                      prep={step.prep}
-                    />
-                  ))}
-                </ol>
-              </MealGroupSection>
-            ),
-          )}
+          {groups
+            .map((group, groupIndex) => ({ group, groupIndex }))
+            .filter(({ group }) => group.steps.length > 0)
+            .map(({ group, groupIndex }, position) => (
+              <Fragment key={`${group.mealId}-${group.own ? "own" : "part"}`}>
+                {position > 0 ? <MealGroupDivider /> : null}
+                <MealGroupSection headingId={`meal-steps-group-${groupIndex}`} group={group}>
+                  <ol style={mealStepsListStyle}>
+                    {group.steps.map((step, index) => (
+                      <MealStepRow
+                        key={`${index}-${step.instruction}`}
+                        number={(starts[groupIndex] ?? 1) + index}
+                        instruction={step.instruction}
+                        prep={step.prep}
+                      />
+                    ))}
+                  </ol>
+                </MealGroupSection>
+              </Fragment>
+            ))}
         </div>
       )}
     </Card>

@@ -94,6 +94,15 @@ When(
 );
 
 When(
+  "the person adds the meal {string} to a new meal titled {string} in the editor",
+  async ({ page, world }, partTitle: string, title: string) => {
+    await openAs(page, world, "food", NEW_MEAL_PATH);
+    await page.getByLabel("Title", { exact: true }).fill(title);
+    await addPartInEditor(page, world, partTitle);
+  },
+);
+
+When(
   "the person creates a meal in the editor titled {string} that includes the meal {string}",
   async ({ page, world }, title: string, partTitle: string) => {
     await openAs(page, world, "food", NEW_MEAL_PATH);
@@ -141,6 +150,12 @@ Then(
     await expect(page).toHaveURL(new RegExp(`/meals/${mealId}$`));
   },
 );
+
+Then("the editor lists the included meal {string}", async ({ page }, partTitle: string) => {
+  await expect(
+    page.locator("li[data-testid^='meal-editor-part-']").filter({ hasText: partTitle }),
+  ).toBeVisible();
+});
 
 Then("the editor says {string}", async ({ page }, text: string) => {
   await expect(page.getByText(text, { exact: true })).toBeVisible();

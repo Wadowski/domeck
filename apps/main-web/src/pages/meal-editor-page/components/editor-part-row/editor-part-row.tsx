@@ -4,9 +4,17 @@
 import { MAX_MEAL_SERVINGS } from "@offgrid/contracts";
 import { Button, MaterialIcon, Text, TextField } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
+import { useIsNarrow } from "../../../../media/use-is-narrow.js";
 import type { EditorPartRowProps } from "../../types.js";
 import { ArchivedMealBadge } from "../../../../food/components/archived-meal-badge/archived-meal-badge.js";
-import { editorPartNameStyle, editorPartRowStyle, editorPartServingsStyle } from "./styles.js";
+import {
+  editorPartNameStyle,
+  editorPartNarrowServingsStyle,
+  editorPartRowNarrowStyle,
+  editorPartRowStyle,
+  editorPartServingsInputStyle,
+  editorPartServingsStyle,
+} from "./styles.js";
 
 export const EditorPartRow = ({
   index,
@@ -16,9 +24,13 @@ export const EditorPartRow = ({
   onRemove,
 }: EditorPartRowProps) => {
   const { t } = useTranslation();
+  const narrow = useIsNarrow();
 
   return (
-    <li style={editorPartRowStyle} data-testid={`meal-editor-part-${index}`}>
+    <li
+      style={narrow ? { ...editorPartRowStyle, ...editorPartRowNarrowStyle } : editorPartRowStyle}
+      data-testid={`meal-editor-part-${index}`}
+    >
       <div style={editorPartNameStyle}>
         <Text variant="body" element="span" value={part.title} />
         <Text
@@ -31,26 +43,34 @@ export const EditorPartRow = ({
           <Text variant="caption" textId="food.mealEditor.archivedPartNote" />
         ) : null}
       </div>
-      <div style={editorPartServingsStyle}>
+      <div
+        style={
+          narrow
+            ? { ...editorPartServingsStyle, ...editorPartNarrowServingsStyle }
+            : editorPartServingsStyle
+        }
+      >
         <Text variant="caption" textId="food.mealEditor.servings" />
-        <TextField
-          label={
-            <Text
-              variant="label"
-              textId="food.mealEditor.servingsOf"
-              values={{ name: part.title }}
-            />
-          }
-          hideLabel
-          type="number"
-          min={1}
-          max={MAX_MEAL_SERVINGS}
-          step={1}
-          value={part.servings}
-          disabled={!owned}
-          onChange={(event) => onServingsChange(event.target.value)}
-          data-testid={`meal-editor-part-servings-${index}`}
-        />
+        <div style={editorPartServingsInputStyle}>
+          <TextField
+            label={
+              <Text
+                variant="label"
+                textId="food.mealEditor.servingsOf"
+                values={{ name: part.title }}
+              />
+            }
+            hideLabel
+            type="number"
+            min={1}
+            max={MAX_MEAL_SERVINGS}
+            step={1}
+            value={part.servings}
+            disabled={!owned}
+            onChange={(event) => onServingsChange(event.target.value)}
+            data-testid={`meal-editor-part-servings-${index}`}
+          />
+        </div>
       </div>
       {owned ? (
         <Button

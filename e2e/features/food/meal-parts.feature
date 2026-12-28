@@ -12,6 +12,13 @@ Feature: Meals inside meals
   Scenario: A person includes another meal in the editor
     Given a signed-in person
     And the person has created the meal "Tomato sauce"
+    When the person adds the meal "Tomato sauce" to a new meal titled "Pasta night" in the editor
+    Then the editor lists the included meal "Tomato sauce"
+
+  @module:food
+  Scenario: A saved meal shows the included meal as a group in its details
+    Given a signed-in person
+    And the person has created the meal "Tomato sauce"
     When the person creates a meal in the editor titled "Pasta night" that includes the meal "Tomato sauce"
     Then the meal details of "Pasta night" show the group "Tomato sauce"
 

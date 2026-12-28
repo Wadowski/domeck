@@ -30,7 +30,7 @@ export const MealPartResults = ({ search, onAdd }: MealPartResultsProps) => {
   return (
     <ul style={partResultsStyle}>
       {search.candidates.map((candidate) => (
-        <li key={candidate.mealId} style={partResultRowStyle}>
+        <li key={candidate.mealId} className="og-divided-row" style={partResultRowStyle}>
           <span style={partResultMetaStyle}>
             <Text variant="body" element="span" value={candidate.title} />
             <Text
