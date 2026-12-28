@@ -28,7 +28,15 @@ const renderActions = () =>
       <Routes>
         <Route
           path="/lists/:view/:listId"
-          element={<ListHeaderActions listId="l1" ownerFamilyId={null} ownerName={null} />}
+          element={
+            <ListHeaderActions
+              listId="l1"
+              title="Groceries"
+              folderId={null}
+              ownerFamilyId={null}
+              ownerName={null}
+            />
+          }
         />
         <Route path="/lists/:view" element={<div data-testid="collection" />} />
       </Routes>

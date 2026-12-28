@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { webListsClient } from "../../api/web-api-client.js";
+import { useListsChanged } from "../use-lists-changed.js";
 import type { ListDetail, ListDetailResource } from "./types.js";
 
 export const useListDetail = (listId: string | null) => {
@@ -35,6 +36,21 @@ export const useListDetail = (listId: string | null) => {
     latestRequest.current += 1;
     setResource({ status: "ready", list });
   }, []);
+
+  const refreshQuietly = useCallback(async (): Promise<void> => {
+    if (listId === null) {
+      return;
+    }
+    const token = latestRequest.current;
+    const list = await webListsClient.getList(listId).catch(() => null);
+    if (list !== null && token === latestRequest.current) {
+      setResource({ status: "ready", list });
+    }
+  }, [listId]);
+
+  useListsChanged(() => {
+    void refreshQuietly();
+  });
 
   return { resource, retry: load, applyList };
 };

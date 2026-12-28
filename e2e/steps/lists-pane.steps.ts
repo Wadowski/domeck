@@ -34,11 +34,13 @@ const LISTS_LIST_KEY = "lists-list";
 const LISTS_LIST_ROUTE = /\/api\/lists\?/;
 const ANNA = "Anna";
 const MAX_KEYBOARD_STEPS = 60;
+const PERSONAL_OWNER_NAME = "Personal";
+const OWNER_ALL_LINK_LABEL = "All lists";
 const FIXED_RAIL_TEST_IDS: Record<string, string> = {
   "All lists": "rail-all",
   General: "rail-general",
   Shopping: "rail-shopping",
-  Personal: "rail-personal",
+  [PERSONAL_OWNER_NAME]: "rail-personal",
   Trash: "rail-trash",
 };
 
@@ -105,6 +107,13 @@ const railLinkOf = (page: Page, world: ScenarioWorld, name: string): Locator => 
   const rail = page.getByTestId("lists-rail");
   const fixedTestId = FIXED_RAIL_TEST_IDS[name];
   return rail.getByTestId(fixedTestId ?? `rail-family-${familyIdNamed(world, name)}`);
+};
+
+const railOwnerSectionKeyOf = (world: ScenarioWorld, name: string): string | null => {
+  if (name === PERSONAL_OWNER_NAME) {
+    return "personal";
+  }
+  return name in FIXED_RAIL_TEST_IDS ? null : familyIdNamed(world, name);
 };
 
 const paneOf = (page: Page): Locator =>
@@ -342,10 +351,13 @@ Then(/^the list card for "([^"]*)" shows no progress$/, async ({ page }, title: 
 });
 
 Then(/^the lists rail shows (.+)$/, async ({ page, world }, entries: string) => {
-  for (const [, name, count] of entries.matchAll(/"([^"]*)" with (\d+)/g)) {
-    await expect(railLinkOf(page, world, name ?? "")).toHaveText(
-      new RegExp(`${name}\\s*${count}$`),
-    );
+  for (const [, name = "", count] of entries.matchAll(/"([^"]*)" with (\d+)/g)) {
+    const sectionKey = railOwnerSectionKeyOf(world, name);
+    if (sectionKey !== null) {
+      await expect(page.getByTestId(`lists-section-${sectionKey}`)).toContainText(name);
+    }
+    const label = sectionKey === null ? name : OWNER_ALL_LINK_LABEL;
+    await expect(railLinkOf(page, world, name)).toHaveText(new RegExp(`${label}\\s*${count}$`));
   }
 });
 

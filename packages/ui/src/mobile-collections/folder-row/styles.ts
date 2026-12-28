@@ -30,3 +30,20 @@ export const folderRowCountStyle: CSSProperties = {
   color: cssVar("color-outline"),
   fontWeight: cssVar("font-weight-medium"),
 };
+
+export const folderRowFrameStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  minWidth: 0,
+};
+
+export const folderRowFrameLinkStyle: CSSProperties = {
+  ...folderRowStyle,
+  flex: 1,
+  minWidth: 0,
+};
+
+export const folderRowActionStyle: CSSProperties = {
+  flexShrink: 0,
+  paddingRight: tokens.space[3],
+};

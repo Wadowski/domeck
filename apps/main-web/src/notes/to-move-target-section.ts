@@ -19,6 +19,9 @@ export const toMoveTargetSection = (
     familyName: owner === PERSONAL_OWNER ? null : familyName,
     isCurrentOwner,
     noFolderDisabled: isCurrentOwner && source.folderId === null,
-    nodes: disableTreeFolder(toFolderTreeNodes(folders), currentFolderId),
+    nodes: disableTreeFolder(
+      toFolderTreeNodes(folders, (folder) => folder.noteCount),
+      currentFolderId,
+    ),
   };
 };

@@ -6,10 +6,18 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ListActionsMenuProps } from "./types.js";
 
-export const ListActionsMenu = ({ narrow, onTrash }: ListActionsMenuProps) => {
+export const ListActionsMenu = ({ narrow, onMove, onTrash }: ListActionsMenuProps) => {
   const { t } = useTranslation();
   const [sheetOpen, setSheetOpen] = useState(false);
   const items: readonly MenuAction[] = [
+    {
+      id: "move",
+      textId: "lists.actions.move",
+      icon: "drive_file_move",
+      tone: "default",
+      testId: "list-action-move",
+      onSelect: onMove,
+    },
     {
       id: "trash",
       textId: "lists.actions.trash",

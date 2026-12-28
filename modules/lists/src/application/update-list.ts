@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 import type { ModuleDatabase } from "@offgrid/db";
 import { meetsAccess } from "../domain/lists/meets-access.js";
+import { toViewerList } from "../domain/lists/to-viewer-list.js";
 import { publishListUpdated } from "../events/publish-list-updated.js";
 import { findListRow } from "../infrastructure/lists/find-list-row.js";
 import { toListRecord } from "../infrastructure/lists/to-list-record.js";
@@ -50,5 +51,5 @@ export const updateList = (
     }
     const list = toListRecord(row, await readMentionsOfList(tx, row.listId));
     await publishListUpdated(tx, list);
-    return { outcome: "found", value: list };
+    return { outcome: "found", value: toViewerList(list, level) };
   });

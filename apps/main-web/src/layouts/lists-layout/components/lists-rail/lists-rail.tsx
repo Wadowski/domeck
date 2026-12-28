@@ -4,17 +4,21 @@
 import { RailError, RailHeader, RailSkeleton, Text } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
 import { LISTS_FAMILY_VIEW_PREFIX } from "../../../../lists/constants.js";
+import { toOwnerFolders } from "../../../../lists/folders/to-owner-folders.js";
 import { ListsRailLink } from "./components/lists-rail-link/lists-rail-link.js";
+import { ListsOwnerSection } from "./components/lists-owner-section/lists-owner-section.js";
 import { ListsSharedWithMeSection } from "./components/lists-shared-with-me-section/lists-shared-with-me-section.js";
-import {
-  listsRailDividerStyle,
-  listsRailSectionsStyle,
-  listsRailStyle,
-  listsRailSubheadingStyle,
-} from "./styles.js";
+import { listsRailDividerStyle, listsRailSectionsStyle, listsRailStyle } from "./styles.js";
 import type { ListsRailProps } from "./types.js";
 
-export const ListsRail = ({ families, rail, shared, selection }: ListsRailProps) => {
+export const ListsRail = ({
+  families,
+  rail,
+  shared,
+  folders,
+  selection,
+  onNewFolder,
+}: ListsRailProps) => {
   const { t } = useTranslation();
   const { counts } = rail;
   const countOfFamily = (familyId: string): number =>
@@ -49,31 +53,40 @@ export const ListsRail = ({ families, rail, shared, selection }: ListsRailProps)
       >
         <Text variant="body" element="span" textId="lists.rail.shopping" />
       </ListsRailLink>
-      <div style={listsRailSubheadingStyle}>
-        <Text variant="label" textId="lists.rail.spaces" />
-      </div>
-      <ListsRailLink
+      <ListsOwnerSection
+        sectionKey="personal"
         view="personal"
+        familyId={null}
+        ownerName={t("lists.rail.personal")}
+        heading={<Text variant="label" element="span" textId="lists.rail.personal" />}
         icon="person"
-        selected={selection.view === "personal"}
-        count={counts.personal}
-        testId="rail-personal"
-      >
-        <Text variant="body" element="span" textId="lists.rail.personal" />
-      </ListsRailLink>
+        allCount={counts.personal}
+        allTestId="rail-personal"
+        folders={toOwnerFolders(folders.folders, null)}
+        status={folders.status}
+        selectedView={selection.view}
+        onNewFolder={onNewFolder}
+        onRetry={() => void folders.refresh()}
+      />
       {families.map((family) => {
         const view = `${LISTS_FAMILY_VIEW_PREFIX}${family.id}`;
         return (
-          <ListsRailLink
+          <ListsOwnerSection
             key={family.id}
+            sectionKey={family.id}
             view={view}
+            familyId={family.id}
+            ownerName={family.name}
+            heading={<Text variant="label" element="span" value={family.name} />}
             icon="family_restroom"
-            selected={selection.view === view}
-            count={countOfFamily(family.id)}
-            testId={`rail-family-${family.id}`}
-          >
-            <Text variant="body" element="span" value={family.name} />
-          </ListsRailLink>
+            allCount={countOfFamily(family.id)}
+            allTestId={`rail-family-${family.id}`}
+            folders={toOwnerFolders(folders.folders, family.id)}
+            status={folders.status}
+            selectedView={selection.view}
+            onNewFolder={onNewFolder}
+            onRetry={() => void folders.refresh()}
+          />
         );
       })}
       <ListsSharedWithMeSection shared={shared} selectedListId={selection.listId} />

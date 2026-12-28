@@ -32,6 +32,9 @@ import type { createListShareRequestSchema } from "./create-list-share-request-s
 import type { updateListShareRequestSchema } from "./update-list-share-request-schema.js";
 import type { listShareTargetListQuerySchema } from "./list-share-target-list-query-schema.js";
 import type { listListQuerySchema } from "./list-list-query-schema.js";
+import type { createListFolderRequestSchema } from "./create-list-folder-request-schema.js";
+import type { renameListFolderRequestSchema } from "./rename-list-folder-request-schema.js";
+import type { moveListToFolderRequestSchema } from "./move-list-to-folder-request-schema.js";
 import type { listSearchQuerySchema } from "./list-search-query-schema.js";
 import type { listItemSuggestionListQuerySchema } from "./list-item-suggestion-list-query-schema.js";
 import type { createListItemRequestSchema } from "./create-list-item-request-schema.js";
@@ -175,6 +178,9 @@ export type UpdateListShareRequest = z.input<typeof updateListShareRequestSchema
 export type ListShareTargetListQuery = z.input<typeof listShareTargetListQuerySchema>;
 
 export type ListListQuery = z.input<typeof listListQuerySchema>;
+export type CreateListFolderRequest = z.input<typeof createListFolderRequestSchema>;
+export type RenameListFolderRequest = z.input<typeof renameListFolderRequestSchema>;
+export type MoveListToFolderRequest = z.input<typeof moveListToFolderRequestSchema>;
 export type ListSearchQuery = z.input<typeof listSearchQuerySchema>;
 export type ListItemSuggestionListQuery = z.input<typeof listItemSuggestionListQuerySchema>;
 export type UpdateListRequest = z.input<typeof updateListRequestSchema>;

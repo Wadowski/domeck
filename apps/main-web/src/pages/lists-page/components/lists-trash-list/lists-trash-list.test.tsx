@@ -7,14 +7,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ListsListState, ListsOutletContext, ListSummary } from "../../../../lists/types.js";
 import { useListsList } from "../../../../lists/use-lists-list.js";
 import { useRestoreList } from "../../../../lists/use-restore-list.js";
+import { useTrashedListFolders } from "../../../../lists/folders/use-trashed-list-folders.js";
+import { useRestoreListFolder } from "../../../../lists/folders/use-restore-list-folder.js";
 import { ListsTrashList } from "./lists-trash-list.js";
 
 vi.mock("../../../../lists/use-lists-list.js", () => ({ useListsList: vi.fn() }));
 vi.mock("../../../../lists/use-restore-list.js", () => ({ useRestoreList: vi.fn() }));
+vi.mock("../../../../lists/folders/use-trashed-list-folders.js", () => ({
+  useTrashedListFolders: vi.fn(),
+}));
+vi.mock("../../../../lists/folders/use-restore-list-folder.js", () => ({
+  useRestoreListFolder: vi.fn(),
+}));
 
 const context = {
   rail: { status: "ready", counts: {}, refresh: vi.fn(), retry: vi.fn() },
   families: [],
+  folders: { status: "ready", folders: [], refresh: vi.fn() },
   shared: { status: "ready", groups: [] },
 } as unknown as ListsOutletContext;
 
@@ -54,6 +63,12 @@ describe("ListsTrashList", () => {
   beforeEach(() => {
     vi.mocked(useListsList).mockReset();
     vi.mocked(useRestoreList).mockReturnValue({ status: "idle", restore: vi.fn() });
+    vi.mocked(useTrashedListFolders).mockReturnValue({
+      status: "ready",
+      folders: [],
+      refresh: vi.fn(async () => undefined),
+    });
+    vi.mocked(useRestoreListFolder).mockReturnValue({ status: "idle", restore: vi.fn() });
   });
 
   afterEach(cleanup);
@@ -74,6 +89,35 @@ describe("ListsTrashList", () => {
     renderTrash();
 
     expect(screen.getByTestId("lists-list-empty")).toHaveTextContent("Trash is empty");
+  });
+
+  it("shows no empty state when only folders are in the trash", () => {
+    vi.mocked(useListsList).mockReturnValue(state());
+    vi.mocked(useTrashedListFolders).mockReturnValue({
+      status: "ready",
+      folders: [
+        { id: "d1", name: "Pantry", ownerFamilyId: null, deletedAt: "2026-12-18T10:00:00.000Z" },
+      ] as never,
+      refresh: vi.fn(async () => undefined),
+    });
+
+    renderTrash();
+
+    expect(screen.queryByTestId("lists-list-empty")).toBeNull();
+    expect(screen.getByTestId("trash-folder-row")).toHaveTextContent("Pantry");
+  });
+
+  it("shows no empty state while the trashed folders are still loading", () => {
+    vi.mocked(useListsList).mockReturnValue(state());
+    vi.mocked(useTrashedListFolders).mockReturnValue({
+      status: "loading",
+      folders: [],
+      refresh: vi.fn(async () => undefined),
+    });
+
+    renderTrash();
+
+    expect(screen.queryByTestId("lists-list-empty")).toBeNull();
   });
 
   it("shows loading and error states", () => {

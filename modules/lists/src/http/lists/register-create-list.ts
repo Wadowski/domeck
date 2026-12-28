@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { createListRequestSchema, listSchema } from "@offgrid/contracts";
-import { sendError, sendValidationFailed, withUser } from "@offgrid/http";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
 import type { FastifyInstance } from "fastify";
 import { createList } from "../../application/create-list.js";
+import { FolderNotFoundError } from "../../application/errors/folder-not-found-error.js";
 import { NO_FAMILY_MESSAGE } from "../../constants.js";
 import { ownerForScope } from "../../domain/owner-for-scope.js";
 import type { ListsRouteContext } from "../../types.js";
@@ -24,8 +25,15 @@ export const registerCreateList = (api: FastifyInstance, context: ListsRouteCont
       if (owner === null) {
         return sendError(reply, 400, "VALIDATION_FAILED", NO_FAMILY_MESSAGE);
       }
-      const list = await createList(context.db, actor, owner, body.data);
-      return reply.code(201).send(listSchema.parse(toList(list)));
+      try {
+        const list = await createList(context.db, actor, owner, body.data);
+        return reply.code(201).send(listSchema.parse(toList(list)));
+      } catch (error) {
+        if (error instanceof FolderNotFoundError) {
+          return sendNotFound(reply);
+        }
+        throw error;
+      }
     }),
   );
 };

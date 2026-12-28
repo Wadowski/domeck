@@ -8,6 +8,7 @@ export const toSearchableListWhere = (
   sharedListIds: readonly string[],
 ) => ({
   deletedAt: null,
+  folderTrashedAt: null,
   archived: false,
   OR: [
     { familyId: null, userId: visibility.userId },
