@@ -99,3 +99,9 @@ The end-to-end suite must run the update and install flows without any outbound 
 - `OFFGRID_RELEASE_DOWNLOAD_BASE_URL` for the install script: an https URL that replaces `https://github.com`.
 
 The e2e Compose override sets them to a fake release source and a local registry on the test host, and trusts the fake source's per-run certificate authority there only. The production Compose file sets none of them. The https-only rule and the host allow-list stay in force, so the override cannot send a request to a host that the owner did not configure.
+
+## Amendment: manual release trigger
+
+`release.yml` also has a `workflow_dispatch` trigger with a version input, so a release can be cut without a local clone. A run by hand is accepted only on `main` and only when the CI workflow passed for that commit. The same checks as for a pushed tag apply, then the workflow creates and pushes an annotated, unsigned tag. A tag pushed with the workflow token does not start a second run.
+
+The consequence is that anyone who may run workflows in the repository can publish a release, and a release made this way has no signed tag. The signed tag stays available through `git tag -s` and push.

@@ -136,4 +136,8 @@ A release is a `vX.Y.Z` tag on a commit of `main`. The release workflow in `.git
 
 The workflow never pushes a `latest` tag. Images are referenced by digest in the manifest, and the manifest is not signed yet; see [ADR 0032](docs/adr/0032-outbound-update-check-and-image-pull.md).
 
+### Release from GitHub Actions
+
+Instead of step 3, open the **Release** workflow in the Actions tab, choose **Run workflow** on `main` and enter the version, for example `1.2.3`. The run stops unless the CI workflow passed on that commit of `main`. It then creates an annotated `v1.2.3` tag and continues as in step 4. This tag is not signed, so use step 3 when you need a signed tag.
+
 To rehearse the release on a fork, enable Actions on the fork and push a `vX.Y.Z` tag to its `main`. Delete the fork's release and package versions afterwards. A bad release is never fixed by re-pushing its tag: delete the GitHub Release and the package version, then cut the next patch version.

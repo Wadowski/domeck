@@ -24,13 +24,54 @@ const topLevelBlock = (key) => {
 };
 
 describe("release workflow", () => {
-  it("runs only for version tags", () => {
-    assert.deepEqual(topLevelBlock("on"), ["push:", "tags:", '- "v[0-9]+.[0-9]+.[0-9]+"']);
+  it("runs only for version tags and manual releases", () => {
+    assert.deepEqual(topLevelBlock("on"), [
+      "push:",
+      "tags:",
+      '- "v[0-9]+.[0-9]+.[0-9]+"',
+      "workflow_dispatch:",
+      "inputs:",
+      "version:",
+      "description: Version to release from main, as X.Y.Z",
+      "required: true",
+      "type: string",
+    ]);
     assert.doesNotMatch(WORKFLOW, /pull_request|branches:/);
   });
 
-  it("grants exactly contents and packages write", () => {
-    assert.deepEqual(topLevelBlock("permissions"), ["contents: write", "packages: write"]);
+  it("grants exactly contents and packages write and actions read", () => {
+    assert.deepEqual(topLevelBlock("permissions"), [
+      "contents: write",
+      "packages: write",
+      "actions: read",
+    ]);
+  });
+
+  it("releases manually only from main, after CI passed, and tags after the checks", () => {
+    const steps = [
+      '"$GITHUB_REF" != "refs/heads/main"',
+      "actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA",
+      "git merge-base --is-ancestor",
+      "MINIMUM_UPDATE_FROM",
+      'gh release view "$TAG"',
+      'git push origin "refs/tags/$TAG"',
+    ];
+    const positions = steps.map((step) => WORKFLOW.indexOf(step));
+    assert.ok(!positions.includes(-1), "a release check is missing");
+    assert.deepEqual(
+      positions,
+      [...positions].sort((a, b) => a - b),
+    );
+  });
+
+  it("takes the release tag from the verified version, not from the ref", () => {
+    const afterVerify = WORKFLOW.slice(WORKFLOW.indexOf("  build-server:"));
+    assert.doesNotMatch(afterVerify, /github\.ref/);
+    const imageTags = afterVerify.split("\n").filter((line) => line.includes("type=semver"));
+    assert.equal(imageTags.length, 6);
+    for (const line of imageTags) {
+      assert.match(line, /value=\$\{\{ needs\.verify-tag\.outputs\.tag \}\}/);
+    }
   });
 
   it("pins every third-party action to an exact version tag", () => {
