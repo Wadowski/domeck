@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { MAX_INGREDIENT_QUANTITY } from "@offgrid/contracts";
 import type {
   FoodLocale,
   MealCompositionGroup,
@@ -11,7 +12,7 @@ import type {
 const MIN_QUANTITY = 0.001;
 
 const roundQuantity = (quantity: number): number =>
-  Math.max(MIN_QUANTITY, Math.round(quantity * 1000) / 1000);
+  Math.min(MAX_INGREDIENT_QUANTITY, Math.max(MIN_QUANTITY, Math.round(quantity * 1000) / 1000));
 
 const titleIn = (node: MealGraphRow, locale: FoodLocale): string =>
   node.translations.find((translation) => translation.locale === locale)?.title ?? node.title;

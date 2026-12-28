@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { MAX_INGREDIENT_QUANTITY } from "@offgrid/contracts";
 import { describe, expect, it } from "vitest";
 import type { MealGraphEntry, MealGraphRow } from "../../types.js";
 import { toMealComposition } from "./to-meal-composition.js";
@@ -88,6 +89,23 @@ describe("toMealComposition", () => {
         steps: [],
       },
     ]);
+  });
+
+  it("clamps a scaled quantity to the contract maximum", () => {
+    const entries: MealGraphEntry<MealGraphRow>[] = [
+      {
+        factor: 1000 * 1000,
+        own: false,
+        node: node({
+          mealId: "stock",
+          ingredients: [line("salt", 500)],
+        }),
+      },
+    ];
+
+    expect(toMealComposition(entries, "en")[0]?.ingredients[0]?.quantity).toBe(
+      MAX_INGREDIENT_QUANTITY,
+    );
   });
 
   it("omits groups with neither ingredients nor steps", () => {

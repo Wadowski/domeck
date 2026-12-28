@@ -2,7 +2,11 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { z } from "zod";
-import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH, MAX_STEPS_PER_VERSION } from "./constants.js";
+import {
+  FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH,
+  MAX_INGREDIENT_QUANTITY,
+  MAX_STEPS_PER_VERSION,
+} from "./constants.js";
 import { foodMealVersionNutritionSchema } from "./food-meal-nutrition-schemas.js";
 import { foodIngredientIdSchema } from "./food-ingredient-schemas.js";
 import { foodMealTypeCodesSchema } from "./food-meal-type-schemas.js";
@@ -25,7 +29,7 @@ const versionNumberSchema = z.number().int().min(1);
 
 export const foodMealDifficultySchema = z.enum(["easy", "medium", "hard"]);
 
-const ingredientQuantitySchema = z.number().finite().positive().max(99_999_999);
+const ingredientQuantitySchema = z.number().finite().positive().max(MAX_INGREDIENT_QUANTITY);
 
 const mealIngredientInputSchema = z.strictObject({
   ingredientId: foodIngredientIdSchema,
