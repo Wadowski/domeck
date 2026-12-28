@@ -54,6 +54,16 @@ export type StoredFolder = {
   familyId: string | null;
 };
 
+export type ListFolderEntry = {
+  id: string;
+  ownerUserId: string;
+  ownerFamilyId: string | null;
+  parentId: string | null;
+  name: string;
+  listCount: number;
+  deletedAt: string | null;
+};
+
 export type StoredList = {
   id: string;
   title: string;
@@ -82,6 +92,7 @@ export type ListItemRowBody = {
 export type ListsWorld = {
   lists: Record<string, StoredList>;
   items?: Record<string, StoredListItem>;
+  lastFolderStatus?: number;
 };
 
 export type NotesWorld = {

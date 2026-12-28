@@ -20,6 +20,8 @@ export const multiSelectPanelStyle: CSSProperties = {
   gap: tokens.space[2],
   minWidth: "12rem",
   maxWidth: "calc(100vw - 2rem)",
+  maxHeight: "60vh",
+  overflowY: "auto",
   boxSizing: "border-box",
   padding: tokens.space[3],
   borderWidth: "1px",
@@ -28,6 +30,12 @@ export const multiSelectPanelStyle: CSSProperties = {
   borderRadius: cssVar("radius-lg"),
   background: cssVar("color-surface"),
   boxShadow: cssVar("elevation-1"),
+};
+
+export const multiSelectSectionStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: tokens.space[2],
 };
 
 export const multiSelectAdornmentStyle: CSSProperties = {

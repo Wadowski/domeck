@@ -15,6 +15,7 @@ const refreshRail = vi.fn();
 const context = {
   rail: { status: "ready", counts: {}, refresh: refreshRail, retry: vi.fn() },
   families: [{ id: "f1", name: "Kowalski" }],
+  folders: { status: "ready", folders: [], refresh: vi.fn() },
   shared: { status: "ready", groups: [] },
 } as unknown as ListsOutletContext;
 

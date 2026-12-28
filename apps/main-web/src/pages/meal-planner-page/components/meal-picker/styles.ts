@@ -32,8 +32,7 @@ export const mealTitleStyle: CSSProperties = {
   overflowWrap: "anywhere",
 };
 
-export const mealMessageStyle: CSSProperties = {
-  display: "grid",
-  justifyItems: "start",
-  gap: tokens.space[2],
+export const newMealRowStyle: CSSProperties = {
+  display: "flex",
+  justifyContent: "flex-start",
 };

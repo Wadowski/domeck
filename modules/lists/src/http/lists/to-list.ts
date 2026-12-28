@@ -5,6 +5,7 @@ import type { ListRecord } from "../../types.js";
 
 export const toList = (list: ListRecord) => ({
   id: list.id,
+  folderId: list.folderId,
   ownerUserId: list.ownerUserId,
   ownerFamilyId: list.ownerFamilyId,
   title: list.title,

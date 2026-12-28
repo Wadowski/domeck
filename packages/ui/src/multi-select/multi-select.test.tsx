@@ -79,4 +79,44 @@ describe("MultiSelect", () => {
     expect(screen.getByTestId("filter-chevron")).toBeInTheDocument();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
+
+  it("groups options under section headers that can be collapsed", () => {
+    const onToggle = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <MultiSelect
+        sections={[
+          {
+            key: "personal",
+            title: "Personal",
+            options: [{ value: "work", label: "Work" }],
+            expanded: true,
+            onToggle: vi.fn(),
+            testId: "section-personal",
+          },
+          {
+            key: "smiths",
+            title: "The Smiths",
+            options: [{ value: "home", label: "Home" }],
+            expanded: false,
+            onToggle,
+            testId: "section-smiths",
+          },
+        ]}
+        selected={new Set(["work", "home"])}
+        onChange={onChange}
+        summary="All"
+        triggerLabel="Filter: All"
+        groupLabel="Filter"
+        testId="filter"
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Filter: All" }));
+
+    expect(screen.queryByRole("checkbox", { name: "Home" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "The Smiths" }));
+    expect(onToggle).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Work" }));
+    expect(onChange).toHaveBeenLastCalledWith(new Set(["home"]));
+  });
 });

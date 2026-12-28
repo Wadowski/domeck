@@ -10,10 +10,12 @@ export const insertListRow = (
   owner: ListOwner,
   title: string,
   listType: string,
+  folderId: string | null,
 ): Promise<ListRow> =>
   tx.listsList.create({
     data: {
       listId,
+      folderId,
       userId: owner.ownerUserId,
       familyId: owner.ownerFamilyId,
       title,

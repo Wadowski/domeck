@@ -3,7 +3,7 @@
 
 import { ApiError } from "@offgrid/api-client";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { Link, MemoryRouter } from "react-router-dom";
+import { Link, MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MEAL_DISCOVERY_PATH } from "../../food/constants.js";
 import { ToastProvider } from "../../toasts/index.js";
@@ -102,6 +102,35 @@ const renderPlanner = (width = 1280) => {
         <MealPlannerPage />
       </ToastProvider>
     </MemoryRouter>,
+  );
+};
+
+const renderPlannerAt = (entry: { pathname: string; search: string; state?: unknown }) => {
+  setViewport(1280);
+  return render(
+    <MemoryRouter initialEntries={[entry]}>
+      <ToastProvider placement="bottom-start">
+        <LocationProbe />
+        <Routes>
+          <Route path="/meals/planner" element={<MealPlannerPage />} />
+          <Route path="/meals/new" element={<EditorProbe />} />
+        </Routes>
+      </ToastProvider>
+    </MemoryRouter>,
+  );
+};
+
+const LocationProbe = () => {
+  const location = useLocation();
+  return <div data-testid="location-probe">{JSON.stringify({ state: location.state })}</div>;
+};
+
+const EditorProbe = () => {
+  const location = useLocation();
+  return (
+    <div data-testid="editor-probe">
+      {JSON.stringify({ pathname: location.pathname, state: location.state })}
+    </div>
   );
 };
 
@@ -332,24 +361,34 @@ describe("MealPlannerPage", () => {
     expect(screen.queryByTestId("planner-add")).not.toBeInTheDocument();
   });
 
-  it("offers to create a meal when there are no meals and nothing is planned", async () => {
+  it("shows the empty week when there are no meals", async () => {
     mocks.listMealPlans.mockResolvedValue({ plans: [] });
     mocks.searchFoodMeals.mockResolvedValue({ meals: [], nextCursor: null });
 
     renderPlanner();
 
-    expect(await screen.findByText("You have no meals yet.")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Meal planner" })).toBeInTheDocument();
-    expect(screen.getByTestId("segmented-option-plan")).toHaveAttribute("aria-pressed", "true");
-    expect(screen.queryByTestId("planner-add")).not.toBeInTheDocument();
+    expect(await screen.findByTestId("meal-planner-week")).toBeInTheDocument();
+    expect(screen.getByTestId("planner-add")).toBeInTheDocument();
+    expect(screen.getByTestId("planner-add-lunch-2026-03-03")).toBeInTheDocument();
   });
 
-  it("keeps the planner when the week has meals although the library is empty", async () => {
+  it("offers a new meal in the add dialog when the library is empty", async () => {
     mocks.searchFoodMeals.mockResolvedValue({ meals: [], nextCursor: null });
-
     renderPlanner();
+    fireEvent.click(await screen.findByTestId("planner-add"));
 
-    expect(await screen.findByTestId("meal-planner-week")).toBeInTheDocument();
+    expect(await screen.findByText("You have no meals yet.")).toBeInTheDocument();
+    expect(screen.getByTestId("planner-new-meal")).toBeInTheDocument();
+  });
+
+  it("offers a new meal in the add dialog when nothing matches the search", async () => {
+    renderPlanner();
+    fireEvent.click(await screen.findByTestId("planner-add"));
+    mocks.searchFoodMeals.mockResolvedValue({ meals: [], nextCursor: null });
+    fireEvent.change(screen.getByTestId("planner-add-search"), { target: { value: "soup" } });
+
+    expect(await screen.findByText("No meals match your search")).toBeInTheDocument();
+    expect(screen.getByTestId("planner-new-meal")).toBeInTheDocument();
   });
 
   it("shows that the planner is loading", async () => {
@@ -385,14 +424,6 @@ describe("MealPlannerPage", () => {
       from: "2026-03-09",
       to: "2026-03-15",
     });
-  });
-
-  it("asks for a single meal to learn whether there are any", async () => {
-    renderPlanner();
-
-    await screen.findByTestId("meal-planner-week");
-
-    expect(mocks.searchFoodMeals).toHaveBeenCalledWith({ limit: 1 }, expect.anything());
   });
 
   it("keeps the picked meal when the search no longer lists it", async () => {
@@ -666,5 +697,117 @@ describe("MealPlannerPage", () => {
 
     await waitFor(() => expect(mocks.loadProfile).toHaveBeenCalled());
     expect(await screen.findByTestId("meal-planner-week")).toBeInTheDocument();
+  });
+
+  it("opens the meal editor with the searched text as the title", async () => {
+    renderPlannerAt({ pathname: "/meals/planner", search: "?date=2026-03-02" });
+    fireEvent.click(await screen.findByTestId("planner-add-lunch-2026-03-03"));
+    fireEvent.change(screen.getByTestId("planner-add-search"), { target: { value: "  soup  " } });
+
+    fireEvent.click(await screen.findByTestId("planner-new-meal"));
+
+    expect(JSON.parse(screen.getByTestId("editor-probe").textContent ?? "")).toEqual({
+      pathname: "/meals/new",
+      state: {
+        title: "soup",
+        pick: { date: "2026-03-03", foodType: "lunch", target: "personal" },
+      },
+    });
+  });
+
+  it("keeps at most the title length of the searched text as the new meal's title", async () => {
+    renderPlannerAt({ pathname: "/meals/planner", search: "?date=2026-03-02" });
+    fireEvent.click(await screen.findByTestId("planner-add-lunch-2026-03-03"));
+    fireEvent.change(screen.getByTestId("planner-add-search"), {
+      target: { value: "a".repeat(120) },
+    });
+
+    fireEvent.click(await screen.findByTestId("planner-new-meal"));
+
+    expect(JSON.parse(screen.getByTestId("editor-probe").textContent ?? "")).toEqual({
+      pathname: "/meals/new",
+      state: {
+        title: "a".repeat(100),
+        pick: { date: "2026-03-03", foodType: "lunch", target: "personal" },
+      },
+    });
+  });
+
+  it("offers a new meal in the add dialog while the search is loading", async () => {
+    mocks.searchFoodMeals.mockReturnValue(new Promise(() => undefined));
+    renderPlannerAt({ pathname: "/meals/planner", search: "?date=2026-03-02" });
+
+    fireEvent.click(await screen.findByTestId("planner-add-lunch-2026-03-03"));
+
+    expect(await screen.findByTestId("planner-new-meal")).toBeInTheDocument();
+  });
+
+  it("offers a new meal in the add dialog after the search failed", async () => {
+    mocks.searchFoodMeals.mockRejectedValue(new Error("offline"));
+    renderPlannerAt({ pathname: "/meals/planner", search: "?date=2026-03-02" });
+
+    fireEvent.click(await screen.findByTestId("planner-add-lunch-2026-03-03"));
+
+    expect(await screen.findByRole("button", { name: "Try again" })).toBeInTheDocument();
+    expect(screen.getByTestId("planner-new-meal")).toBeInTheDocument();
+  });
+
+  it("reopens the add dialog on the day and type of the new meal with it selected", async () => {
+    renderPlannerAt({
+      pathname: "/meals/planner",
+      search: "?date=2026-03-03",
+      state: {
+        pick: { date: "2026-03-03", foodType: "lunch", target: "personal" },
+        meal: { id: MEAL_ID, title: "Porridge", servings: 2 },
+      },
+    });
+
+    const dialog = await screen.findByTestId("planner-add-dialog");
+
+    expect(within(dialog).getByTestId("planner-add-day")).toHaveValue("2026-03-03");
+    expect(within(dialog).getByTestId("segmented-option-lunch")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(within(dialog).getByRole("radio", { name: /Porridge/ })).toBeChecked();
+    expect(within(dialog).getByTestId("planner-add-save")).toBeEnabled();
+  });
+
+  it("selects the family plan when the new meal was for the family", async () => {
+    signInToFamily("edit");
+    renderPlannerAt({
+      pathname: "/meals/planner",
+      search: "?date=2026-03-03",
+      state: {
+        pick: { date: "2026-03-03", foodType: "dinner", target: "family" },
+        meal: { id: MEAL_ID, title: "Porridge", servings: 2 },
+      },
+    });
+
+    const dialog = await screen.findByTestId("planner-add-dialog");
+
+    expect(within(dialog).getByTestId("segmented-option-family")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("does not reopen the add dialog after it was cancelled", async () => {
+    renderPlannerAt({
+      pathname: "/meals/planner",
+      search: "?date=2026-03-03",
+      state: {
+        pick: { date: "2026-03-03", foodType: "lunch", target: "personal" },
+        meal: { id: MEAL_ID, title: "Porridge", servings: 2 },
+      },
+    });
+    fireEvent.click(await screen.findByTestId("planner-add-cancel"));
+
+    await waitFor(() => expect(screen.queryByTestId("planner-add-dialog")).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(JSON.parse(screen.getByTestId("location-probe").textContent ?? "")).toEqual({
+        state: null,
+      }),
+    );
   });
 });

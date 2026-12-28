@@ -3,14 +3,13 @@
 
 import type { ModuleDatabase } from "@offgrid/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
-import { isVisibleFolder } from "../../domain/folders/is-visible-folder.js";
-import { toFolderIndex } from "../../domain/folders/to-folder-index.js";
 import { publishNoteFolderUpdated } from "../../events/folders/publish-note-folder-updated.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
 import { loadOwnerFolderRows } from "../../infrastructure/folders/load-owner-folder-rows.js";
 import { updateFolderRow } from "../../infrastructure/folders/update-folder-row.js";
 import type { NoteFolderOutcome, NotesActor } from "../../types.js";
 import { writeAsUser } from "../write-as-user.js";
+import { isFolderVisible, toFolderIndex } from "@offgrid/contracts";
 
 export const trashNoteFolder = (
   db: ModuleDatabase,
@@ -23,7 +22,7 @@ export const trashNoteFolder = (
       return { outcome: "not-found" };
     }
     const folders = toFolderIndex(await loadOwnerFolderRows(tx, folderOwner(target)));
-    if (!isVisibleFolder(folders, folderId)) {
+    if (!isFolderVisible(folders, folderId)) {
       return { outcome: "not-found" };
     }
     const row = await updateFolderRow(tx, folderId, { deletedAt: new Date() });

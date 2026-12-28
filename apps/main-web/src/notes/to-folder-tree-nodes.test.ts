@@ -8,13 +8,18 @@ import type { NoteFolder } from "./types.js";
 const folder = (id: string, name: string, parentId: string | null, noteCount = 0) =>
   ({ id, name, parentId, noteCount }) as unknown as NoteFolder;
 
+const countOf = (folder: NoteFolder): number => folder.noteCount;
+
 describe("toFolderTreeNodes", () => {
   it("nests folders under their parent and sorts siblings by name", () => {
-    const nodes = toFolderTreeNodes([
-      folder("b", "Soups", "root"),
-      folder("root", "Recipes", null, 3),
-      folder("a", "Breakfast", "root", 1),
-    ]);
+    const nodes = toFolderTreeNodes(
+      [
+        folder("b", "Soups", "root"),
+        folder("root", "Recipes", null, 3),
+        folder("a", "Breakfast", "root", 1),
+      ],
+      countOf,
+    );
     expect(nodes).toHaveLength(1);
     expect(nodes[0]?.label).toBe("Recipes");
     expect(nodes[0]?.caption).toBe("3");
@@ -23,7 +28,7 @@ describe("toFolderTreeNodes", () => {
   });
 
   it("places a folder whose parent is missing at the root", () => {
-    const nodes = toFolderTreeNodes([folder("orphan", "Loose", "gone")]);
+    const nodes = toFolderTreeNodes([folder("orphan", "Loose", "gone")], countOf);
     expect(nodes.map((node) => node.id)).toEqual(["orphan"]);
     expect(nodes[0]?.hasChildren).toBe(false);
   });
@@ -32,7 +37,7 @@ describe("toFolderTreeNodes", () => {
     const chain = ["l1", "l2", "l3", "l4", "l5", "l6"].map((id, index) =>
       folder(id, id, index === 0 ? null : (["l1", "l2", "l3", "l4", "l5"][index - 1] ?? null)),
     );
-    let node = toFolderTreeNodes(chain)[0];
+    let node = toFolderTreeNodes(chain, countOf)[0];
     let depth = 1;
     while (node?.children?.[0]) {
       node = node.children[0];

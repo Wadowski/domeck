@@ -21,11 +21,6 @@ export const listsRailSectionsStyle: CSSProperties = {
   minWidth: 0,
 };
 
-export const listsRailSubheadingStyle: CSSProperties = {
-  padding: `${tokens.space[8]} ${tokens.space[2]} 0`,
-  color: cssVar("color-muted"),
-};
-
 export const listsRailDividerStyle: CSSProperties = {
   width: "100%",
   margin: 0,

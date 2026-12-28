@@ -132,4 +132,29 @@ describe("Select", () => {
 
     expect(screen.queryByTestId("select-swatch")).not.toBeInTheDocument();
   });
+
+  it("renders grouped options under their group labels", () => {
+    renderWithI18n(
+      <Select
+        labelTextId="role.label"
+        optionGroups={[
+          {
+            key: "staff",
+            label: "Staff",
+            options: [{ value: "admin", labelTextId: "role.admin" }],
+          },
+          { key: "rest", label: "Everyone else", options: [{ value: "member", label: "Member" }] },
+        ]}
+        defaultValue="member"
+      />,
+    );
+
+    expect(screen.getByRole("group", { name: "Staff" })).toContainElement(
+      screen.getByRole("option", { name: "Administrator" }),
+    );
+    expect(screen.getByRole("group", { name: "Everyone else" })).toContainElement(
+      screen.getByRole("option", { name: "Member" }),
+    );
+    expect(screen.getByRole("combobox", { name: "Role" })).toHaveValue("member");
+  });
 });

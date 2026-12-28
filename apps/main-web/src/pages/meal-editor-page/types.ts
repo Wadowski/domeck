@@ -2,10 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { Ref } from "react";
+import type { NavigateOptions } from "react-router-dom";
 import type { FoodIngredient } from "../../food/types.js";
 import type { DraftIngredientLine, MealDraft, MealEditorStep } from "../../meals/types.js";
 
 export type MealEditorStatus = "loading" | "ready" | "failed";
+
+export type EditorDestination = { to: string; options?: NavigateOptions };
 
 export type MealEditorState = {
   readonly status: MealEditorStatus;
@@ -16,6 +19,7 @@ export type MealEditorState = {
   readonly saveFailed: boolean;
   readonly change: (patch: Partial<MealDraft>) => void;
   readonly addIngredient: (ingredient: FoodIngredient) => void;
+  readonly createIngredient: (ingredientName: string) => Promise<void>;
   readonly save: () => Promise<void>;
   readonly branch: () => Promise<void>;
   readonly reload: () => void;
@@ -32,6 +36,7 @@ export type MealIngredientsEditorProps = {
   readonly owned: boolean;
   readonly onChange: (patch: Partial<MealDraft>) => void;
   readonly onAdd: (ingredient: FoodIngredient) => void;
+  readonly onCreateIngredient: (ingredientName: string) => void;
 };
 
 export type EditorIngredientRowProps = {
@@ -46,6 +51,7 @@ export type EditorIngredientRowProps = {
 export type IngredientPickerProps = {
   readonly inputRef: Ref<HTMLInputElement>;
   readonly onAdd: (ingredient: FoodIngredient) => void;
+  readonly onCreate: (ingredientName: string) => void;
 };
 
 export type MealStepsEditorProps = {

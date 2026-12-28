@@ -14,7 +14,7 @@ describe("HeaderSearch", () => {
     render(<HeaderSearch onOpen={vi.fn()} onPreload={vi.fn()} />);
 
     const trigger = screen.getByRole("button", {
-      name: /Search events, notes, files, lists and meals/,
+      name: /Search events, notes, files, lists, meals and ingredients/,
     });
     expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
     expect(trigger).toHaveAttribute("aria-keyshortcuts", "Control+K Meta+K");
@@ -25,7 +25,9 @@ describe("HeaderSearch", () => {
     render(<HeaderSearch onOpen={onOpen} onPreload={vi.fn()} />);
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Search events, notes, files, lists and meals/ }),
+      screen.getByRole("button", {
+        name: /Search events, notes, files, lists, meals and ingredients/,
+      }),
     );
 
     expect(onOpen).toHaveBeenCalledTimes(1);
@@ -35,7 +37,7 @@ describe("HeaderSearch", () => {
     const onPreload = vi.fn();
     render(<HeaderSearch onOpen={vi.fn()} onPreload={onPreload} />);
     const trigger = screen.getByRole("button", {
-      name: /Search events, notes, files, lists and meals/,
+      name: /Search events, notes, files, lists, meals and ingredients/,
     });
 
     fireEvent.pointerEnter(trigger);

@@ -11,3 +11,9 @@ export const calendarListStyle: CSSProperties = {
   margin: 0,
   padding: 0,
 };
+
+export const calendarSectionsStyle: CSSProperties = {
+  display: "grid",
+  gap: tokens.space[2],
+  minWidth: 0,
+};

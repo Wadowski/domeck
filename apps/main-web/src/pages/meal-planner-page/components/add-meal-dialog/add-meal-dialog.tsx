@@ -4,8 +4,8 @@
 import { FOOD_PLAN_DEFAULT_START_TIMES } from "@offgrid/contracts";
 import { Button, Dialog, MaterialIcon, SegmentedControl, Text } from "@offgrid/ui";
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { isPlanEntryComplete } from "../../../../food/is-plan-entry-complete.js";
-import type { PlanFoodType, PlanScope, PlannerMeal } from "../../../../food/types.js";
 import { usePlannerMeals } from "../../../../food/use-planner-meals.js";
 import { useIsNarrow } from "../../../../media/use-is-narrow.js";
 import {
@@ -13,7 +13,12 @@ import {
   plannerDialogStyle,
   plannerSheetBodyStyle,
 } from "../../dialog-styles.js";
-import { PLANNER_FOOD_TYPES } from "../../../../food/constants.js";
+import {
+  MEAL_TITLE_MAX_LENGTH,
+  NEW_MEAL_PATH,
+  PLANNER_FOOD_TYPES,
+} from "../../../../food/constants.js";
+import type { NewMealState, PlanFoodType, PlanScope, PlannerMeal } from "../../../../food/types.js";
 import { useDialogSubmit } from "../../use-dialog-submit.js";
 import { AddMealFields } from "../add-meal-fields/add-meal-fields.js";
 import { AssigneePicker } from "../assignee-picker/assignee-picker.js";
@@ -27,20 +32,23 @@ export const AddMealDialog = ({
   days,
   initialDate,
   initialFoodType,
+  initialMeal,
+  initialTarget,
   family,
   onClose,
   onAdd,
 }: AddMealDialogProps) => {
   const narrow = useIsNarrow();
+  const navigate = useNavigate();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [foodType, setFoodType] = useState<PlanFoodType>(initialFoodType);
   const [date, setDate] = useState(initialDate);
-  const [query, setQuery] = useState("");
-  const [meal, setMeal] = useState<PlannerMeal | undefined>(undefined);
+  const [query, setQuery] = useState(initialMeal?.title ?? "");
+  const [meal, setMeal] = useState<PlannerMeal | undefined>(initialMeal);
   const [chosenStartTime, setChosenStartTime] = useState<string | undefined>(undefined);
   const [chosenServings, setChosenServings] = useState<string | undefined>(undefined);
   const { planChoice, chosenFamily, target, setTarget, selection, choose, assignees, blocked } =
-    useFamilyPlanChoice(family);
+    useFamilyPlanChoice(family, initialTarget);
   const library = usePlannerMeals(query);
   const mealId = meal?.id ?? "";
   const startTime = chosenStartTime ?? FOOD_PLAN_DEFAULT_START_TIMES[foodType];
@@ -52,6 +60,13 @@ export const AddMealDialog = ({
     blocked ||
     !isPlanEntryComplete({ date, startTime, ...(forFamily ? {} : { servings }) });
   const entry = { date, foodType, mealId, startTime };
+  const createMeal = () =>
+    navigate(NEW_MEAL_PATH, {
+      state: {
+        title: query.trim().slice(0, MEAL_TITLE_MAX_LENGTH),
+        pick: { date, foodType, target },
+      } satisfies NewMealState,
+    });
   const { saving, failed, refused, send } = useDialogSubmit(
     () =>
       onAdd(
@@ -114,6 +129,7 @@ export const AddMealDialog = ({
           onQueryChange={setQuery}
           onSelect={(id) => setMeal(library.meals.find((candidate) => candidate.id === id))}
           onRetry={library.reload}
+          onCreate={createMeal}
         />
         <AddMealFields
           narrow={narrow}

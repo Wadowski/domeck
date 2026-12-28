@@ -101,6 +101,13 @@ export type IngredientSearchState = {
   readonly reload: () => Promise<void>;
 };
 
+export type NewIngredientRouteState = {
+  readonly ingredientName: string;
+  readonly returnsToMealEditor: boolean;
+};
+
+export type CreatedIngredientHandoff = { ingredient: FoodIngredient | undefined };
+
 export type IngredientState = {
   readonly ingredient: FoodIngredient | undefined;
   readonly status: AsyncStatus;
@@ -161,6 +168,17 @@ export type PlannerMeal = {
   readonly servings: number;
   readonly energy: PlannedEnergy | undefined;
   readonly minutes: number | undefined;
+};
+
+export type PlannerMealPick = { date: string; foodType: PlanFoodType; target: PlanScope };
+
+export type NewMealState = { title: string; pick: PlannerMealPick };
+
+export type PlannerAddState = { pick: PlannerMealPick; meal: PlannerMeal };
+
+export type PlannerAddWireState = {
+  pick: PlannerMealPick;
+  meal: { id: string; title: string; servings: number };
 };
 
 export type MealPlanItemMove = { foodType?: PlanFoodType; date?: string };

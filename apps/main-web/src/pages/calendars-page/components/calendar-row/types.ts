@@ -5,5 +5,4 @@ import type { Calendar } from "../../../../calendars/types.js";
 
 export type CalendarRowProps = {
   readonly calendar: Calendar;
-  readonly familyName: string | undefined;
 };

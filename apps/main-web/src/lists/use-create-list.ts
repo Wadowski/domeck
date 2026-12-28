@@ -11,11 +11,16 @@ import type { NewList } from "./types.js";
 export const useCreateList = () => {
   const [status, setStatus] = useState<ListFormStatus>("idle");
 
-  const create = async ({ title, listType, familyId }: NewList): Promise<ListDetail | null> => {
+  const create = async ({
+    title,
+    listType,
+    familyId,
+    folderId,
+  }: NewList): Promise<ListDetail | null> => {
     setStatus("submitting");
     try {
       const list = await webListsClient.createList(
-        { scope: familyId === null ? "personal" : "family", title, listType },
+        { scope: familyId === null ? "personal" : "family", title, listType, folderId },
         familyId ?? undefined,
       );
       notifyListsChanged();

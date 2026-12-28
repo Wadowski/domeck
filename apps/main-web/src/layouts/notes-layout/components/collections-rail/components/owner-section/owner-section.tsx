@@ -43,7 +43,7 @@ export const OwnerSection = ({
       leadingLinks={[]}
       trailingLinks={[]}
       nodes={withFolderActions(
-        toFolderTreeNodes(collections.folders),
+        toFolderTreeNodes(collections.folders, (folder) => folder.noteCount),
         collections.folders,
         owner,
         ownerName,

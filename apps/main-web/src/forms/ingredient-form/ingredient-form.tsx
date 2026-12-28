@@ -38,6 +38,7 @@ export const IngredientForm = ({
   onSubmit,
   onLeave,
   archiveAction,
+  backTextId,
 }: IngredientFormProps) => {
   const [values, setValues] = useState<IngredientFormValues>(initialValues);
   const [errors, setErrors] = useState<IngredientFormErrors>({ nutrients: {} });
@@ -98,6 +99,7 @@ export const IngredientForm = ({
               />
             }
             onBack={guard.requestClose}
+            backTextId={backTextId}
             actions={phone ? undefined : actions}
           />
           {phone ? null : saveStatus}

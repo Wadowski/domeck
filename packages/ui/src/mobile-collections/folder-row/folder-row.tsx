@@ -6,16 +6,27 @@ import { IconTile } from "../../icon-tile/icon-tile.js";
 import { MaterialIcon } from "../../material-icon/material-icon.js";
 import { Text } from "../../text/text.js";
 import {
+  folderRowActionStyle,
   folderRowCountStyle,
+  folderRowFrameLinkStyle,
+  folderRowFrameStyle,
   folderRowLabelStyle,
   folderRowStyle,
   folderRowTileSize,
 } from "./styles.js";
 import type { FolderRowProps } from "./types.js";
 
-export const FolderRow = ({ to, icon, label, count, testId, renderLink }: FolderRowProps) =>
-  renderLink(to, {
-    style: folderRowStyle,
+export const FolderRow = ({
+  to,
+  icon,
+  label,
+  count,
+  testId,
+  renderLink,
+  action,
+}: FolderRowProps) => {
+  const link = renderLink(to, {
+    style: action === undefined ? folderRowStyle : folderRowFrameLinkStyle,
     "data-testid": testId,
     children: (
       <>
@@ -34,3 +45,13 @@ export const FolderRow = ({ to, icon, label, count, testId, renderLink }: Folder
       </>
     ),
   });
+  if (action === undefined) {
+    return link;
+  }
+  return (
+    <div style={folderRowFrameStyle}>
+      {link}
+      <div style={folderRowActionStyle}>{action}</div>
+    </div>
+  );
+};

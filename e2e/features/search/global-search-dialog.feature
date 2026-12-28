@@ -4,7 +4,7 @@
 @module:shell
 Feature: Global search dialog
 
-  One search box finds events, notes, files, lists and meals the signed-in person may see.
+  One search box finds events, notes, files, lists, meals and ingredients the signed-in person may see.
   Results are grouped by type. Choosing a result opens it. Everything here is
   reached by keyboard and by touch.
 
@@ -354,9 +354,50 @@ Feature: Global search dialog
     And I choose "Retry" in the "Meals" group
     Then the "Meals" group shows "Lentil soup"
 
-  Scenario: A query too long for the meal search shows no meals and no meal error
+  Scenario: A query too long for the meal and ingredient searches shows no meals or ingredients and no error
     Given I am signed in as "Anna Kowalska", a regular member
     And my family has an event with a title too long for the meal search next week
     When I search for that whole event title
     Then I see a group "Events" with "Family gathering"
     And I see no group "Meals"
+    And I see no group "Ingredients"
+
+  Scenario: Anna finds another person's ingredient by name and opens it
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the ingredient "Buckwheat"
+    When I search for the ingredient "Buckwheat"
+    Then I see a group "Ingredients" with "Buckwheat"
+    And I see the result "Buckwheat" with the caption "Grains"
+    When I choose the ingredient result "Buckwheat"
+    Then the ingredient "Buckwheat" opens
+
+  Scenario: Anna does not see an archived ingredient
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the ingredient "Buckwheat flour"
+    And "Piotr Nowak" has an archived ingredient "Buckwheat flakes"
+    When I search for both buckwheat ingredients
+    Then I see a group "Ingredients" with "Buckwheat flour"
+    And I see no result "Buckwheat flakes"
+
+  Scenario: Anna retries the ingredient search after it failed
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the ingredient "Buckwheat"
+    And I have a note with the same title as the ingredient "Buckwheat"
+    And the ingredient search is unavailable
+    When I search for the ingredient "Buckwheat"
+    Then the "Ingredients" group shows an error
+    And the "Notes" group shows "Buckwheat"
+    When the ingredient search becomes available
+    And I choose "Retry" in the "Ingredients" group
+    Then the "Ingredients" group shows "Buckwheat"
+
+  @ui @screen:global-search-ingredients
+  Scenario: Anna finds an ingredient in the Ingredients tab on a phone
+    Given I am signed in as "Anna Kowalska" on a phone
+    And "Piotr Nowak" has created the ingredient "Buckwheat"
+    And I have opened the search sheet
+    When I search for the ingredient "Buckwheat"
+    And I open the "Ingredients" tab
+    Then I see a group "Ingredients" with "Buckwheat"
+    And the "Ingredients" tab is selected
+    And the "Ingredients" tab is in view in the tab strip

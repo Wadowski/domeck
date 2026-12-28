@@ -18,13 +18,9 @@ export const calendarRowStyle = (active: boolean): CSSProperties => ({
   background: active ? cssVar("color-accent-soft") : "transparent",
 });
 
-export const calendarRowTextStyle: CSSProperties = {
-  display: "grid",
+export const calendarRowNameStyle: CSSProperties = {
   flex: 1,
   minWidth: 0,
-};
-
-export const calendarRowNameStyle: CSSProperties = {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",

@@ -9,7 +9,12 @@ import type { ListScopeName, ListShareAccess, ListTypeName } from "./types.js";
 export const createListAs = async (
   api: APIRequestContext,
   session: Session,
-  data: { scope: ListScopeName; title: string; listType: ListTypeName },
+  data: {
+    scope: ListScopeName;
+    title: string;
+    listType: ListTypeName;
+    folderId?: string | null;
+  },
   familyId?: string | null,
 ): Promise<JsonResponse> =>
   toJsonResponse(

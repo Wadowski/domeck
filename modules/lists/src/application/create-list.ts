@@ -3,6 +3,9 @@
 
 import { randomUUID } from "node:crypto";
 import type { ModuleDatabase } from "@offgrid/db";
+import { FolderNotFoundError } from "./errors/folder-not-found-error.js";
+import { isPlaceableFolder } from "./folders/is-placeable-folder.js";
+import { lockFolderChains } from "./folders/lock-folder-chains.js";
 import { insertListRow } from "../infrastructure/lists/insert-list-row.js";
 import { toListRecord } from "../infrastructure/lists/to-list-record.js";
 import { publishListCreated } from "../events/publish-list-created.js";
@@ -18,7 +21,14 @@ export const createList = (
   input: CreateListInput,
 ): Promise<ListRecord> =>
   runAsActor(db, actor, async (tx) => {
-    const row = await insertListRow(tx, randomUUID(), owner, input.title, input.listType);
+    const folderId = input.folderId ?? null;
+    if (folderId !== null) {
+      await lockFolderChains(tx, owner, [folderId]);
+    }
+    if (!(await isPlaceableFolder(tx, owner, folderId))) {
+      throw new FolderNotFoundError();
+    }
+    const row = await insertListRow(tx, randomUUID(), owner, input.title, input.listType, folderId);
     await syncListTitleMentions(tx, actor.userId, row, input.title);
     const list = toListRecord(row, await readMentionsOfList(tx, row.listId));
     await publishListCreated(tx, list);

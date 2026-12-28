@@ -3,8 +3,6 @@
 
 import type { ModuleDatabase } from "@offgrid/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
-import { isVisibleFolder } from "../../domain/folders/is-visible-folder.js";
-import { toFolderIndex } from "../../domain/folders/to-folder-index.js";
 import { isSameOwner } from "../../domain/notes/is-same-owner.js";
 import { ownerForScope } from "../../domain/notes/owner-for-scope.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
@@ -18,6 +16,7 @@ import type {
 import { writeAsUser } from "../write-as-user.js";
 import { moveNoteFolderAcrossOwners } from "./move-note-folder-across-owners.js";
 import { moveNoteFolderWithinOwner } from "./move-note-folder-within-owner.js";
+import { isFolderVisible, toFolderIndex } from "@offgrid/contracts";
 
 export const moveNoteFolder = (
   db: ModuleDatabase,
@@ -33,7 +32,7 @@ export const moveNoteFolder = (
     const sourceOwner = folderOwner(source);
     const sourceRows = await loadOwnerFolderRows(tx, sourceOwner);
     const sourceFolders = toFolderIndex(sourceRows);
-    if (!isVisibleFolder(sourceFolders, folderId)) {
+    if (!isFolderVisible(sourceFolders, folderId)) {
       return { outcome: "not-found" };
     }
     const target = input.scope === undefined ? sourceOwner : ownerForScope(input.scope, actor);

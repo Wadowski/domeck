@@ -10,6 +10,7 @@ import {
   Button,
   Card,
   Checkbox,
+  DisclosureSection,
   EmptyState,
   LinkedItemList,
   LinkedItems,
@@ -300,6 +301,17 @@ describe("accessibility", () => {
             value="admin"
             onChange={() => undefined}
           />
+          <DisclosureSection title="Personal" expanded onToggle={() => undefined} testId="open">
+            <Checkbox label="Studio" checked onChange={() => undefined} />
+          </DisclosureSection>
+          <DisclosureSection
+            title="The Smiths"
+            expanded={false}
+            onToggle={() => undefined}
+            testId="closed"
+          >
+            <Checkbox label="Chores" checked onChange={() => undefined} />
+          </DisclosureSection>
           <MultiSelect
             testId="filter"
             groupLabel="Filter"

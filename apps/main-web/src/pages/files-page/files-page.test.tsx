@@ -69,6 +69,7 @@ const CHILDREN_PAGE = {
   nextCursor: null,
 };
 const PHONE_QUERY = "(max-width: 767px)";
+const COLD_RENDER_TIMEOUT_MS = 15_000;
 
 const withPhoneWidth = (isPhone: boolean) => {
   const original = window.matchMedia;
@@ -127,8 +128,9 @@ describe("FilesPage", () => {
   it("opens the personal drive from the index without a folder id", async () => {
     renderAt("/files");
 
-    await waitFor(() =>
-      expect(screen.getByTestId("files-breadcrumbs")).toHaveTextContent("Personal"),
+    await waitFor(
+      () => expect(screen.getByTestId("files-breadcrumbs")).toHaveTextContent("Personal"),
+      { timeout: COLD_RENDER_TIMEOUT_MS },
     );
     await waitFor(() => expect(listDriveChildren).toHaveBeenCalled());
   });

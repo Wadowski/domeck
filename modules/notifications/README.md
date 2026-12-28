@@ -22,7 +22,7 @@ The module consumes domain facts and maps each one to a notice. Most mappings ar
 - `note-mention-added-v1` → `note-mentioned`, for the mentioned person, in the `notes` category, with `data = { noteId, mentionedByUserId, mentionedByDisplayName }`. The notice carries no title or text of the note (ADR 0057).
 - `list-mention-added-v1` → `list-mentioned`, for the mentioned person, in the `lists` category, with `data = { listId, mentionedByUserId, mentionedByDisplayName }` and `itemId` too when the mention is in item text. The notice carries no title or text of the list or the item (ADR 0066 section 4).
 
-`event-reminder` and `event-invited` items carry only `eventId`; the web client reads the event's name and time from the calendar when it shows them ([ADR 0090](../../docs/adr/0090-event-notices-read-the-event-when-shown.md)).
+`event-reminder` and `event-invited` items carry only `eventId`; the web client reads the event's name and time from the calendar when it shows them ([ADR 0091](../../docs/adr/0091-event-notices-read-the-event-when-shown.md)).
 
 Each subscriber writes the inbox item in its own transaction. The item's id is the id of the fact itself, so a redelivered fact leaves one item and two reminders of one event leave two items. The producer publishes the fact in the same transaction as the change, so a rolled-back change leaves no item. A producer never names a notice type. See [ADR 0026](../../docs/adr/0026-notifications-map-domain-facts.md).
 

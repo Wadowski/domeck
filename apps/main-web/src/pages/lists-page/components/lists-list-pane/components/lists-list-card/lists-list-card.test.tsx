@@ -11,6 +11,7 @@ const list = (overrides: Partial<ListSummary> = {}): ListSummary => ({
   id: "l1" as ListSummary["id"],
   ownerUserId: "u1" as ListSummary["ownerUserId"],
   ownerFamilyId: null,
+  folderId: null,
   title: "Groceries",
   listType: "shopping",
   archived: false,

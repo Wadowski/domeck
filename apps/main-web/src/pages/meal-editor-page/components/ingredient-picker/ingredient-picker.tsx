@@ -4,14 +4,17 @@
 import { Button, Text, TextField } from "@offgrid/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { MissingIngredientPrompt } from "../../../../lists/missing-ingredient-prompt/missing-ingredient-prompt.js";
 import { useIngredientSearch } from "../../../../food/use-ingredient-search.js";
 import type { IngredientPickerProps } from "../../types.js";
 import { ingredientResultsStyle } from "./styles.js";
 
-export const IngredientPicker = ({ inputRef, onAdd }: IngredientPickerProps) => {
+export const IngredientPicker = ({ inputRef, onAdd, onCreate }: IngredientPickerProps) => {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const search = useIngredientSearch({ query, categoryCode: "" });
+  const showsMissingPrompt =
+    search.status === "ready" && query.trim() !== "" && search.ingredients.length === 0;
 
   return (
     <>
@@ -39,6 +42,9 @@ export const IngredientPicker = ({ inputRef, onAdd }: IngredientPickerProps) => 
           </li>
         ))}
       </ul>
+      {showsMissingPrompt ? (
+        <MissingIngredientPrompt onCreate={() => onCreate(query.trim())} />
+      ) : null}
     </>
   );
 };

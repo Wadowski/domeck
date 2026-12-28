@@ -3,6 +3,7 @@
 
 import type { FastifyInstance } from "fastify";
 import type { ListsRouteContext } from "../types.js";
+import { registerListFoldersRoutes } from "./folders/register-list-folders-routes.js";
 import { registerCreateListCalendarEvent } from "./calendar-event/register-create-list-calendar-event.js";
 import { registerCountLists } from "./lists/register-count-lists.js";
 import { registerCreateList } from "./lists/register-create-list.js";
@@ -23,6 +24,7 @@ import { registerListSharesRoutes } from "./shares/register-list-shares-routes.j
 import { registerSearchLists } from "./search/register-search-lists.js";
 import { registerTrashList } from "./lists/register-trash-list.js";
 import { registerUpdateList } from "./lists/register-update-list.js";
+import { registerMoveListToFolder } from "./lists/register-move-list-to-folder.js";
 
 export const registerListsRoutes = (api: FastifyInstance, context: ListsRouteContext): void => {
   registerCreateList(api, context);
@@ -32,6 +34,7 @@ export const registerListsRoutes = (api: FastifyInstance, context: ListsRouteCon
   registerListListMentionables(api, context);
   registerListListAssignees(api, context);
   registerUpdateList(api, context);
+  registerMoveListToFolder(api, context);
   registerTrashList(api, context);
   registerRestoreList(api, context);
   registerListSharesRoutes(api, context);
@@ -45,4 +48,5 @@ export const registerListsRoutes = (api: FastifyInstance, context: ListsRouteCon
   registerTrashListItem(api, context);
   registerRestoreListItem(api, context);
   registerCreateListCalendarEvent(api, context);
+  registerListFoldersRoutes(api, context);
 };

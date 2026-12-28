@@ -21,6 +21,7 @@ import { test, type ScenarioWorld } from "../support/fixtures.js";
 import type { KnownList, ListsScenario } from "./types.js";
 import { signInThroughUi } from "../support/web-session.js";
 import { shareListForViewing } from "../support/share-list-for-viewing.js";
+import { storedListNamed } from "../support/stored-list-named.js";
 
 const { Given, When, Then } = createBdd(test);
 
@@ -137,7 +138,7 @@ const searchDialogOf = (page: Page): Locator => page.getByTestId("search-dialog"
 
 const searchFieldOf = (page: Page): Locator =>
   searchDialogOf(page).getByRole("combobox", {
-    name: "Search events, notes, files, lists and meals",
+    name: "Search events, notes, files, lists, meals and ingredients",
   });
 
 const groupOf = (page: Page, name: string): Locator =>
@@ -254,7 +255,7 @@ Given(
 
 Given(/^Anna has moved the list "([^"]*)" to the trash$/, async ({ world }, title: string) => {
   const session = await annaSessionOf(world);
-  const trashed = await trashListAs(world.api, session, knownListNamed(world, title).id);
+  const trashed = await trashListAs(world.api, session, storedListNamed(world, title).id);
   expectStatus(trashed, 200, `${title} could not be moved to the trash`);
 });
 

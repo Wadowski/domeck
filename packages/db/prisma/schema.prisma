@@ -758,17 +758,34 @@ model ListsUserDirectory {
   @@schema("lists")
 }
 
-model ListsList {
-  listId    String    @id @map("list_id") @db.Uuid
+model ListsFolder {
+  folderId  String    @id @map("folder_id") @db.Uuid
+  parentId  String?   @map("parent_id") @db.Uuid
   familyId  String?   @map("family_id") @db.Uuid
   userId    String?   @map("user_id") @db.Uuid
-  title     String    @default("") @db.Text
-  listType  String    @map("list_type") @db.Text
-  archived  Boolean   @default(false)
-  version   Int       @default(1)
+  name      String    @db.Text
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
   deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  @@index([deletedAt], map: "folder_deleted_at_idx")
+  @@map("folder")
+  @@schema("lists")
+}
+
+model ListsList {
+  listId          String    @id @map("list_id") @db.Uuid
+  familyId        String?   @map("family_id") @db.Uuid
+  userId          String?   @map("user_id") @db.Uuid
+  folderId        String?   @map("folder_id") @db.Uuid
+  folderTrashedAt DateTime? @map("folder_trashed_at") @db.Timestamptz(6)
+  title           String    @default("") @db.Text
+  listType        String    @map("list_type") @db.Text
+  archived        Boolean   @default(false)
+  version         Int       @default(1)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+  deletedAt       DateTime? @map("deleted_at") @db.Timestamptz(6)
 
   @@index([deletedAt], map: "list_deleted_at_idx")
   @@map("list")

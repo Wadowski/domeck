@@ -12,7 +12,7 @@ describe("customizeEnvironmentExample", () => {
   it("points ports, owner and repository at the fake release source and keeps other lines", () => {
     vi.stubEnv("OFFGRID_DOCKER_GID", "999");
     const text = customizeEnvironmentExample(
-      "OFFGRID_VERSION=\nOFFGRID_IMAGE_OWNER=wadowski\nOFFGRID_WEB_PORT=8080\nOFFGRID_DOCKER_GID=\nTZ=UTC\n",
+      "OFFGRID_VERSION=\nOFFGRID_IMAGE_OWNER=wadowski\nOFFGRID_WEB_PORT=8080\nOFFGRID_DOCKER_GID=0\nTZ=UTC\n",
     );
 
     expect(text).toContain("OFFGRID_VERSION=\n");

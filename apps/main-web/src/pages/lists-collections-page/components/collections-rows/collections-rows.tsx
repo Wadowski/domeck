@@ -2,12 +2,23 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { FolderRow, FolderSection, Text } from "@offgrid/ui";
+import { useTranslation } from "react-i18next";
 import { renderMobileListLink } from "../../../notes-page/render-mobile-list-link.js";
+import { LISTS_FAMILY_VIEW_PREFIX } from "../../../../lists/constants.js";
+import { toOwnerFolders } from "../../../../lists/folders/to-owner-folders.js";
 import { toListsPath } from "../../../../lists/to-lists-path.js";
+import { CollectionsOwnerSection } from "../collections-owner-section/collections-owner-section.js";
 import { CollectionsSharedSection } from "../collections-shared-section/collections-shared-section.js";
 import type { CollectionsRowsProps } from "./types.js";
 
-export const CollectionsRows = ({ counts, families, shared }: CollectionsRowsProps) => {
+export const CollectionsRows = ({
+  counts,
+  families,
+  folders,
+  shared,
+  onNewFolder,
+}: CollectionsRowsProps) => {
+  const { t } = useTranslation();
   return (
     <>
       <FolderSection
@@ -39,32 +50,31 @@ export const CollectionsRows = ({ counts, families, shared }: CollectionsRowsPro
         ))}
         testId="lists-collections-section-collections"
       />
-      <FolderSection
-        heading={<Text variant="label" textId="lists.rail.spaces" />}
-        rows={[
-          <FolderRow
-            key="personal"
-            to={toListsPath({ view: "personal" })}
-            icon="person"
-            label={<Text variant="action" textId="lists.mobile.personalHeading" />}
-            count={counts.personal}
-            testId="lists-collection-row-personal"
-            renderLink={renderMobileListLink}
-          />,
-          ...families.map((family) => (
-            <FolderRow
-              key={family.id}
-              to={toListsPath({ view: `family-${family.id}` })}
-              icon="family_restroom"
-              label={<Text variant="action" value={family.name} />}
-              count={counts.families.find((entry) => entry.familyId === family.id)?.count ?? 0}
-              testId={`lists-collection-row-family-${family.id}`}
-              renderLink={renderMobileListLink}
-            />
-          )),
-        ]}
-        testId="lists-collections-section-spaces"
+      <CollectionsOwnerSection
+        sectionKey="personal"
+        allTestId="lists-collection-row-personal"
+        heading={<Text variant="label" textId="lists.mobile.personalHeading" />}
+        view="personal"
+        familyId={null}
+        ownerName={t("lists.rail.personal")}
+        allCount={counts.personal}
+        folders={toOwnerFolders(folders, null)}
+        onNewFolder={onNewFolder}
       />
+      {families.map((family) => (
+        <CollectionsOwnerSection
+          key={family.id}
+          sectionKey={family.id}
+          allTestId={`lists-collection-row-family-${family.id}`}
+          heading={<Text variant="label" value={family.name} />}
+          view={`${LISTS_FAMILY_VIEW_PREFIX}${family.id}`}
+          familyId={family.id}
+          ownerName={family.name}
+          allCount={counts.families.find((entry) => entry.familyId === family.id)?.count ?? 0}
+          folders={toOwnerFolders(folders, family.id)}
+          onNewFolder={onNewFolder}
+        />
+      ))}
       <CollectionsSharedSection shared={shared} />
       <FolderSection
         heading={<Text variant="label" textId="lists.mobile.moreHeading" />}

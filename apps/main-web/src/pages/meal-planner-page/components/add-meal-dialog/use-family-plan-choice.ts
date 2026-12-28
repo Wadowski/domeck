@@ -7,9 +7,12 @@ import type { AssigneeSelection, PlanScope } from "../../../../food/types.js";
 import type { PlannerFamily } from "../../types.js";
 import type { FamilyPlanChoice } from "./types.js";
 
-export const useFamilyPlanChoice = (family: PlannerFamily | undefined): FamilyPlanChoice => {
+export const useFamilyPlanChoice = (
+  family: PlannerFamily | undefined,
+  initialTarget?: PlanScope,
+): FamilyPlanChoice => {
   const [target, setTarget] = useState<PlanScope>(
-    family?.scope === "family" ? "family" : "personal",
+    initialTarget ?? (family?.scope === "family" ? "family" : "personal"),
   );
   const [selection, setSelection] = useState<AssigneeSelection>({});
   const planChoice =

@@ -1,17 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Radio, Skeleton, SkeletonGroup, Text, TextField } from "@offgrid/ui";
+import { Button, MaterialIcon, Radio, Skeleton, SkeletonGroup, Text, TextField } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { AsyncResourceView } from "../../../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../../../async-resource/to-async-resource.js";
 import { MealDetails } from "../meal-details/meal-details.js";
+import { buttonLabelStyle } from "../../styles.js";
 import {
   mealListStyle,
-  mealMessageStyle,
   mealRowStyle,
   mealTitleStyle,
+  newMealRowStyle,
   pickerStyle,
 } from "./styles.js";
 import type { MealPickerProps } from "./types.js";
@@ -25,6 +25,7 @@ export const MealPicker = ({
   onQueryChange,
   onSelect,
   onRetry,
+  onCreate,
 }: MealPickerProps) => {
   const { t } = useTranslation();
 
@@ -54,12 +55,7 @@ export const MealPicker = ({
         isEmpty={(found) => found.length === 0}
         empty={
           search === "" ? (
-            <div style={mealMessageStyle}>
-              <Text variant="body" textId="food.planner.empty.title" />
-              <Link to="/meals/new">
-                <Text variant="link" textId="food.planner.empty.action" />
-              </Link>
-            </div>
+            <Text variant="body" textId="food.planner.empty.title" />
           ) : (
             <Text variant="body" textId="food.planner.noMatch" />
           )
@@ -90,6 +86,14 @@ export const MealPicker = ({
       {status === "ready" && meals.some((meal) => meal.energy?.partial) ? (
         <Text variant="caption" textId="food.discovery.partialNote" />
       ) : null}
+      <div style={newMealRowStyle}>
+        <Button variant="secondary" size="small" onClick={onCreate} data-testid="planner-new-meal">
+          <span style={buttonLabelStyle}>
+            <MaterialIcon name="add" size="1.125rem" color="currentColor" />
+            <Text variant="action" element="span" textId="food.planner.newMeal" />
+          </span>
+        </Button>
+      </div>
     </div>
   );
 };

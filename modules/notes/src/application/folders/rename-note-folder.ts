@@ -3,8 +3,6 @@
 
 import type { ModuleDatabase } from "@offgrid/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
-import { isVisibleFolder } from "../../domain/folders/is-visible-folder.js";
-import { toFolderIndex } from "../../domain/folders/to-folder-index.js";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
 import { countLiveNotesByFolder } from "../../infrastructure/folders/count-live-notes-by-folder.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
@@ -13,6 +11,7 @@ import { toNoteFolderRecord } from "../../infrastructure/folders/to-note-folder-
 import { updateFolderRow } from "../../infrastructure/folders/update-folder-row.js";
 import type { NoteFolderOutcome, NoteFolderRecord, NotesActor } from "../../types.js";
 import { writeAsUser } from "../write-as-user.js";
+import { isFolderVisible, toFolderIndex } from "@offgrid/contracts";
 
 export const renameNoteFolder = (
   db: ModuleDatabase,
@@ -27,7 +26,7 @@ export const renameNoteFolder = (
     }
     const owner = folderOwner(target);
     const folders = toFolderIndex(await loadOwnerFolderRows(tx, owner));
-    if (!isVisibleFolder(folders, folderId)) {
+    if (!isFolderVisible(folders, folderId)) {
       return { outcome: "not-found" };
     }
     if (await findSiblingNameTaken(tx, owner, target.parentId, name, folderId)) {
