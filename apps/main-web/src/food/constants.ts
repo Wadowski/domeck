@@ -41,6 +41,8 @@ export const DISPLAY_UNIT_LABELS: Readonly<Record<DisplayUnitCode | "kcal", stri
 
 export const INGREDIENTS_PATH = "/meals/ingredients";
 
+export const NEW_INGREDIENT_PATH = `${INGREDIENTS_PATH}/new`;
+
 export const PLANNER_FOOD_TYPES = ["breakfast", "lunch", "dinner", "snack"] as const;
 
 export const MEAL_DISCOVERY_SEARCH_DEBOUNCE_MS = 250;
