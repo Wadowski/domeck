@@ -354,7 +354,7 @@ Feature: Global search dialog
     And I choose "Retry" in the "Meals" group
     Then the "Meals" group shows "Lentil soup"
 
-  Scenario: A query too long for the meal search shows no meals and no meal error
+  Scenario: A query too long for the meal and ingredient searches shows no meals or ingredients and no error
     Given I am signed in as "Anna Kowalska", a regular member
     And my family has an event with a title too long for the meal search next week
     When I search for that whole event title
@@ -379,6 +379,18 @@ Feature: Global search dialog
     Then I see a group "Ingredients" with "Buckwheat flour"
     And I see no result "Buckwheat flakes"
 
+  Scenario: Anna retries the ingredient search after it failed
+    Given I am signed in as "Anna Kowalska", a regular member
+    And "Piotr Nowak" has created the ingredient "Buckwheat"
+    And I have a note with the same title as the ingredient "Buckwheat"
+    And the ingredient search is unavailable
+    When I search for the ingredient "Buckwheat"
+    Then the "Ingredients" group shows an error
+    And the "Notes" group shows "Buckwheat"
+    When the ingredient search becomes available
+    And I choose "Retry" in the "Ingredients" group
+    Then the "Ingredients" group shows "Buckwheat"
+
   @ui @screen:global-search-ingredients
   Scenario: Anna finds an ingredient in the Ingredients tab on a phone
     Given I am signed in as "Anna Kowalska" on a phone
@@ -388,3 +400,4 @@ Feature: Global search dialog
     And I open the "Ingredients" tab
     Then I see a group "Ingredients" with "Buckwheat"
     And the "Ingredients" tab is selected
+    And the "Ingredients" tab is in view in the tab strip
