@@ -3,10 +3,10 @@
 
 import type { ModuleTransaction } from "@offgrid/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
-import { isHiddenFolder } from "../../domain/folders/is-hidden-folder.js";
 import { isSameOwner } from "../../domain/folders/is-same-owner.js";
 import type { ListOwner } from "../../types.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
+import { isFolderVisible } from "@offgrid/contracts";
 
 export const isPlaceableFolder = async (
   tx: ModuleTransaction,
@@ -20,6 +20,6 @@ export const isPlaceableFolder = async (
   return (
     folder !== null &&
     isSameOwner(folderOwner(folder.target), owner) &&
-    !isHiddenFolder(folder.folders, folderId)
+    isFolderVisible(folder.folders, folderId)
   );
 };

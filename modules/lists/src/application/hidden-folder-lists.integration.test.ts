@@ -8,6 +8,7 @@ import { startListsTestDatabase } from "../../test/start-lists-test-database.js"
 import { truncateOutbox } from "../../test/truncate-outbox.js";
 import type { ListsTestDatabase } from "../../test/types.js";
 import type {
+  CreateListInput,
   ListFolderRecord,
   ListListQuery,
   ListRecord,
@@ -19,7 +20,13 @@ import { createList } from "./create-list.js";
 import { createListFolder } from "./folders/create-list-folder.js";
 import { trashListFolder } from "./folders/trash-list-folder.js";
 import { restoreListFolder } from "./folders/restore-list-folder.js";
+import { createListItem } from "./create-list-item.js";
 import { getList } from "./get-list.js";
+import { loadShoppingListForEvent } from "./calendar-event/load-shopping-list-for-event.js";
+import { listItemSuggestions } from "./suggestions/list-item-suggestions.js";
+import { listListMentionables } from "./mentions/list-list-mentionables.js";
+import { listListAssignees } from "./items/list-list-assignees.js";
+import { listListShares } from "./shares/list-list-shares.js";
 import { listLists } from "./list-lists.js";
 import { searchLists } from "./search-lists.js";
 import { trashList } from "./trash-list.js";
@@ -88,15 +95,16 @@ describe("lists in a hidden folder", { timeout: 60_000 }, () => {
   };
 
   const listIn = async (
-    folderId: string,
+    folderId: string | null,
     title: string,
     owner_: ListOwner,
     who: ListsActor,
+    listType: CreateListInput["listType"] = "general",
   ): Promise<ListRecord> =>
     createList(db.db, who, owner_, {
       scope: owner_.ownerFamilyId === null ? "personal" : "family",
       title,
-      listType: "general",
+      listType,
       folderId,
     });
 
@@ -134,6 +142,49 @@ describe("lists in a hidden folder", { timeout: 60_000 }, () => {
       updateList(db.db, shareeActor, list.id, { expectedVersion: list.version, title: "New" }),
     ).resolves.toEqual({ outcome: "not-found" });
     await expect(listListItems(db.db, shareeActor, list.id)).resolves.toEqual({
+      outcome: "not-found",
+    });
+  });
+
+  it("hides a list in a hidden folder from suggestions, mentions, assignees, shares and calendar links", async () => {
+    const folder = await folderIn("Shopping", personal, ownerActor);
+    const hidden = await listIn(folder.id, "Hidden shopping", personal, ownerActor, "shopping");
+    await createListItem(db.db, ownerActor, hidden.id, { text: "Oat milk" });
+    await shareList(db.db, ownerActor, hidden.id, { sharedWithUserId: sharee, accessType: "view" });
+    const weekly = await listIn(null, "Weekly", personal, ownerActor, "shopping");
+    const oatSearch = { q: "Oat", limit: 10 };
+    expect(await listItemSuggestions(db.db, ownerActor, weekly.id, oatSearch, null)).toMatchObject({
+      outcome: "found",
+      value: { items: [expect.objectContaining({ text: "Oat milk" })] },
+    });
+
+    await trashListFolder(db.db, ownerActor, folder.id);
+
+    expect(await listItemSuggestions(db.db, ownerActor, weekly.id, oatSearch, null)).toMatchObject({
+      outcome: "found",
+      value: { items: [] },
+    });
+    expect(await listItemSuggestions(db.db, ownerActor, hidden.id, oatSearch, null)).toEqual({
+      outcome: "not-found",
+    });
+    expect(await listItemSuggestions(db.db, shareeActor, hidden.id, oatSearch, null)).toEqual({
+      outcome: "not-found",
+    });
+    expect(await listListMentionables(db.db, ownerActor, hidden.id)).toEqual({
+      outcome: "not-found",
+    });
+    expect(await listListMentionables(db.db, shareeActor, hidden.id)).toEqual({
+      outcome: "not-found",
+    });
+    expect(await listListAssignees(db.db, ownerActor, hidden.id)).toEqual({ outcome: "not-found" });
+    expect(await listListAssignees(db.db, shareeActor, hidden.id)).toEqual({
+      outcome: "not-found",
+    });
+    expect(await listListShares(db.db, ownerActor, hidden.id)).toEqual({ outcome: "not-found" });
+    expect(await loadShoppingListForEvent(db.db, ownerActor, hidden.id)).toEqual({
+      outcome: "not-found",
+    });
+    expect(await loadShoppingListForEvent(db.db, shareeActor, hidden.id)).toEqual({
       outcome: "not-found",
     });
   });

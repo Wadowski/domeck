@@ -3,7 +3,6 @@
 
 import type { ModuleDatabase } from "@offgrid/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
-import { isHiddenByAncestor } from "../../domain/folders/is-hidden-by-ancestor.js";
 import { countListsByFolder } from "../../infrastructure/folders/count-lists-by-folder.js";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
 import { loadOwnerFolderRows } from "../../infrastructure/folders/load-owner-folder-rows.js";
@@ -13,6 +12,9 @@ import type { ListFolderOutcome, ListFolderRecord, ListsActor } from "../../type
 import { runAsActor } from "../run-as-actor.js";
 import { applyFolderVisibility } from "./apply-folder-visibility.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
+import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
+import { lockOwnerFolders } from "../../infrastructure/folders/lock-owner-folders.js";
+import { isFolderHiddenByAncestor } from "@offgrid/contracts";
 
 export const restoreListFolder = (
   db: ModuleDatabase,
@@ -20,6 +22,11 @@ export const restoreListFolder = (
   folderId: string,
 ): Promise<ListFolderOutcome<ListFolderRecord>> =>
   runAsActor(db, actor, async (tx): Promise<ListFolderOutcome<ListFolderRecord>> => {
+    const target = await findFolderRow(tx, folderId);
+    if (target === null) {
+      return { outcome: "not-found" };
+    }
+    await lockOwnerFolders(tx, folderOwner(target));
     const owned = await loadOwnedFolder(tx, folderId);
     if (owned === null) {
       return { outcome: "not-found" };
@@ -27,7 +34,7 @@ export const restoreListFolder = (
     if (owned.target.deletedAt === null) {
       return { outcome: "not-trashed" };
     }
-    if (isHiddenByAncestor(owned.folders, folderId)) {
+    if (isFolderHiddenByAncestor(owned.folders, folderId)) {
       return { outcome: "not-found" };
     }
     const owner = folderOwner(owned.target);

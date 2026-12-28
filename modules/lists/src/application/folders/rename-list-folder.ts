@@ -3,7 +3,6 @@
 
 import type { ModuleDatabase } from "@offgrid/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
-import { isHiddenFolder } from "../../domain/folders/is-hidden-folder.js";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
 import { countListsByFolder } from "../../infrastructure/folders/count-lists-by-folder.js";
 import { toListFolderRecord } from "../../infrastructure/folders/to-list-folder-record.js";
@@ -11,6 +10,7 @@ import { updateFolderRow } from "../../infrastructure/folders/update-folder-row.
 import type { ListFolderOutcome, ListFolderRecord, ListsActor } from "../../types.js";
 import { runAsActor } from "../run-as-actor.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
+import { isFolderVisible } from "@offgrid/contracts";
 
 export const renameListFolder = (
   db: ModuleDatabase,
@@ -20,7 +20,7 @@ export const renameListFolder = (
 ): Promise<ListFolderOutcome<ListFolderRecord>> =>
   runAsActor(db, actor, async (tx): Promise<ListFolderOutcome<ListFolderRecord>> => {
     const owned = await loadOwnedFolder(tx, folderId);
-    if (owned === null || isHiddenFolder(owned.folders, folderId)) {
+    if (owned === null || !isFolderVisible(owned.folders, folderId)) {
       return { outcome: "not-found" };
     }
     const owner = folderOwner(owned.target);
