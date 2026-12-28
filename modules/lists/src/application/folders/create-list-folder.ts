@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import {
-  FOLDER_MAX_DEPTH,
   isFolderVisible,
+  isWithinFolderDepthLimit,
   newFolderDepth,
   toFolderIndex,
 } from "@offgrid/contracts";
@@ -33,7 +33,7 @@ export const createListFolder = (
     if (input.parentId !== null && !isFolderVisible(folders, input.parentId)) {
       return { outcome: "not-found" };
     }
-    if (newFolderDepth(folders, input.parentId) > FOLDER_MAX_DEPTH) {
+    if (!isWithinFolderDepthLimit(newFolderDepth(folders, input.parentId))) {
       return { outcome: "too-deep" };
     }
     if (await findSiblingNameTaken(tx, owner, input.parentId, input.name, null)) {
