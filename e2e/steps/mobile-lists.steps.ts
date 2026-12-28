@@ -21,10 +21,6 @@ import { addFieldOf } from "../support/list-screens.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { holdResponseUntilReleased } from "../support/hold-response-until-released.js";
 import { releaseHeld } from "../support/release-held-get.js";
-import {
-  logListAssigneeDiagnostics,
-  watchAssigneeResponses,
-} from "../support/list-assignee-diagnostics.js";
 import { ownSessionOf } from "../support/own-session.js";
 import { webBaseUrl } from "../support/stack.js";
 import { storedListNamed } from "../support/stored-list-named.js";
@@ -311,10 +307,8 @@ When(
 When(/^Ben opens the list "([^"]*)" on a phone$/, async ({ page, world }, title: string) => {
   const stored = storedListNamed(world, title);
   const owner = await sessionOf(world, ANNA);
-  const flush = watchAssigneeResponses(world, page, stored.id);
   await openPhonePath(page, `/lists/${SHARED_VIEW_PREFIX}${owner.userId}/${stored.id}`);
   await expect(page.getByTestId("lists-mobile-detail")).toBeVisible();
-  await flush("phone first-load");
 });
 
 When("Anna taps the checkbox of the item {string}", async ({ page }, text: string) => {
@@ -423,8 +417,7 @@ Then(/^the assignee sheet offers "([^"]*)"$/, async ({ page, world }, name: stri
 
 Then(
   /^the item "([^"]*)" shows the assignee "([^"]*)" as text$/,
-  async ({ page, world }, text: string, name: string) => {
-    await logListAssigneeDiagnostics(world, "Groceries", "phone view-only");
+  async ({ page }, text: string, name: string) => {
     await expect(itemRowOf(page, text).getByTestId("list-item-assignee-status")).toContainText(
       name,
     );
