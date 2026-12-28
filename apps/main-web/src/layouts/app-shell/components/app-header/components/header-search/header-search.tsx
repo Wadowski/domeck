@@ -20,7 +20,12 @@ export const HeaderSearch = ({ onOpen, onPreload }: HeaderSearchProps) => (
       onFocus={onPreload}
     >
       <MaterialIcon name="search" size="18px" color="currentColor" />
-      <Text variant="body" element="span" textId="shell.searchPlaceholder" />
+      <Text
+        variant="body"
+        element="span"
+        className="og-header-search-placeholder"
+        textId="shell.searchPlaceholder"
+      />
       <Text variant="caption" element="span" value={shortcutLabelFor(platformOfNavigator())} />
     </Button>
   </div>
