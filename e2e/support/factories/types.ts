@@ -139,4 +139,5 @@ export type EventInvitationInput = {
   startsAt?: string;
   endsAt?: string;
   startDate?: string;
+  endDate?: string;
 };

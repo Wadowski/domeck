@@ -5,21 +5,29 @@ import type { Locator, Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
 import { createCalendar } from "../support/factories/calendar.js";
-import { changeEvent, deleteEvent, eventsState } from "../support/factories/calendar-events.js";
+import { changeEvent, deleteEvent } from "../support/factories/calendar-events.js";
 import { removeGuest } from "../support/factories/calendar-guests.js";
 import {
   createEventInvitation,
   createEventReminderNotice,
 } from "../support/factories/notifications.js";
+import { eventIdNamed, lastEventId, rememberEvent } from "../support/event-notice-events.js";
+import { notificationTitleAt, titleIsAtStart } from "../support/notice-titles.js";
+import { popoverOf, showPopover } from "../support/notification-popover.js";
 import { captureScreen } from "../support/screenshots.js";
 
 const { Given, When, Then } = createBdd(test);
 
 const FEATURE = "Calendar notices name the event and say when it is";
-const POPOVER_TEST_ID = "notifications-popover";
+const MODAL_TEST_ID = "notifications-modal";
 const ONE_HOUR_MS = 60 * 60 * 1000;
 const UNAVAILABLE_TEXT = "This event is no longer available.";
 const VIEW_EVENT_TEXT = "View Event";
+const SHORT_DAY_MONTH = new Intl.DateTimeFormat("en-US", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 
 const personOf = (world: ScenarioWorld, name: "anna" | "tom") => {
   const person = world.people?.[name];
@@ -29,29 +37,40 @@ const personOf = (world: ScenarioWorld, name: "anna" | "tom") => {
   return person;
 };
 
-const popoverOf = (page: Page): Locator => page.getByTestId(POPOVER_TEST_ID);
+const modalOf = (page: Page): Locator => page.getByTestId(MODAL_TEST_ID);
 
-const showPopover = async (page: Page): Promise<void> => {
-  if (!(await popoverOf(page).isVisible())) {
-    await page.getByTestId("header-bell").click();
-  }
-  await expect(popoverOf(page)).toBeVisible();
+const utcDateKeyDaysAhead = (daysAhead: number): string => {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + daysAhead);
+  return date.toISOString().slice(0, 10);
 };
 
-const tomorrowUtcDate = (): string => {
-  const tomorrow = new Date();
-  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-  return tomorrow.toISOString().slice(0, 10);
-};
-
-const tomorrowAt = (clock: string): { startsAt: string; endsAt: string } => {
+const utcClockAt = (daysAhead: number, clock: string): Date => {
   const [hours, minutes] = clock.split(":").map(Number);
-  const startsAt = new Date(`${tomorrowUtcDate()}T00:00:00Z`);
-  startsAt.setUTCHours(hours ?? 0, minutes ?? 0, 0, 0);
+  const moment = new Date(`${utcDateKeyDaysAhead(daysAhead)}T00:00:00Z`);
+  moment.setUTCHours(hours ?? 0, minutes ?? 0, 0, 0);
+  return moment;
+};
+
+const eventWindowAt = (daysAhead: number, clock: string): { startsAt: string; endsAt: string } => {
+  const startsAt = utcClockAt(daysAhead, clock);
   return {
     startsAt: startsAt.toISOString(),
     endsAt: new Date(startsAt.getTime() + ONE_HOUR_MS).toISOString(),
   };
+};
+
+const dayAndMonthOf = (dateKey: string): string => {
+  const parts = SHORT_DAY_MONTH.formatToParts(new Date(`${dateKey}T12:00:00Z`));
+  const partValue = (type: Intl.DateTimeFormatPartTypes): string =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${partValue("day")} ${partValue("month")}`;
+};
+
+const dateLabelOf = (dateKey: string): string => {
+  const year = dateKey.slice(0, 4);
+  const currentYear = String(new Date().getUTCFullYear());
+  return year === currentYear ? dayAndMonthOf(dateKey) : `${dayAndMonthOf(dateKey)} ${year}`;
 };
 
 const calendarOf = async (world: ScenarioWorld, name: "anna" | "tom"): Promise<string> => {
@@ -68,57 +87,37 @@ const calendarOf = async (world: ScenarioWorld, name: "anna" | "tom"): Promise<s
   return calendar.id;
 };
 
-const rememberEvent = (world: ScenarioWorld, title: string, id: string): void => {
-  eventsState(world).events.push({ id, title, creator: "Tom" });
-};
-
-const eventIdNamed = (world: ScenarioWorld, title: string): string => {
-  const event = eventsState(world)
-    .events.filter((record) => record.title === title)
-    .at(-1);
-  if (event === undefined) {
-    throw new Error(`The event "${title}" was not created in this scenario.`);
-  }
-  return event.id;
-};
-
-const lastEventId = (world: ScenarioWorld): string => {
-  const event = eventsState(world).events.at(-1);
-  if (event === undefined) {
-    throw new Error("No event was created in this scenario.");
-  }
-  return event.id;
-};
-
-const inviteTomorrow = async (
+const inviteOnDay = async (
   world: ScenarioWorld,
   title: string,
+  daysAhead: number,
   clock: string,
 ): Promise<void> => {
   const anna = personOf(world, "anna");
   const tom = personOf(world, "tom");
-  const { startsAt, endsAt } = tomorrowAt(clock);
   const eventId = await createEventInvitation(world.api, tom, anna, {
     calendarId: await calendarOf(world, "tom"),
     title,
-    startsAt,
-    endsAt,
+    ...eventWindowAt(daysAhead, clock),
   });
   rememberEvent(world, title, eventId);
 };
 
-Given(/^she has a reminder for "([^"]+)" starting now$/, async ({ world }, title: string) => {
-  const anna = personOf(world, "anna");
-  await createEventReminderNotice(world.api, anna, {
-    calendarId: await calendarOf(world, "anna"),
-    title,
-  });
-});
+const expectTitleIn = async (surface: Locator, title: string): Promise<void> => {
+  await expect(notificationTitleAt(surface, title)).toHaveCount(1);
+};
 
 Given(
   /^Tom has invited her to "([^"]+)" tomorrow at (\d{2}:\d{2})$/,
   async ({ world }, title: string, clock: string) => {
-    await inviteTomorrow(world, title, clock);
+    await inviteOnDay(world, title, 1, clock);
+  },
+);
+
+Given(
+  /^Tom has invited her to "([^"]+)" five days from now at (\d{2}:\d{2})$/,
+  async ({ world }, title: string, clock: string) => {
+    await inviteOnDay(world, title, 5, clock);
   },
 );
 
@@ -130,29 +129,50 @@ Given(
     const eventId = await createEventInvitation(world.api, tom, anna, {
       calendarId: await calendarOf(world, "tom"),
       title,
-      startDate: tomorrowUtcDate(),
+      startDate: utcDateKeyDaysAhead(1),
     });
     rememberEvent(world, title, eventId);
   },
 );
+
+Given(
+  /^Tom has invited her to the all-day event "([^"]+)" starting tomorrow and lasting three days$/,
+  async ({ world }, title: string) => {
+    const anna = personOf(world, "anna");
+    const tom = personOf(world, "tom");
+    const eventId = await createEventInvitation(world.api, tom, anna, {
+      calendarId: await calendarOf(world, "tom"),
+      title,
+      startDate: utcDateKeyDaysAhead(1),
+      endDate: utcDateKeyDaysAhead(3),
+    });
+    rememberEvent(world, title, eventId);
+  },
+);
+
+Given(/^she has a reminder for "([^"]+)" starting now$/, async ({ world }, title: string) => {
+  const anna = personOf(world, "anna");
+  await createEventReminderNotice(world.api, anna, {
+    calendarId: await calendarOf(world, "anna"),
+    title,
+  });
+});
 
 When(
   /^Tom renames it to "([^"]+)" and moves it to (\d{2}:\d{2})$/,
   async ({ world }, title: string, clock: string) => {
     const tom = personOf(world, "tom");
     const eventId = lastEventId(world);
-    const { startsAt, endsAt } = tomorrowAt(clock);
     const changed = await changeEvent(world.api, tom.session, eventId, {
       title,
-      startsAt,
-      endsAt,
+      ...eventWindowAt(1, clock),
     });
     expect(changed.ok(), `Tom could not change the event to "${title}"`).toBe(true);
     rememberEvent(world, title, eventId);
   },
 );
 
-When(/^Tom deletes the event "([^"]+)"$/, async ({ world }, title: string) => {
+When(/^Tom deletes the invited event "([^"]+)"$/, async ({ world }, title: string) => {
   const tom = personOf(world, "tom");
   const response = await deleteEvent(world.api, tom.session, eventIdNamed(world, title));
   expect(response.ok(), `Tom could not delete "${title}"`).toBe(true);
@@ -171,10 +191,25 @@ When(/^Tom removes Anna as a guest of "([^"]+)"$/, async ({ world }, title: stri
 });
 
 Then(
-  /^the notifications popover shows a notice "([^"]+)" with its time$/,
-  async ({ page }, text: string) => {
-    await expect(popoverOf(page).getByText(new RegExp(`^${text} at \\d{2}:\\d{2}$`))).toHaveCount(
-      1,
+  /^the notifications popover shows a notice "([^"]+)" at (\d{2}:\d{2})$/,
+  async ({ page }, text: string, clock: string) => {
+    await expectTitleIn(popoverOf(page), `${text} at ${clock}`);
+  },
+);
+
+Then(
+  /^the notifications modal shows a notice "([^"]+)" at (\d{2}:\d{2})$/,
+  async ({ page }, text: string, clock: string) => {
+    await expectTitleIn(modalOf(page), `${text} at ${clock}`);
+  },
+);
+
+Then(
+  /^the notifications popover shows the notice "([^"]+)" on the date five days from now at (\d{2}:\d{2})$/,
+  async ({ page }, name: string, clock: string) => {
+    await expectTitleIn(
+      popoverOf(page),
+      `${name}, ${dateLabelOf(utcDateKeyDaysAhead(5))} at ${clock}`,
     );
   },
 );
@@ -182,6 +217,20 @@ Then(
 Then(/^the notifications popover shows a notice "([^"]+)"$/, async ({ page }, text: string) => {
   await expect(popoverOf(page).getByText(text, { exact: true })).toHaveCount(1);
 });
+
+Then(
+  /^the notifications popover shows a notice "([^"]+)" at the time it started$/,
+  async ({ page }, text: string) => {
+    await expect.poll(() => titleIsAtStart(popoverOf(page), text)).toBe(true);
+  },
+);
+
+Then(
+  /^the notifications modal shows a notice "([^"]+)" at the time it started$/,
+  async ({ page }, text: string) => {
+    await expect.poll(() => titleIsAtStart(modalOf(page), text)).toBe(true);
+  },
+);
 
 Then("the notifications popover is captured with its named notices", async ({ page }) => {
   await captureScreen(page, "notifications popover with events", FEATURE, () => showPopover(page), {

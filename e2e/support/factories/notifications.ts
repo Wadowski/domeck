@@ -210,7 +210,7 @@ const createInvitedEvent = (
     return createAllDayEvent(api, host.session, input.calendarId, {
       title: input.title,
       startDate: input.startDate,
-      endDate: input.startDate,
+      endDate: input.endDate ?? input.startDate,
     });
   }
   return createEventWithLocation(api, host.session, input.calendarId, {
