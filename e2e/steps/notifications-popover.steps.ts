@@ -75,7 +75,7 @@ When(
 );
 
 When(
-  "Anna chooses the first category filter in the notifications popover with the keyboard",
+  "Anna chooses the Calendar filter in the notifications popover with the keyboard",
   async ({ page }) => {
     await chooseFirstCategoryByKeyboard(popoverOf(page));
   },

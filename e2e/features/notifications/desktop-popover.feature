@@ -53,7 +53,7 @@ Feature: Notifications popover on a desktop
     And she has 1 unread calendar invitation from Tom
     And she has a password change notice
     When Anna opens the notifications popover from the bell on a desktop screen
-    And Anna chooses the first category filter in the notifications popover with the keyboard
+    And Anna chooses the Calendar filter in the notifications popover with the keyboard
     Then only the calendar notice is listed in the notifications popover
     And the password change notice is not listed in the notifications popover
 
