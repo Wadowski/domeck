@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ModuleTransaction } from "@offgrid/db";
-import { collectFolderSubtree } from "../../domain/folders/collect-folder-subtree.js";
+import { collectFolderSubtree } from "@offgrid/contracts";
 import { folderDepth } from "../../domain/folders/folder-depth.js";
 import { folderSubtreeHeight } from "../../domain/folders/folder-subtree-height.js";
 import { isVisibleFolder } from "../../domain/folders/is-visible-folder.js";

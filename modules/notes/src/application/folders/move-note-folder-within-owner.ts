@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ModuleTransaction } from "@offgrid/db";
-import { folderAncestorIds } from "../../domain/folders/folder-ancestor-ids.js";
+import { folderAncestorIds } from "@offgrid/contracts";
 import { folderDepth } from "../../domain/folders/folder-depth.js";
 import { folderSubtreeHeight } from "../../domain/folders/folder-subtree-height.js";
 import { isSelfOrDescendantTarget } from "../../domain/folders/is-self-or-descendant-target.js";

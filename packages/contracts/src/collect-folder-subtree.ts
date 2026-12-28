@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { NoteFolderRow } from "../../types.js";
-
-export const collectFolderSubtree = (
-  folders: readonly NoteFolderRow[],
+export const collectFolderSubtree = <
+  Folder extends { readonly folderId: string; readonly parentId: string | null },
+>(
+  folders: readonly Folder[],
   folderId: string,
-): NoteFolderRow[] => {
+): Folder[] => {
   const root = folders.find((folder) => folder.folderId === folderId);
   if (root === undefined) {
     return [];

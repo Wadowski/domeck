@@ -248,6 +248,8 @@ export * from "./note-folder-list-query-schema.js";
 export * from "./note-folder-list-schema.js";
 export * from "./note-folder-params-schema.js";
 export * from "./note-folder-schema.js";
+export * from "./folder-ancestor-ids.js";
+export * from "./collect-folder-subtree.js";
 export * from "./note-id-schema.js";
 export * from "./note-list-item-schema.js";
 export * from "./note-list-query-schema.js";

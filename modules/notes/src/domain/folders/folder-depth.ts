@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { NoteFolderRow } from "../../types.js";
-import { folderAncestorIds } from "./folder-ancestor-ids.js";
+import { folderAncestorIds } from "@offgrid/contracts";
 
 export const folderDepth = (
   folders: ReadonlyMap<string, NoteFolderRow>,
