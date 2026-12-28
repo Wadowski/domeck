@@ -27,6 +27,7 @@ import {
   uploadFileAs,
 } from "../support/factories/files.js";
 import { createCalendarNamed, createTimedEvent } from "../support/factories/calendar-events.js";
+import { listCalendars } from "../support/factories/calendar.js";
 import { addListItemAs, createListAs } from "../support/factories/lists.js";
 import { createNoteAs, setNoteFlagAs } from "../support/factories/notes.js";
 import { accountSessionOf } from "../support/family-sessions.js";
@@ -123,18 +124,17 @@ const postEventAt = async (
   }
 };
 
-const firstCalendarIdListedFor = (world: ScenarioWorld, session: Session): Promise<string> =>
+const personalCalendarIdOf = (world: ScenarioWorld, session: Session): Promise<string> =>
   eventually(
     async () => {
-      const calendars = await world.api.get("/api/calendars", {
-        headers: { authorization: `Bearer ${session.accessToken}` },
-      });
-      const listed = ((await calendars.json()) as { calendars: { id: string }[] }).calendars;
-      const calendarId = listed[0]?.id;
-      if (calendarId === undefined) {
-        throw new Error("No calendar is listed for the signed-in person.");
+      const calendars = await listCalendars(world.api, session);
+      const personal = calendars.find(
+        (calendar) => calendar.familyId === null && calendar.isDefault,
+      );
+      if (personal === undefined) {
+        throw new Error("The signed-in person has no default personal calendar yet.");
       }
-      return calendarId;
+      return personal.id;
     },
     { timeout: MEMBER_READY_TIMEOUT_MS, interval: MEMBER_READY_INTERVAL_MS },
   );
@@ -145,7 +145,7 @@ const createEventAt = async (
   startsAt: Date,
 ): Promise<void> => {
   const session = await sessionOf(world);
-  const calendarId = await firstCalendarIdListedFor(world, session);
+  const calendarId = await personalCalendarIdOf(world, session);
   await postEventAt(world.api, session, calendarId, title, startsAt);
 };
 
