@@ -106,6 +106,8 @@ export type NewIngredientRouteState = {
   readonly returnsToMealEditor: boolean;
 };
 
+export type CreatedIngredientHandoff = { ingredient: FoodIngredient | undefined };
+
 export type IngredientState = {
   readonly ingredient: FoodIngredient | undefined;
   readonly status: AsyncStatus;

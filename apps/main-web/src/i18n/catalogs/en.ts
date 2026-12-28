@@ -2115,6 +2115,7 @@ export const en = {
       },
       form: {
         newHeading: "New ingredient",
+        backToMeal: "Back to meal",
         editHeading: "Edit ingredient",
         details: "Details",
         name: "Name",

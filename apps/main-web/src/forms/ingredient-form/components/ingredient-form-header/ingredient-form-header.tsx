@@ -8,7 +8,12 @@ import { INGREDIENTS_PATH } from "../../../../food/constants.js";
 import { formHeaderRowStyle, formHeaderStyle } from "./styles.js";
 import type { IngredientFormHeaderProps } from "./types.js";
 
-export const IngredientFormHeader = ({ title, onBack, actions }: IngredientFormHeaderProps) => {
+export const IngredientFormHeader = ({
+  title,
+  onBack,
+  actions,
+  backTextId = "food.ingredients.list.heading",
+}: IngredientFormHeaderProps) => {
   const handleBack = (event: MouseEvent) => {
     if (onBack !== undefined) {
       event.preventDefault();
@@ -27,7 +32,7 @@ export const IngredientFormHeader = ({ title, onBack, actions }: IngredientFormH
         onClick={handleBack}
       >
         <MaterialIcon name="chevron_left" size="1rem" color="currentColor" />
-        <Text variant="label" textId="food.ingredients.list.heading" />
+        <Text variant="label" textId={backTextId} />
       </Button>
       <div style={formHeaderRowStyle}>
         {title}
