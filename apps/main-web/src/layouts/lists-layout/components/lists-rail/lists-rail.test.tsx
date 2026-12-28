@@ -41,7 +41,9 @@ const props = (overrides: Partial<ListsRailProps> = {}): ListsRailProps => ({
     refresh: vi.fn(),
     retry: vi.fn(),
   } as unknown as ListsRailProps["shared"],
+  folders: { status: "ready", folders: [], refresh: vi.fn() },
   selection: { view: "all", listId: null },
+  onNewFolder: vi.fn(),
   ...overrides,
 });
 
@@ -61,9 +63,17 @@ describe("ListsRail", () => {
     expect(screen.getByTestId("rail-general")).toHaveTextContent("2");
     expect(screen.getByTestId("rail-shopping")).toHaveTextContent("Shopping");
     expect(screen.getByTestId("rail-personal")).toHaveTextContent("3");
-    expect(screen.getByTestId("rail-family-f1")).toHaveTextContent("Kowalski");
+    expect(screen.getByTestId("lists-section-f1")).toHaveTextContent("Kowalski");
     expect(screen.getByTestId("rail-family-f1")).toHaveTextContent("1");
     expect(screen.getByTestId("rail-trash")).toHaveTextContent("2");
+  });
+
+  it("gives each owner section a New folder button, also when it has no folders", () => {
+    renderRail();
+
+    expect(screen.getByTestId("rail-new-folder-in-personal")).toBeInTheDocument();
+    expect(screen.getByTestId("rail-new-folder-in-f1")).toBeInTheDocument();
+    expect(screen.queryByText("Spaces")).toBeNull();
   });
 
   it("marks the selected collection as current and no other", () => {
