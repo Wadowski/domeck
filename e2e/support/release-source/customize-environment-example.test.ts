@@ -6,7 +6,6 @@ import { customizeEnvironmentExample } from "./customize-environment-example.js"
 
 describe("customizeEnvironmentExample", () => {
   beforeEach(() => {
-    // The docker group id is read from the host socket; pin it so the test does not need Docker.
     vi.stubEnv("OFFGRID_DOCKER_GID", "999");
   });
 

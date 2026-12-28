@@ -5,61 +5,29 @@ import { expect, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { openAs } from "../support/food-web-helpers.js";
-import { MEALS_PATH, bearer, personOf, recordResponse } from "../support/food-meal-helpers.js";
+import {
+  MEALS_PATH,
+  bearer,
+  createFoodIngredient,
+  createMealThroughApi,
+  mealIdByTitle,
+  personOf,
+  recordResponse,
+  rememberMealId,
+} from "../support/food-meal-helpers.js";
 
 const { Given, When, Then } = createBdd(test);
 
-const INGREDIENTS_PATH = "/api/food/ingredients";
 const NEW_MEAL_PATH = "/meals/new";
 
-const createIngredient = async (world: ScenarioWorld, name: string): Promise<string> => {
-  const created = await world.api.post(INGREDIENTS_PATH, {
-    headers: bearer(personOf(world, "food")),
-    data: { categoryCode: "grains", unit: "g", name },
-    failOnStatusCode: false,
-  });
-  expect(created.status()).toBe(201);
-  return ((await created.json()) as { id: string }).id;
-};
-
-const titleOf = async (world: ScenarioWorld, mealId: string): Promise<string | undefined> => {
-  const version = await world.api.get(`${MEALS_PATH}/${mealId}/versions/1`, {
-    headers: bearer(personOf(world, "food")),
-    failOnStatusCode: false,
-  });
-  return ((await version.json()) as { title?: string }).title;
-};
-
-const mealIdByTitle = async (world: ScenarioWorld, title: string): Promise<string> => {
-  for (const mealId of world.foodMealIds ?? []) {
-    if ((await titleOf(world, mealId)) === title) {
-      return mealId;
-    }
-  }
-  throw new Error(`No meal titled "${title}" was created in this scenario.`);
-};
-
-const createMealThroughApi = async (
+const addPartInEditor = async (
+  page: Page,
   world: ScenarioWorld,
-  draft: {
-    title: string;
-    ingredients: readonly { ingredientId: string; quantity: number }[];
-    steps: readonly { instruction: string }[];
-    parts?: readonly { mealId: string }[];
-  },
+  partTitle: string,
 ): Promise<void> => {
-  await recordResponse(
-    world,
-    await world.api.post(MEALS_PATH, {
-      headers: bearer(personOf(world, "food")),
-      data: { servings: 2, ...draft },
-      failOnStatusCode: false,
-    }),
-  );
-  const body = world.response?.body as { id?: string } | undefined;
-  expect(body?.id).toBeDefined();
-  world.foodMealIds = [...(world.foodMealIds ?? []), body?.id ?? ""];
-  world.foodMeal = { id: body?.id ?? "", versionNumber: 1 };
+  const mealId = mealIdByTitle(world, partTitle);
+  await page.getByLabel("Search meals to include", { exact: true }).fill(partTitle);
+  await page.getByTestId(`meal-editor-add-part-${mealId}`).click();
 };
 
 const createMealWithContent = async (
@@ -69,25 +37,13 @@ const createMealWithContent = async (
   step: string,
   partTitle?: string,
 ): Promise<void> => {
-  const ingredientId = await createIngredient(world, ingredientName);
-  const parts =
-    partTitle === undefined ? undefined : [{ mealId: await mealIdByTitle(world, partTitle) }];
+  const ingredientId = await createFoodIngredient(world, ingredientName);
   await createMealThroughApi(world, {
     title,
     ingredients: [{ ingredientId, quantity: 100 }],
     steps: [{ instruction: step }],
-    parts,
+    parts: partTitle === undefined ? undefined : [{ mealId: mealIdByTitle(world, partTitle) }],
   });
-};
-
-const addPartInEditor = async (
-  page: Page,
-  world: ScenarioWorld,
-  partTitle: string,
-): Promise<void> => {
-  const mealId = await mealIdByTitle(world, partTitle);
-  await page.getByLabel("Search meals to include", { exact: true }).fill(partTitle);
-  await page.getByTestId(`meal-editor-add-part-${mealId}`).click();
 };
 
 Given(
@@ -101,6 +57,39 @@ Given(
   "the person has created the meal {string} that includes {string} with the ingredient {string} and the step {string}",
   async ({ world }, title: string, partTitle: string, ingredient: string, step: string) => {
     await createMealWithContent(world, title, ingredient, step, partTitle);
+  },
+);
+
+Given(
+  "the person has created the meal {string} that only includes {string}",
+  async ({ world }, title: string, partTitle: string) => {
+    await createMealThroughApi(world, {
+      title,
+      parts: [{ mealId: mealIdByTitle(world, partTitle) }],
+    });
+  },
+);
+
+When(
+  "the person tries to create the meal {string} that only includes {string}",
+  async ({ world }, title: string, partTitle: string) => {
+    await recordResponse(
+      world,
+      await world.api.post(MEALS_PATH, {
+        headers: bearer(personOf(world, "food")),
+        data: {
+          title,
+          servings: 2,
+          ingredients: [],
+          parts: [{ mealId: mealIdByTitle(world, partTitle) }],
+        },
+        failOnStatusCode: false,
+      }),
+    );
+    const body = world.response?.body as { id?: string } | undefined;
+    if (body?.id !== undefined) {
+      rememberMealId(world, title, body.id);
+    }
   },
 );
 
@@ -120,7 +109,7 @@ When(
 When(
   "the person edits the meal {string} in the editor and includes the meal {string} and saves it",
   async ({ page, world }, title: string, partTitle: string) => {
-    const mealId = await mealIdByTitle(world, title);
+    const mealId = mealIdByTitle(world, title);
     await openAs(page, world, "food", `/meals/${mealId}/edit`);
     await addPartInEditor(page, world, partTitle);
     await page.getByRole("button", { name: "Save meal", exact: true }).click();
@@ -147,7 +136,7 @@ Then(
 Then(
   "the group title {string} opens the meal {string}",
   async ({ page, world }, group: string, title: string) => {
-    const mealId = await mealIdByTitle(world, title);
+    const mealId = mealIdByTitle(world, title);
     await page.getByRole("link", { name: group, exact: true }).first().click();
     await expect(page).toHaveURL(new RegExp(`/meals/${mealId}$`));
   },

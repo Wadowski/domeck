@@ -145,3 +145,11 @@ export type FoodNutritionBody = Pick<
 export type FoodMealListBody = {
   meals: FoodMealBody[];
 };
+
+export interface MealDraftThroughApi {
+  readonly title: string;
+  readonly servings?: number;
+  readonly ingredients?: readonly { ingredientId: string; quantity: number }[];
+  readonly steps?: readonly { instruction: string }[];
+  readonly parts?: readonly { mealId: string }[];
+}
