@@ -38,6 +38,7 @@ const INVITED_EVENT_ENDS_AT = "2026-12-01T09:30:00Z";
 const ONE_HOUR_MS = 60 * 60 * 1000;
 const NOTICE_WAIT_TIMEOUT_MS = 10_000;
 const REMINDER_NOTICE_WAIT_TIMEOUT_MS = 45_000;
+const REMINDER_LEAD_MS = 5_000;
 
 export async function signedInPerson(
   api: APIRequestContext,
@@ -244,7 +245,7 @@ export const createEventReminderNotice = async (
     person,
     "event-reminder",
     async () => {
-      const startsAt = new Date();
+      const startsAt = new Date(Date.now() + REMINDER_LEAD_MS);
       const endsAt = new Date(startsAt.getTime() + ONE_HOUR_MS);
       const created = await createTimedEvent(api, person.session, input.calendarId, {
         title: input.title,

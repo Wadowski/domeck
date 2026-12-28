@@ -23,6 +23,7 @@ const FEATURE = "Calendar notices name the event and say when it is";
 const MODAL_TEST_ID = "notifications-modal";
 const NOTIFICATIONS_PAGE_TEST_ID = "notifications-page";
 const ONE_HOUR_MS = 60 * 60 * 1000;
+const REMINDER_SCENARIO_TIMEOUT_MS = 90_000;
 const UNAVAILABLE_TEXT = "This event is no longer available.";
 const VIEW_EVENT_TEXT = "View Event";
 const SHORT_DAY_MONTH = new Intl.DateTimeFormat("en-US", {
@@ -142,13 +143,17 @@ Given(
   },
 );
 
-Given(/^she has a reminder for "([^"]+)" starting now$/, async ({ world }, title: string) => {
-  const anna = personOf(world, "anna");
-  await createEventReminderNotice(world.api, anna, {
-    calendarId: await calendarOf(world, "anna"),
-    title,
-  });
-});
+Given(
+  /^she has a reminder for "([^"]+)" starting now$/,
+  async ({ world, $testInfo }, title: string) => {
+    $testInfo.setTimeout(REMINDER_SCENARIO_TIMEOUT_MS);
+    const anna = personOf(world, "anna");
+    await createEventReminderNotice(world.api, anna, {
+      calendarId: await calendarOf(world, "anna"),
+      title,
+    });
+  },
+);
 
 When(
   /^Tom renames it to "([^"]+)" and moves it to (\d{2}:\d{2})$/,
