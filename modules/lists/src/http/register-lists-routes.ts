@@ -3,6 +3,7 @@
 
 import type { FastifyInstance } from "fastify";
 import type { ListsRouteContext } from "../types.js";
+import { registerListFoldersRoutes } from "./folders/register-list-folders-routes.js";
 import { registerCreateListCalendarEvent } from "./calendar-event/register-create-list-calendar-event.js";
 import { registerCountLists } from "./lists/register-count-lists.js";
 import { registerCreateList } from "./lists/register-create-list.js";
@@ -45,4 +46,5 @@ export const registerListsRoutes = (api: FastifyInstance, context: ListsRouteCon
   registerTrashListItem(api, context);
   registerRestoreListItem(api, context);
   registerCreateListCalendarEvent(api, context);
+  registerListFoldersRoutes(api, context);
 };
