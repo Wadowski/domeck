@@ -1925,6 +1925,8 @@ export const en = {
       addStep: "Add step",
       save: "Save meal",
       saveFailed: "The meal could not be saved. Try again.",
+      partCycle: "A meal you added already includes this meal.",
+      partArchived: "A meal you added is archived.",
     },
     mealStepRow: {
       stepLabel: "Step {{number}}",
