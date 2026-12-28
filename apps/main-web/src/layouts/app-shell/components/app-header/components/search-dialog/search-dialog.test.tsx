@@ -51,7 +51,7 @@ const renderSearchDialog = (onClose = vi.fn()) =>
 
 const searchFieldOf = (): HTMLInputElement =>
   screen.getByRole("combobox", {
-    name: "Search events, notes, files, lists and meals",
+    name: "Search events, notes, files, lists, meals and ingredients",
   }) as HTMLInputElement;
 
 const DRIVE = { id: "drive-1", name: "Family", familyId: "family-1" };

@@ -31,17 +31,17 @@ export const en = {
     settings: "Settings",
   },
   shell: {
-    searchPlaceholder: "Search events, notes, files, lists and meals...",
+    searchPlaceholder: "Search events, notes, files, lists, meals and ingredients...",
     search: {
       open: "Open search",
       title: "Search",
-      inputLabel: "Search events, notes, files, lists and meals",
+      inputLabel: "Search events, notes, files, lists, meals and ingredients",
       clear: "Clear",
       close: "ESC to cancel search",
       cancel: "Cancel",
       hint: {
         title: "Search across your family",
-        body: "Find events, notes, files, lists and meals. Start typing to search.",
+        body: "Find events, notes, files, lists, meals and ingredients. Start typing to search.",
       },
       tabs: {
         all: "All",

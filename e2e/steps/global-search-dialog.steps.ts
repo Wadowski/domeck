@@ -272,7 +272,7 @@ const searchDialogOf = (page: Page): Locator => page.getByTestId("search-dialog"
 
 const searchFieldOf = (page: Page): Locator =>
   searchDialogOf(page).getByRole("combobox", {
-    name: "Search events, notes, files, lists and meals",
+    name: "Search events, notes, files, lists, meals and ingredients",
   });
 
 const headerSearchOf = (page: Page): Locator => page.getByTestId("header-search");
@@ -367,7 +367,7 @@ Then("the search opens as a full-height sheet with the search field focused", as
 Then("I see a hint that says what I can search for", async ({ page }) => {
   const hint = page.getByTestId("search-dialog-hint");
   await expect(hint).toBeVisible();
-  await expect(hint).toContainText("Find events, notes, files, lists and meals");
+  await expect(hint).toContainText("Find events, notes, files, lists, meals and ingredients");
 });
 
 Then("I see no results", async ({ page }) => {
