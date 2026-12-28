@@ -6,6 +6,11 @@ import { createBdd } from "playwright-bdd";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
 import { captureScreen } from "../support/screenshots.js";
 import type { SignedInPerson } from "../support/factories/notifications.js";
+import {
+  chooseFilter,
+  chooseFirstCategoryByKeyboard,
+  expectFiltersOffered,
+} from "../support/notification-filters.js";
 import { signInThroughUi } from "../support/web-session.js";
 
 const { When, Then } = createBdd(test);
@@ -16,7 +21,6 @@ const FEATURE = "Notifications popover on a desktop";
 const POPOVER_TEST_ID = "notifications-popover";
 const PASSWORD_CHANGED_TITLE = "Your password was changed";
 const OUTSIDE_POINT = { x: 20, y: 400 };
-const FILTER_LIST_PATTERN = /^("[^"]+"(?:(?:, | and )"[^"]+")*)$/;
 
 const annaOf = (world: ScenarioWorld): SignedInPerson => {
   const anna = world.people?.anna;
@@ -27,14 +31,6 @@ const annaOf = (world: ScenarioWorld): SignedInPerson => {
 };
 
 const popoverOf = (page: Page): Locator => page.getByTestId(POPOVER_TEST_ID);
-
-const filterChipOf = (page: Page, label: string): Locator =>
-  popoverOf(page)
-    .getByTestId("notifications-filter-bar")
-    .getByRole("button", { name: new RegExp(`^${label}`) });
-
-const quotedNames = (text: string): string[] =>
-  Array.from(text.matchAll(/"([^"]+)"/g), (match) => match[1] ?? "");
 
 const showPopover = async (page: Page): Promise<void> => {
   if (!(await popoverOf(page).isVisible())) {
@@ -68,16 +64,20 @@ Then(
 );
 
 Then(/^the notifications popover offers the filters (.+)$/, async ({ page }, labels: string) => {
-  expect(labels).toMatch(FILTER_LIST_PATTERN);
-  for (const label of quotedNames(labels)) {
-    await expect(filterChipOf(page, label)).toBeVisible();
-  }
+  await expectFiltersOffered(popoverOf(page), labels);
 });
 
 When(
   /^Anna selects the "([^"]+)" filter in the notifications popover$/,
   async ({ page }, label: string) => {
-    await filterChipOf(page, label).click();
+    await chooseFilter(popoverOf(page), label);
+  },
+);
+
+When(
+  "Anna chooses the Calendar filter in the notifications popover with the keyboard",
+  async ({ page }) => {
+    await chooseFirstCategoryByKeyboard(popoverOf(page));
   },
 );
 

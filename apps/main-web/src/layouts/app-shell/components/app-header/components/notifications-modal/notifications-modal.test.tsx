@@ -88,13 +88,13 @@ describe("NotificationsModal", () => {
     expect(screen.getByTestId("notifications-modal")).toHaveClass("og-dialog-sheet");
   });
 
-  it("renders the title, mark all, close, the four filters and a card per notice", () => {
+  it("renders the title, mark all, close, every filter and a card per notice", () => {
     renderModal(inboxWith());
 
     expect(screen.getByRole("heading", { name: "Notifications" })).toBeInTheDocument();
     expect(screen.getByTestId("notifications-mark-all-read")).toBeInTheDocument();
     expect(screen.getByTestId("notifications-modal-close")).toBeInTheDocument();
-    for (const option of ["all", "unread", "calendar", "account-security"]) {
+    for (const option of ["all", "unread", "category"]) {
       expect(screen.getByTestId(`notifications-filter-${option}`)).toBeInTheDocument();
     }
     expect(screen.getAllByTestId("notification-card")).toHaveLength(3);
@@ -118,7 +118,9 @@ describe("NotificationsModal", () => {
     renderModal(inbox);
 
     expect(screen.getByTestId("notifications-filter-all")).toHaveTextContent("7");
-    fireEvent.click(screen.getByTestId("notifications-filter-calendar"));
+    fireEvent.change(screen.getByTestId("notifications-filter-category"), {
+      target: { value: "calendar" },
+    });
 
     expect(inbox.setFilters).toHaveBeenCalledWith({ category: "calendar", unread: false });
   });

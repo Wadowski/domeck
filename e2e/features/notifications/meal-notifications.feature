@@ -18,6 +18,17 @@ Feature: Meal notifications
       | page    |
       | modal   |
 
+  Scenario Outline: Each surface offers the Lists filter and says when there is nothing to show
+    Given a signed-in person
+    When the person selects the Lists filter in the notifications <surface>
+    Then the notifications <surface> says there are no list notifications
+
+    Examples:
+      | surface |
+      | popover |
+      | page    |
+      | modal   |
+
   Scenario: A due meal gives a notification that names it
     Given a signed-in person
     And the person has created the meal "Stew" with the prep step "Chop onions" 2 hours ahead

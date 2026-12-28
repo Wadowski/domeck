@@ -1699,6 +1699,8 @@ export const en = {
       "account-security": "Account & security",
       notes: "Notes",
       lists: "Lists",
+      category: "Category",
+      allCategories: "All categories",
     },
     markAllRead: "Mark all as read",
     loadOlder: "Load older",
