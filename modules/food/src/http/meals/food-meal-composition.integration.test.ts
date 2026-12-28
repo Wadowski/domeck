@@ -52,28 +52,26 @@ describe("food meal composition route", { timeout: 60_000 }, () => {
       headers: { "x-user-id": owner },
       payload: {
         title: "Meal",
-        description: null,
         servings: 1,
-        prepMinutes: null,
-        difficulty: null,
         ingredients: [],
         steps: [],
         translations: {},
         ...overrides,
       },
     });
+    expect(response.statusCode, response.body).toBe(201);
     return response.json<{ id: string }>();
   };
 
   it("lists the part's groups first, scaled by the parts' servings, with the meal's own group last", async () => {
     const sauce = await createMeal({
       title: "Sauce",
-      ingredients: [{ ingredientId: oatsId, quantity: 50, note: null, optional: false }],
+      ingredients: [{ ingredientId: oatsId, quantity: 50 }],
       translations: { pl: { title: "Sos" } },
     });
     const dish = await createMeal({
       title: "Dish",
-      ingredients: [{ ingredientId: milkId, quantity: 25, note: null, optional: false }],
+      ingredients: [{ ingredientId: milkId, quantity: 25 }],
       parts: [{ mealId: sauce.id, servings: 2 }],
     });
 
