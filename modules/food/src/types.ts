@@ -346,6 +346,18 @@ export interface MealGraphRow extends MealGraphNode {
   }[];
 }
 
+export interface MealPartSummaryRow {
+  readonly id: string;
+  readonly archivedAt: Date | null;
+  readonly currentVersion: { readonly servings: number };
+}
+
+export interface ResolveMealPartsInput {
+  readonly mealId: string;
+  readonly requested: readonly MealPartRequest[];
+  readonly carriedMealIds: ReadonlySet<string>;
+}
+
 export interface MealGraphEntry<Node extends MealGraphNode> {
   readonly node: Node;
   readonly factor: number;
