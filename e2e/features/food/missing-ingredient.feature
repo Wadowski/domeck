@@ -8,7 +8,7 @@ Feature: Creating a missing ingredient
   without losing the meal they are writing. The new ingredient is added to the
   meal, and the meal draft stays as the person left it.
 
-  @ui @wip @a11y @screen:meal-editor-missing-ingredient
+  @ui @a11y @screen:meal-editor-missing-ingredient
   Scenario: A search that finds nothing offers to create the ingredient
     Given a signed-in person
     When the person opens the meal editor for a new meal
@@ -16,7 +16,7 @@ Feature: Creating a missing ingredient
     Then the person is offered to create the missing ingredient
     And the meal screen has no serious accessibility violations
 
-  @ui @wip
+  @ui
   Scenario: A new ingredient is added to the unsaved meal
     Given a signed-in person
     When the person opens the meal editor for a new meal
@@ -28,7 +28,7 @@ Feature: Creating a missing ingredient
     Then the unsaved meal is still titled "Quinoa bowl"
     And the unsaved meal lists the missing ingredient
 
-  @ui @wip
+  @ui
   Scenario: Leaving the form keeps the meal draft on a phone
     Given a signed-in person
     When the person opens the meal editor for a new meal on a phone
@@ -38,7 +38,7 @@ Feature: Creating a missing ingredient
     And the person leaves the ingredient form without saving
     Then the unsaved meal is still titled "Quinoa bowl"
 
-  @ui @wip @screen:new-ingredient-from-meal
+  @ui @screen:new-ingredient-from-meal
   Scenario: The new ingredient form starts with the searched name
     Given a signed-in person
     When the person opens the meal editor for a new meal
@@ -46,7 +46,7 @@ Feature: Creating a missing ingredient
     And the person follows the offer to create the ingredient
     Then the ingredient name is the searched text
 
-  @ui @wip @screen:ingredient-no-match
+  @ui @screen:ingredient-no-match
   Scenario: The ingredient list offers to create a missing ingredient
     Given a signed-in person
     And ingredients "Rice" and "Oats" exist
@@ -54,7 +54,7 @@ Feature: Creating a missing ingredient
     And the person searches the ingredient list for a missing "Quinoa"
     Then the person is offered to create the missing ingredient
 
-  @ui @wip
+  @ui
   Scenario: The offer on the ingredient list carries the searched name
     Given a signed-in person
     And ingredients "Rice" and "Oats" exist
