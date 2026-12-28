@@ -1084,6 +1084,7 @@ model FoodMeal {
   forkedFromVersion   FoodMealVersion?   @relation("MealForkedFromVersion", fields: [forkedFromVersionId], references: [id])
   versions            FoodMealVersion[]  @relation("MealVersions")
   mealTypes           FoodMealMealType[]
+  includedIn          FoodMealVersionPart[] @relation("MealIncludedIn")
 
   @@index([titleKey, id])
   @@index([createdBy])
@@ -1111,6 +1112,7 @@ model FoodMealVersion {
   translations  FoodMealTranslation[]
   nutrition     FoodMealVersionNutrition?
   steps         FoodMealVersionStep[]
+  parts         FoodMealVersionPart[]
   images        FoodMealVersionImage[]
   planItems     FoodMealPlanItem[]
 
@@ -1142,6 +1144,29 @@ model FoodMealVersionIngredient {
   @@id([mealVersionId, sortOrder])
   @@index([ingredientId])
   @@map("meal_version_ingredient")
+  @@schema("food")
+}
+
+model FoodMealVersionPart {
+  mealVersionId String          @map("meal_version_id") @db.Uuid
+  sortOrder     Int             @map("sort_order")
+  partMealId    String          @map("part_meal_id") @db.Uuid
+  servings      Int
+  mealVersion   FoodMealVersion @relation(fields: [mealVersionId], references: [id])
+  partMeal      FoodMeal        @relation("MealIncludedIn", fields: [partMealId], references: [id])
+
+  @@id([mealVersionId, sortOrder])
+  @@unique([mealVersionId, partMealId])
+  @@index([partMealId])
+  @@map("meal_version_part")
+  @@schema("food")
+}
+
+model FoodMealLinkLock {
+  lockKey  String @id @map("lock_key")
+  revision BigInt @default(0)
+
+  @@map("meal_link_lock")
   @@schema("food")
 }
 
