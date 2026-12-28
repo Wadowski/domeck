@@ -69,7 +69,6 @@ const CHILDREN_PAGE = {
   nextCursor: null,
 };
 const PHONE_QUERY = "(max-width: 767px)";
-// The first render in this file is cold and can pass the default wait on a loaded CI runner.
 const COLD_RENDER_TIMEOUT_MS = 15_000;
 
 const withPhoneWidth = (isPhone: boolean) => {
