@@ -8,7 +8,7 @@ Feature: Calendar notices name the event and say when it is
   calendar when the notice is shown. A renamed or moved event shows its current name and time.
   A deleted event, or one the viewer can no longer see, shows no details of it.
 
-  @wip @ui @screen:notifications-event-notices
+  @ui @screen:notifications-event-notices
   Scenario: A reminder and an invitation name the event and say when it is
     Given Anna is signed in
     And Tom and Anna share a family
@@ -19,7 +19,6 @@ Feature: Calendar notices name the event and say when it is
     And the notifications popover shows a notice "Picnic, tomorrow" with its time
     And the notifications popover is captured with its named notices
 
-  @wip
   Scenario: An all-day event is named with its day
     Given Anna is signed in
     And Tom and Anna share a family
@@ -27,7 +26,6 @@ Feature: Calendar notices name the event and say when it is
     When Anna opens the notifications popover from the bell on a desktop screen
     Then the notifications popover shows a notice "Holiday, tomorrow"
 
-  @wip
   Scenario: A renamed and moved event is shown as it is now
     Given Anna is signed in
     And Tom and Anna share a family
@@ -36,7 +34,6 @@ Feature: Calendar notices name the event and say when it is
     When Anna opens the notifications popover from the bell on a desktop screen
     Then the notifications popover shows a notice "Barbecue, tomorrow" with its time
 
-  @wip
   Scenario: A deleted event shows no details
     Given Anna is signed in
     And Tom and Anna share a family
@@ -47,7 +44,6 @@ Feature: Calendar notices name the event and say when it is
     And the notifications popover does not mention "Picnic"
     And the notifications popover offers no View Event action
 
-  @wip
   Scenario: A removed guest sees no details of the event
     Given Anna is signed in
     And Tom and Anna share a family
