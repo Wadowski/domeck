@@ -5,7 +5,8 @@ import { Button, MaterialIcon, Text } from "@offgrid/ui";
 import { Link } from "react-router-dom";
 import { MEAL_DISCOVERY_PATH } from "../../../../food/constants.js";
 import { TodayButton } from "../../../../layouts/today-button/today-button.js";
-import { actionsStyle, buttonLabelStyle } from "./styles.js";
+import { buttonLabelStyle } from "../../styles.js";
+import { actionsStyle } from "./styles.js";
 import type { PlannerActionsProps } from "./types.js";
 
 export const PlannerActions = ({ wide, addAllowed, onToday, onAdd }: PlannerActionsProps) => {

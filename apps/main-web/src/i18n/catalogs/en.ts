@@ -2072,10 +2072,9 @@ export const en = {
       startPrepNow: "Start prep now: {{steps}}",
       newVersion: "New version",
       partial: "partial",
+      newMeal: "New meal",
       empty: {
         title: "You have no meals yet.",
-        hint: "Create a meal, then add it to a day.",
-        action: "Create meal",
       },
       addFailed: "The meal could not be added.",
       moveFailed: "The meal could not be moved.",

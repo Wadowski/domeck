@@ -296,10 +296,75 @@ When(
   },
 );
 
-Then("the planner offers to create a meal", async ({ page }) => {
-  await expect(page.getByText("You have no meals yet.")).toBeVisible();
-  await expect(page.getByTestId("planner-create-meal")).toBeVisible();
+Then("the planner shows an empty week ready for meals", async ({ page }) => {
+  await expect(page.getByTestId("meal-planner-week")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next week" })).toBeVisible();
+  await expect(page.getByTestId("planner-add")).toBeVisible();
+  await expect(page.getByTestId("meal-planner-lunch-2026-03-02").locator("li")).toHaveCount(0);
+  await expect(page.getByTestId("planner-add-lunch-2026-03-02")).toBeVisible();
+  await expect(page.getByTestId("planner-no-meals")).toHaveCount(0);
+  await expect(page.getByTestId("planner-create-meal")).toHaveCount(0);
+  await expect(page.getByText("Create a meal, then add it to a day.")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Create meal" })).toHaveCount(0);
 });
+
+When(
+  "the person starts to add a meal to {string} as {string}",
+  async ({ page }, date: string, foodType: string) => {
+    await page.getByTestId(`planner-add-${foodType}-${date}`).click();
+  },
+);
+
+When("the person searches the meals for {string}", async ({ page }, query: string) => {
+  await page.getByTestId("planner-add-dialog").getByTestId("planner-add-search").fill(query);
+});
+
+When("the person chooses to create a new meal", async ({ page }) => {
+  await page.getByTestId("planner-new-meal").click();
+});
+
+Then(
+  "the search lists {string} and offers to create a new meal",
+  async ({ page, world }, title: string) => {
+    const dialog = page.getByTestId("planner-add-dialog");
+    await expect(
+      dialog.getByRole("radio", { name: discoveryMeal(world, title).title }),
+    ).toBeVisible();
+    await expect(dialog.getByTestId("planner-new-meal")).toBeVisible();
+  },
+);
+
+Then("the editor opens a new meal titled {string}", async ({ page }, title: string) => {
+  await expect(page.getByTestId("meal-editor-title")).toHaveValue(title);
+});
+
+When(
+  "the person adds the ingredient {string} to the new meal and saves it",
+  async ({ page }, name: string) => {
+    await page.getByTestId("meal-editor-ingredient-search").fill(name);
+    await page
+      .locator('[data-testid^="meal-editor-add-ingredient-"]', { hasText: name })
+      .first()
+      .click();
+    await page.getByTestId("meal-editor-save").click();
+  },
+);
+
+Then(
+  "the meal {string} is selected to be added to {string} as {string}",
+  async ({ page }, title: string, date: string, foodType: string) => {
+    const dialog = page.getByTestId("planner-add-dialog");
+    await expect(dialog.locator('input[name="planner-meal"]:checked')).toHaveAccessibleName(
+      new RegExp(title),
+    );
+    await expect(dialog.getByTestId("planner-add-day")).toHaveValue(date);
+    await expect(dialog.getByTestId(`segmented-option-${foodType}`)).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(dialog.getByTestId("planner-add-save")).toBeEnabled();
+  },
+);
 
 When(
   "the person adds {string} to {string} as {string} using only the keyboard",
