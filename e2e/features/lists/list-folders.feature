@@ -139,8 +139,8 @@ Feature: Lists in personal and family list folders
   Scenario: A list restored from the trash after its list folder was deleted has no folder
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a list "Project plan"
-    And Anna has deleted the list folder "Work"
     And Anna has moved the list "Project plan" to the trash
+    And Anna has deleted the list folder "Work"
     When Anna restores the list "Project plan"
     Then the list "Project plan" is listed in All lists
     And the list "Project plan" is in no list folder

@@ -3,9 +3,9 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { familyIdNamed, sessionOf } from "../support/factories/calendar-events.js";
+import { eventsState, familyIdNamed, sessionOf } from "../support/factories/calendar-events.js";
 import { createFamilyAs } from "../support/factories/files.js";
-import { createListAs, countListsAs, getListAs, shareListAs } from "../support/factories/lists.js";
+import { createListAs, getListAs, shareListAs } from "../support/factories/lists.js";
 import {
   createListFolderAs,
   deleteListFolderAs,
@@ -19,8 +19,10 @@ import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { listCardTitled } from "../support/list-screens.js";
 import { openListsAs } from "../support/list-browsers/open-lists-as.js";
 import { openListsPage } from "../support/list-pages/open-lists-page.js";
+import { openPhonePath } from "../support/open-phone-path.js";
 import { pageOpenedFor } from "../support/list-browsers/page-opened-for.js";
 import { ownSessionOf } from "../support/own-session.js";
+import { storedListNamed } from "../support/stored-list-named.js";
 import { captureScreen, screenOptionsFor } from "../support/screenshots.js";
 
 const { Given, When, Then } = createBdd(test);
@@ -37,6 +39,9 @@ const EXPECT_TIMEOUT_MS = 10_000;
 const PERSONAL_SCOPE = "personal";
 const FOLDER_CHAIN_LEVEL_LIMIT = 4;
 const FAMILY_SCOPE = "family";
+const LISTS_PATH = "/lists";
+const TRASH_PATH = "/lists/trash";
+const RESTORE_FOLDER_PATH = /^\/api\/list-folders\/[^/]+\/restore$/;
 
 const listsOf = (world: ScenarioWorld): ListsWorld => {
   world.lists ??= { lists: {} };
@@ -85,6 +90,21 @@ const listFolderNamed = async (
 
 const familyIdOfFolder = (folder: ListFolderEntry): string | null => folder.ownerFamilyId;
 
+const waitUntilFolderListedFor = async (
+  world: ScenarioWorld,
+  folderId: string,
+  who: string,
+): Promise<void> => {
+  const session = await sessionFor(world, who);
+  await expect
+    .poll(
+      async () =>
+        (await listListFoldersAs(world.api, session)).some((folder) => folder.id === folderId),
+      { message: `${who} does not see the new list folder in time`, timeout: POLL_TIMEOUT_MS },
+    )
+    .toBe(true);
+};
+
 const createFolderAs = async (
   world: ScenarioWorld,
   name: string,
@@ -98,7 +118,12 @@ const createFolderAs = async (
     { scope: familyId ? FAMILY_SCOPE : PERSONAL_SCOPE, name, parentId },
     familyId,
   );
-  return expectCreated(response, `Anna could not create the list folder ${name}`);
+  const id = expectCreated(response, `Anna could not create the list folder ${name}`);
+  if (familyId) {
+    await waitUntilFolderListedFor(world, id, ANNA);
+    await waitUntilFolderListedFor(world, id, BEN);
+  }
+  return id;
 };
 
 const recordFolderStatus = (world: ScenarioWorld, response: JsonResponse): void => {
@@ -133,27 +158,10 @@ const createFamilyWithBen = async (world: ScenarioWorld, family: string): Promis
   const created = await createFamilyAs(world.api, annaSession, family);
   world.families.push(created);
   await joinFamilyWithInvitation(world.api, annaSession, await sessionOf(world, BEN), created.id);
+  const events = eventsState(world);
+  events.members[family] = [ANNA, BEN];
+  events.people[`${family} admin`] = annaSession;
   return created.id;
-};
-
-const waitUntilFamilyKnownToLists = async (
-  world: ScenarioWorld,
-  familyId: string,
-): Promise<void> => {
-  const session = await ownSessionOf(world);
-  await expect
-    .poll(
-      async () => {
-        const counts = await countListsAs(world.api, session);
-        const families = (counts.body as { families?: { familyId: string }[] }).families ?? [];
-        return families.some((entry) => entry.familyId === familyId);
-      },
-      {
-        message: "The lists module did not learn about the family in time",
-        timeout: POLL_TIMEOUT_MS,
-      },
-    )
-    .toBe(true);
 };
 
 const railFolderOf = (page: Page, folderId: string): Locator =>
@@ -167,11 +175,25 @@ const familySectionOf = (page: Page, familyId: string): Locator =>
 const phoneFolderRowOf = (page: Page, folderId: string): Locator =>
   page.getByTestId(`folder-row-${folderId}`);
 
+const selectRailFolder = async (page: Page, folder: ListFolderEntry): Promise<void> => {
+  await railFolderOf(page, folder.id).getByText(folder.name, { exact: true }).click();
+};
+
+const expandRailFolder = async (page: Page, folderId: string): Promise<void> => {
+  const item = railFolderOf(page, folderId);
+  if ((await item.getAttribute("aria-expanded")) === "false") {
+    await item.press("ArrowRight");
+  }
+};
+
 const openFolderActions = async (page: Page, folderId: string): Promise<void> => {
   await page.getByTestId(`folder-actions-${folderId}`).click();
 };
 
 const dialogOfRename = (page: Page): Locator => page.getByTestId("rename-folder-dialog");
+
+const sharedLinkTitled = (page: Page, title: string): Locator =>
+  page.getByTestId("lists-shared-link").filter({ hasText: title });
 
 const trashFolderRowOf = (page: Page, name: string): Locator =>
   page.getByTestId("trash-folder-row").filter({ hasText: name });
@@ -196,7 +218,6 @@ Given(
   async ({ world }, family: string, folderName: string, title: string) => {
     const familyId = await createFamilyWithBen(world, family);
     const folderId = await createFolderAs(world, folderName, familyId);
-    await waitUntilFamilyKnownToLists(world, familyId);
     await createListInFolder(world, title, folderId, familyId);
   },
 );
@@ -282,9 +303,14 @@ When(
 
 When(
   /^Anna creates the list "([^"]*)" in the list folder "([^"]*)"$/,
-  async ({ world }, title: string, folderName: string) => {
+  async ({ page, world }, title: string, folderName: string) => {
     const folder = await listFolderNamed(world, folderName);
-    await createListInFolder(world, title, folder.id, familyIdOfFolder(folder));
+    await selectRailFolder(page, folder);
+    await expect(page).toHaveURL(new RegExp(`/lists/folder-${folder.id}`));
+    await page.getByTestId("lists-new-list").click();
+    await page.getByTestId("new-list-title").fill(title);
+    await page.getByTestId("new-list-submit").click();
+    await expect(page.getByTestId("create-list-dialog")).toHaveCount(0);
   },
 );
 
@@ -347,7 +373,9 @@ When(/^Anna saves the new list folder "([^"]*)" in the dialog$/, async ({ page }
 When(
   /^Anna taps New list folder in the collections heading of the family "([^"]*)"$/,
   async ({ page, world }, family: string) => {
-    await page.getByTestId(`folders-new-folder-in-${familyIdNamed(world, family)}`).click();
+    await page
+      .getByTestId(`lists-collections-new-folder-in-${familyIdNamed(world, family)}`)
+      .click();
   },
 );
 
@@ -361,9 +389,15 @@ When(
 
 When(/^Anna deletes the list folder "([^"]*)"$/, async ({ page, world }, name: string) => {
   const folder = await listFolderNamed(world, name);
+  if (!new URL(page.url()).pathname.startsWith(LISTS_PATH)) {
+    await openListsPage(page);
+  }
   await openFolderActions(page, folder.id);
   await page.getByTestId("folder-action-delete").click();
   await page.getByTestId("delete-list-folder-confirm").click();
+  await expect(page.getByTestId(`folder-actions-${folder.id}`)).toHaveCount(0, {
+    timeout: EXPECT_TIMEOUT_MS,
+  });
 });
 
 When(
@@ -373,7 +407,7 @@ When(
     await page.getByTestId("list-actions").click();
     await page.getByTestId("list-action-move").click();
     const dialog = page.getByTestId("list-move-dialog");
-    await dialog.getByRole("button", { name: folderName }).click();
+    await dialog.getByRole("treeitem").filter({ hasText: folderName }).click();
     await dialog.getByTestId("list-move-submit").click();
     await expect(dialog).toBeHidden({ timeout: POLL_TIMEOUT_MS });
   },
@@ -381,8 +415,15 @@ When(
 
 When(/^Anna restores the list folder "([^"]*)" from the Trash$/, async ({ page }, name: string) => {
   const row = trashFolderRowOf(page, name);
+  const restored = page.waitForResponse(
+    (response) =>
+      response.request().method() === "POST" &&
+      RESTORE_FOLDER_PATH.test(new URL(response.url()).pathname),
+  );
   await row.getByTestId("trash-folder-restore").click();
-  await expect(row).toHaveCount(0, { timeout: EXPECT_TIMEOUT_MS });
+  if ((await restored).ok()) {
+    await expect(row).toHaveCount(0, { timeout: EXPECT_TIMEOUT_MS });
+  }
 });
 
 When(/^Ben opens the lists page on a desktop screen$/, async ({ browser, world }) => {
@@ -424,9 +465,12 @@ Then(
   /^the list folder "([^"]*)" shows (\d+) lists?$/,
   async ({ page, world, $tags }, name: string, count: string) => {
     const folder = await listFolderNamed(world, name);
-    await expect(railFolderOf(page, folder.id)).toContainText(new RegExp(`\\b${count}\\b`), {
-      timeout: EXPECT_TIMEOUT_MS,
-    });
+    await expect(railFolderOf(page, folder.id)).toContainText(
+      new RegExp(`^${folder.name}\\s*${count}(?!\\d)`),
+      {
+        timeout: EXPECT_TIMEOUT_MS,
+      },
+    );
     await captureTaggedScreen(page, $tags);
   },
 );
@@ -437,6 +481,8 @@ Then(
     const page = pageOpenedFor(world, BEN);
     const familyId = familyIdNamed(world, family);
     const folder = await listFolderNamed(world, name);
+    await waitUntilFolderListedFor(world, folder.id, BEN);
+    await openListsPage(page);
     await expect(
       familySectionOf(page, familyId).getByTestId(`rail-folder-${folder.id}`),
     ).toBeVisible({
@@ -451,6 +497,7 @@ Then(
   async ({ page, world, $tags }, name: string, family: string) => {
     const familyId = familyIdNamed(world, family);
     const folder = await listFolderNamed(world, name);
+    await openListsPage(page);
     await expect(
       familySectionOf(page, familyId).getByTestId(`rail-folder-${folder.id}`),
     ).toBeVisible({
@@ -465,8 +512,13 @@ Then(
   async ({ page, world, $tags }, name: string, family: string) => {
     const familyId = familyIdNamed(world, family);
     const folder = await listFolderNamed(world, name);
+    if (new URL(page.url()).pathname !== LISTS_PATH) {
+      await openPhonePath(page, LISTS_PATH);
+    }
     await expect(
-      familySectionOf(page, familyId).getByTestId(`folder-row-${folder.id}`),
+      page
+        .getByTestId(`lists-collections-section-${familyId}`)
+        .getByTestId(`folder-row-${folder.id}`),
     ).toBeVisible({
       timeout: EXPECT_TIMEOUT_MS,
     });
@@ -478,7 +530,7 @@ Then(
   /^the list folder "([^"]*)" shows the list "([^"]*)"$/,
   async ({ page, world, $tags }, name: string, title: string) => {
     const folder = await listFolderNamed(world, name);
-    await railFolderOf(page, folder.id).click();
+    await selectRailFolder(page, folder);
     await expect(listCardTitled(page, title)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
     await captureTaggedScreen(page, $tags);
   },
@@ -499,7 +551,8 @@ Then(
   async ({ page, world, $tags }, name: string, subfolderName: string) => {
     const folder = await listFolderNamed(world, name);
     const subfolder = await listFolderNamed(world, subfolderName);
-    await railFolderOf(page, folder.id).click();
+    await selectRailFolder(page, folder);
+    await expandRailFolder(page, folder.id);
     await expect(railFolderOf(page, subfolder.id)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
     await captureTaggedScreen(page, $tags);
   },
@@ -540,10 +593,7 @@ Then(/^the list "([^"]*)" is not listed in All lists$/, async ({ page }, title: 
 });
 
 Then(/^the list "([^"]*)" is in no list folder$/, async ({ world }, title: string) => {
-  const list = listsOf(world).lists[title];
-  if (list === undefined) {
-    throw new Error(`The list ${title} was not set up in this scenario.`);
-  }
+  const list = storedListNamed(world, title);
   const response = await getListAs(world.api, await ownSessionOf(world), list.id, list.familyId);
   expect(response.status, `Anna could not read the list ${title}`).toBe(200);
   expect((response.body as { folderId: string | null }).folderId).toBeNull();
@@ -551,12 +601,19 @@ Then(/^the list "([^"]*)" is in no list folder$/, async ({ world }, title: strin
 
 Then(/^Ben does not see the list "([^"]*)"$/, async ({ browser, world }, title: string) => {
   const page = await openListsAs(browser, world, BEN);
+  await expect(page.getByTestId("lists-shared-empty")).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
+  await expect(sharedLinkTitled(page, title)).toHaveCount(0);
   await expect(listCardTitled(page, title)).toHaveCount(0, { timeout: EXPECT_TIMEOUT_MS });
 });
 
 Then(/^Ben sees the list "([^"]*)" with no list folder$/, async ({ world }, title: string) => {
   const page = pageOpenedFor(world, BEN);
-  await expect(listCardTitled(page, title)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
+  const list = storedListNamed(world, title);
+  await sharedLinkTitled(page, title).click();
+  await expect(page).toHaveURL(new RegExp(`/lists/shared-[^/]+/${list.id}`));
+  const response = await getListAs(world.api, await sessionOf(world, BEN), list.id, list.familyId);
+  expect(response.status, `Ben could not read the list ${title}`).toBe(200);
+  expect((response.body as { folderId: string | null }).folderId).toBeNull();
   await expect(page.locator('[data-testid^="rail-folder-"]')).toHaveCount(0, {
     timeout: EXPECT_TIMEOUT_MS,
   });
@@ -606,6 +663,9 @@ Then(/^Anna is told the list folder name is already taken$/, async ({ page }) =>
 });
 
 Then(/^the list folder "([^"]*)" stays in the Trash$/, async ({ page }, name: string) => {
+  if (!new URL(page.url()).pathname.startsWith(TRASH_PATH)) {
+    await openListsPage(page, TRASH_PATH);
+  }
   await expect(trashFolderRowOf(page, name)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
 });
 
@@ -615,7 +675,8 @@ Then(
     const folder = await listFolderNamed(world, name);
     const subfolder = await listFolderNamed(world, subfolderName);
     await expect(railFolderOf(page, folder.id)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
-    await railFolderOf(page, folder.id).click();
+    await selectRailFolder(page, folder);
+    await expandRailFolder(page, folder.id);
     await expect(railFolderOf(page, subfolder.id)).toHaveCount(0, {
       timeout: EXPECT_TIMEOUT_MS,
     });
