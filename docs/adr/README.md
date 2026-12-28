@@ -104,3 +104,4 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0087](0087-resync-projections-after-pruned-events.md)              | Resync projections after pruned events: re-sent memberships and names, first events stored as is | Accepted                  |
 | [0088](0088-meal-reminder-notices.md)                               | Meal reminder notices in a Meals category, withdrawn when the meal moves or goes                 | Accepted                  |
 | [0089](0089-list-assignee-names-for-viewers.md)                     | Assignee names are shown to everyone who can see a list                                          | Accepted                  |
+| [0090](0090-event-notices-read-the-event-when-shown.md)             | Event notices read the event when shown: name and time from the calendar, no copy                | Accepted                  |
