@@ -76,12 +76,12 @@ export const createMealThroughApi = async (
     world,
     await world.api.post(MEALS_PATH, {
       headers: bearer(personOf(world, "food")),
-      data: { servings: 2, ...draft },
+      data: { servings: 2, ...draft, ingredients: draft.ingredients ?? [] },
       failOnStatusCode: false,
     }),
   );
   const body = world.response?.body as { id?: string } | undefined;
-  expect(body?.id).toBeDefined();
+  expect(world.response?.status, JSON.stringify(body)).toBe(201);
   rememberMealId(world, draft.title, body?.id ?? "");
   world.foodMeal = { id: body?.id ?? "", versionNumber: 1 };
 };
