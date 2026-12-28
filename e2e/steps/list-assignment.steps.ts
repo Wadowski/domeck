@@ -13,6 +13,7 @@ import { itemRowOf } from "../support/list-pages/item-row-of.js";
 import { openListDetail } from "../support/list-pages/open-list-detail.js";
 import { assignTo } from "../support/list-ui/assign-to.js";
 import { expectAssignedTo } from "../support/list-ui/expect-assigned-to.js";
+import { waitUntilAssigneeNamed } from "../support/wait-until-assignee-named.js";
 
 const { Given, When, Then } = createBdd(test);
 
@@ -35,6 +36,7 @@ Given(
       list.familyId,
     );
     expect(response.status, `${actorName} could not assign ${text}`).toBe(200);
+    await waitUntilAssigneeNamed(world, actor, list, assignee.userId);
   },
 );
 
