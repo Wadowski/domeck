@@ -100,6 +100,7 @@ export type FoodMealDraft = {
     prepLabel?: string;
   }[];
   images?: { fileId: string; caption?: string }[];
+  parts?: { mealId: string; servings?: number }[];
 };
 
 export type FoodPlanItemBody = {
