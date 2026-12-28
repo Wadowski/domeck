@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { folderFamilyId } from "./to-folder-family-id.js";
+import { folderFamilyId } from "./folder-family-id.js";
 import { toListsView } from "./to-lists-view.js";
 import type { ListFolder, NewListDefaults } from "./types.js";
 

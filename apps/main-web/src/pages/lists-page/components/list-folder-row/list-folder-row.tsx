@@ -6,7 +6,6 @@ import { renderMobileListLink } from "../../../notes-page/render-mobile-list-lin
 import { LISTS_FOLDER_VIEW_PREFIX } from "../../../../lists/constants.js";
 import { ListFolderActionsMenu } from "../../../../lists/folders/components/list-folder-actions-menu/list-folder-actions-menu.js";
 import { toListsPath } from "../../../../lists/to-lists-path.js";
-import { listFolderRowActionsStyle, listFolderRowFrameStyle } from "./styles.js";
 import type { ListFolderRowProps } from "./types.js";
 
 export const ListFolderRow = ({
@@ -15,22 +14,20 @@ export const ListFolderRow = ({
   ownerName,
   canAddSubfolder,
 }: ListFolderRowProps) => (
-  <div style={listFolderRowFrameStyle}>
-    <FolderRow
-      to={toListsPath({ view: `${LISTS_FOLDER_VIEW_PREFIX}${folder.id}` })}
-      icon="folder"
-      label={<Text variant="action" value={folder.name} />}
-      count={folder.listCount}
-      testId={`folder-row-${folder.id}`}
-      renderLink={renderMobileListLink}
-    />
-    <div style={listFolderRowActionsStyle}>
+  <FolderRow
+    to={toListsPath({ view: `${LISTS_FOLDER_VIEW_PREFIX}${folder.id}` })}
+    icon="folder"
+    label={<Text variant="action" value={folder.name} />}
+    count={folder.listCount}
+    testId={`folder-row-${folder.id}`}
+    renderLink={renderMobileListLink}
+    action={
       <ListFolderActionsMenu
         folder={folder}
         familyId={familyId}
         ownerName={ownerName}
         canAddSubfolder={canAddSubfolder}
       />
-    </div>
-  </div>
+    }
+  />
 );
