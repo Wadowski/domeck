@@ -100,6 +100,7 @@ export type FoodMealDraft = {
     prepLabel?: string;
   }[];
   images?: { fileId: string; caption?: string }[];
+  parts?: { mealId: string; servings?: number }[];
 };
 
 export type FoodPlanItemBody = {
@@ -146,3 +147,11 @@ export type FoodNutritionBody = Pick<
 export type FoodMealListBody = {
   meals: FoodMealBody[];
 };
+
+export interface MealDraftThroughApi {
+  readonly title: string;
+  readonly servings?: number;
+  readonly ingredients?: readonly { ingredientId: string; quantity: number }[];
+  readonly steps?: readonly { instruction: string }[];
+  readonly parts?: readonly { mealId: string }[];
+}

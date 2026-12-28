@@ -16,6 +16,7 @@ const version = {
   description: null,
   servings: 2,
   ingredients: [{ ingredientId: oatsId, quantity: 80, optional: false }],
+  parts: [],
   steps: [
     { instruction: "Cook the oats", prepLeadTimeMinutes: null, prepLabel: null },
     { instruction: "Marinate", prepLeadTimeMinutes: 120, prepLabel: "Soak" },
@@ -24,6 +25,21 @@ const version = {
 };
 
 describe("toEditorValues", () => {
+  it("copies the parts with their title, servings and archived flag", () => {
+    const mealId = "7f1c2d3e-0000-4000-8000-000000000004";
+    const values = toEditorValues(
+      {
+        ...version,
+        parts: [{ mealId, title: "Stock", servings: 2, mealServings: 5, archived: true }],
+      },
+      ingredientsById,
+    );
+
+    expect(values.parts).toEqual([
+      { mealId, title: "Stock", servings: 2, mealServings: 5, archived: true },
+    ]);
+  });
+
   it("copies the title, servings and an empty description", () => {
     const values = toEditorValues(version, ingredientsById);
 

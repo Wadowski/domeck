@@ -4,6 +4,7 @@
 import type { CreateFoodMealRequest } from "@offgrid/contracts";
 import { toCreateMealStep } from "./to-create-meal-step.js";
 import { toMealIngredientInput } from "./to-meal-ingredient-input.js";
+import { toMealPartInput } from "./to-meal-part-input.js";
 import type { MealEditorValues } from "./types.js";
 
 export const toCreateMealRequest = (values: MealEditorValues): CreateFoodMealRequest => {
@@ -14,6 +15,7 @@ export const toCreateMealRequest = (values: MealEditorValues): CreateFoodMealReq
     servings: values.servings,
     ...(values.coverFileId === undefined ? {} : { coverFileId: values.coverFileId }),
     ingredients: values.ingredients.map(toMealIngredientInput),
+    parts: values.parts.map(toMealPartInput),
     steps: values.steps.map(toCreateMealStep),
     images: [],
   };

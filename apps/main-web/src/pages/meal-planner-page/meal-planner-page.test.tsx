@@ -176,7 +176,7 @@ describe("MealPlannerPage", () => {
     mocks.loadProfile.mockResolvedValue(undefined);
     mocks.listMealPlans.mockResolvedValue(plansOf(item));
     mocks.searchFoodMeals.mockResolvedValue({ meals: [libraryMeal], nextCursor: null });
-    mocks.getMealVersion.mockResolvedValue({ steps: [] });
+    mocks.getMealVersion.mockResolvedValue({ steps: [], parts: [] });
     mocks.getMealVersionNutrition.mockResolvedValue(libraryMeal.nutrition);
   });
 
@@ -231,6 +231,7 @@ describe("MealPlannerPage", () => {
     mocks.listMealPlans.mockResolvedValue(plansOf({ ...item, newerVersionAvailable: true }));
     mocks.getMealVersion.mockResolvedValue({
       steps: [{ prepLeadTimeMinutes: 60, prepLabel: "Soak oats" }],
+      parts: [],
     });
 
     renderPlanner();

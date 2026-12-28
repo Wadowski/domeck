@@ -4,14 +4,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { webFoodClient } from "../../api/web-api-client.js";
-import type { FoodIngredient, NewMealState } from "../../food/types.js";
+import type { FoodIngredient, MealPartCandidate, NewMealState } from "../../food/types.js";
 import { addIngredientToDraft } from "../../meals/add-ingredient-to-draft.js";
 import { EMPTY_MEAL_DRAFT } from "../../meals/constants.js";
 import { loadMealForEditing } from "../../meals/load-meal-for-editing.js";
 import { toCreateMealRequest } from "../../meals/to-create-meal-request.js";
+import { toDraftMealPart } from "../../meals/to-draft-meal-part.js";
 import { toDraftValues } from "../../meals/to-draft-values.js";
 import { toMealDraft } from "../../meals/to-meal-draft.js";
-import type { MealDraft } from "../../meals/types.js";
+import { toSaveErrorTextId } from "../../meals/to-save-error-text-id.js";
+import type { MealDraft, MealSaveErrorTextId } from "../../meals/types.js";
 import { toPlannerDestination } from "./to-planner-destination.js";
 import { useCreateMissingIngredient } from "./use-create-missing-ingredient.js";
 import { useRestoredMealEditor } from "./use-restored-meal-editor.js";
@@ -34,7 +36,7 @@ export const useMealEditor = (
   const [baseVersion, setBaseVersion] = useState<number | undefined>(restored?.baseVersion);
   const [savedTitle, setSavedTitle] = useState<string | undefined>(restored?.savedTitle);
   const [saving, setSaving] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveErrorTextId, setSaveErrorTextId] = useState<MealSaveErrorTextId | null>(null);
 
   const reload = useCallback(() => {
     if (mealId === undefined) {
@@ -69,14 +71,32 @@ export const useMealEditor = (
     newMeal,
   );
 
+  const addPart = (candidate: MealPartCandidate) =>
+    setDraft((current) => ({
+      ...current,
+      parts: [...current.parts, toDraftMealPart(candidate)],
+    }));
+
+  const removePart = (index: number) =>
+    setDraft((current) => ({
+      ...current,
+      parts: current.parts.filter((_, at) => at !== index),
+    }));
+
+  const setPartServings = (index: number, servings: string) =>
+    setDraft((current) => ({
+      ...current,
+      parts: current.parts.map((part, at) => (at === index ? { ...part, servings } : part)),
+    }));
+
   const submit = async (send: () => Promise<EditorDestination>) => {
     setSaving(true);
-    setSaveFailed(false);
+    setSaveErrorTextId(null);
     try {
       const destination = await send();
       navigate(destination.to, destination.options);
-    } catch {
-      setSaveFailed(true);
+    } catch (error) {
+      setSaveErrorTextId(toSaveErrorTextId(error));
     } finally {
       setSaving(false);
     }
@@ -112,9 +132,12 @@ export const useMealEditor = (
     owned,
     savedTitle,
     saving,
-    saveFailed,
+    saveErrorTextId,
     change,
     addIngredient,
+    addPart,
+    removePart,
+    setPartServings,
     createIngredient,
     save,
     branch,

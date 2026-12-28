@@ -29,7 +29,13 @@ export const forkFoodMealVersion = (
       forkedFromVersionId: source.id,
       titleKey: normalizeName(source.title),
     });
-    await insertFoodMealVersion(tx, { id: versionId, mealId, versionNumber: 1, content: source });
+    await insertFoodMealVersion(tx, {
+      id: versionId,
+      mealId,
+      versionNumber: 1,
+      content: source,
+      parts: source.parts.map((part) => ({ mealId: part.mealId, servings: part.servings })),
+    });
     const meal = await getFoodMeal(tx, mealId);
     await publishMealCreated(tx, actorUserId, meal);
     return meal;

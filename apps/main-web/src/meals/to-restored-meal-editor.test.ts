@@ -12,6 +12,7 @@ const draft: MealDraft = {
   title: "Quinoa bowl",
   names: new Map([["rice", "Rice"]]),
   coverFileId: "file-1",
+  parts: [{ mealId: "sauce", title: "Sauce", servings: "2", mealServings: 4, archived: true }],
   ingredients: [
     {
       ingredientId: "rice",
@@ -65,6 +66,12 @@ describe("toRestoredMealEditor", () => {
       unitCode: "piece",
       storedQuantity: 100,
     });
+  });
+
+  it("keeps the included meals of the draft through the router state", () => {
+    const restored = toRestoredMealEditor("meal-1", stateFor(snapshot), quinoa);
+
+    expect(restored?.draft.parts).toEqual(draft.parts);
   });
 
   it("adds the created ingredient to the restored draft", () => {

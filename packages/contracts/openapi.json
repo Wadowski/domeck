@@ -3794,7 +3794,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3851,7 +3851,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3862,6 +3862,16 @@
           },
           "401": {
             "description": "UNAUTHENTICATED: no valid session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "MEAL_PART_CYCLE: a meal part already includes this meal, directly or through other meals. MEAL_PART_ARCHIVED: a meal part is archived and was not already part of the current version.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3911,7 +3921,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3991,7 +4001,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4031,7 +4041,7 @@
             }
           },
           "409": {
-            "description": "VERSION_CONFLICT: basedOnVersion is not the current version, and the body carries currentVersion. CONFLICT: the meal is archived.",
+            "description": "VERSION_CONFLICT: basedOnVersion is not the current version, and the body carries currentVersion. CONFLICT: the meal is archived. MEAL_PART_CYCLE: a meal part already includes this meal, directly or through other meals. MEAL_PART_ARCHIVED: a meal part is archived and was not already part of the current version.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4093,7 +4103,89 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED: no valid session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: the meal or the version does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/food/meals/{id}/versions/{v}/composition": {
+      "get": {
+        "operationId": "getFoodMealComposition",
+        "description": "Returns the ingredients and steps of one version, grouped by the meal they come from. Parts are expanded to every depth. Groups follow the version's part order, a part's group before the meal that includes it, and the version's own group last. Quantities are scaled to the servings of the version. Groups with no ingredients and no steps are left out.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "v",
+            "in": "path",
+            "required": true,
+            "description": "The version number, starting at 1.",
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "required": false,
+            "description": "Preferred language. Supported: en, pl. Falls back to the version's own text.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoodMealComposition"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4175,7 +4267,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4245,7 +4337,7 @@
             }
           },
           "400": {
-            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+            "description": "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11793,6 +11885,45 @@
                   "additionalProperties": false
                 }
               },
+              "parts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "mealId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "servings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
+                    "mealServings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
+                    "archived": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "mealId",
+                    "title",
+                    "servings",
+                    "mealServings",
+                    "archived"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "translations": {
                 "type": "object",
                 "properties": {
@@ -11856,6 +11987,7 @@
               "ingredients",
               "steps",
               "images",
+              "parts",
               "translations",
               "createdAt"
             ],
@@ -12174,6 +12306,45 @@
                         "additionalProperties": false
                       }
                     },
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "mealId": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "servings": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "mealServings": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "archived": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "mealId",
+                          "title",
+                          "servings",
+                          "mealServings",
+                          "archived"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "translations": {
                       "type": "object",
                       "properties": {
@@ -12237,6 +12408,7 @@
                     "ingredients",
                     "steps",
                     "images",
+                    "parts",
                     "translations",
                     "createdAt"
                   ],
@@ -12560,6 +12732,45 @@
               "additionalProperties": false
             }
           },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mealId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "servings": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "mealServings": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "archived": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "mealId",
+                "title",
+                "servings",
+                "mealServings",
+                "archived"
+              ],
+              "additionalProperties": false
+            }
+          },
           "translations": {
             "type": "object",
             "properties": {
@@ -12623,8 +12834,144 @@
           "ingredients",
           "steps",
           "images",
+          "parts",
           "translations",
           "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "FoodMealComposition": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mealId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "own": {
+                  "type": "boolean"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ingredientId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "quantity": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 99999999
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "optional": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "ingredientId",
+                      "quantity",
+                      "note",
+                      "optional"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "instruction": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "durationMinutes": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 10080
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "prepLeadTimeMinutes": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 20160
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "prepLabel": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "instruction",
+                      "durationMinutes",
+                      "prepLeadTimeMinutes",
+                      "prepLabel"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "mealId",
+                "title",
+                "own",
+                "ingredients",
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "groups"
         ],
         "additionalProperties": false
       },
@@ -12671,7 +13018,6 @@
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "ingredients": {
-            "minItems": 1,
             "maxItems": 200,
             "type": "array",
             "items": {
@@ -12701,6 +13047,29 @@
                 "ingredientId",
                 "quantity",
                 "optional"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "parts": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mealId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "servings": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "mealId"
               ],
               "additionalProperties": false
             }
@@ -12812,6 +13181,7 @@
           "title",
           "servings",
           "ingredients",
+          "parts",
           "steps",
           "images"
         ],
@@ -12860,7 +13230,6 @@
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "ingredients": {
-            "minItems": 1,
             "maxItems": 200,
             "type": "array",
             "items": {
@@ -12890,6 +13259,29 @@
                 "ingredientId",
                 "quantity",
                 "optional"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "parts": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mealId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "servings": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "mealId"
               ],
               "additionalProperties": false
             }
@@ -13006,6 +13398,7 @@
           "title",
           "servings",
           "ingredients",
+          "parts",
           "steps",
           "images",
           "basedOnVersion"

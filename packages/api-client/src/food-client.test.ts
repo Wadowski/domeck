@@ -314,6 +314,7 @@ describe("createFoodClient getMealVersion", () => {
         },
       ],
       images: [],
+      parts: [],
       translations: {},
       createdAt: NOW,
     };
@@ -323,6 +324,38 @@ describe("createFoodClient getMealVersion", () => {
 
     expect(read.steps[0]?.prepLabel).toBe("Proof dough");
     expect(String(transport.mock.calls[0][0])).toBe(`${BASE_URL}/food/meals/${MEAL_ID}/versions/2`);
+  });
+});
+
+describe("createFoodClient getMealComposition", () => {
+  it("reads the composition of one version grouped by meal", async () => {
+    const MEAL_ID = "9a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
+    const composition = {
+      groups: [
+        {
+          mealId: MEAL_ID,
+          title: "Dough",
+          own: true,
+          ingredients: [
+            {
+              ingredientId: "3f2a1b0c-9d8e-4f7a-8b6c-5d4e3f2a1b0c",
+              quantity: 500,
+              note: null,
+              optional: false,
+            },
+          ],
+          steps: [],
+        },
+      ],
+    };
+    const { food, transport } = foodWith(composition);
+
+    const read = await food.getMealComposition(MEAL_ID, 2);
+
+    expect(read.groups[0]?.title).toBe("Dough");
+    expect(String(transport.mock.calls[0][0])).toBe(
+      `${BASE_URL}/food/meals/${MEAL_ID}/versions/2/composition`,
+    );
   });
 });
 

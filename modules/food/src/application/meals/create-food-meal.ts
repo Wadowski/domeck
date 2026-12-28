@@ -10,6 +10,7 @@ import { insertFoodMealVersion } from "../../infrastructure/meals/insert-food-me
 import type { MealRecord, MealVersionContent } from "../../types.js";
 import { runAsActor } from "../run-as-actor.js";
 import { getFoodMeal } from "./get-food-meal.js";
+import { resolveMealParts } from "./resolve-meal-parts.js";
 import { validateMealIngredients } from "./validate-meal-ingredients.js";
 
 export const createFoodMeal = (
@@ -20,6 +21,11 @@ export const createFoodMeal = (
   runAsActor(db, actorUserId, async (tx) => {
     await validateMealIngredients(tx, content.ingredients);
     const mealId = randomUUID();
+    const parts = await resolveMealParts(tx, {
+      mealId,
+      requested: content.parts,
+      carriedMealIds: new Set(),
+    });
     const versionId = randomUUID();
     await insertFoodMeal(tx, {
       id: mealId,
@@ -28,7 +34,7 @@ export const createFoodMeal = (
       forkedFromVersionId: null,
       titleKey: normalizeName(content.title),
     });
-    await insertFoodMealVersion(tx, { id: versionId, mealId, versionNumber: 1, content });
+    await insertFoodMealVersion(tx, { id: versionId, mealId, versionNumber: 1, content, parts });
     const meal = await getFoodMeal(tx, mealId);
     await publishMealCreated(tx, actorUserId, meal);
     return meal;

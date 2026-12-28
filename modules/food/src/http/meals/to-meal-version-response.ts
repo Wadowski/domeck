@@ -29,6 +29,13 @@ export const toMealVersionResponse = (version: MealVersionRecord, locale: FoodLo
     ingredients: version.ingredients,
     steps: version.steps,
     images: version.images,
+    parts: version.parts.map((part) => ({
+      mealId: part.mealId,
+      title: part.translations[locale]?.title ?? part.title,
+      servings: part.servings,
+      mealServings: part.mealServings,
+      archived: part.archived,
+    })),
     translations: toTranslationsResponse(version.translations),
     createdAt: version.createdAt.toISOString(),
   };

@@ -12,6 +12,7 @@ import {
   knownMeal,
   personOf,
   recordResponse,
+  rememberMealId,
 } from "../support/food-meal-helpers.js";
 import type {
   FoodIngredientBody,
@@ -28,7 +29,7 @@ const rememberMeal = (world: ScenarioWorld): void => {
   const body = world.response?.body as FoodMealBody | undefined;
   if (world.response?.status === 201 && body?.id !== undefined) {
     world.foodMeal = { id: body.id, versionNumber: body.currentVersionNumber };
-    world.foodMealIds = [...(world.foodMealIds ?? []), body.id];
+    rememberMealId(world, body.currentVersion.title, body.id);
   }
 };
 

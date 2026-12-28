@@ -23,12 +23,24 @@ export type MealDetailStep = {
   readonly prep?: MealStepPrep;
 };
 
+export type MealDetailPart = Pick<MealPartValues, "servings" | "mealServings" | "archived">;
+
+export type MealDetailGroup = {
+  readonly mealId: string;
+  readonly title: string;
+  readonly own: boolean;
+  readonly part?: MealDetailPart;
+  readonly ingredients: readonly MealDetailIngredient[];
+  readonly steps: readonly MealDetailStep[];
+};
+
 export type MealDetails = {
   readonly title: string;
   readonly description?: string;
   readonly servings: number;
   readonly ingredients: readonly MealDetailIngredient[];
   readonly steps: readonly MealDetailStep[];
+  readonly groups?: readonly MealDetailGroup[];
 };
 
 export type MealNutrientView = {
@@ -54,6 +66,9 @@ export type MealDetailsPageData = {
 
 export type MealEditorStep = MealDetailStep;
 
+export type MealSaveErrorTextId =
+  "food.mealEditor.saveFailed" | "food.mealEditor.partCycle" | "food.mealEditor.partArchived";
+
 export type MealIngredientLineValues = {
   readonly ingredientId: string;
   readonly displayQuantity: number;
@@ -67,11 +82,21 @@ export type MealIngredientInput = Pick<
   "ingredientId" | "quantity" | "optional"
 >;
 
+export type MealPartValues = Pick<
+  FoodMealVersion["parts"][number],
+  "mealId" | "title" | "servings" | "mealServings" | "archived"
+>;
+
+export type DraftMealPart = Omit<MealPartValues, "servings"> & {
+  readonly servings: string;
+};
+
 export type MealEditorValues = {
   readonly title: string;
   readonly description: string;
   readonly servings: number;
   readonly ingredients: readonly MealIngredientLineValues[];
+  readonly parts: readonly MealPartValues[];
   readonly steps: readonly MealEditorStep[];
   readonly coverFileId?: string | undefined;
 };
@@ -93,6 +118,7 @@ export type VersionForEditor = Pick<
   "title" | "description" | "servings" | "coverFileId"
 > & {
   readonly ingredients: readonly VersionIngredientLine[];
+  readonly parts: readonly MealPartValues[];
   readonly steps: readonly VersionStep[];
 };
 
@@ -125,6 +151,7 @@ export type MealDraft = {
   readonly description: string;
   readonly servings: string;
   readonly ingredients: readonly DraftIngredientLine[];
+  readonly parts: readonly DraftMealPart[];
   readonly steps: readonly MealEditorStep[];
   readonly names: ReadonlyMap<string, string>;
   readonly coverFileId?: string | undefined;

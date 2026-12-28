@@ -642,6 +642,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/food/meals/{id}/versions/{v}/composition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFoodMealComposition"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/food/meals/{id}/versions/{v}/fork": {
         parameters: {
             query?: never;
@@ -1932,6 +1948,13 @@ export interface components {
                     fileId: string;
                     caption: string | null;
                 }[];
+                parts: {
+                    mealId: string;
+                    title: string;
+                    servings: number;
+                    mealServings: number;
+                    archived: boolean;
+                }[];
                 translations: {
                     en?: {
                         title: string;
@@ -1984,6 +2007,13 @@ export interface components {
                     images: {
                         fileId: string;
                         caption: string | null;
+                    }[];
+                    parts: {
+                        mealId: string;
+                        title: string;
+                        servings: number;
+                        mealServings: number;
+                        archived: boolean;
                     }[];
                     translations: {
                         en?: {
@@ -2039,6 +2069,13 @@ export interface components {
                 fileId: string;
                 caption: string | null;
             }[];
+            parts: {
+                mealId: string;
+                title: string;
+                servings: number;
+                mealServings: number;
+                archived: boolean;
+            }[];
             translations: {
                 en?: {
                     title: string;
@@ -2050,6 +2087,25 @@ export interface components {
                 };
             };
             createdAt: string;
+        };
+        FoodMealComposition: {
+            groups: {
+                mealId: string;
+                title: string;
+                own: boolean;
+                ingredients: {
+                    ingredientId: string;
+                    quantity: number;
+                    note: string | null;
+                    optional: boolean;
+                }[];
+                steps: {
+                    instruction: string;
+                    durationMinutes: number | null;
+                    prepLeadTimeMinutes: number | null;
+                    prepLabel: string | null;
+                }[];
+            }[];
         };
         CreateFoodMealRequest: {
             title: string;
@@ -2064,6 +2120,10 @@ export interface components {
                 quantity: number;
                 note?: string;
                 optional: boolean;
+            }[];
+            parts: {
+                mealId: string;
+                servings?: number;
             }[];
             steps: {
                 instruction: string;
@@ -2099,6 +2159,10 @@ export interface components {
                 quantity: number;
                 note?: string;
                 optional: boolean;
+            }[];
+            parts: {
+                mealId: string;
+                servings?: number;
             }[];
             steps: {
                 instruction: string;
@@ -5769,6 +5833,14 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
         };
     };
     getFoodMeal: {
@@ -5905,6 +5977,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FoodMealVersion"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getFoodMealComposition: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Accept-Language"?: string;
+            };
+            path: {
+                id: string;
+                v: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodMealComposition"];
                 };
             };
             400: {

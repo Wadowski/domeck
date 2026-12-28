@@ -20,6 +20,7 @@ export const toMealDraft = ({ values, names }: EditableMeal): MealDraft => ({
       storedQuantity: line.storedQuantity,
     },
   })),
+  parts: values.parts.map((part) => ({ ...part, servings: String(part.servings) })),
   steps: values.steps,
   names,
 });

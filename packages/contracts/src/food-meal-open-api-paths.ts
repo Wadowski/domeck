@@ -16,12 +16,16 @@ const errorResponse = (description: string) => ({
 const unauthenticated = errorResponse("UNAUTHENTICATED: no valid session.");
 
 const validationFailed = errorResponse(
-  "VALIDATION_FAILED: a path value, query value or body does not match the request schema, or an ingredient is unknown or archived.",
+  "VALIDATION_FAILED: a path value, query value or body does not match the request schema, an ingredient is unknown or archived, or a part meal is unknown.",
 );
 
 const forbidden = errorResponse("FORBIDDEN: only the creator of the meal may do this.");
 
 const notFound = errorResponse("NOT_FOUND: the meal or the version does not exist.");
+
+const partConflict = errorResponse(
+  "MEAL_PART_CYCLE: a meal part already includes this meal, directly or through other meals. MEAL_PART_ARCHIVED: a meal part is archived and was not already part of the current version.",
+);
 
 export const acceptLanguageParameter = {
   name: "Accept-Language",
@@ -131,6 +135,7 @@ export const foodMealOpenApiPaths = {
         "201": { description: "", content: jsonContent("FoodMeal") },
         "400": validationFailed,
         "401": unauthenticated,
+        "409": partConflict,
       },
     },
   },
@@ -161,7 +166,7 @@ export const foodMealOpenApiPaths = {
         "403": forbidden,
         "404": notFound,
         "409": errorResponse(
-          "VERSION_CONFLICT: basedOnVersion is not the current version, and the body carries currentVersion. CONFLICT: the meal is archived.",
+          "VERSION_CONFLICT: basedOnVersion is not the current version, and the body carries currentVersion. CONFLICT: the meal is archived. MEAL_PART_CYCLE: a meal part already includes this meal, directly or through other meals. MEAL_PART_ARCHIVED: a meal part is archived and was not already part of the current version.",
         ),
       },
     },
@@ -173,6 +178,20 @@ export const foodMealOpenApiPaths = {
       parameters: [mealIdParameter, versionNumberParameter, acceptLanguageParameter],
       responses: {
         "200": { description: "", content: jsonContent("FoodMealVersion") },
+        "400": validationFailed,
+        "401": unauthenticated,
+        "404": notFound,
+      },
+    },
+  },
+  "/food/meals/{id}/versions/{v}/composition": {
+    get: {
+      operationId: "getFoodMealComposition",
+      description:
+        "Returns the ingredients and steps of one version, grouped by the meal they come from. Parts are expanded to every depth. Groups follow the version's part order, a part's group before the meal that includes it, and the version's own group last. Quantities are scaled to the servings of the version. Groups with no ingredients and no steps are left out.",
+      parameters: [mealIdParameter, versionNumberParameter, acceptLanguageParameter],
+      responses: {
+        "200": { description: "", content: jsonContent("FoodMealComposition") },
         "400": validationFailed,
         "401": unauthenticated,
         "404": notFound,

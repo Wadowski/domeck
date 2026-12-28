@@ -22,14 +22,58 @@ const validCreate = {
 
 const withSteps = (steps: object[]) => ({ ...validCreate, steps });
 
+const otherMealId = "4e8a1c3d-9b2f-4a7e-8c61-5d0f2b9e7a33";
+
+const withParts = (parts: object[]) => ({ ingredients: [], parts });
+
 describe("createFoodMealRequestSchema", () => {
   it("accepts a title, servings and one ingredient, and defaults optional to false", () => {
     expect(createFoodMealRequestSchema.parse(validCreate)).toEqual({
       ...validCreate,
       ingredients: [{ ingredientId, quantity: 50, optional: false }],
+      parts: [],
       steps: [],
       images: [],
     });
+  });
+
+  it("accepts a meal with only parts", () => {
+    expect(
+      createFoodMealRequestSchema.safeParse({
+        title: "Pasta night",
+        servings: 2,
+        ingredients: [],
+        parts: [{ mealId: otherMealId }],
+      }).success,
+    ).toBe(true);
+  });
+
+  it("reads a part's servings when it is given and leaves it out otherwise", () => {
+    expect(
+      createFoodMealRequestSchema.parse({
+        ...validCreate,
+        parts: [{ mealId: otherMealId, servings: 3 }, { mealId: ingredientId }],
+      }).parts,
+    ).toEqual([{ mealId: otherMealId, servings: 3 }, { mealId: ingredientId }]);
+  });
+
+  it("accepts 50 parts", () => {
+    const parts = Array.from({ length: 50 }, (_value, index) => ({
+      mealId: `4e8a1c3d-9b2f-4a7e-8c61-${String(index).padStart(12, "0")}`,
+    }));
+
+    expect(createFoodMealRequestSchema.safeParse({ ...validCreate, parts }).success).toBe(true);
+  });
+
+  it.each([
+    ["no ingredients and no parts", { ...validCreate, ingredients: [] }],
+    ["the same part twice", withParts([{ mealId: otherMealId }, { mealId: otherMealId }])],
+    ["a part that is not a uuid", withParts([{ mealId: "pasta" }])],
+    ["a part with zero servings", withParts([{ mealId: otherMealId, servings: 0 }])],
+    ["a part with servings over 1000", withParts([{ mealId: otherMealId, servings: 1001 }])],
+    ["a part with an extra field", withParts([{ mealId: otherMealId, position: 1 }])],
+  ])("refuses %s", (_label, body) => {
+    expect(createFoodMealRequestSchema.safeParse(body).success).toBe(false);
   });
 
   it("accepts every field", () => {
@@ -51,6 +95,7 @@ describe("createFoodMealRequestSchema", () => {
         },
       ],
       images: [{ fileId, caption: "Finished bowl" }, { fileId }],
+      parts: [{ mealId: otherMealId, servings: 2 }, { mealId: ingredientId }],
       translations: { pl: { title: "Owsianka", description: "Ciepła" } },
     };
 
@@ -164,6 +209,7 @@ describe("foodMealVersionSchema", () => {
       { instruction: "Stir", durationMinutes: null, prepLeadTimeMinutes: null, prepLabel: null },
     ],
     images: [{ fileId, caption: null }],
+    parts: [],
     translations: {},
     createdAt: "2026-12-20T10:00:00.000Z",
   };
@@ -172,7 +218,24 @@ describe("foodMealVersionSchema", () => {
     expect(foodMealVersionSchema.safeParse(version).success).toBe(true);
   });
 
-  it.each(["steps", "images"])("needs the %s", (field) => {
+  it("accepts the parts with their title, servings and archived flag", () => {
+    expect(
+      foodMealVersionSchema.safeParse({
+        ...version,
+        parts: [
+          {
+            mealId: otherMealId,
+            title: "Tomato sauce",
+            servings: 2,
+            mealServings: 4,
+            archived: false,
+          },
+        ],
+      }).success,
+    ).toBe(true);
+  });
+
+  it.each(["steps", "images", "parts"])("needs the %s", (field) => {
     expect(foodMealVersionSchema.safeParse({ ...version, [field]: undefined }).success).toBe(false);
   });
 });

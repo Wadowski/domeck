@@ -72,6 +72,9 @@ export const moveMealPlanItem = (item: FoodMealPlanItem, change: MealPlanItemMov
 export const getMealVersion = (mealId: string, versionNumber: number) =>
   webFoodClient.getMealVersion(mealId, versionNumber);
 
+export const getMealComposition = (mealId: string, versionNumber: number) =>
+  webFoodClient.getMealComposition(mealId, versionNumber);
+
 export const getMealVersionNutrition = (mealId: string, versionNumber: number) =>
   webFoodClient.getMealVersionNutrition(mealId, versionNumber);
 
