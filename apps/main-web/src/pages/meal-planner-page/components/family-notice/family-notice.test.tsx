@@ -20,6 +20,14 @@ describe("FamilyNotice", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
+  it("tells a member the family plan is not available to them when it is refused", () => {
+    render(<FamilyNotice status="refused" access={undefined} onRetry={vi.fn()} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "You don't have access to the family plan. Your own plan still works.",
+    );
+  });
+
   it("offers to retry when the members could not be loaded", () => {
     const onRetry = vi.fn();
     render(<FamilyNotice status="failed" access={undefined} onRetry={onRetry} />);

@@ -31,17 +31,17 @@ export const en = {
     settings: "Settings",
   },
   shell: {
-    searchPlaceholder: "Search events, notes, files and lists...",
+    searchPlaceholder: "Search events, notes, files, lists and meals...",
     search: {
       open: "Open search",
       title: "Search",
-      inputLabel: "Search events, notes, files and lists",
+      inputLabel: "Search events, notes, files, lists and meals",
       clear: "Clear",
       close: "ESC to cancel search",
       cancel: "Cancel",
       hint: {
         title: "Search across your family",
-        body: "Find events, notes, files and lists. Start typing to search.",
+        body: "Find events, notes, files, lists and meals. Start typing to search.",
       },
       tabs: {
         all: "All",
@@ -49,12 +49,14 @@ export const en = {
         files: "Files",
         notes: "Notes",
         lists: "Lists",
+        meals: "Meals",
       },
       groups: {
         events: "Events",
         files: "Files",
         notes: "Notes",
         lists: "Lists",
+        meals: "Meals",
       },
       listType: {
         general: "General",
@@ -77,6 +79,7 @@ export const en = {
         files: "Could not search files",
         notes: "Could not search notes",
         lists: "Could not search lists",
+        meals: "Could not search meals",
         retry: "Retry",
       },
       results: "Search results",
@@ -87,6 +90,7 @@ export const en = {
         files: "Search failed for files",
         notes: "Search failed for notes",
         lists: "Search failed for lists",
+        meals: "Search failed for meals",
       },
     },
     privateNode: "Private Node",
@@ -793,16 +797,6 @@ export const en = {
     },
   },
   entityLinks: {
-    group: {
-      "calendar-event_one": "Event",
-      "calendar-event_other": "Events",
-      file_one: "File",
-      file_other: "Files",
-      note_one: "Note",
-      note_other: "Notes",
-      list_one: "List",
-      list_other: "Lists",
-    },
     type: {
       "calendar-event": "Event",
       file: "File",
@@ -812,8 +806,7 @@ export const en = {
     },
     rowLabel: "{{title}}, {{type}}",
     remove: {
-      menuLabel: "Link actions for {{title}}",
-      action: "Remove link",
+      buttonLabel: "Remove link to {{title}}, {{type}}",
       title: "Remove link?",
       body: "{{title}} will no longer be linked here. Neither item is deleted.",
       cancel: "Cancel",
@@ -1138,6 +1131,7 @@ export const en = {
     heading: "Lists",
     event: {
       action: "Create calendar event",
+      sectionLabel: "Linked events",
       emptyTitle: "Plan a shopping trip",
       emptyBody:
         "Creates a calendar event linked to this list. You can open it from the list and from the event.",
@@ -1165,6 +1159,7 @@ export const en = {
       itemSheetTitle: "{{text}}",
       assignAction: "Assign",
       assignedAction: "Assigned to {{name}}",
+      assignedUnknownAction: "Assigned",
       assigneeSheetTitle: "Assign {{text}}",
       collectionsLoadFailed: "Could not load collections",
       collectionsEmpty: "No lists yet",
@@ -1291,7 +1286,10 @@ export const en = {
       assignee: {
         none: "Unassigned",
         assign: "Assign {{text}}",
+        assigned: "Assigned",
+        assignedTo: "Assigned to {{name}}",
         change: "Assigned to {{name}}, change assignee of {{text}}",
+        changeUnknown: "Assigned, change assignee of {{text}}",
       },
       status: {
         open: "Open",
@@ -1486,6 +1484,9 @@ export const en = {
       trashed: "Folder moved to the trash",
       inFolder: "In: {{name}}",
       inRoot: "In: Top level",
+      inFolderOfOwner: "In: {{name}} - {{owner}}",
+      destination: "Create in",
+      newIn: "New folder in {{name}}",
       menu: {
         label: "Folder actions",
         newSubfolder: "New subfolder",
@@ -1685,6 +1686,7 @@ export const en = {
   notifications: {
     categories: {
       calendar: "Calendar",
+      meals: "Meals",
       "account-security": "Account & security",
       notes: "Notes",
       lists: "Lists",
@@ -1693,6 +1695,7 @@ export const en = {
       all: "All",
       unread: "Unread",
       calendar: "Calendar",
+      meals: "Meals",
       "account-security": "Account & security",
       notes: "Notes",
       lists: "Lists",
@@ -1760,6 +1763,16 @@ export const en = {
         title: "Event reminder",
         body: "An event you set a reminder for is coming up.",
       },
+      "meal-reminder": {
+        title: "{{name}}",
+        titleFallback: "Meal reminder",
+        body: "A planned meal is coming up.",
+      },
+      "meal-prep-reminder": {
+        title: "{{name}}",
+        titleFallback: "Time to prepare",
+        body: "A prep step for a planned meal is due.",
+      },
       "note-shared": {
         title: "A note was shared with you",
         body: "Someone shared a note with you. Open your shared notes to read it.",
@@ -1778,6 +1791,7 @@ export const en = {
     actions: {
       viewEvent: "View Event",
       openNote: "Open note",
+      openPlanner: "Open planner",
     },
     card: {
       unread: "unread",
@@ -2047,6 +2061,8 @@ export const en = {
       membersFailed: "The family members could not be loaded.",
       retry: "Try again",
       viewOnly: "You can view the family plan. Ask a family member with edit rights to change it.",
+      familyRefused: "You don't have access to the family plan. Your own plan still works.",
+      changeRefused: "You can't change the family plan.",
       nothingPlanned: "Nothing planned",
       actions: {
         title: "{{meal}}",
@@ -2063,6 +2079,7 @@ export const en = {
       moveToDay: "Move to day",
       loading: "Loading the meal planner",
       loadFailed: "The meal planner could not be loaded.",
+      loadRefused: "You don't have access to this meal plan.",
       foodTypes: {
         breakfast: "Breakfast",
         lunch: "Lunch",

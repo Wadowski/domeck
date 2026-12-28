@@ -7,13 +7,18 @@ import { useListItemActions } from "./use-list-item-actions.js";
 import { useListItems } from "./use-list-items.js";
 import { useListReadOnly } from "./use-list-read-only.js";
 import { toListItemGroups } from "./to-list-item-groups.js";
+import { toAssigneeUserIds } from "./to-assignee-user-ids.js";
 
 export const useListDetailScreen = (listId: string) => {
   const detail = useListDetail(listId);
   const items = useListItems(listId);
   const actions = useListItemActions(listId, items);
   const list = detail.resource.status === "ready" ? detail.resource.list : null;
-  const assignees = useListAssignees(listId, list?.ownerFamilyId ?? null);
+  const assignees = useListAssignees(
+    listId,
+    list?.ownerFamilyId ?? null,
+    toAssigneeUserIds(items.state.items),
+  );
   const { readOnly, isResolved, canManage } = useListReadOnly(listId, list);
   const canEdit = isResolved && !readOnly;
   const groups = toListItemGroups(items.state.items);

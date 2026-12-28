@@ -1458,6 +1458,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/lists/{id}/assignees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listListAssignees"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/lists/{id}/calendar-event": {
         parameters: {
             query?: never;
@@ -2495,8 +2511,8 @@ export interface components {
         NotificationList: {
             notifications: {
                 id: string;
-                type: "password-changed" | "recovery-code-regenerated" | "event-invited" | "event-reminder" | "note-shared" | "note-mentioned" | "list-mentioned";
-                category: "calendar" | "account-security" | "notes" | "lists";
+                type: "password-changed" | "recovery-code-regenerated" | "event-invited" | "event-reminder" | "meal-reminder" | "meal-prep-reminder" | "note-shared" | "note-mentioned" | "list-mentioned";
+                category: "calendar" | "meals" | "account-security" | "notes" | "lists";
                 data: {
                     [key: string]: string;
                 };
@@ -3022,6 +3038,12 @@ export interface components {
             accessType: "view" | "edit";
         };
         ListMentionableList: {
+            users: {
+                userId: string;
+                displayName: string;
+            }[];
+        };
+        ListAssigneeList: {
             users: {
                 userId: string;
                 displayName: string;
@@ -6631,7 +6653,7 @@ export interface operations {
             query?: {
                 cursor?: string;
                 limit?: number;
-                category?: "calendar" | "account-security" | "notes" | "lists";
+                category?: "calendar" | "meals" | "account-security" | "notes" | "lists";
                 unread?: "true";
             };
             header?: never;
@@ -9228,6 +9250,51 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listListAssignees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListAssigneeList"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

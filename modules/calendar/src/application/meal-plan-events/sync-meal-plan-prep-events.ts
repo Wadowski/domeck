@@ -5,6 +5,7 @@ import type { MealPlanItemPrepStep } from "@offgrid/contracts";
 import type { ModuleTransaction } from "@offgrid/db";
 import { PREP_SUB_KEY_PREFIX } from "../../constants.js";
 import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
+import { publishMealReminderWithdrawn } from "../../events/event-reminders/publish-meal-reminder-withdrawn.js";
 import { deleteEvents } from "../../infrastructure/calendar-events/delete-events.js";
 import {
   deleteSourceLinks,
@@ -40,4 +41,7 @@ export const syncMealPlanPrepEvents = async (
     dropped.map((link) => link.eventId),
   );
   await deleteSourceLinks(tx, dropped);
+  for (const link of dropped) {
+    await publishMealReminderWithdrawn(tx, link);
+  }
 };

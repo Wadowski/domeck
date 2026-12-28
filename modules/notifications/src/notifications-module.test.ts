@@ -64,7 +64,7 @@ const passwordChangedFact = {
 const registeredHandler = (db: unknown, channels: readonly NotificationChannel[]) => {
   const subscribe = vi.fn();
   const context = {
-    eventBus: { subscribe } as unknown as EventBus,
+    eventBus: { subscribe, subscribeToEvents: vi.fn() } as unknown as EventBus,
     logger: fakeLogger() as unknown as Logger,
     db: db as ModuleDatabase,
     currentUserId: () => null,

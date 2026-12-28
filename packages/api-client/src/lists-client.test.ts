@@ -382,6 +382,17 @@ describe("createListsClient listListMentionables", () => {
   });
 });
 
+describe("createListsClient listListAssignees", () => {
+  it("reads the id and display name of the people assigned to items", async () => {
+    const users = [{ userId: "2d9b7c14-5e3a-4f81-a6c2-9b0d1e2f3a4b", displayName: "Ben" }];
+    const { lists, transport } = listsWith({ users });
+
+    await expect(lists.listListAssignees(LIST_ID)).resolves.toEqual({ users });
+    const [url] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/assignees`);
+  });
+});
+
 describe("createListsClient trashList", () => {
   it("deletes the list and returns the trashed list", async () => {
     const { lists, transport } = listsWith({

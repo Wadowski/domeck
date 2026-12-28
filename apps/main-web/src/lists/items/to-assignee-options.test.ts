@@ -3,32 +3,45 @@
 
 import { describe, expect, it } from "vitest";
 import { toAssigneeOptions } from "./to-assignee-options.js";
-import type { ListFamilyMember, ListItemShare } from "./types.js";
+import type { ListAssigneePerson } from "./types.js";
 
-const member = (userId: string, displayName: string | null) =>
-  ({ userId, displayName }) as ListFamilyMember;
+const person = (userId: string, displayName: string | null): ListAssigneePerson => ({
+  userId,
+  displayName,
+});
 
-const share = (userId: string, name: string) =>
-  ({ sharedWithUserId: userId, sharedWithDisplayName: name }) as ListItemShare;
+const caller = { value: "anna", label: "Anna" };
 
 describe("toAssigneeOptions", () => {
-  it("offers every family member of a family list without any share", () => {
-    expect(toAssigneeOptions([member("anna", "Anna"), member("ben", "Ben")], [])).toEqual([
+  it("offers the caller first, then the people in the audience", () => {
+    expect(toAssigneeOptions(caller, [person("ben", "Ben"), person("cara", "Cara")], [])).toEqual([
       { value: "anna", label: "Anna" },
       { value: "ben", label: "Ben" },
+      { value: "cara", label: "Cara" },
     ]);
   });
 
-  it("merges share recipients and lists each person once", () => {
-    const options = toAssigneeOptions(
-      [member("anna", "Anna")],
-      [share("cara", "Cara"), share("anna", "Anna")],
-    );
-
-    expect(options.map((option) => option.value).sort()).toEqual(["anna", "cara"]);
+  it("offers the caller alone when nobody else is known", () => {
+    expect(toAssigneeOptions(caller, [], [])).toEqual([{ value: "anna", label: "Anna" }]);
   });
 
-  it("leaves out a member who has no name to show", () => {
-    expect(toAssigneeOptions([member("anna", null)], [])).toEqual([]);
+  it("lists each person once, even when the caller is also in the audience", () => {
+    const options = toAssigneeOptions(
+      caller,
+      [person("anna", "Anna"), person("cara", "Cara")],
+      [person("cara", "Cara")],
+    );
+
+    expect(options.map((option) => option.value)).toEqual(["anna", "cara"]);
+  });
+
+  it("adds an assignee that is not in the audience, labelled with its name", () => {
+    expect(toAssigneeOptions(null, [], [person("dan", "Dan")])).toEqual([
+      { value: "dan", label: "Dan" },
+    ]);
+  });
+
+  it("leaves out a person who has no name to show", () => {
+    expect(toAssigneeOptions(null, [person("ben", null)], [])).toEqual([]);
   });
 });

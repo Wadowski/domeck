@@ -18,9 +18,9 @@ Closes OG-NN
 
 ## Checklist
 
-- [ ] Tests added or updated, and `pnpm test` passes
+- [ ] Tests added or updated, `pnpm verify` passes locally, and integration tests are left to the CI `test` job
 - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm format:check` and `pnpm check:boundaries` pass
-- [ ] E2E smoke passes (`pnpm e2e:smoke`), or the change has no user-visible behaviour
+- [ ] E2E scenarios are left to CI (`e2e-smoke`), or the change has no user-visible behaviour
 - [ ] No `@wip` tag is left on finished work (list open `@wip` scenarios below)
 - [ ] ADR written if a decision changed (`docs/adr/`)
 - [ ] Docs updated

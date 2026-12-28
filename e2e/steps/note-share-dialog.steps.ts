@@ -9,6 +9,8 @@ import { loadMoreOf } from "../support/share-targets/load-more-of.js";
 import { revealShareTarget } from "../support/share-targets/reveal-share-target.js";
 import { waitForSettledResults } from "../support/share-targets/wait-for-settled-results.js";
 import { userIdOf } from "../support/user-id-of.js";
+import { waitUntilShareTarget } from "../support/note-share/wait-until-share-target.js";
+import { sessionOf } from "../support/factories/calendar-events.js";
 import { openIn } from "./desktop-note-editor.steps.js";
 
 const { When, Then } = createBdd(test);
@@ -19,6 +21,25 @@ const MAX_RESULT_PAGES = 100;
 const NO_PEOPLE_FOUND = "No people found.";
 const SHARE_BUTTON_NAME = "Share";
 const SHARE_TARGETS_PATH = "/notes/share-targets";
+
+const searchAgainFor = async (page: Page, query: string): Promise<void> => {
+  const input = dialogOf(page).locator('input[name="share-person-search"]');
+  // Clearing the input changes the debounced query, so the empty search reaches
+  // the network. Typing the same text straight back would leave the debounced
+  // value unchanged and send no request.
+  const cleared = page.waitForResponse(
+    (response) => response.request().method() === "GET" && isShareTargetsRequest(response.url()),
+  );
+  await input.fill("");
+  expect((await cleared).ok()).toBe(true);
+  const searched = page.waitForResponse(
+    (response) =>
+      response.request().method() === "GET" && isShareTargetsRequest(response.url(), query),
+  );
+  await input.fill(query);
+  expect((await searched).ok()).toBe(true);
+  await waitForSettledResults(dialogOf(page));
+};
 
 const levelValueOf = (label: string): string => (label === "Can edit" ? "edit" : "view");
 
@@ -87,9 +108,18 @@ When(/^(?:Anna|Ben) searches for people named "([^"]*)"$/, async ({ page }, quer
 });
 
 When(
-  /^(?:Anna|Ben) chooses "([^"]*)" in the share dialog$/,
-  async ({ page, world }, name: string) => {
-    const option = await revealShareTarget(dialogOf(page), await userIdOf(world, name));
+  /^(Anna|Ben) chooses "([^"]*)" in the share dialog$/,
+  async ({ page, world }, sharer: string, name: string) => {
+    const dialog = dialogOf(page);
+    const query = await dialog.locator('input[name="share-person-search"]').inputValue();
+    await waitUntilShareTarget(
+      world,
+      await sessionOf(world, sharer),
+      await userIdOf(world, name),
+      name,
+    );
+    await searchAgainFor(page, query);
+    const option = await revealShareTarget(dialog, await userIdOf(world, name));
     await option.click();
     await expect(option).toHaveAttribute("aria-pressed", "true");
   },

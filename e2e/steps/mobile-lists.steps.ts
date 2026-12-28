@@ -404,6 +404,31 @@ Then(
   },
 );
 
+When("Anna removes the assignment in the open assignee sheet", async ({ page }) => {
+  const option = page.getByTestId("mobile-assignee-option-unassigned");
+  await expect(option).toBeVisible();
+  await option.click();
+});
+
+Then(/^the assignee sheet offers "([^"]*)"$/, async ({ page, world }, name: string) => {
+  const assignee = await sessionOf(world, name.split(" ")[0] ?? name);
+  await expect(page.getByTestId(`mobile-assignee-option-${assignee.userId}`)).toBeVisible();
+});
+
+Then(
+  /^the item "([^"]*)" shows the assignee "([^"]*)" as text$/,
+  async ({ page }, text: string, name: string) => {
+    await expect(itemRowOf(page, text).getByTestId("list-item-assignee-status")).toContainText(
+      name,
+    );
+  },
+);
+
+Then(/^Ben has no way to assign the item "([^"]*)" on a phone$/, async ({ page }, text: string) => {
+  await expect(itemRowOf(page, text)).toBeVisible();
+  await expect(itemRowOf(page, text).getByTestId("list-item-assignee")).toHaveCount(0);
+});
+
 Then(/^the item "([^"]*)" has no checkbox action$/, async ({ page }, text: string) => {
   await expect(checkboxOf(page, text)).toBeDisabled();
 });

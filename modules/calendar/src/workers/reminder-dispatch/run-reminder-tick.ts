@@ -3,7 +3,7 @@
 
 import { withUserContext, type ModuleDatabase } from "@offgrid/db";
 import { claimDueReminders } from "../../infrastructure/reminders/claim-due-reminders.js";
-import { publishCalendarReminderDue } from "../../events/event-reminders/publish-calendar-reminder-due.js";
+import { publishDueReminder } from "./publish-due-reminder.js";
 
 interface ReminderTickOptions {
   readonly now: Date;
@@ -18,7 +18,7 @@ export const runReminderTick = (
     const claimed = await claimDueReminders(tx, options.now, options.batch);
     for (const reminder of claimed) {
       await withUserContext(tx, reminder.userId);
-      await publishCalendarReminderDue(tx, { eventId: reminder.eventId, userId: reminder.userId });
+      await publishDueReminder(tx, reminder);
     }
     return claimed.length;
   });

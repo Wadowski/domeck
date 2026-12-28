@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { expect } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { fillEventTimes } from "../support/event-times.js";
 import { test } from "../support/fixtures.js";
@@ -12,6 +12,9 @@ import {
   accountOf,
   detailsOf,
   goToDetails,
+  linkItemControl,
+  linkItemPicker,
+  linkItemRowNamed,
   linksOf,
   newEventModalOf,
   openDetails,
@@ -29,6 +32,11 @@ const { Given, When, Then } = createBdd(test);
 
 const FEATURE = "calendar-event-links-ui";
 const AGENDA_PATH = "/calendar/agenda";
+
+const pressEnterOn = async (page: Page, target: Locator): Promise<void> => {
+  await target.focus();
+  await page.keyboard.press("Enter");
+};
 
 When(
   /^(Anna|Ben) opens the event "([^"]*)" in the details on a desktop$/,
@@ -84,7 +92,7 @@ Then(/^Anna sees "([^"]*)" in the linked items section$/, async ({ page }, text:
 });
 
 Then(
-  /^Anna sees the file "([^"]*)" under "File" and the event "([^"]*)" under "Event"$/,
+  /^Anna sees "([^"]*)" listed as "File" and "([^"]*)" listed as "Event"$/,
   async ({ page }, file: string, event: string) => {
     const list = linksOf(page).getByTestId("entity-link-list");
     await expect(list.getByRole("button", { name: `${file}, File`, exact: true })).toBeVisible({
@@ -172,3 +180,40 @@ When(
     await settleLinks(page);
   },
 );
+
+When(
+  /^Anna removes the linked file "([^"]*)" with the keyboard$/,
+  async ({ page }, name: string) => {
+    await pressEnterOn(
+      page,
+      linksOf(page).getByRole("button", { name: `Remove link to ${name}, File`, exact: true }),
+    );
+    await pressEnterOn(page, page.getByTestId("remove-link-confirm"));
+    await expect(page.getByTestId("remove-link-dialog")).toHaveCount(0, {
+      timeout: LOAD_TIMEOUT_MS,
+    });
+  },
+);
+
+When(/^Anna opens the linked file "([^"]*)" with the keyboard$/, async ({ page }, name: string) => {
+  await pressEnterOn(
+    page,
+    linksOf(page).getByRole("button", { name: `${name}, File`, exact: true }),
+  );
+});
+
+When(
+  /^Anna links the file "([^"]*)" in the edit form with the keyboard$/,
+  async ({ page }, name: string) => {
+    await pressEnterOn(page, linkItemControl(page));
+    await pressEnterOn(page, linkItemPicker(page).getByTestId("segmented-option-file"));
+    await linkItemPicker(page).getByTestId("link-picker-search").focus();
+    await page.keyboard.type(name);
+    await pressEnterOn(page, linkItemRowNamed(page, name));
+    await expect(linkItemPicker(page)).toHaveCount(0, { timeout: LOAD_TIMEOUT_MS });
+  },
+);
+
+Then("Anna's focus is on the link item control", async ({ page }) => {
+  await expect(linkItemControl(page)).toBeFocused({ timeout: LOAD_TIMEOUT_MS });
+});

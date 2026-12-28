@@ -42,8 +42,8 @@ describe("applyFamilyMemberRoleChange", () => {
     expect(await applied(null, change(1, true))).toEqual([{ isAdmin: true, sourceVersion: 1 }]);
   });
 
-  it("stores a first event beyond version 1 without the admin flag", async () => {
-    expect(await applied(null, change(3, true))).toEqual([{ isAdmin: false, sourceVersion: 3 }]);
+  it("stores a first event beyond version 1 with its own admin flag", async () => {
+    expect(await applied(null, change(3, true))).toEqual([{ isAdmin: true, sourceVersion: 3 }]);
   });
 
   it("changes only the flag for a role change", async () => {

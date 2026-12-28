@@ -14,13 +14,13 @@ export const applyFamilyMembership = async (
 ): Promise<void> => {
   await withFamilyContext(tx, change.familyId);
   const stored = await findFamilyMember(tx, change);
-  const decision = classifySourceVersion(stored?.sourceVersion ?? null, change.sourceVersion);
+  const decision =
+    stored === null ? "apply" : classifySourceVersion(stored.sourceVersion, change.sourceVersion);
   if (decision === "duplicate" || decision === "stale") {
     return;
   }
-  if (decision === "gap" && stored !== null) {
+  if (decision === "gap") {
     throw new FamilyMembershipOutOfOrderError();
   }
-  const isMember = decision === "apply" && change.isMember;
-  await upsertFamilyMember(tx, { ...change, isMember });
+  await upsertFamilyMember(tx, change);
 };

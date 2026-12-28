@@ -5,9 +5,15 @@ import { SectionHeading } from "../section-heading/section-heading.js";
 import { folderSectionListStyle, folderSectionStyle } from "./styles.js";
 import type { FolderSectionProps } from "./types.js";
 
-export const FolderSection = ({ heading, rows, empty, testId }: FolderSectionProps) => (
+export const FolderSection = ({
+  heading,
+  headingAction,
+  rows,
+  empty,
+  testId,
+}: FolderSectionProps) => (
   <section style={folderSectionStyle} data-testid={testId}>
-    <SectionHeading label={heading} />
+    <SectionHeading label={heading} trailing={headingAction} />
     <div style={folderSectionListStyle}>
       {rows.length === 0 && empty !== undefined ? empty : rows}
     </div>

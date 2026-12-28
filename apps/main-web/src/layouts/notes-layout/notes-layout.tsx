@@ -3,11 +3,11 @@
 
 import { Navigate, Outlet, useLocation, useOutletContext, useParams } from "react-router-dom";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
-import { useNewFolderDialog } from "../../files/use-new-folder-dialog.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
 import { NOTES_DEFAULT_PATH, PERSONAL_OWNER } from "../../notes/constants.js";
 import { isKnownNotesOwner } from "../../notes/is-known-notes-owner.js";
 import { useCollectionsRail } from "../../notes/use-collections-rail.js";
+import { useNewNoteFolderDialog } from "../../notes/use-new-note-folder-dialog.js";
 import { toNewFolderParent } from "../../notes/to-new-folder-parent.js";
 import { toNotesSelection } from "../../notes/to-notes-selection.js";
 import { toRailOwner } from "../../notes/to-rail-owner.js";
@@ -23,7 +23,7 @@ export const NotesLayout = () => {
   const location = useLocation();
   const shell = useOutletContext<ShellContext | undefined>();
   const phone = useMediaQuery(PHONE_CHROME_MEDIA_QUERY);
-  const newFolder = useNewFolderDialog();
+  const newFolder = useNewNoteFolderDialog();
   const families = shell?.families ?? [];
   const familyIds = families.map((family) => family.id);
   const selection = toNotesSelection(params, location.search);
@@ -38,11 +38,13 @@ export const NotesLayout = () => {
 
   const newFolderParent = toNewFolderParent(selection, rail.owners[railOwner]?.folders ?? []);
 
+  const dialogParent = newFolder.dialog?.sectionOwner === null ? newFolderParent : null;
   const outletContext: NotesOutletContext = {
     rail,
     families,
     shared,
     openNewFolder: newFolder.open,
+    openNewFolderIn: newFolder.openIn,
   };
 
   return (
@@ -55,19 +57,21 @@ export const NotesLayout = () => {
             shared={shared}
             selection={selection}
             onNewFolder={newFolder.open}
+            onNewFolderIn={newFolder.openIn}
           />
         </div>
       )}
       <Outlet context={outletContext} />
-      {newFolder.isOpen ? (
+      {newFolder.dialog === null ? null : (
         <NewFolderDialog
-          owner={railOwner}
-          parentId={newFolderParent?.id ?? null}
-          parentName={newFolderParent?.name ?? null}
-          onCreated={() => void rail.refreshOwner(railOwner)}
+          owner={newFolder.dialog.sectionOwner ?? railOwner}
+          parentId={dialogParent?.id ?? null}
+          parentName={dialogParent?.name ?? null}
+          destination={{ kind: "choose", families }}
+          onCreated={(owner) => void rail.refreshOwner(owner)}
           onClose={newFolder.close}
         />
-      ) : null}
+      )}
     </div>
   );
 };

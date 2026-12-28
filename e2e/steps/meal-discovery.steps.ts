@@ -4,6 +4,7 @@
 import { expect, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import {
+  archiveDiscoveryMeal,
   createDiscoveryIngredient,
   createDiscoveryMeal,
   discoveryMeal,
@@ -12,7 +13,6 @@ import {
   searchDiscovery,
 } from "../support/discovery-meals.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
-import { MEALS_PATH, bearer, personOf } from "../support/food-meal-helpers.js";
 import { openAs } from "../support/food-web-helpers.js";
 import { webBaseUrl } from "../support/stack.js";
 
@@ -253,12 +253,7 @@ Given("there are {int} meals to find", async ({ world }, count: number) => {
 });
 
 Given("there is an archived meal {string}", async ({ world }, title: string) => {
-  const meal = await createDiscoveryMeal(world, title);
-  const archived = await world.api.post(`${MEALS_PATH}/${meal.id}/archive`, {
-    headers: bearer(personOf(world, "food")),
-    failOnStatusCode: false,
-  });
-  expect(archived.ok()).toBe(true);
+  await archiveDiscoveryMeal(world, await createDiscoveryMeal(world, title));
 });
 
 Given(

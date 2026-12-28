@@ -101,14 +101,14 @@ describe("user directory subscribers", { timeout: 60_000 }, () => {
     expect(await stored()).toEqual({ display_name: "Sam Jones", active: true, source_version: 2 });
   });
 
-  it("stores nothing and records an error when a name change arrives before the account", async () => {
+  it("stores a name change beyond version 1 for an account it has not seen, without halting", async () => {
     const errorSink = createMemoryErrorSink();
     const bus = createBus(errorSink);
     await publishRenamed("Sam Jones", 2);
 
     await bus.deliverPending();
 
-    expect(errorSink.list().length).toBeGreaterThan(0);
-    expect(await stored()).toBeUndefined();
+    expect(errorSink.list()).toEqual([]);
+    expect(await stored()).toEqual({ display_name: "Sam Jones", active: true, source_version: 2 });
   });
 });

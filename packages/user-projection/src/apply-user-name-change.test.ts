@@ -36,6 +36,14 @@ describe("applyUserNameChange", () => {
     expect(written).toEqual([change(1)]);
   });
 
+  it("writes a first change beyond version 1 with its own name", async () => {
+    const { store, written } = memoryStore();
+
+    await applyUserNameChange({}, change(3), store);
+
+    expect(written).toEqual([change(3)]);
+  });
+
   it("writes the next version", async () => {
     const { store, written } = memoryStore(1);
 

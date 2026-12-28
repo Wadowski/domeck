@@ -136,3 +136,5 @@ export const FOOD_PLAN_DEFAULT_START_TIMES = {
 } as const;
 
 export const MAX_PLAN_RANGE_DAYS = 62;
+
+export const FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH = 100;

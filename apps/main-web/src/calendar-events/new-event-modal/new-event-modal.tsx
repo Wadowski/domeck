@@ -416,7 +416,6 @@ export const NewEventModal = ({
     <EventLinksSection
       status={isEditing ? savedLinks.status : "ready"}
       items={isEditing ? savedLinks.items : toPendingLinkItems(pendingLinks, removePendingLink)}
-      variant="full"
       retry={savedLinks.retry}
       mode="edit"
       linkAction={{

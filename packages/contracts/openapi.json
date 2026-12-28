@@ -5394,6 +5394,7 @@
               "type": "string",
               "enum": [
                 "calendar",
+                "meals",
                 "account-security",
                 "notes",
                 "lists"
@@ -5466,7 +5467,7 @@
         ],
         "responses": {
           "200": {
-            "description": "A text/event-stream. A notice is sent as `event: notification`, `id: <notification id>` and `data: <notification JSON on one line>`, ended by a blank line. Replayed notices use the same frame. A comment line `: reset` is sent when Last-Event-ID cannot be replayed: it is invalid, unknown, another person's, or more than 200 notices are newer. A comment line `: heartbeat` is sent about every 25 seconds and carries no data. A signal is sent as `event: signal` and `data: <signal JSON on one line>`, with no `id:` line: it is not stored, is not replayed and makes no inbox row. Its kind is `shared-notes-changed`, sent when a note stops being shared with the person. A signal carries no id, name or title. Unknown kinds must be ignored.",
+            "description": "A text/event-stream. A notice is sent as `event: notification`, `id: <notification id>` and `data: <notification JSON on one line>`, ended by a blank line. Replayed notices use the same frame. A comment line `: reset` is sent when Last-Event-ID cannot be replayed: it is invalid, unknown, another person's, or more than 200 notices are newer. A comment line `: heartbeat` is sent about every 25 seconds and carries no data. A signal is sent as `event: signal` and `data: <signal JSON on one line>`, with no `id:` line: it is not stored, is not replayed and makes no inbox row. Its kind is `shared-notes-changed`, sent when a note stops being shared with the person, or `notifications-changed`, sent when notices are removed from the inbox. A signal carries no id, name or title. Unknown kinds must be ignored.",
             "content": {
               "text/event-stream": {
                 "schema": {
@@ -9034,6 +9035,67 @@
           },
           "403": {
             "description": "FORBIDDEN: the list is visible to the person, but the action needs more access than they have.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: the list does not exist or the person cannot see it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lists/{id}/assignees": {
+      "get": {
+        "operationId": "listListAssignees",
+        "summary": "List the people who are assigned to items of a list the signed-in person can see, with their display names",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The id and display name of each active person assigned to a live item who is still in the list's audience. No email address.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAssigneeList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED: a path parameter, query value or body does not match the request schema. A share target that is refused (unknown, inactive, the caller, the owner, or a member of the owning family) is refused with this code and one fixed message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED: the request has no signed-in person.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15441,6 +15503,8 @@
                     "recovery-code-regenerated",
                     "event-invited",
                     "event-reminder",
+                    "meal-reminder",
+                    "meal-prep-reminder",
                     "note-shared",
                     "note-mentioned",
                     "list-mentioned"
@@ -15450,6 +15514,7 @@
                   "type": "string",
                   "enum": [
                     "calendar",
+                    "meals",
                     "account-security",
                     "notes",
                     "lists"
@@ -19099,6 +19164,39 @@
         "additionalProperties": false
       },
       "ListMentionableList": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "displayName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "userId",
+                "displayName"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "users"
+        ],
+        "additionalProperties": false
+      },
+      "ListAssigneeList": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {

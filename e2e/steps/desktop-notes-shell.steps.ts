@@ -33,6 +33,7 @@ const EDITOR_FIT_TEST_IDS = [
   "note-editor-actions-trigger",
 ];
 const ANNA = "Anna";
+const ANNA_ACCOUNT_NAME = "Anna Kowalska";
 const NOTES_RAIL_ROUTE = /\/api\/(notes(\/tags|\/trash)?|note-folders)(\?.*)?$/;
 const NOTE_FOLDERS_ROUTE = /\/api\/note-folders(\?.*)?$/;
 const SMART_VIEW_TEST_IDS: Record<string, string> = {
@@ -165,6 +166,10 @@ Given(
     await signInWithoutNotes(page, world, name);
   },
 );
+
+Given("Anna is signed in to the web app with no notes", async ({ page, world }) => {
+  await signInWithoutNotes(page, world, ANNA_ACCOUNT_NAME);
+});
 
 Given(/^Anna has a personal folder "([^"]*)"$/, async ({ world }, name: string) => {
   await createAnnaFolder(world, name);

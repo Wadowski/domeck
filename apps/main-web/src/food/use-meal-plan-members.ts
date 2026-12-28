@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { AsyncStatus } from "../async-resource/types.js";
+import { isForbiddenError } from "./is-forbidden-error.js";
 import { listMealPlanAccess } from "./food-api.js";
-import type { MealPlanMember, MealPlanMembers } from "./types.js";
+import type { MealPlanMember, MealPlanMembers, RefusableAsyncStatus } from "./types.js";
 
 export const useMealPlanMembers = (familyId: string | null): MealPlanMembers => {
   const [loadedFamilyId, setLoadedFamilyId] = useState<string | null>(null);
   const [members, setMembers] = useState<readonly MealPlanMember[]>([]);
-  const [status, setStatus] = useState<AsyncStatus>("loading");
+  const [status, setStatus] = useState<RefusableAsyncStatus>("loading");
   const latestRequest = useRef(0);
 
   const reload = useCallback(async () => {
@@ -26,10 +26,10 @@ export const useMealPlanMembers = (familyId: string | null): MealPlanMembers => 
         setLoadedFamilyId(familyId);
         setStatus("ready");
       }
-    } catch {
+    } catch (error) {
       if (isLatest()) {
         setLoadedFamilyId(familyId);
-        setStatus("failed");
+        setStatus(isForbiddenError(error) ? "refused" : "failed");
       }
     }
   }, [familyId]);

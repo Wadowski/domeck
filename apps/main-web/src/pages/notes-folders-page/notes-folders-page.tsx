@@ -12,6 +12,7 @@ import {
   foldersHeaderCountStyle,
   foldersHeaderTitleStyle,
 } from "@offgrid/ui";
+import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router-dom";
 import {
   EMPTY_OWNER_COLLECTIONS,
@@ -32,10 +33,18 @@ import { FoldersAccessoryBar } from "./components/folders-accessory-bar/folders-
 import { FoldersSearch } from "./components/folders-search/folders-search.js";
 import { SharedSharersSection } from "./components/shared-sharers-section/shared-sharers-section.js";
 import { FolderActionsMenu } from "../../layouts/notes-layout/components/folder-actions-menu/folder-actions-menu.js";
+import { SectionNewFolderButton } from "../../layouts/notes-layout/components/section-new-folder-button/section-new-folder-button.js";
 import { folderRowActionsStyle, folderRowFrameStyle, notesFoldersPageStyle } from "./styles.js";
 
+const openFromEmptyState = (headingButtonTestId: string, open: () => void) => (): void => {
+  document.querySelector<HTMLElement>(`[data-testid="${headingButtonTestId}"]`)?.focus();
+  open();
+};
+
 export const NotesFoldersPage = () => {
-  const { rail, families, shared, openNewFolder } = useOutletContext<NotesOutletContext>();
+  const { t } = useTranslation();
+  const { rail, families, shared, openNewFolder, openNewFolderIn } =
+    useOutletContext<NotesOutletContext>();
   const personal = rail.owners[PERSONAL_OWNER] ?? EMPTY_OWNER_COLLECTIONS;
   const composeInAll = useComposeNote(PERSONAL_OWNER, "all");
   const folderCount = Object.values(rail.owners).reduce(
@@ -53,7 +62,7 @@ export const NotesFoldersPage = () => {
       action={{
         textId: "notes.empty.folders.action",
         testId: "folders-empty-personal-action",
-        onClick: openNewFolder,
+        onClick: openFromEmptyState("folders-new-folder-in-personal", openNewFolder),
       }}
       role="status"
     />
@@ -66,11 +75,22 @@ export const NotesFoldersPage = () => {
       hintTextId="notes.empty.folders.body"
       hintVariant="body"
       iconName="create_new_folder"
+      action={{
+        textId: "notes.empty.folders.action",
+        testId: `folders-empty-${familyId}-action`,
+        onClick: openFromEmptyState(`folders-new-folder-in-${familyId}`, () =>
+          openNewFolderIn(familyId),
+        ),
+      }}
       role="status"
     />
   );
 
-  const folderRows = (owner: string, folders: ReturnType<typeof toTopLevelFolders>) =>
+  const folderRows = (
+    owner: string,
+    ownerName: string,
+    folders: ReturnType<typeof toTopLevelFolders>,
+  ) =>
     folders.map((folder) => (
       <div key={folder.id} style={folderRowFrameStyle}>
         <FolderRow
@@ -82,7 +102,7 @@ export const NotesFoldersPage = () => {
           renderLink={renderMobileListLink}
         />
         <div style={folderRowActionsStyle}>
-          <FolderActionsMenu folder={folder} owner={owner} />
+          <FolderActionsMenu folder={folder} owner={owner} ownerName={ownerName} />
         </div>
       </div>
     ));
@@ -91,7 +111,18 @@ export const NotesFoldersPage = () => {
     <>
       <FolderSection
         heading={<Text variant="label" textId="notes.rail.personal" />}
-        rows={folderRows(PERSONAL_OWNER, toTopLevelFolders(personal.folders))}
+        headingAction={
+          <SectionNewFolderButton
+            name={t("notes.rail.personal")}
+            testId="folders-new-folder-in-personal"
+            onClick={() => openNewFolderIn(PERSONAL_OWNER)}
+          />
+        }
+        rows={folderRows(
+          PERSONAL_OWNER,
+          t("notes.rail.personal"),
+          toTopLevelFolders(personal.folders),
+        )}
         empty={personalFoldersEmpty}
         testId="folders-section-personal"
       />
@@ -101,7 +132,14 @@ export const NotesFoldersPage = () => {
           <FolderSection
             key={family.id}
             heading={<Text variant="label" value={family.name} />}
-            rows={folderRows(family.id, toTopLevelFolders(collections.folders))}
+            headingAction={
+              <SectionNewFolderButton
+                name={family.name}
+                testId={`folders-new-folder-in-${family.id}`}
+                onClick={() => openNewFolderIn(family.id)}
+              />
+            }
+            rows={folderRows(family.id, family.name, toTopLevelFolders(collections.folders))}
             empty={familyFoldersEmpty(family.id)}
             testId={`folders-section-${family.id}`}
           />

@@ -52,7 +52,7 @@ export const AddMealDialog = ({
     blocked ||
     !isPlanEntryComplete({ date, startTime, ...(forFamily ? {} : { servings }) });
   const entry = { date, foodType, mealId, startTime };
-  const { saving, failed, send } = useDialogSubmit(
+  const { saving, failed, refused, send } = useDialogSubmit(
     () =>
       onAdd(
         forFamily
@@ -136,7 +136,11 @@ export const AddMealDialog = ({
             onRetry={chosenFamily.reloadMembers}
           />
         )}
-        {failed ? <Text variant="error" role="alert" textId="food.planner.addFailed" /> : null}
+        {refused ? (
+          <Text variant="error" role="alert" textId="food.planner.changeRefused" />
+        ) : failed ? (
+          <Text variant="error" role="alert" textId="food.planner.addFailed" />
+        ) : null}
         <DialogActions
           narrow={narrow}
           textId="food.planner.addMeal"

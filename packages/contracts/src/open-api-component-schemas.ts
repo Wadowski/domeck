@@ -127,6 +127,7 @@ import { sharedNotesGroupListSchema } from "./shared-notes-group-list-schema.js"
 import { noteShareTargetListSchema } from "./note-share-target-list-schema.js";
 import { noteMentionableListSchema } from "./note-mentionable-list-schema.js";
 import { listMentionableListSchema } from "./list-mentionable-list-schema.js";
+import { listAssigneeListSchema } from "./list-assignee-list-schema.js";
 import { createNoteRequestSchema } from "./create-note-request-schema.js";
 import { updateNoteRequestSchema } from "./update-note-request-schema.js";
 import { moveNoteRequestSchema } from "./move-note-request-schema.js";
@@ -292,6 +293,7 @@ export const openApiComponentSchemas = {
   CreateNoteShareRequest: createNoteShareRequestSchema,
   UpdateNoteShareRequest: updateNoteShareRequestSchema,
   ListMentionableList: listMentionableListSchema,
+  ListAssigneeList: listAssigneeListSchema,
   ListShare: listShareSchema,
   ListShareList: listShareListSchema,
   ListShareTargetList: listShareTargetListSchema,

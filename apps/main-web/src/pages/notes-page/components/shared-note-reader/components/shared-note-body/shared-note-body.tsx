@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Text } from "@offgrid/ui";
-import { useIsNarrow } from "../../../../../../media/use-is-narrow.js";
 import { useNoteLinkItems } from "../../../../../../notes/links/use-note-link-items.js";
 import { AccessLabel } from "../../../access-label/access-label.js";
 import { NoteLinksSection } from "../../../note-editor-pane/components/note-links-section/note-links-section.js";
@@ -15,7 +14,6 @@ import type { SharedNoteBodyProps } from "./types.js";
 
 export const SharedNoteBody = ({ note, sharerName }: SharedNoteBodyProps) => {
   const links = useNoteLinkItems(note.id, null, "view");
-  const isNarrow = useIsNarrow();
   return (
     <article style={sharedNoteBodyContentStyle}>
       <header style={sharedNoteBodyHeaderStyle}>
@@ -30,13 +28,7 @@ export const SharedNoteBody = ({ note, sharerName }: SharedNoteBodyProps) => {
         <Text variant="heading" value={note.title} data-testid="note-title" />
       )}
       <Text variant="body" value={note.content} style={sharedNoteBodyTextStyle} />
-      <NoteLinksSection
-        mode="view"
-        status={links.status}
-        items={links.items}
-        variant={isNarrow ? "compact" : "full"}
-        retry={links.retry}
-      />
+      <NoteLinksSection mode="view" status={links.status} items={links.items} retry={links.retry} />
     </article>
   );
 };

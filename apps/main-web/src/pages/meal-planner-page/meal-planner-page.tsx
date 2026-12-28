@@ -3,12 +3,13 @@
 
 import { Text } from "@offgrid/ui";
 import { useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AsyncResourceView } from "../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../async-resource/to-async-resource.js";
 import { PLANNER_LIBRARY_PROBE_LIMIT, PLANNER_WIDE_MEDIA_QUERY } from "../../food/constants.js";
 import { addMealPlanItem, moveMealPlanItem, removeMealPlanItem } from "../../food/food-api.js";
 import { filterItemsByScope } from "../../food/filter-items-by-scope.js";
+import { isForbiddenError } from "../../food/is-forbidden-error.js";
 import { isMyMeal } from "../../food/is-my-meal.js";
 import { addPlanDays, toPlanDate, weekDates } from "../../food/meal-plan-week.js";
 import { toPlanScopeFilter } from "../../food/to-plan-scope-filter.js";
@@ -20,6 +21,7 @@ import { usePlannedMealNutrition } from "../../food/use-planned-meal-nutrition.j
 import { usePlannerMeals } from "../../food/use-planner-meals.js";
 import { PlannerViewToggle } from "../../layouts/planner-view-toggle/planner-view-toggle.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
+import { loadProfile } from "../../session/load-profile.js";
 import { useToast } from "../../toasts/use-toast.js";
 import { AddMealDialog } from "./components/add-meal-dialog/add-meal-dialog.js";
 import { DayView } from "./components/day-view/day-view.js";
@@ -30,17 +32,16 @@ import { PlannedMealActions } from "./components/planned-meal-actions/planned-me
 import { PlannerHeader } from "./components/planner-header/planner-header.js";
 import { PlannerSkeleton } from "./components/planner-skeleton/planner-skeleton.js";
 import { WeekGrid } from "./components/week-grid/week-grid.js";
-import { initialPlannerDate } from "../../food/initial-planner-date.js";
 import { plannerPageStyle } from "./styles.js";
 import type { AddMealValues, PlannerDialog } from "./types.js";
+import { usePlannerAnchor } from "./use-planner-anchor.js";
 import { usePlannerFamily } from "./use-planner-family.js";
 
 export const MealPlannerPage = () => {
   const wide = useMediaQuery(PLANNER_WIDE_MEDIA_QUERY);
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const [searchParams] = useSearchParams();
-  const [anchor, setAnchor] = useState(() => initialPlannerDate(searchParams.get("date")));
+  const [anchor, setAnchor] = usePlannerAnchor();
   const [dialog, setDialog] = useState<PlannerDialog>(null);
   const days = weekDates(anchor);
   const from = days[0] ?? anchor;
@@ -56,7 +57,7 @@ export const MealPlannerPage = () => {
   const myItems = familyId === null ? items : items.filter((item) => isMyMeal(item, userId));
   const addAllowed = scope !== "family" || family.myAccess === "edit";
   const notice =
-    scope === "family" ? (
+    scope === "family" || (scope === "all" && family.membersStatus === "refused") ? (
       <FamilyNotice
         status={family.membersStatus}
         access={family.myAccess}
@@ -67,6 +68,7 @@ export const MealPlannerPage = () => {
   const myItemsOn = (date: string) => myItems.filter((item) => item.date === date);
   const today = toPlanDate(new Date());
   const status = library.status === "loading" ? "loading" : planner.status;
+  const plansRefused = planner.status === "refused";
   const hasNoMeals =
     status === "ready" &&
     library.status === "ready" &&
@@ -81,9 +83,19 @@ export const MealPlannerPage = () => {
     try {
       await removeMealPlanItem(item.date, item.id);
       await planner.reload();
-    } catch {
-      showToast({ tone: "error", textId: "food.planner.removeFailed" });
+    } catch (error) {
+      showToast({
+        tone: "error",
+        textId: isForbiddenError(error)
+          ? "food.planner.changeRefused"
+          : "food.planner.removeFailed",
+      });
     }
+  };
+
+  const retryRefusedPlans = async () => {
+    await loadProfile().catch(() => undefined);
+    await planner.reload();
   };
 
   const addMeal = async ({ date, ...input }: AddMealValues) => {
@@ -141,10 +153,10 @@ export const MealPlannerPage = () => {
             onAdd={() => openAdd(days.includes(today) ? today : from, "breakfast")}
           />
           <AsyncResourceView
-            resource={toAsyncResource(status, planner.plans)}
+            resource={toAsyncResource(status === "refused" ? "failed" : status, planner.plans)}
             skeleton={<PlannerSkeleton wide={wide} />}
-            errorTextId="food.planner.loadFailed"
-            onRetry={planner.reload}
+            errorTextId={plansRefused ? "food.planner.loadRefused" : "food.planner.loadFailed"}
+            onRetry={plansRefused ? retryRefusedPlans : planner.reload}
           >
             {() => (
               <>

@@ -52,6 +52,7 @@ const renderReader = (refresh = vi.fn(async () => undefined), groups: unknown = 
     families: [],
     shared,
     openNewFolder: vi.fn(),
+    openNewFolderIn: vi.fn(),
   } as unknown as NotesOutletContext;
   render(
     <MemoryRouter initialEntries={["/notes/shared/user-anna/note-1"]}>

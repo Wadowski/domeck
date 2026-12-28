@@ -13,6 +13,7 @@ export const listsRoutes = {
   listItemSuggestions: "/lists/:id/item-suggestions",
   listCalendarEvent: "/lists/:id/calendar-event",
   listMentionables: "/lists/:id/mentionables",
+  listAssignees: "/lists/:id/assignees",
   list: "/lists/:id",
   listItems: "/lists/:id/items",
   listItem: "/lists/items/:itemId",

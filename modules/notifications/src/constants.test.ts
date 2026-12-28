@@ -16,6 +16,8 @@ describe("NOTIFICATION_CATEGORY_BY_TYPE", () => {
       "recovery-code-regenerated": "account-security",
       "event-invited": "calendar",
       "event-reminder": "calendar",
+      "meal-reminder": "meals",
+      "meal-prep-reminder": "meals",
       "note-shared": "notes",
       "note-mentioned": "notes",
       "list-mentioned": "lists",

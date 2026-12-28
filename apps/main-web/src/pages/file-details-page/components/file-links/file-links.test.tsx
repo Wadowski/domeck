@@ -45,7 +45,6 @@ describe("FileLinks", () => {
       <FileLinks
         mode="edit"
         links={linksState({})}
-        variant="compact"
         fileId={FILE_ID}
         familyId={null}
         onOpenEvent={vi.fn()}
@@ -57,12 +56,11 @@ describe("FileLinks", () => {
     expect(screen.getByTestId("file-links-empty")).toHaveTextContent("No linked items yet");
   });
 
-  it("shows a skeleton while the links load", () => {
+  it("shows a skeleton while the links load", async () => {
     render(
       <FileLinks
         mode="edit"
         links={linksState({ status: "loading" })}
-        variant="compact"
         fileId={FILE_ID}
         familyId={null}
         onOpenEvent={vi.fn()}
@@ -71,8 +69,8 @@ describe("FileLinks", () => {
       />,
     );
 
-    expect(screen.queryByTestId("file-links")).toBeNull();
-    expect(screen.getByTestId("file-links-skeleton")).toBeInTheDocument();
+    expect(await screen.findByTestId("file-links-skeleton")).toBeInTheDocument();
+    expect(screen.queryByTestId("file-links-empty")).toBeNull();
   });
 
   it("shows the failure message and retries when asked", () => {
@@ -81,7 +79,6 @@ describe("FileLinks", () => {
       <FileLinks
         mode="edit"
         links={linksState({ status: "failed", refresh })}
-        variant="full"
         fileId={FILE_ID}
         familyId={null}
         onOpenEvent={vi.fn()}
@@ -95,14 +92,13 @@ describe("FileLinks", () => {
     expect(refresh).toHaveBeenCalledTimes(1);
   });
 
-  it("lists the linked events and files in named groups", () => {
+  it("lists the linked events and files in one list", () => {
     render(
       <FileLinks
         mode="edit"
         links={linksState({
           links: [eventLink("l1", "e1", "Dentist"), fileLink("l2", "Plan.pdf")],
         })}
-        variant="full"
         fileId={FILE_ID}
         familyId={null}
         onOpenEvent={vi.fn()}
@@ -112,8 +108,10 @@ describe("FileLinks", () => {
     );
 
     expect(screen.getByTestId("file-links")).toHaveAccessibleName("Links");
-    expect(screen.getByRole("list", { name: "Event" })).toHaveTextContent("Dentist");
-    expect(screen.getByRole("list", { name: "File" })).toHaveTextContent("Plan.pdf");
+    expect(screen.getAllByTestId("entity-link-title").map((title) => title.textContent)).toEqual([
+      "Dentist",
+      "Plan.pdf",
+    ]);
   });
 
   it("opens the event when its row is activated, and leaves file rows without an action", () => {
@@ -124,7 +122,6 @@ describe("FileLinks", () => {
         links={linksState({
           links: [eventLink("l1", "e1", "Dentist"), fileLink("l2", "Plan.pdf")],
         })}
-        variant="compact"
         fileId={FILE_ID}
         familyId={null}
         onOpenEvent={openEvent}
@@ -145,7 +142,6 @@ describe("FileLinks", () => {
         <FileLinks
           mode="edit"
           links={linksState({})}
-          variant="compact"
           fileId={FILE_ID}
           familyId={null}
           onOpenEvent={vi.fn()}
@@ -155,18 +151,16 @@ describe("FileLinks", () => {
       ),
     );
 
-    expect(screen.getByTestId("file-links-empty")).toContainElement(
-      screen.getByRole("button", { name: "Link an entity" }),
-    );
+    expect(screen.getByTestId("file-links-empty")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Link an entity" })).toBeInTheDocument();
   });
 
-  it("offers to link an item above the list when the file has links", () => {
+  it("offers to link an item below the list when the file has links", () => {
     render(
       withToasts(
         <FileLinks
           mode="edit"
           links={linksState({ links: [fileLink("l2", "Plan.pdf")] })}
-          variant="full"
           fileId={FILE_ID}
           familyId={null}
           onOpenEvent={vi.fn()}
@@ -176,9 +170,12 @@ describe("FileLinks", () => {
       ),
     );
 
-    expect(screen.getByTestId("file-links")).toContainElement(
-      screen.getByRole("button", { name: "Link an entity" }),
-    );
+    expect(
+      screen
+        .getByRole("list")
+        .compareDocumentPosition(screen.getByRole("button", { name: "Link an entity" })) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("does not offer to link an item while the drive of the file is unknown", () => {
@@ -187,7 +184,6 @@ describe("FileLinks", () => {
         <FileLinks
           mode="edit"
           links={linksState({})}
-          variant="compact"
           fileId={FILE_ID}
           familyId={undefined}
           onOpenEvent={vi.fn()}
@@ -206,7 +202,6 @@ describe("FileLinks", () => {
         <FileLinks
           mode="edit"
           links={linksState({})}
-          variant="compact"
           fileId={FILE_ID}
           familyId={null}
           onOpenEvent={vi.fn()}
@@ -227,7 +222,6 @@ describe("FileLinks", () => {
         <FileLinks
           mode="edit"
           links={linksState({})}
-          variant="compact"
           fileId={FILE_ID}
           familyId={undefined}
           onOpenEvent={vi.fn()}
@@ -272,7 +266,6 @@ describe("FileLinks", () => {
         <FileLinks
           mode="edit"
           links={linksState({ refreshQuietly })}
-          variant="full"
           fileId={FILE_ID}
           familyId={null}
           onOpenEvent={vi.fn()}
@@ -304,7 +297,6 @@ describe("FileLinks", () => {
           <FileLinks
             mode="edit"
             links={linksState({ links, refreshQuietly })}
-            variant="full"
             fileId={FILE_ID}
             familyId={FAMILY_ID as never}
             onOpenEvent={vi.fn()}
@@ -317,8 +309,7 @@ describe("FileLinks", () => {
     };
 
     const openConfirmation = () => {
-      fireEvent.click(screen.getByTestId("entity-link-menu-trigger"));
-      fireEvent.click(screen.getByTestId("entity-link-remove-action"));
+      fireEvent.click(screen.getByRole("button", { name: "Remove link to Dentist, Event" }));
     };
 
     beforeEach(() => {
@@ -331,19 +322,18 @@ describe("FileLinks", () => {
       };
     });
 
-    it("shows a menu only on the links the caller can remove", () => {
+    it("shows a remove button only on the links the caller can remove", () => {
       renderLinks([removableLink, lockedLink]);
 
-      expect(screen.getAllByTestId("entity-link-menu-trigger")).toHaveLength(1);
+      expect(screen.getAllByTestId("entity-link-remove")).toHaveLength(1);
     });
 
-    it("shows no menu, no add control and no confirmation in view mode", () => {
+    it("shows no remove button, no add control and no confirmation in view mode", () => {
       render(
         withToasts(
           <FileLinks
             mode="view"
             links={linksState({ links: [removableLink, lockedLink] })}
-            variant="full"
             fileId={FILE_ID}
             familyId={FAMILY_ID as never}
             onOpenEvent={vi.fn()}
@@ -353,7 +343,7 @@ describe("FileLinks", () => {
         ),
       );
 
-      expect(screen.queryByTestId("entity-link-menu-trigger")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("entity-link-remove")).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Link an entity" })).not.toBeInTheDocument();
       expect(screen.getByText("Dentist")).toBeInTheDocument();
     });
@@ -382,13 +372,12 @@ describe("FileLinks", () => {
       expect(screen.queryByTestId("remove-link-dialog")).toBeNull();
     });
 
-    it("offers no menu while the drive of the file is unknown", () => {
+    it("offers no remove button while the drive of the file is unknown", () => {
       render(
         withToasts(
           <FileLinks
             mode="edit"
             links={linksState({ links: [removableLink] })}
-            variant="full"
             fileId={FILE_ID}
             familyId={undefined}
             onOpenEvent={vi.fn()}
@@ -398,7 +387,7 @@ describe("FileLinks", () => {
         ),
       );
 
-      expect(screen.queryByTestId("entity-link-menu-trigger")).toBeNull();
+      expect(screen.queryByTestId("entity-link-remove")).toBeNull();
     });
   });
 });

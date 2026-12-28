@@ -49,6 +49,7 @@ const renderList = (phone = false) => {
     families: [],
     shared: { status: "ready", groups: [], refresh: vi.fn(), retry: vi.fn() },
     openNewFolder: vi.fn(),
+    openNewFolderIn: vi.fn(),
   } as unknown as NotesOutletContext;
   render(
     <MemoryRouter initialEntries={["/notes/todo/all"]}>

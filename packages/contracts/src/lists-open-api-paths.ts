@@ -23,6 +23,7 @@ const listSearchPageContent = jsonContent("ListSearchPage");
 const listCalendarEventContent = jsonContent("ListCalendarEvent");
 const listPageContent = jsonContent("ListPage");
 const listMentionableListContent = jsonContent("ListMentionableList");
+const listAssigneeListContent = jsonContent("ListAssigneeList");
 const listContent = jsonContent("List");
 const listCountsContent = jsonContent("ListCounts");
 const listItemContent = jsonContent("ListItem");
@@ -325,6 +326,24 @@ export const listsOpenApiPaths = {
         "400": validationFailed,
         "401": unauthenticated,
         "403": forbidden,
+        "404": notFound,
+      },
+    },
+  },
+  [toOpenApiPath(listsRoutes.listAssignees)]: {
+    get: {
+      operationId: "listListAssignees",
+      summary:
+        "List the people who are assigned to items of a list the signed-in person can see, with their display names",
+      parameters: [listIdParameter],
+      responses: {
+        "200": {
+          description:
+            "The id and display name of each active person assigned to a live item who is still in the list's audience. No email address.",
+          content: listAssigneeListContent,
+        },
+        "400": validationFailed,
+        "401": unauthenticated,
         "404": notFound,
       },
     },

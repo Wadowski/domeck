@@ -121,7 +121,7 @@ export const ListsMobileDetail = ({ listId, view }: ListsMobileDetailProps) => {
           onChange={setTab}
         />
         {showsLinks ? (
-          <ListLinksSection listId={listId} links={links} variant="compact" canEdit={canEdit} />
+          <ListLinksSection listId={listId} links={links} compact canEdit={canEdit} />
         ) : (
           renderItems()
         )}

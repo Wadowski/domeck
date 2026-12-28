@@ -4,6 +4,8 @@
 import { calendarEventCreatedV1 } from "./calendar-event-created-v1.js";
 import { calendarEventGuestInvitedV1 } from "./calendar-event-guest-invited-v1.js";
 import { calendarReminderDueV1 } from "./calendar-reminder-due-v1.js";
+import { calendarMealReminderDueV1 } from "./calendar-meal-reminder-due-v1.js";
+import { calendarMealReminderWithdrawnV1 } from "./calendar-meal-reminder-withdrawn-v1.js";
 import { calendarEventRemovedV1 } from "./calendar-event-removed-v1.js";
 import { calendarEventUpdatedV1 } from "./calendar-event-updated-v1.js";
 import { driveCreatedV1 } from "./drive-created-v1.js";
@@ -47,8 +49,10 @@ import { familyCreatedV1 } from "./family-created-v1.js";
 import { familyMemberAddedV1 } from "./family-member-added-v1.js";
 import { familyMemberRemovedV1 } from "./family-member-removed-v1.js";
 import { familyMemberUpdatedV1 } from "./family-member-updated-v1.js";
+import { familyMemberSyncedV1 } from "./family-member-synced-v1.js";
 import { userCreatedV1 } from "./user-created-v1.js";
 import { userProfileUpdatedV1 } from "./user-profile-updated-v1.js";
+import { userProfileSyncedV1 } from "./user-profile-synced-v1.js";
 import { passwordChangedV1 } from "./password-changed-v1.js";
 import { recoveryCodeRegeneratedV1 } from "./recovery-code-regenerated-v1.js";
 import { userTimeZoneUpdatedV1 } from "./user-time-zone-updated-v1.js";
@@ -82,13 +86,17 @@ export const eventDefinitions: readonly AnyEventDefinition[] = [
   calendarEventGuestInvitedV1,
   calendarEventRemovedV1,
   calendarReminderDueV1,
+  calendarMealReminderDueV1,
+  calendarMealReminderWithdrawnV1,
   calendarEventUpdatedV1,
   familyCreatedV1,
   familyMemberAddedV1,
+  familyMemberSyncedV1,
   familyMemberUpdatedV1,
   familyMemberRemovedV1,
   userCreatedV1,
   userProfileUpdatedV1,
+  userProfileSyncedV1,
   userTimeZoneUpdatedV1,
   passwordChangedV1,
   recoveryCodeRegeneratedV1,

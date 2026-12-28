@@ -1,10 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { NotificationCategory, NotificationType, StreamSignal } from "@offgrid/contracts";
+import type {
+  calendarMealReminderWithdrawnV1,
+  NotificationCategory,
+  NotificationType,
+  StreamSignal,
+} from "@offgrid/contracts";
 import type { CurrentUserId } from "@offgrid/http";
 import type { ModuleDatabase } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
+import type { EventBus, EventOf } from "@offgrid/event-bus";
 import type { Logger } from "@offgrid/observability";
 import type { FastifyRequest } from "fastify";
 
@@ -66,6 +71,8 @@ export interface InboxNotice {
   readonly data: Record<string, string>;
   readonly createdAt: Date;
 }
+
+export type MealNoticeKey = EventOf<typeof calendarMealReminderWithdrawnV1>["payload"];
 
 export interface NotificationChannel {
   readonly name: string;

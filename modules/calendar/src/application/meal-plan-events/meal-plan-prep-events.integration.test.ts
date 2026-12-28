@@ -67,7 +67,9 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
       remind_at: Date;
       offset_minutes: number;
       skipped_at: Date | null;
-    }>("SELECT remind_at, offset_minutes, skipped_at FROM calendar.event_reminder");
+    }>(
+      "SELECT remind_at, offset_minutes, skipped_at FROM calendar.event_reminder ORDER BY remind_at",
+    );
     return rows.map((row) => [
       row.remind_at.toISOString(),
       row.offset_minutes,
@@ -84,11 +86,16 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
   ];
   const mealEvent = ["Dinner: Fish pie", "2030-03-01T18:00:00.000Z", "2030-03-01T18:30:00.000Z"];
 
-  it("creates a prep event with a reminder at its start", async () => {
+  const startReminders = [
+    ["2030-03-01T16:00:00.000Z", 0, false],
+    ["2030-03-01T18:00:00.000Z", 0, false],
+  ];
+
+  it("creates the prep and meal events with a reminder at each start", async () => {
     await sync();
 
     expect(await events()).toEqual([prepEvent, mealEvent]);
-    expect(await reminders()).toEqual([["2030-03-01T16:00:00.000Z", 0, false]]);
+    expect(await reminders()).toEqual(startReminders);
   });
 
   it("changes nothing when the same event is replayed", async () => {
@@ -96,7 +103,7 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
     await sync();
 
     expect(await events()).toEqual([prepEvent, mealEvent]);
-    expect(await reminders()).toHaveLength(1);
+    expect(await reminders()).toHaveLength(2);
   });
 
   it("ignores an older source version", async () => {
@@ -116,7 +123,10 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
       "2030-03-01T17:15:00.000Z",
     ]);
     expect(await events()).toHaveLength(2);
-    expect(await reminders()).toEqual([["2030-03-01T17:00:00.000Z", 0, false]]);
+    expect(await reminders()).toEqual([
+      ["2030-03-01T17:00:00.000Z", 0, false],
+      ["2030-03-01T19:00:00.000Z", 0, false],
+    ]);
   });
 
   it("drops the steps of the previous meal version", async () => {
@@ -127,7 +137,10 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
       "Soak oats for dinner: Fish pie",
       "Dinner: Fish pie",
     ]);
-    expect(await reminders()).toEqual([["2030-03-01T17:00:00.000Z", 0, false]]);
+    expect(await reminders()).toEqual([
+      ["2030-03-01T17:00:00.000Z", 0, false],
+      ["2030-03-01T18:00:00.000Z", 0, false],
+    ]);
   });
 
   it("removes the prep events with the planned meal", async () => {
@@ -143,7 +156,7 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
     await sync({}, now);
 
     expect((await events())[0]?.[0]).toBe("Start now: Thaw fish for dinner: Fish pie");
-    expect(await reminders()).toEqual([["2030-03-01T16:00:00.000Z", 0, false]]);
+    expect(await reminders()).toEqual(startReminders);
     expect(await tick("2030-03-01T17:00:30Z")).toBe(1);
 
     await sync({ sourceVersion: 2 }, new Date("2030-03-01T17:10:00Z"));
@@ -266,13 +279,16 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
     ]);
   });
 
-  it("publishes nothing when a meal plan event is changed", async () => {
+  it("publishes only the withdrawal of each moved meal plan event", async () => {
     await sync();
     await moveMeal();
     await movePrep();
 
-    const { rows } = await db.admin.query("SELECT 1 FROM outbox.event");
-    expect(rows).toEqual([]);
+    const { rows } = await db.admin.query<{ type: string }>("SELECT type FROM outbox.event");
+    expect(rows.map((row) => row.type)).toEqual([
+      "calendar-meal-reminder-withdrawn-v1",
+      "calendar-meal-reminder-withdrawn-v1",
+    ]);
   });
 
   it("does not override the time for unchanged times or other fields", async () => {
@@ -311,7 +327,10 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
       movedPrepEvent,
       ["Dinner: Fish pie", "2030-03-01T19:00:00.000Z", "2030-03-01T19:30:00.000Z"],
     ]);
-    expect(await reminders()).toEqual([["2030-03-01T12:00:00.000Z", 0, false]]);
+    expect(await reminders()).toEqual([
+      ["2030-03-01T12:00:00.000Z", 0, false],
+      ["2030-03-01T19:00:00.000Z", 0, false],
+    ]);
     expect(await tick("2030-03-01T12:31:00.000Z")).toBe(0);
   });
 
@@ -328,6 +347,7 @@ describe("meal plan prep events", { timeout: 60_000 }, () => {
   it("recreates a deleted moved event at the moved time", async () => {
     await sync();
     await moveMeal();
+    await db.admin.query("DELETE FROM calendar.event_reminder");
     await db.admin.query("DELETE FROM calendar.calendar_event WHERE title = 'Dinner: Fish pie'");
 
     expect(await reconcileAllMealPlanEvents(db.db, beforeEverything)).toBe(1);

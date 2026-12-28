@@ -6,6 +6,8 @@ import type { CurrentUserId } from "@offgrid/http";
 import type {
   CALENDAR_COLORS,
   CalendarEventResponse,
+  calendarMealReminderDueV1,
+  calendarMealReminderWithdrawnV1,
   familyMemberAddedV1,
   familyMemberRemovedV1,
   MealPlanItemPrepStep,
@@ -240,6 +242,10 @@ export interface MealPlanPrepContext {
   readonly timeZone: string;
   readonly now: Date;
 }
+
+export type EventReminderTarget = EventOf<typeof calendarMealReminderWithdrawnV1>["payload"];
+
+export type MealReminderDue = EventOf<typeof calendarMealReminderDueV1>["payload"];
 
 export interface StartReminder {
   readonly eventId: string;

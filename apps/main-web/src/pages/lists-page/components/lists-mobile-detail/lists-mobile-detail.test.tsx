@@ -31,7 +31,7 @@ vi.mock("../list-links-section/list-links-section.js", () => ({
   ListLinksSection: (props: ListLinksSectionProps) => (
     <div
       data-testid="list-links-section"
-      data-variant={props.variant}
+      data-compact={props.compact}
       data-can-edit={props.canEdit}
     />
   ),
@@ -266,7 +266,7 @@ describe("ListsMobileDetail", () => {
     fireEvent.click(screen.getByTestId("segmented-option-links"));
 
     const section = screen.getByTestId("list-links-section");
-    expect(section).toHaveAttribute("data-variant", "compact");
+    expect(section).toHaveAttribute("data-compact", "true");
     expect(section).toHaveAttribute("data-can-edit", "true");
     expect(screen.queryByTestId("mobile-item-rows")).toBeNull();
     expect(screen.queryByTestId("list-item-add-field")).toBeNull();

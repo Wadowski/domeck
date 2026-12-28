@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { ApiError } from "@offgrid/api-client";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useMealPlanMembers } from "./use-meal-plan-members.js";
@@ -27,6 +28,15 @@ describe("useMealPlanMembers", () => {
 
     await waitFor(() => expect(result.current.status).toBe("ready"));
     expect(result.current.members).toEqual([member]);
+  });
+
+  it("reports a refusal of the family members as refused", async () => {
+    mocks.listMealPlanAccess.mockRejectedValueOnce(new ApiError(403, "ACCESS_DENIED", "refused"));
+
+    const { result } = renderHook(() => useMealPlanMembers("family"));
+
+    await waitFor(() => expect(result.current.status).toBe("refused"));
+    expect(result.current.members).toEqual([]);
   });
 
   it("reports a failure and loads again on request", async () => {

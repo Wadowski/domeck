@@ -1,42 +1,39 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { useCallback, useEffect, useState } from "react";
-import { webListsClient } from "../../api/web-api-client.js";
-import { listFamilyMembers } from "../../families/list-family-members.js";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSession } from "../../session/use-session.js";
 import { useListsChanged } from "../use-lists-changed.js";
+import { readAssignedPeople } from "./read-assigned-people.js";
+import { readAudiencePeople } from "./read-audience-people.js";
+import { toAssigneeCaller } from "./to-assignee-caller.js";
 import { toAssigneeOptions } from "./to-assignee-options.js";
-import type { ListItemAssigneeOption } from "./types.js";
+import type { ListItemAssigneeOption, LoadedListPeople } from "./types.js";
+
+const NOTHING_LOADED: LoadedListPeople = { listId: null, people: [] };
 
 export const useListAssignees = (
   listId: string | null,
   familyId: string | null,
+  assigneeUserIds: readonly string[],
 ): readonly ListItemAssigneeOption[] => {
-  const [options, setOptions] = useState<readonly ListItemAssigneeOption[]>([]);
+  const session = useSession();
+  const [audience, setAudience] = useState<LoadedListPeople>(NOTHING_LOADED);
+  const [assigned, setAssigned] = useState<LoadedListPeople>(NOTHING_LOADED);
   const [revision, setRevision] = useState(0);
   const reload = useCallback(() => setRevision((current) => current + 1), []);
+  const assigneeKey = [...new Set(assigneeUserIds)].sort().join(",");
 
   useListsChanged(reload);
-
-  useEffect(() => {
-    setOptions([]);
-  }, [listId]);
 
   useEffect(() => {
     if (listId === null) {
       return;
     }
     let active = true;
-    const members = familyId === null ? Promise.resolve([]) : listFamilyMembers(familyId);
-    void Promise.all([
-      members.catch(() => []),
-      webListsClient.listListShares(listId).then(
-        (page) => page.shares,
-        () => [],
-      ),
-    ]).then(([loadedMembers, shares]) => {
+    void readAudiencePeople(listId, familyId).then((people) => {
       if (active) {
-        setOptions(toAssigneeOptions(loadedMembers, shares));
+        setAudience({ listId, people });
       }
     });
     return () => {
@@ -44,5 +41,24 @@ export const useListAssignees = (
     };
   }, [listId, familyId, revision]);
 
-  return options;
+  useEffect(() => {
+    if (listId === null) {
+      return;
+    }
+    let active = true;
+    void readAssignedPeople(listId).then((people) => {
+      if (active) {
+        setAssigned({ listId, people });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [listId, revision, assigneeKey]);
+
+  return useMemo(() => {
+    const people = audience.listId === listId ? audience.people : [];
+    const assignees = assigned.listId === listId ? assigned.people : [];
+    return toAssigneeOptions(toAssigneeCaller(session), people, assignees);
+  }, [session, listId, audience, assigned]);
 };

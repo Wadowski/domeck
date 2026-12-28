@@ -68,6 +68,40 @@ Feature: The phone lists screens with the collections, the list and the list det
     And Anna assigns the item "Milk" to "Ben Kowalski"
     Then the item "Milk" is assigned to "Ben Kowalski"
 
+  Scenario: Anna assigns an item to herself on a phone
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal shopping list "Groceries" with the item "Milk"
+    When Anna opens the list "Groceries" on a phone
+    And Anna opens the assignee sheet of the item "Milk"
+    And Anna assigns the item "Milk" to "Anna Kowalska"
+    Then the item "Milk" is assigned to "Anna Kowalska"
+
+  Scenario: Anna removes the assignment of an item on a phone
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal shopping list "Groceries" with the item "Milk"
+    And Anna has assigned the item "Milk" to herself
+    When Anna opens the list "Groceries" on a phone
+    And Anna opens the assignee sheet of the item "Milk"
+    And Anna removes the assignment in the open assignee sheet
+    Then the item "Milk" has no assignee
+
+  Scenario: A view-only person sees the assignee name on a phone
+    Given I am signed in as "Ben Kowalski", a regular member
+    And Ben belongs to a family of his own
+    And Anna has shared the list "Groceries" with Ben as view only with the item "Milk"
+    And Anna has assigned the item "Milk" to herself
+    When Ben opens the list "Groceries" on a phone
+    Then the item "Milk" shows the assignee "Anna" as text
+    And Ben has no way to assign the item "Milk" on a phone
+
+  @screen:lists-mobile-assignee-sheet
+  Scenario: The assignee sheet of an unshared list offers Anna
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal shopping list "Groceries" with the item "Milk"
+    When Anna opens the list "Groceries" on a phone
+    And Anna opens the assignee sheet of the item "Milk"
+    Then the assignee sheet offers "Anna Kowalska"
+
   Scenario: Adding an item with Enter keeps the field focused and empty
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal shopping list "Groceries"
