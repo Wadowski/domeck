@@ -6,7 +6,6 @@ import { Button, Dialog, MaterialIcon, SegmentedControl, Text } from "@offgrid/u
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { isPlanEntryComplete } from "../../../../food/is-plan-entry-complete.js";
-import type { PlanFoodType, PlanScope, PlannerMeal } from "../../../../food/types.js";
 import { usePlannerMeals } from "../../../../food/use-planner-meals.js";
 import { useIsNarrow } from "../../../../media/use-is-narrow.js";
 import {
@@ -19,7 +18,7 @@ import {
   NEW_MEAL_PATH,
   PLANNER_FOOD_TYPES,
 } from "../../../../food/constants.js";
-import type { NewMealState } from "../../../../food/types.js";
+import type { NewMealState, PlanFoodType, PlanScope, PlannerMeal } from "../../../../food/types.js";
 import { useDialogSubmit } from "../../use-dialog-submit.js";
 import { AddMealFields } from "../add-meal-fields/add-meal-fields.js";
 import { AssigneePicker } from "../assignee-picker/assignee-picker.js";

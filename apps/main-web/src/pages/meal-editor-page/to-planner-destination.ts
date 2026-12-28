@@ -3,7 +3,7 @@
 
 import type { foodMealSchema } from "@offgrid/contracts";
 import { PLANNER_PATH } from "../../food/constants.js";
-import type { PlannerMealPick } from "../../food/types.js";
+import type { PlannerAddWireState, PlannerMealPick } from "../../food/types.js";
 import type { EditorDestination } from "./types.js";
 
 export const toPlannerDestination = (
@@ -20,6 +20,6 @@ export const toPlannerDestination = (
         title: meal.currentVersion.title,
         servings: meal.currentVersion.servings,
       },
-    },
+    } satisfies PlannerAddWireState,
   },
 });

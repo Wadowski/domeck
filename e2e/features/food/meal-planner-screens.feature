@@ -153,6 +153,15 @@ Feature: Meal planner screens
     Then the day view says the day has no meals and offers to add a breakfast
 
   @ui
+  Scenario: A person can create a meal while the search finds meals
+    Given a signed-in person
+    And there is a meal "Planner oats" to find
+    When the person opens the meal planner for the week of "2026-03-02" on a desktop
+    And the person starts to add a meal to "2026-03-03" as "lunch"
+    And the person searches the meals for "Planner"
+    Then the search lists "Planner oats" and offers to create a new meal
+
+  @ui
   Scenario: A person creates a meal from a search that finds nothing
     Given a signed-in person
     And the person has the ingredient "Planner flakes" with 400 kcal of energy per 100 g

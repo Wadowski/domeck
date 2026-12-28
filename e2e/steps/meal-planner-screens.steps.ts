@@ -302,6 +302,10 @@ Then("the planner shows an empty week ready for meals", async ({ page }) => {
   await expect(page.getByTestId("planner-add")).toBeVisible();
   await expect(page.getByTestId("meal-planner-lunch-2026-03-02").locator("li")).toHaveCount(0);
   await expect(page.getByTestId("planner-add-lunch-2026-03-02")).toBeVisible();
+  await expect(page.getByTestId("planner-no-meals")).toHaveCount(0);
+  await expect(page.getByTestId("planner-create-meal")).toHaveCount(0);
+  await expect(page.getByText("Create a meal, then add it to a day.")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Create meal" })).toHaveCount(0);
 });
 
 When(
@@ -318,6 +322,15 @@ When("the person searches the meals for {string}", async ({ page }, query: strin
 When("the person chooses to create a new meal", async ({ page }) => {
   await page.getByTestId("planner-new-meal").click();
 });
+
+Then(
+  "the search lists {string} and offers to create a new meal",
+  async ({ page }, title: string) => {
+    const dialog = page.getByTestId("planner-add-dialog");
+    await expect(dialog.getByRole("radio", { name: title })).toBeVisible();
+    await expect(dialog.getByTestId("planner-new-meal")).toBeVisible();
+  },
+);
 
 Then("the editor opens a new meal titled {string}", async ({ page }, title: string) => {
   await expect(page.getByTestId("meal-editor-title")).toHaveValue(title);

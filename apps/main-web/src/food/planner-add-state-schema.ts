@@ -3,6 +3,7 @@
 
 import { z } from "zod";
 import { plannerMealPickSchema } from "./planner-meal-pick-schema.js";
+import type { PlannerAddWireState } from "./types.js";
 
 export const plannerAddStateSchema = z.object({
   pick: plannerMealPickSchema,
@@ -11,4 +12,4 @@ export const plannerAddStateSchema = z.object({
     title: z.string(),
     servings: z.number().int().positive(),
   }),
-});
+}) satisfies z.ZodType<PlannerAddWireState>;

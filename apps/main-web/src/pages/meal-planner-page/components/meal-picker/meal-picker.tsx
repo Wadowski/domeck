@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 import { AsyncResourceView } from "../../../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../../../async-resource/to-async-resource.js";
 import { MealDetails } from "../meal-details/meal-details.js";
+import { buttonLabelStyle } from "../../styles.js";
 import {
-  buttonLabelStyle,
   mealListStyle,
   mealRowStyle,
   mealTitleStyle,

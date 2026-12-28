@@ -4,8 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { webFoodClient } from "../../api/web-api-client.js";
-import type { NewMealState } from "../../food/types.js";
-import type { FoodIngredient } from "../../food/types.js";
+import type { FoodIngredient, NewMealState } from "../../food/types.js";
 import { EMPTY_MEAL_DRAFT } from "../../meals/constants.js";
 import { loadMealForEditing } from "../../meals/load-meal-for-editing.js";
 import { toCreateMealRequest } from "../../meals/to-create-meal-request.js";

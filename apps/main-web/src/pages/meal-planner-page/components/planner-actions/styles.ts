@@ -9,11 +9,3 @@ export const actionsStyle: CSSProperties = {
   alignItems: "center",
   gap: tokens.space[2],
 };
-
-export const buttonLabelStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: tokens.space[1],
-  whiteSpace: "nowrap",
-  minHeight: "1.5rem",
-};
