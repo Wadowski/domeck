@@ -4,27 +4,36 @@
 import { ListPane, Text, TrashListBody } from "@offgrid/ui";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useOutletContext } from "react-router-dom";
+import { useTrashedListFolders } from "../../../../lists/folders/use-trashed-list-folders.js";
 import { toListQuery } from "../../../../lists/to-list-query.js";
 import { useListsChanged } from "../../../../lists/use-lists-changed.js";
 import { useListsList } from "../../../../lists/use-lists-list.js";
+import type { ListsOutletContext } from "../../../../lists/types.js";
 import { useRestoreList } from "../../../../lists/use-restore-list.js";
 import { toShortDate } from "../../../../notes/to-short-date.js";
 import { ListsListEmpty } from "../lists-list-pane/components/lists-list-empty/lists-list-empty.js";
 import { ListsListEnd } from "../lists-list-pane/components/lists-list-end/lists-list-end.js";
 import { ListsListError } from "../lists-list-pane/components/lists-list-error/lists-list-error.js";
 import { ListsListSkeleton } from "../lists-list-pane/components/lists-list-skeleton/lists-list-skeleton.js";
+import { ListsTrashFolders } from "../lists-trash-folders/lists-trash-folders.js";
 import { LISTS_TRASH_ROW_LABELS, LISTS_TRASH_ROW_TEST_IDS } from "./constants.js";
 import type { ListsTrashListProps } from "./types.js";
 
 export const ListsTrashList = ({ showTitle = true }: ListsTrashListProps) => {
   const { t, i18n } = useTranslation();
+  const { families } = useOutletContext<ListsOutletContext>();
   const request = useMemo(() => toListQuery("trash", "", "updated"), []);
   const trash = useListsList(request);
+  const trashedFolders = useTrashedListFolders();
   const action = useRestoreList();
 
   useListsChanged(() => {
     void trash.refreshQuietly();
   });
+
+  const hasNoTrashedFolders =
+    trashedFolders.status === "ready" && trashedFolders.folders.length === 0;
 
   const renderBody = () => {
     if (trash.status === "loading") {
@@ -34,7 +43,7 @@ export const ListsTrashList = ({ showTitle = true }: ListsTrashListProps) => {
       return <ListsListError onRetry={() => void trash.refresh()} />;
     }
     if (trash.items.length === 0) {
-      return <ListsListEmpty variant="trash" />;
+      return hasNoTrashedFolders ? <ListsListEmpty variant="trash" /> : null;
     }
     return (
       <>
@@ -62,6 +71,7 @@ export const ListsTrashList = ({ showTitle = true }: ListsTrashListProps) => {
   return (
     <ListPane label={t("lists.list.label")} testId="lists-trash-list" frame="plain">
       {showTitle ? <Text variant="subheading" textId="lists.rail.trash" /> : null}
+      <ListsTrashFolders state={trashedFolders} families={families} />
       {renderBody()}
     </ListPane>
   );

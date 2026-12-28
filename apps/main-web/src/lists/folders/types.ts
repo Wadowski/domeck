@@ -29,3 +29,13 @@ export type ListFolderDeleteState = {
 };
 
 export type ListMoveStatus = "idle" | "saving" | "failed";
+
+export type ListFolderRestoreStatus = "idle" | "saving" | "failed";
+
+export type ListFolderRestoreState = {
+  readonly status: ListFolderRestoreStatus;
+  readonly restore: (folderId: string) => Promise<void>;
+};
+
+export type ListFolderRestoreFailureTextId =
+  "lists.folders.trash.nameTaken" | "lists.folders.trash.failed";

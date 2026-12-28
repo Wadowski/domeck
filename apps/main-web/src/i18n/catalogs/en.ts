@@ -1214,6 +1214,13 @@ export const en = {
         failed: "Could not move the list. Try again.",
         crossOwnerNotice: "This list cannot move to another space.",
       },
+      trash: {
+        heading: "Deleted folders",
+        familyFolder: "{{name}} - {{family}}",
+        restored: "Folder restored",
+        nameTaken: "A folder with this name already exists. Rename it, then restore again.",
+        failed: "Could not restore the folder. Try again.",
+      },
     },
     list: {
       label: "Lists",
