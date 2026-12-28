@@ -4,6 +4,7 @@
 import { createSearchSource } from "./create-search-source.js";
 import { eventsSource } from "./sources/events-source.js";
 import { filesSource } from "./sources/files-source.js";
+import { ingredientsSource } from "./sources/ingredients-source.js";
 import { listsSource } from "./sources/lists-source.js";
 import { mealsSource } from "./sources/meals-source.js";
 import { notesSource } from "./sources/notes-source.js";
@@ -15,4 +16,5 @@ export const SEARCH_SOURCES: readonly RegisteredSearchSource[] = [
   createSearchSource(filesSource),
   createSearchSource(listsSource),
   createSearchSource(mealsSource),
+  createSearchSource(ingredientsSource),
 ];

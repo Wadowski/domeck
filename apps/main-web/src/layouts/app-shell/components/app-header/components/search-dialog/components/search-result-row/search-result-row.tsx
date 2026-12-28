@@ -28,6 +28,8 @@ export const SearchResultRow = ({ id, item, highlighted, onOpen }: SearchResultR
       <MaterialIcon name="checklist" size="22px" color="currentColor" />
     ) : item.iconKind === "meal" ? (
       <MaterialIcon name="restaurant" size="22px" color="currentColor" />
+    ) : item.iconKind === "ingredient" ? (
+      <MaterialIcon name="nutrition" size="22px" color="currentColor" />
     ) : (
       <FileTypeIcon kind={item.iconKind} size="sm" />
     )}
