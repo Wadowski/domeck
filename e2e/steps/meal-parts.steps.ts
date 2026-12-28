@@ -86,7 +86,7 @@ const addPartInEditor = async (
   partTitle: string,
 ): Promise<void> => {
   const mealId = await mealIdByTitle(world, partTitle);
-  await page.getByLabel("Search meals to add", { exact: true }).fill(partTitle);
+  await page.getByLabel("Search meals to include", { exact: true }).fill(partTitle);
   await page.getByTestId(`meal-editor-add-part-${mealId}`).click();
 };
 

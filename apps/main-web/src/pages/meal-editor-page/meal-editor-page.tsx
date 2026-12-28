@@ -13,6 +13,7 @@ import { MealEditorBackLabel } from "./components/meal-editor-back-label/meal-ed
 import { MealEditorPrimaryAction } from "./components/meal-editor-primary-action/meal-editor-primary-action.js";
 import { MealFieldsCard } from "./components/meal-fields-card/meal-fields-card.js";
 import { MealIngredientsEditor } from "./components/meal-ingredients-editor/meal-ingredients-editor.js";
+import { MealPartsEditor } from "./components/meal-parts-editor/meal-parts-editor.js";
 import { MealStepsEditor } from "./components/meal-steps-editor/meal-steps-editor.js";
 import { mealEditorColumnStyle, mealEditorGridStyle, mealEditorPageStyle } from "./styles.js";
 import { useMealEditor } from "./use-meal-editor.js";
@@ -83,9 +84,18 @@ export const MealEditorPage = () => {
               onChange={editor.change}
               onAdd={editor.addIngredient}
             />
+            <MealPartsEditor
+              editMealId={mealId}
+              draft={editor.draft}
+              owned={editor.owned}
+              onAdd={editor.addPart}
+              onRemove={editor.removePart}
+              onServingsChange={editor.setPartServings}
+            />
           </div>
           <MealStepsEditor
             steps={editor.draft.steps}
+            hasParts={editor.draft.parts.length > 0}
             owned={editor.owned}
             onChange={editor.change}
           />

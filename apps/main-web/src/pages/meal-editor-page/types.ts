@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { Ref } from "react";
-import type { FoodIngredient, MealPartCandidate } from "../../food/types.js";
+import type { FoodIngredient, MealPartCandidate, MealPartSearchState } from "../../food/types.js";
 import type {
   DraftIngredientLine,
+  DraftMealPart,
   MealDraft,
   MealEditorStep,
   MealSaveErrorTextId,
@@ -56,8 +57,36 @@ export type IngredientPickerProps = {
   readonly onAdd: (ingredient: FoodIngredient) => void;
 };
 
+export type MealPartsEditorProps = {
+  readonly editMealId: string | undefined;
+  readonly draft: MealDraft;
+  readonly owned: boolean;
+  readonly onAdd: (candidate: MealPartCandidate) => void;
+  readonly onRemove: (index: number) => void;
+  readonly onServingsChange: (index: number, servings: string) => void;
+};
+
+export type EditorPartRowProps = {
+  readonly index: number;
+  readonly part: DraftMealPart;
+  readonly owned: boolean;
+  readonly onServingsChange: (servings: string) => void;
+  readonly onRemove: () => void;
+};
+
+export type MealPartPickerProps = {
+  readonly excludedMealIds: readonly string[];
+  readonly onAdd: (candidate: MealPartCandidate) => void;
+};
+
+export type MealPartResultsProps = {
+  readonly search: MealPartSearchState;
+  readonly onAdd: (candidate: MealPartCandidate) => void;
+};
+
 export type MealStepsEditorProps = {
   readonly steps: readonly MealEditorStep[];
+  readonly hasParts: boolean;
   readonly owned: boolean;
   readonly onChange: (patch: Partial<MealDraft>) => void;
 };

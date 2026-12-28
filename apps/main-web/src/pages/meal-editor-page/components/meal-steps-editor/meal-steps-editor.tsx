@@ -8,12 +8,13 @@ import type { MealStepsEditorProps } from "../../types.js";
 import { EditorStep } from "../editor-step/editor-step.js";
 import { addStepStyle, editorStepsStyle } from "./styles.js";
 
-export const MealStepsEditor = ({ steps, owned, onChange }: MealStepsEditorProps) => {
+export const MealStepsEditor = ({ steps, hasParts, owned, onChange }: MealStepsEditorProps) => {
   const addRef = useRef<HTMLButtonElement>(null);
 
   return (
     <Card variant="outlined" labelledBy="meal-editor-steps-heading">
       <MealCardHeading id="meal-editor-steps-heading" textId="food.mealEditor.steps" />
+      {hasParts ? <Text variant="caption" textId="food.mealEditor.stepsOfPartsNote" /> : null}
       <ol style={editorStepsStyle}>
         {steps.map((step, index) => (
           <EditorStep
