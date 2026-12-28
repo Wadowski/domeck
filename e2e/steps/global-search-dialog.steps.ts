@@ -9,11 +9,12 @@ import type { Session } from "../support/factories/instance-admin.js";
 import { eventually } from "../support/eventually.js";
 import {
   archiveDiscoveryMeal,
+  createDiscoveryIngredient,
   createDiscoveryMeal,
   discoveryMeal,
   scenarioTag,
 } from "../support/discovery-meals.js";
-import { MEALS_PATH } from "../support/food-meal-helpers.js";
+import { MEALS_PATH, bearer, personOf } from "../support/food-meal-helpers.js";
 import { ownSessionOf } from "../support/own-session.js";
 import {
   createFamilyAs,
@@ -40,6 +41,7 @@ const EVENTS_SEARCH_ROUTE = "**/api/calendar/events**";
 const MEALS_SEARCH_ROUTE = `**${MEALS_PATH}**`;
 const LONG_EVENT_TITLE = "Family gathering ".padEnd(FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH + 1, "x");
 const NOTES_SEARCH_PATH = "/api/notes?q=";
+const INGREDIENTS_SEARCH_PATH = "/api/food/ingredients";
 const PERSONAL_NOTE_SCOPE = "personal";
 const NOTE_ROUTE_PATTERN = /\/notes\/personal\/all\/[^/]+$/;
 const SLOW_SEARCH_DELAY_MS = 3000;
@@ -87,6 +89,7 @@ const trackSearchRequests = (page: Page): void => {
       request.url().includes("/api/files/search") ||
       request.url().includes("/api/calendar/events") ||
       request.url().includes(MEALS_PATH) ||
+      request.url().includes(INGREDIENTS_SEARCH_PATH) ||
       request.url().includes(NOTES_SEARCH_PATH)
     ) {
       searchRequestCounts.set(page, (searchRequestCounts.get(page) ?? 0) + 1);
@@ -206,14 +209,18 @@ const trashItem = async (world: ScenarioWorld, id: string): Promise<void> => {
   }
 };
 
-const mealCreatorNames = new WeakMap<ScenarioWorld, string>();
+const foodCreatorNames = new WeakMap<ScenarioWorld, string>();
+const discoveryIngredients = new WeakMap<
+  ScenarioWorld,
+  Map<string, { id: string; name: string }>
+>();
 
-const createMealBy = async (world: ScenarioWorld, displayName: string, title: string) => {
-  const creatorName = mealCreatorNames.get(world) ?? displayName;
+const ensureFoodPersonNamed = async (world: ScenarioWorld, displayName: string): Promise<void> => {
+  const creatorName = foodCreatorNames.get(world) ?? displayName;
   if (creatorName !== displayName) {
-    throw new Error(`Meals are already created by ${creatorName}, not by ${displayName}.`);
+    throw new Error(`Food is already created by ${creatorName}, not by ${displayName}.`);
   }
-  mealCreatorNames.set(world, creatorName);
+  foodCreatorNames.set(world, creatorName);
   world.people ??= {};
   if (world.people.food === undefined) {
     const { account, session } = await accountSessionOf(world.api, displayName);
@@ -224,7 +231,35 @@ const createMealBy = async (world: ScenarioWorld, displayName: string, title: st
       session,
     };
   }
+};
+
+const createMealBy = async (world: ScenarioWorld, displayName: string, title: string) => {
+  await ensureFoodPersonNamed(world, displayName);
   return createDiscoveryMeal(world, title);
+};
+
+const createIngredientBy = async (
+  world: ScenarioWorld,
+  displayName: string,
+  title: string,
+): Promise<{ id: string; name: string }> => {
+  await ensureFoodPersonNamed(world, displayName);
+  const name = `${title} ${scenarioTag(world)}`;
+  const id = await createDiscoveryIngredient(world, { name });
+  const ingredients =
+    discoveryIngredients.get(world) ?? new Map<string, { id: string; name: string }>();
+  const ingredient = { id, name };
+  ingredients.set(title, ingredient);
+  discoveryIngredients.set(world, ingredients);
+  return ingredient;
+};
+
+const discoveryIngredient = (world: ScenarioWorld, title: string): { id: string; name: string } => {
+  const ingredient = discoveryIngredients.get(world)?.get(title);
+  if (ingredient === undefined) {
+    throw new Error(`The ingredient "${title}" was not created in this scenario.`);
+  }
+  return ingredient;
 };
 
 const PHONE_VIEWPORT = { width: 390, height: 844 };
@@ -791,6 +826,50 @@ Then("the meal {string} opens", async ({ page, world }, title: string) => {
   const meal = discoveryMeal(world, title);
   await expect(page).toHaveURL(new RegExp(`/meals/${meal.id}$`));
   await expect(page.getByRole("heading", { level: 1, name: meal.title })).toBeVisible();
+});
+
+Given(
+  /^"([^"]*)" has created the ingredient "([^"]*)"$/,
+  async ({ world }, displayName: string, title: string) => {
+    await createIngredientBy(world, displayName, title);
+  },
+);
+
+Given(
+  /^"([^"]*)" has an archived ingredient "([^"]*)"$/,
+  async ({ world }, displayName: string, title: string) => {
+    const ingredient = await createIngredientBy(world, displayName, title);
+    const response = await world.api.post(`${INGREDIENTS_SEARCH_PATH}/${ingredient.id}/archive`, {
+      headers: bearer(personOf(world, "food")),
+      failOnStatusCode: false,
+    });
+    expect(response.ok()).toBe(true);
+  },
+);
+
+When("I search for the ingredient {string}", async ({ page, world }, title: string) => {
+  trackSearchRequests(page);
+  if (!(await searchDialogOf(page).isVisible())) {
+    await openSearchWithShortcut(page);
+  }
+  await searchFieldOf(page).fill(discoveryIngredient(world, title).name);
+});
+
+When("I search for both buckwheat ingredients", async ({ page, world }) => {
+  trackSearchRequests(page);
+  await openSearchWithShortcut(page);
+  await searchFieldOf(page).fill(scenarioTag(world));
+});
+
+When("I choose the ingredient result {string}", async ({ page }, title: string) => {
+  await optionNamed(searchDialogOf(page), title).click();
+});
+
+Then("the ingredient {string} opens", async ({ page, world }, title: string) => {
+  const ingredient = discoveryIngredient(world, title);
+  await expect(page).toHaveURL(new RegExp(`/meals/ingredients/${ingredient.id}$`));
+  await expect(page.getByTestId("ingredient-summary")).toBeVisible();
+  await expect(page.getByText(ingredient.name, { exact: true })).toBeVisible();
 });
 
 Given(
