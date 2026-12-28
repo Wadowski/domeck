@@ -19,7 +19,7 @@ import { useMealPlans } from "../../food/use-meal-plans.js";
 import { useOverduePrepLabels } from "../../food/use-overdue-prep-labels.js";
 import { usePlannedMealNutrition } from "../../food/use-planned-meal-nutrition.js";
 import { usePlannerMeals } from "../../food/use-planner-meals.js";
-import { PlannerViewToggle } from "../../layouts/planner-view-toggle/planner-view-toggle.js";
+import { PlannerViewHeader } from "../../layouts/planner-view-header/planner-view-header.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
 import { loadProfile } from "../../session/load-profile.js";
 import { useToast } from "../../toasts/use-toast.js";
@@ -29,8 +29,9 @@ import { FamilyNotice } from "./components/family-notice/family-notice.js";
 import { MovePlannedMealDialog } from "./components/move-planned-meal-dialog/move-planned-meal-dialog.js";
 import { NoMealsState } from "./components/no-meals-state/no-meals-state.js";
 import { PlannedMealActions } from "./components/planned-meal-actions/planned-meal-actions.js";
-import { PlannerHeader } from "./components/planner-header/planner-header.js";
+import { PlannerActions } from "./components/planner-actions/planner-actions.js";
 import { PlannerSkeleton } from "./components/planner-skeleton/planner-skeleton.js";
+import { PlannerToolbar } from "./components/planner-toolbar/planner-toolbar.js";
 import { WeekGrid } from "./components/week-grid/week-grid.js";
 import { plannerPageStyle } from "./styles.js";
 import type { AddMealValues, PlannerDialog } from "./types.js";
@@ -131,26 +132,33 @@ export const MealPlannerPage = () => {
 
   return (
     <div style={plannerPageStyle}>
+      <PlannerViewHeader
+        wide={wide}
+        date={anchor}
+        view="plan"
+        actions={
+          hasNoMeals ? undefined : (
+            <PlannerActions
+              wide={wide}
+              addAllowed={addAllowed}
+              onToday={() => setAnchor(today)}
+              onAdd={() => openAdd(days.includes(today) ? today : from, "breakfast")}
+            />
+          )
+        }
+      />
       {hasNoMeals ? (
-        <>
-          <Text variant="heading" textId="food.planner.heading" />
-          <PlannerViewToggle view="plan" date={anchor} wide={wide} />
-          <NoMealsState />
-        </>
+        <NoMealsState />
       ) : (
         <>
-          <PlannerHeader
+          <PlannerToolbar
             wide={wide}
             from={from}
             to={to}
-            addAllowed={addAllowed}
             scopeFilter={
               familyId === null ? undefined : { value: scope, onChange: family.setScope }
             }
-            date={anchor}
             onStep={(step) => setAnchor(addPlanDays(anchor, step))}
-            onToday={() => setAnchor(today)}
-            onAdd={() => openAdd(days.includes(today) ? today : from, "breakfast")}
           />
           <AsyncResourceView
             resource={toAsyncResource(status === "refused" ? "failed" : status, planner.plans)}

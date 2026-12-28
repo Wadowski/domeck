@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-export type NutritionHeaderProps = {
+export type PlannerActionsProps = {
   readonly wide: boolean;
-  readonly date: string;
+  readonly addAllowed: boolean;
   readonly onToday: () => void;
+  readonly onAdd: () => void;
 };
