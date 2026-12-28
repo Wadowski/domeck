@@ -67,11 +67,21 @@ export type MealIngredientInput = Pick<
   "ingredientId" | "quantity" | "optional"
 >;
 
+export type MealPartValues = Pick<
+  FoodMealVersion["parts"][number],
+  "mealId" | "title" | "servings" | "archived"
+>;
+
+export type DraftMealPart = Omit<MealPartValues, "servings"> & {
+  readonly servings: string;
+};
+
 export type MealEditorValues = {
   readonly title: string;
   readonly description: string;
   readonly servings: number;
   readonly ingredients: readonly MealIngredientLineValues[];
+  readonly parts: readonly MealPartValues[];
   readonly steps: readonly MealEditorStep[];
   readonly coverFileId?: string | undefined;
 };
@@ -93,6 +103,7 @@ export type VersionForEditor = Pick<
   "title" | "description" | "servings" | "coverFileId"
 > & {
   readonly ingredients: readonly VersionIngredientLine[];
+  readonly parts: readonly MealPartValues[];
   readonly steps: readonly VersionStep[];
 };
 
@@ -125,6 +136,7 @@ export type MealDraft = {
   readonly description: string;
   readonly servings: string;
   readonly ingredients: readonly DraftIngredientLine[];
+  readonly parts: readonly DraftMealPart[];
   readonly steps: readonly MealEditorStep[];
   readonly names: ReadonlyMap<string, string>;
   readonly coverFileId?: string | undefined;

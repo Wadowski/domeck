@@ -11,6 +11,7 @@ const baseValues = {
   description: "",
   servings: 2,
   ingredients: [{ ingredientId, displayQuantity: 1.5, displayUnitCode: "kg", optional: false }],
+  parts: [],
   steps: [{ instruction: "Cook the oats" }],
 } as const;
 
@@ -36,6 +37,16 @@ describe("toCreateMealRequest", () => {
 
   it("keeps a non-empty description", () => {
     expect(toCreateMealRequest({ ...baseValues, description: "Warm" }).description).toBe("Warm");
+  });
+
+  it("sends each part with its meal and servings", () => {
+    const mealId = "7f1c2d3e-0000-4000-8000-000000000003";
+    const request = toCreateMealRequest({
+      ...baseValues,
+      parts: [{ mealId, title: "Stock", servings: 3, archived: false }],
+    });
+
+    expect(request.parts).toEqual([{ mealId, servings: 3 }]);
   });
 
   it("sends a prep step with its lead time in minutes and its label", () => {

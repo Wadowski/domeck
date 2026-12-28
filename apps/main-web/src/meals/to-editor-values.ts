@@ -14,6 +14,7 @@ export const toEditorValues = (
   description: version.description ?? "",
   servings: version.servings,
   ingredients: version.ingredients.map((line) => toEditorLine(ingredientsById, line)),
+  parts: version.parts,
   steps: version.steps.map(toMealDetailStep),
   ...(version.coverFileId === null ? {} : { coverFileId: version.coverFileId }),
 });
