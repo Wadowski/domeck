@@ -19,6 +19,13 @@ Feature: Calendar notices name the event and say when it is
     And the notifications popover shows a notice "Picnic, tomorrow" at 12:00
     And the notifications popover is captured with its named notices
 
+  Scenario: The notifications page names the event and says when it is
+    Given Anna is signed in
+    And Tom and Anna share a family
+    And Tom has invited her to "Picnic" tomorrow at 12:00
+    When Anna opens the notifications page on a desktop screen
+    Then the notifications page shows a notice "Picnic, tomorrow" at 12:00
+
   Scenario: An all-day event is named with its day
     Given Anna is signed in
     And Tom and Anna share a family
@@ -38,7 +45,7 @@ Feature: Calendar notices name the event and say when it is
     And Tom and Anna share a family
     And Tom has invited her to "Picnic" five days from now at 12:00
     When Anna opens the notifications popover from the bell on a desktop screen
-    Then the notifications popover shows the notice "Picnic" on the date five days from now at 12:00
+    Then the notifications popover shows a notice "Picnic" dated five days from now at 12:00
 
   Scenario: A renamed and moved event is shown as it is now
     Given Anna is signed in

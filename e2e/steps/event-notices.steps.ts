@@ -15,11 +15,13 @@ import { eventIdNamed, lastEventId, rememberEvent } from "../support/event-notic
 import { notificationTitleAt, titleIsAtStart } from "../support/notice-titles.js";
 import { popoverOf, showPopover } from "../support/notification-popover.js";
 import { captureScreen } from "../support/screenshots.js";
+import { dayFromToday } from "../support/day-from-today.js";
 
 const { Given, When, Then } = createBdd(test);
 
 const FEATURE = "Calendar notices name the event and say when it is";
 const MODAL_TEST_ID = "notifications-modal";
+const NOTIFICATIONS_PAGE_TEST_ID = "notifications-page";
 const ONE_HOUR_MS = 60 * 60 * 1000;
 const UNAVAILABLE_TEXT = "This event is no longer available.";
 const VIEW_EVENT_TEXT = "View Event";
@@ -39,21 +41,11 @@ const personOf = (world: ScenarioWorld, name: "anna" | "tom") => {
 
 const modalOf = (page: Page): Locator => page.getByTestId(MODAL_TEST_ID);
 
-const utcDateKeyDaysAhead = (daysAhead: number): string => {
-  const date = new Date();
-  date.setUTCDate(date.getUTCDate() + daysAhead);
-  return date.toISOString().slice(0, 10);
-};
-
-const utcClockAt = (daysAhead: number, clock: string): Date => {
-  const [hours, minutes] = clock.split(":").map(Number);
-  const moment = new Date(`${utcDateKeyDaysAhead(daysAhead)}T00:00:00Z`);
-  moment.setUTCHours(hours ?? 0, minutes ?? 0, 0, 0);
-  return moment;
-};
+const clockAtDaysAhead = (daysAhead: number, clock: string): Date =>
+  new Date(`${dayFromToday(daysAhead)}T${clock}:00`);
 
 const eventWindowAt = (daysAhead: number, clock: string): { startsAt: string; endsAt: string } => {
-  const startsAt = utcClockAt(daysAhead, clock);
+  const startsAt = clockAtDaysAhead(daysAhead, clock);
   return {
     startsAt: startsAt.toISOString(),
     endsAt: new Date(startsAt.getTime() + ONE_HOUR_MS).toISOString(),
@@ -129,7 +121,7 @@ Given(
     const eventId = await createEventInvitation(world.api, tom, anna, {
       calendarId: await calendarOf(world, "tom"),
       title,
-      startDate: utcDateKeyDaysAhead(1),
+      startDate: dayFromToday(1),
     });
     rememberEvent(world, title, eventId);
   },
@@ -143,8 +135,8 @@ Given(
     const eventId = await createEventInvitation(world.api, tom, anna, {
       calendarId: await calendarOf(world, "tom"),
       title,
-      startDate: utcDateKeyDaysAhead(1),
-      endDate: utcDateKeyDaysAhead(3),
+      startDate: dayFromToday(1),
+      endDate: dayFromToday(3),
     });
     rememberEvent(world, title, eventId);
   },
@@ -205,12 +197,16 @@ Then(
 );
 
 Then(
-  /^the notifications popover shows the notice "([^"]+)" on the date five days from now at (\d{2}:\d{2})$/,
+  /^the notifications popover shows a notice "([^"]+)" dated five days from now at (\d{2}:\d{2})$/,
   async ({ page }, name: string, clock: string) => {
-    await expectTitleIn(
-      popoverOf(page),
-      `${name}, ${dateLabelOf(utcDateKeyDaysAhead(5))} at ${clock}`,
-    );
+    await expectTitleIn(popoverOf(page), `${name}, ${dateLabelOf(dayFromToday(5))} at ${clock}`);
+  },
+);
+
+Then(
+  /^the notifications page shows a notice "([^"]+)" at (\d{2}:\d{2})$/,
+  async ({ page }, text: string, clock: string) => {
+    await expectTitleIn(page.getByTestId(NOTIFICATIONS_PAGE_TEST_ID), `${text} at ${clock}`);
   },
 );
 
