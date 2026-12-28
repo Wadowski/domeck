@@ -6,12 +6,14 @@ import type { ModuleDatabase } from "@offgrid/db";
 import { nextVersionNumber } from "../../domain/meals/next-version-number.js";
 import { normalizeName } from "../../domain/names/normalize-name.js";
 import { publishMealVersionPublished } from "../../events/meals/publish-meal-version-published.js";
+import { findVersionsIncludingMeal } from "../../infrastructure/meals/find-versions-including-meal.js";
 import { insertFoodMealVersion } from "../../infrastructure/meals/insert-food-meal-version.js";
 import { lockMealLinks } from "../../infrastructure/meals/lock-meal-links.js";
 import { updateFoodMealCurrentVersion } from "../../infrastructure/meals/update-food-meal-current-version.js";
 import type { MealPublishRequest, MealVersionRecord } from "../../types.js";
 import { MealArchivedError } from "../errors/meal-archived-error.js";
 import { MealVersionConflictError } from "../errors/meal-version-conflict-error.js";
+import { recomputeNutritionOfVersions } from "../nutrition/recompute-nutrition-of-versions.js";
 import { runAsActor } from "../run-as-actor.js";
 import { getFoodMeal } from "./get-food-meal.js";
 import { loadOwnedMeal } from "./load-owned-meal.js";
@@ -60,6 +62,7 @@ export const publishFoodMealVersion = (
       content: request.content,
       parts,
     });
+    await recomputeNutritionOfVersions(tx, await findVersionsIncludingMeal(tx, mealId));
     const meal = await getFoodMeal(tx, mealId);
     await publishMealVersionPublished(tx, actorUserId, meal);
     return meal.currentVersion;
