@@ -83,6 +83,7 @@ describe("NotificationsFilterBar", () => {
 
     expect(categorySelect()).toHaveValue("lists");
     expect(screen.getByTestId("notifications-filter-count")).toHaveTextContent("7");
+    expect(screen.getByTestId("notifications-filter-category")).toHaveAccessibleDescription("7");
     expect(screen.getByTestId("notifications-filter-all")).toHaveTextContent(/^All$/);
     expect(screen.getByTestId("notifications-filter-unread")).toHaveTextContent(/^Unread$/);
   });

@@ -28,10 +28,7 @@ export const NOTIFICATION_FILTER_OPTIONS: readonly NotificationFilterOptionDefin
 
 export const CATEGORY_SELECT_OPTIONS = [
   { value: "", labelTextId: "notifications.filters.allCategories" as const },
-  ...notificationCategorySchema.options.map((category) => ({
-    value: category,
-    labelTextId: `notifications.filters.${category}` as const,
-  })),
+  ...CATEGORY_FILTER_OPTIONS.map(({ id, labelId }) => ({ value: id, labelTextId: labelId })),
 ];
 
 export const NOTES_APP_PATH = "/apps";

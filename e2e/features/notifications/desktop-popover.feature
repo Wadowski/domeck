@@ -22,9 +22,7 @@ Feature: Notifications popover on a desktop
     When Anna opens the notifications popover from the bell on a desktop screen
     Then the notifications popover lists her 5 latest notices
 
-  # The popover shares the filter bar and inbox store with the notifications page. Filtering
-  # by "Unread" and "Account & security" is covered there by "Filter the inbox by source or read state".
-  Scenario: The notifications popover offers every filter
+  Scenario: The notifications popover offers every filter within reach
     Given Anna is signed in
     And Anna belongs to a family of her own
     And she has 3 unread inbox items
@@ -45,6 +43,17 @@ Feature: Notifications popover on a desktop
     And she has a password change notice
     When Anna opens the notifications popover from the bell on a desktop screen
     And Anna selects the "Calendar" filter in the notifications popover
+    Then only the calendar notice is listed in the notifications popover
+    And the password change notice is not listed in the notifications popover
+
+  @a11y
+  Scenario: A category filter can be chosen with the keyboard
+    Given Anna is signed in
+    And Tom and Anna share a family
+    And she has 1 unread calendar invitation from Tom
+    And she has a password change notice
+    When Anna opens the notifications popover from the bell on a desktop screen
+    And Anna chooses the first category filter in the notifications popover with the keyboard
     Then only the calendar notice is listed in the notifications popover
     And the password change notice is not listed in the notifications popover
 

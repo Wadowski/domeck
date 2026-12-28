@@ -260,6 +260,9 @@ Then(
   /^the notifications (popover|page|modal) says there are no list notifications$/,
   async ({ page }, surface: string) => {
     await expectEmptySurface(page, surface);
+    await expect(surfaceOf(page, surface).getByTestId("notifications-filter-category")).toHaveValue(
+      "lists",
+    );
   },
 );
 

@@ -16,7 +16,7 @@ Feature: Notifications modal on a phone
     When Anna opens the notifications modal from the bell on a phone
     Then the notifications modal lists her 3 latest notices
 
-  Scenario: The notifications modal offers every filter
+  Scenario: The notifications modal offers every filter within reach
     Given Anna is signed in
     And Anna belongs to a family of her own
     And she has 3 unread inbox items

@@ -6,7 +6,11 @@ import { createBdd } from "playwright-bdd";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
 import { captureScreen } from "../support/screenshots.js";
 import type { SignedInPerson } from "../support/factories/notifications.js";
-import { chooseFilter, expectFiltersOffered } from "../support/notification-filters.js";
+import {
+  chooseFilter,
+  chooseFirstCategoryByKeyboard,
+  expectFiltersOffered,
+} from "../support/notification-filters.js";
 import { signInThroughUi } from "../support/web-session.js";
 
 const { When, Then } = createBdd(test);
@@ -67,6 +71,13 @@ When(
   /^Anna selects the "([^"]+)" filter in the notifications popover$/,
   async ({ page }, label: string) => {
     await chooseFilter(popoverOf(page), label);
+  },
+);
+
+When(
+  "Anna chooses the first category filter in the notifications popover with the keyboard",
+  async ({ page }) => {
+    await chooseFirstCategoryByKeyboard(popoverOf(page));
   },
 );
 

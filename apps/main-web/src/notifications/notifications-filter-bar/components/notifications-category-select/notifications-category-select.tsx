@@ -3,6 +3,7 @@
 
 import { notificationCategorySchema } from "@offgrid/contracts";
 import { CountPill, Select } from "@offgrid/ui";
+import { useId } from "react";
 import { CATEGORY_SELECT_OPTIONS } from "../../../constants.js";
 import { toFilterOption } from "../../../to-filter-option.js";
 import { categorySelectAccent, notificationsCategorySelectStyle } from "./styles.js";
@@ -14,6 +15,7 @@ export const NotificationsCategorySelect = ({
   onSelect,
 }: NotificationsCategorySelectProps) => {
   const isCategorySelected = notificationCategorySchema.safeParse(selectedOption).success;
+  const countId = useId();
   return (
     <span style={notificationsCategorySelectStyle}>
       <Select
@@ -24,10 +26,13 @@ export const NotificationsCategorySelect = ({
         onChange={(event) => {
           onSelect(toFilterOption(event.target.value));
         }}
+        aria-describedby={isCategorySelected ? countId : undefined}
         data-testid="notifications-filter-category"
       />
       {isCategorySelected ? (
-        <CountPill count={totalForSelected} testId="notifications-filter-count" />
+        <span id={countId}>
+          <CountPill count={totalForSelected} testId="notifications-filter-count" />
+        </span>
       ) : null}
     </span>
   );
