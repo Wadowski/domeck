@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
 import { MealEditorPage } from "./meal-editor-page.js";
@@ -90,6 +90,37 @@ const renderEditor = () =>
   );
 
 const loaded = () => screen.findByRole("textbox", { name: "Title" });
+
+const PlannerProbe = () => {
+  const location = useLocation();
+  return (
+    <p data-testid="planner-probe" data-search={location.search}>
+      {JSON.stringify(location.state)}
+    </p>
+  );
+};
+
+const renderNewMeal = (state?: unknown) =>
+  render(
+    <MemoryRouter initialEntries={[{ pathname: "/meals/new", state }]}>
+      <Routes>
+        <Route path="/meals/new" element={<MealEditorPage />} />
+        <Route path="/meals/planner" element={<PlannerProbe />} />
+        <Route path="/meals/:mealId" element={<p>Meal details</p>} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+const newMealPick = {
+  date: "2026-03-03",
+  foodType: "lunch",
+  target: "family",
+};
+
+const createdMeal = {
+  id: "7f1c2d3e-0000-4000-8000-000000000009",
+  currentVersion: { title: "Planner porridge", servings: 2 },
+};
 
 describe("MealEditorPage", () => {
   beforeEach(() => {
@@ -255,5 +286,56 @@ describe("MealEditorPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
 
     expect(await loaded()).toHaveValue("Dressing");
+  });
+
+  describe("creating a meal from the planner", () => {
+    beforeEach(() => {
+      matchQueries([]);
+      mocks.createMeal.mockResolvedValue(createdMeal);
+    });
+
+    it("pre-fills the title from the search", async () => {
+      renderNewMeal({ title: "Planner porridge", pick: newMealPick });
+
+      expect(await screen.findByRole("textbox", { name: "Title" })).toHaveValue("Planner porridge");
+    });
+
+    it("returns to the planner on the same day with the new meal to add", async () => {
+      renderNewMeal({ title: "Planner porridge", pick: newMealPick });
+      fireEvent.click(await screen.findByRole("button", { name: "Save meal" }));
+
+      const probe = await screen.findByTestId("planner-probe");
+      expect(probe).toHaveAttribute("data-search", "?date=2026-03-03");
+      expect(JSON.parse(probe.textContent ?? "null")).toEqual({
+        pick: newMealPick,
+        meal: { id: createdMeal.id, title: "Planner porridge", servings: 2 },
+      });
+    });
+
+    it("opens the new meal when there is no search state", async () => {
+      renderNewMeal();
+
+      expect(await screen.findByRole("textbox", { name: "Title" })).toHaveValue("");
+      fireEvent.click(screen.getByRole("button", { name: "Save meal" }));
+
+      expect(await screen.findByText("Meal details")).toBeInTheDocument();
+    });
+
+    it("ignores search state that does not parse", async () => {
+      renderNewMeal({ title: 5, pick: newMealPick });
+
+      expect(await screen.findByRole("textbox", { name: "Title" })).toHaveValue("");
+    });
+
+    it("returns to the planner on the same day on Cancel", async () => {
+      renderNewMeal({ title: "Planner porridge", pick: newMealPick });
+      fireEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+
+      expect(await screen.findByTestId("planner-probe")).toHaveAttribute(
+        "data-search",
+        "?date=2026-03-03",
+      );
+      expect(mocks.createMeal).not.toHaveBeenCalled();
+    });
   });
 });

@@ -163,6 +163,10 @@ export type PlannerMeal = {
   readonly minutes: number | undefined;
 };
 
+export type PlannerMealPick = { date: string; foodType: PlanFoodType; target: PlanScope };
+
+export type NewMealState = { title: string; pick: PlannerMealPick };
+
 export type MealPlanItemMove = { foodType?: PlanFoodType; date?: string };
 
 export type PrepStep = { prepLeadTimeMinutes: number | null; prepLabel: string | null };
