@@ -325,9 +325,11 @@ When("the person chooses to create a new meal", async ({ page }) => {
 
 Then(
   "the search lists {string} and offers to create a new meal",
-  async ({ page }, title: string) => {
+  async ({ page, world }, title: string) => {
     const dialog = page.getByTestId("planner-add-dialog");
-    await expect(dialog.getByRole("radio", { name: title })).toBeVisible();
+    await expect(
+      dialog.getByRole("radio", { name: discoveryMeal(world, title).title }),
+    ).toBeVisible();
     await expect(dialog.getByTestId("planner-new-meal")).toBeVisible();
   },
 );
