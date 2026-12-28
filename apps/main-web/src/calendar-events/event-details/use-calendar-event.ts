@@ -7,12 +7,15 @@ import { webCalendarClient } from "../../api/web-api-client.js";
 import { subscribeEventsChanged } from "../subscribe-events-changed.js";
 import type { CalendarEventDetails, CalendarEventState, CalendarEventStatus } from "./types.js";
 
-export const useCalendarEvent = (eventId: string): CalendarEventState => {
+export const useCalendarEvent = (eventId: string | undefined): CalendarEventState => {
   const [event, setEvent] = useState<CalendarEventDetails | undefined>(undefined);
   const [status, setStatus] = useState<CalendarEventStatus>("loading");
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (eventId === undefined) {
+      return;
+    }
     let current = true;
     webCalendarClient
       .getCalendarEvent(eventId)

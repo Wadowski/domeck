@@ -2,18 +2,9 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { eventNoticeTitle } from "./event-notice-title.js";
+import { genericNoticeCardText } from "./generic-notice-card-text.js";
 import type { Notice } from "@offgrid/contracts";
 import type { NoticeCardText, NoticeCopy, NoticeEventState } from "./types.js";
-
-const genericText = (notice: Notice, copy: NoticeCopy): NoticeCardText => {
-  const titleName = notice.data.mentionedByDisplayName ?? notice.data.title;
-  const titleValues = titleName === undefined ? undefined : { name: titleName };
-  const titleId =
-    copy.fallbackTitleId !== undefined && titleValues === undefined
-      ? copy.fallbackTitleId
-      : copy.titleId;
-  return { titleId, titleValues, bodyId: copy.bodyId, actionId: copy.actionId };
-};
 
 export const noticeCardText = (
   now: Date,
@@ -38,5 +29,5 @@ export const noticeCardText = (
       actionId: undefined,
     };
   }
-  return genericText(notice, copy);
+  return genericNoticeCardText(notice, copy);
 };

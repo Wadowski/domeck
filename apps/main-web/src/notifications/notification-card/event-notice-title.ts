@@ -7,12 +7,8 @@ import { formatClockTime24h } from "../format-clock-time-24h.js";
 import { formatShortDate } from "../format-short-date.js";
 import { isOtherYear } from "../is-other-year.js";
 import type { NotificationText, NotificationTextValues } from "../types.js";
+import { eventDateKey } from "./event-date-key.js";
 import { eventDayOf } from "./event-day-of.js";
-
-const eventDateKey = (event: CalendarEventDetails, timeZone: string): string =>
-  event.isAllDay && event.startDate !== null
-    ? event.startDate
-    : zonedMomentOf(event.startsAt, timeZone).date;
 
 export const eventNoticeTitle = (
   now: Date,

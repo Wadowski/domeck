@@ -373,10 +373,18 @@ describe("NotificationCard for a notice that names its event", () => {
   });
 
   it("keeps the generic title and View Event when the event cannot be loaded", async () => {
-    getCalendarEvent.mockRejectedValue(new ApiError(500, "server_error", "Failed"));
+    let failLoad: (error: ApiError) => void = () => undefined;
+    getCalendarEvent.mockReturnValue(
+      new Promise((_resolve, reject) => {
+        failLoad = reject;
+      }),
+    );
     renderCard(notice({ type: "event-reminder" }));
 
     await waitFor(() => expect(getCalendarEvent).toHaveBeenCalled());
+    await act(async () => {
+      failLoad(new ApiError(500, "server_error", "Failed"));
+    });
     expect(screen.getByTestId("notification-card-title")).toHaveTextContent("Event reminder");
     expect(screen.getByRole("button", { name: "View Event" })).toBeInTheDocument();
   });
