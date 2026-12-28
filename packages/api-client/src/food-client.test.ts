@@ -314,6 +314,7 @@ describe("createFoodClient getMealVersion", () => {
         },
       ],
       images: [],
+      parts: [],
       translations: {},
       createdAt: NOW,
     };
