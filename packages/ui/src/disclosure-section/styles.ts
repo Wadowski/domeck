@@ -6,6 +6,7 @@ import { cssVar } from "../css-var.js";
 
 export const disclosureSectionStyle: CSSProperties = {
   display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr)",
   gap: cssVar("space-1"),
   minWidth: 0,
 };
