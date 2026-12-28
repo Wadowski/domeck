@@ -2,15 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { DisclosureSection } from "@offgrid/ui";
-import { useCalendarSections } from "../../../../../../calendars/use-calendar-sections.js";
-import { useCollapsedCalendarSections } from "../../../../../../calendars/use-collapsed-calendar-sections.js";
+import { useCollapsibleCalendarSections } from "../../../../../../calendars/use-collapsible-calendar-sections.js";
 import { CalendarSidebarToggleRow } from "../calendar-sidebar-toggle-row/calendar-sidebar-toggle-row.js";
 import type { CalendarSidebarListProps } from "./types.js";
 import { calendarListStyle, calendarSectionsStyle } from "./styles.js";
 
 export const CalendarSidebarList = ({ calendars, hidden, onToggle }: CalendarSidebarListProps) => {
-  const sections = useCalendarSections(calendars);
-  const { collapsed, toggleSection } = useCollapsedCalendarSections();
+  const sections = useCollapsibleCalendarSections(calendars);
 
   if (sections.length === 0) {
     return null;
@@ -22,9 +20,9 @@ export const CalendarSidebarList = ({ calendars, hidden, onToggle }: CalendarSid
         <DisclosureSection
           key={section.key}
           title={section.title}
-          expanded={!collapsed.has(section.key)}
-          onToggle={() => toggleSection(section.key)}
-          testId={`calendar-section-${section.key}`}
+          expanded={section.expanded}
+          onToggle={section.onToggle}
+          testId={section.testId}
         >
           <ul style={calendarListStyle}>
             {section.calendars.map((calendar) => (

@@ -41,11 +41,11 @@ export const Select = ({
       {...rest}
     >
       {optionGroups === undefined ? (
-        <SelectOptions options={options} />
+        <SelectOptions options={options} translate={translate} />
       ) : (
         optionGroups.map((group) => (
           <optgroup key={group.key} label={group.label}>
-            <SelectOptions options={group.options} />
+            <SelectOptions options={group.options} translate={translate} />
           </optgroup>
         ))
       )}

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ReactNode } from "react";
+import type { DisclosureSectionProps } from "../disclosure-section/types.js";
 
 export type MultiSelectOption = {
   readonly value: string;
@@ -9,13 +10,9 @@ export type MultiSelectOption = {
   readonly adornment?: ReactNode;
 };
 
-export type MultiSelectSection = {
+export type MultiSelectSection = Omit<DisclosureSectionProps, "children"> & {
   readonly key: string;
-  readonly title: string;
   readonly options: readonly MultiSelectOption[];
-  readonly expanded: boolean;
-  readonly onToggle: () => void;
-  readonly testId: string;
 };
 
 type FlatMultiSelectContent = {

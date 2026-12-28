@@ -5,12 +5,7 @@ import { Tag, Text } from "@offgrid/ui";
 import { NavLink } from "react-router-dom";
 import { calendarAccentColor } from "../../../../calendars/calendar-accents.js";
 import type { CalendarRowProps } from "./types.js";
-import {
-  calendarRowNameStyle,
-  calendarRowStyle,
-  calendarRowTextStyle,
-  colorDotStyle,
-} from "./styles.js";
+import { calendarRowNameStyle, calendarRowStyle, colorDotStyle } from "./styles.js";
 
 export const CalendarRow = ({ calendar }: CalendarRowProps) => (
   <NavLink
@@ -23,11 +18,7 @@ export const CalendarRow = ({ calendar }: CalendarRowProps) => (
       aria-hidden="true"
       style={colorDotStyle(calendarAccentColor(calendar.color).background)}
     />
-    <span style={calendarRowTextStyle}>
-      <span style={calendarRowNameStyle}>
-        <Text variant="body" value={calendar.name} />
-      </span>
-    </span>
+    <Text variant="body" element="span" style={calendarRowNameStyle} value={calendar.name} />
     {calendar.isDefault && (
       <Tag tone="accent">
         <Text variant="caption" textId="calendar.calendars.default" />

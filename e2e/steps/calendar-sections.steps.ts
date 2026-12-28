@@ -6,8 +6,9 @@ import { createBdd } from "playwright-bdd";
 import { blockingViolationDescriptions } from "../support/accessibility.js";
 import { calendarSectionTitled } from "../support/calendar-section.js";
 import { createCalendar } from "../support/factories/calendar.js";
-import { createTimedEvent } from "../support/factories/calendar-events.js";
-import { bearer, memberSessionOf } from "../support/family-sessions.js";
+import { createTodayEvent } from "../support/factories/calendar-event-details.js";
+import { createFamilyAs } from "../support/factories/files.js";
+import { memberSessionOf } from "../support/family-sessions.js";
 import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { captureScreen } from "../support/screenshots.js";
 import { webBaseUrl } from "../support/stack.js";
@@ -19,13 +20,9 @@ const { Given, When, Then } = createBdd(test);
 const FEATURE = "calendar-sections";
 const DESKTOP = { width: 1280, height: 900 };
 const PHONE = { width: 375, height: 812 };
-const SHARED_CALENDAR_NAME = "Chores";
 
-const sharedCalendarKey = (familyName: string): string =>
-  `${SHARED_CALENDAR_NAME} of ${familyName}`;
-
-const todayAtNoon = (minutes: string): string =>
-  `${new Date().toISOString().slice(0, 10)}T12:${minutes}:00Z`;
+const sharedCalendarKey = (calendarName: string, familyName: string): string =>
+  `${calendarName} of ${familyName}`;
 
 const openMonth = async (page: Page): Promise<void> => {
   await page.setViewportSize(DESKTOP);
@@ -80,13 +77,7 @@ const violationsInBothThemes = async (page: Page, screen: string): Promise<strin
 };
 
 const addFamily = async (world: ScenarioWorld, name: string): Promise<void> => {
-  const response = await world.api.post("/api/families", {
-    headers: bearer(memberSessionOf(world)),
-    data: { name },
-    failOnStatusCode: false,
-  });
-  expect(response.status(), `could not create the family "${name}"`).toBe(201);
-  world.families.push((await response.json()) as { id: string; name: string });
+  world.families.push(await createFamilyAs(world.api, memberSessionOf(world), name));
   await waitForFamilyCalendarAccess(world, name);
 };
 
@@ -102,23 +93,25 @@ Given("each of my two families has a calendar named {string}", async ({ world },
       color: "teal",
       familyId: family.id,
     });
-    world.calendarIds = { ...world.calendarIds, [sharedCalendarKey(family.name)]: calendar.id };
+    world.calendarIds = {
+      ...world.calendarIds,
+      [sharedCalendarKey(name, family.name)]: calendar.id,
+    };
   }
 });
 
 Given(
   "the {string} calendar of {string} has the event {string} today",
-  async ({ world }, _calendar: string, family: string, title: string) => {
-    const calendarId = world.calendarIds?.[sharedCalendarKey(worldFamilyNamed(world, family).name)];
+  async ({ world }, calendar: string, family: string, title: string) => {
+    const familyName = worldFamilyNamed(world, family).name;
+    const calendarId = world.calendarIds?.[sharedCalendarKey(calendar, familyName)];
     if (calendarId === undefined) {
-      throw new Error(`The family "${family}" has no shared calendar in this scenario.`);
+      throw new Error(`The family "${family}" has no "${calendar}" calendar in this scenario.`);
     }
-    const response = await createTimedEvent(world.api, memberSessionOf(world), calendarId, {
-      title,
-      startsAt: todayAtNoon("00"),
-      endsAt: todayAtNoon("30"),
+    await createTodayEvent(world.api, memberSessionOf(world), calendarId, title, {
+      hour: 12,
+      minutes: 30,
     });
-    expect(response.status(), `could not create the event "${title}"`).toBe(201);
   },
 );
 

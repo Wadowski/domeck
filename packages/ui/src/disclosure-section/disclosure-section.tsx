@@ -25,7 +25,8 @@ export const DisclosureSection = ({
         align="start"
         fullWidth
         aria-expanded={expanded}
-        aria-controls={contentId}
+        aria-controls={expanded ? contentId : undefined}
+        data-testid={`${testId}-toggle`}
         onClick={onToggle}
       >
         <span className="og-disclosure-chevron">

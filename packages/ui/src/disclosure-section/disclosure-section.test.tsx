@@ -25,6 +25,7 @@ describe("DisclosureSection", () => {
       "true",
     );
     expect(screen.getByText("Studio")).toBeInTheDocument();
+    expect(screen.getByTestId("section-toggle")).toHaveAttribute("aria-controls");
   });
 
   it("leaves its content out while collapsed", () => {
@@ -35,6 +36,7 @@ describe("DisclosureSection", () => {
       "false",
     );
     expect(screen.queryByText("Studio")).not.toBeInTheDocument();
+    expect(screen.getByTestId("section-toggle")).not.toHaveAttribute("aria-controls");
   });
 
   it("asks to be toggled when the header is pressed", () => {

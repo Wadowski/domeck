@@ -38,22 +38,34 @@ Feature: Calendar sections per family
     Then "Chores" stays unticked in the sidebar section "The Smiths"
     And I do not see the event "Smith bins" on the month calendar
 
-  Scenario: The phone calendar filter groups and collapses calendars
+  Scenario: The phone calendar filter groups calendars by owner
+    When I open the calendar filter on a phone
+    Then the calendar filter shows the sections "Personal", "The Browns" and "The Smiths"
+
+  Scenario: A collapsed section of the phone calendar filter keeps its calendars hidden
     Given the "Chores" calendar of "The Smiths" has the event "Smith bins" today
     And the "Chores" calendar of "The Browns" has the event "Brown bins" today
     When I open the calendar filter on a phone
-    Then the calendar filter shows the sections "Personal", "The Browns" and "The Smiths"
-    When I untick "Chores" in the filter section "The Smiths"
+    And I untick "Chores" in the filter section "The Smiths"
     And I collapse the filter section "The Smiths"
     Then I see the event "Brown bins" in the agenda
     And I do not see the event "Smith bins" in the agenda
 
-  Scenario: The manage calendars screen groups and collapses calendars
+  Scenario: The manage calendars screen groups calendars by owner
     When I open the manage calendars screen
     Then the manage calendars screen shows the sections "Personal", "The Browns" and "The Smiths"
-    When I collapse the manage calendars section "The Browns"
+
+  Scenario: A section of the manage calendars screen can be collapsed
+    When I open the manage calendars screen
+    And I collapse the manage calendars section "The Browns"
     Then the manage calendars section "The Browns" is collapsed
     And the manage calendars section "The Smiths" lists "Chores"
+
+  Scenario: A section collapsed in the sidebar is collapsed on the manage calendars screen
+    When I open the month calendar on a desktop screen
+    And I collapse the sidebar section "The Smiths"
+    And I open the manage calendars screen
+    Then the manage calendars section "The Smiths" is collapsed
 
   Scenario: The new event picker says which family a calendar belongs to
     When I start a new event from the calendar

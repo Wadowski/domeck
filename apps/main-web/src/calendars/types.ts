@@ -22,3 +22,9 @@ export type CalendarSection = {
 export type TitledCalendarSection = CalendarSection & {
   readonly title: string;
 };
+
+export type CollapsibleCalendarSection = TitledCalendarSection & {
+  readonly expanded: boolean;
+  readonly onToggle: () => void;
+  readonly testId: string;
+};

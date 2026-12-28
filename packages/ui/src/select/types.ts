@@ -34,8 +34,8 @@ type GroupedSelectContent = {
   readonly options?: never;
 };
 
-export type SelectOptionsProps = {
-  readonly options: readonly SelectOption[];
+export type SelectOptionsProps = Pick<FlatSelectContent, "options"> & {
+  readonly translate: Translate;
 };
 
 export type SelectAccent = {

@@ -4,15 +4,13 @@
 import { MultiSelect } from "@offgrid/ui";
 import { useTranslation } from "react-i18next";
 import { calendarAccentColor } from "../../../../calendars/calendar-accents.js";
-import { useCalendarSections } from "../../../../calendars/use-calendar-sections.js";
-import { useCollapsedCalendarSections } from "../../../../calendars/use-collapsed-calendar-sections.js";
+import { useCollapsibleCalendarSections } from "../../../../calendars/use-collapsible-calendar-sections.js";
 import { calendarMultiSelectDotStyle } from "./styles.js";
 import type { CalendarMultiSelectProps } from "./types.js";
 
 export const CalendarMultiSelect = ({ calendars, hidden, onChange }: CalendarMultiSelectProps) => {
   const { t } = useTranslation();
-  const sections = useCalendarSections(calendars);
-  const { collapsed, toggleSection } = useCollapsedCalendarSections();
+  const sections = useCollapsibleCalendarSections(calendars);
   const selectedCount = calendars.filter((calendar) => !hidden.has(calendar.id)).length;
   const summary =
     hidden.size === 0
@@ -36,9 +34,9 @@ export const CalendarMultiSelect = ({ calendars, hidden, onChange }: CalendarMul
       sections={sections.map((section) => ({
         key: section.key,
         title: section.title,
-        expanded: !collapsed.has(section.key),
-        onToggle: () => toggleSection(section.key),
-        testId: `calendar-section-${section.key}`,
+        expanded: section.expanded,
+        onToggle: section.onToggle,
+        testId: section.testId,
         options: section.calendars.map((calendar) => ({
           value: calendar.id,
           label: calendar.name,
