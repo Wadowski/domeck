@@ -192,3 +192,11 @@ export type MealNutrientCell = {
   readonly amount: number | undefined;
   readonly partial: boolean;
 };
+
+export type MealEditorSnapshot = {
+  readonly mealId: string | undefined;
+  readonly draft: MealDraft;
+  readonly owned: boolean;
+  readonly baseVersion: number | undefined;
+  readonly savedTitle: string | undefined;
+};

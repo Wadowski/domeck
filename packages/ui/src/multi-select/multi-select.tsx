@@ -3,14 +3,16 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "../button/button.js";
-import { Checkbox } from "../checkbox/checkbox.js";
+import { DisclosureSection } from "../disclosure-section/disclosure-section.js";
 import { MaterialIcon } from "../material-icon/material-icon.js";
 import { Text } from "../text/text.js";
-import { multiSelectAdornmentStyle, multiSelectPanelStyle, multiSelectStyle } from "./styles.js";
+import { MultiSelectOptions } from "./components/multi-select-options/multi-select-options.js";
+import { multiSelectPanelStyle, multiSelectSectionStyle, multiSelectStyle } from "./styles.js";
 import type { MultiSelectProps } from "./types.js";
 
 export const MultiSelect = ({
   options,
+  sections,
   selected,
   onChange,
   summary,
@@ -78,25 +80,33 @@ export const MultiSelect = ({
           data-testid={`${testId}-panel`}
           style={multiSelectPanelStyle}
         >
-          {options.map((option) => (
-            <Checkbox
-              key={option.value}
-              label={
-                <>
-                  {option.adornment !== undefined && (
-                    <span aria-hidden="true" style={multiSelectAdornmentStyle}>
-                      {option.adornment}
-                    </span>
-                  )}
-                  {option.label}
-                </>
-              }
-              labelClassName="og-checkbox-label og-multi-select-option"
-              checked={selected.has(option.value)}
-              onChange={(event) => toggle(option.value, event.target.checked)}
-              data-testid={`${testId}-${option.value}`}
+          {sections === undefined ? (
+            <MultiSelectOptions
+              options={options}
+              selected={selected}
+              onToggle={toggle}
+              testId={testId}
             />
-          ))}
+          ) : (
+            sections.map((section) => (
+              <DisclosureSection
+                key={section.key}
+                title={section.title}
+                expanded={section.expanded}
+                onToggle={section.onToggle}
+                testId={section.testId}
+              >
+                <div style={multiSelectSectionStyle}>
+                  <MultiSelectOptions
+                    options={section.options}
+                    selected={selected}
+                    onToggle={toggle}
+                    testId={testId}
+                  />
+                </div>
+              </DisclosureSection>
+            ))
+          )}
         </div>
       )}
     </div>

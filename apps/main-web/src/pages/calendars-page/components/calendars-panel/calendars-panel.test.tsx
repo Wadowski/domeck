@@ -6,6 +6,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter, Outlet, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Calendar } from "../../../../calendars/types.js";
+import { FamilyListContext } from "../../../../families/family-list-context.js";
 import type { CalendarsState, ShellContext } from "../../../../types.js";
 import { CalendarsPanel } from "./calendars-panel.js";
 
@@ -39,16 +40,20 @@ const shellWith = (calendars: CalendarsState): ShellContext => ({
   calendars,
 });
 
-const renderPage = (calendars: CalendarsState) =>
-  render(
+const renderPage = (calendars: CalendarsState) => {
+  const shell = shellWith(calendars);
+  return render(
     <MemoryRouter initialEntries={["/calendar"]}>
-      <Routes>
-        <Route element={<Outlet context={shellWith(calendars)} />}>
-          <Route path="calendar" element={<CalendarsPanel />} />
-        </Route>
-      </Routes>
+      <FamilyListContext.Provider value={shell.families}>
+        <Routes>
+          <Route element={<Outlet context={shell} />}>
+            <Route path="calendar" element={<CalendarsPanel />} />
+          </Route>
+        </Routes>
+      </FamilyListContext.Provider>
     </MemoryRouter>,
   );
+};
 
 const ready = (list: Calendar[]): CalendarsState => ({
   calendars: list,
@@ -59,20 +64,30 @@ const ready = (list: Calendar[]): CalendarsState => ({
 describe("CalendarsPanel", () => {
   afterEach(() => {
     cleanup();
+    window.localStorage.clear();
   });
 
-  it("lists each calendar with its owner and a Default badge where it applies", () => {
-    renderPage(ready([STUDIO, KITCHEN]));
+  it("lists each calendar in its owner's section with a Default badge where it applies", () => {
+    renderPage(ready([KITCHEN, STUDIO]));
 
     const rows = within(screen.getByTestId("calendar-list")).getAllByTestId("calendar-row");
     expect(rows).toHaveLength(2);
     expect(rows[0]).toHaveAttribute("href", `/calendar/${STUDIO.id}`);
     expect(within(rows[0]!).getByText("Studio")).toBeInTheDocument();
-    expect(within(rows[0]!).getByText("Personal")).toBeInTheDocument();
     expect(within(rows[0]!).getByText("Default")).toBeInTheDocument();
-    expect(within(rows[1]!).getByText("Kitchen")).toBeInTheDocument();
-    expect(within(rows[1]!).getByText("The Smiths")).toBeInTheDocument();
     expect(within(rows[1]!).queryByText("Default")).not.toBeInTheDocument();
+    expect(screen.getByTestId("calendar-section-personal")).toContainElement(rows[0]!);
+    expect(screen.getByTestId(`calendar-section-${FAMILY_ID}`)).toContainElement(rows[1]!);
+    expect(screen.getByRole("button", { name: "The Smiths" })).toBeInTheDocument();
+  });
+
+  it("hides the calendars of a section that is collapsed", () => {
+    renderPage(ready([STUDIO, KITCHEN]));
+
+    fireEvent.click(screen.getByRole("button", { name: "The Smiths" }));
+
+    expect(screen.getByText("Studio")).toBeInTheDocument();
+    expect(screen.queryByText("Kitchen")).not.toBeInTheDocument();
   });
 
   it("says when there are no calendars yet", () => {

@@ -14,6 +14,7 @@ export const MealIngredientsEditor = ({
   owned,
   onChange,
   onAdd,
+  onCreateIngredient,
 }: MealIngredientsEditorProps) => {
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -40,7 +41,9 @@ export const MealIngredientsEditor = ({
           />
         ))}
       </ul>
-      {owned ? <IngredientPicker inputRef={searchRef} onAdd={onAdd} /> : null}
+      {owned ? (
+        <IngredientPicker inputRef={searchRef} onAdd={onAdd} onCreate={onCreateIngredient} />
+      ) : null}
     </Card>
   );
 };

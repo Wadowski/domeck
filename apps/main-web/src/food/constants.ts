@@ -22,6 +22,11 @@ export const NUTRIENT_DISPLAY_UNITS_BY_REFERENCE_UNIT = {
 
 export const ALL_CATEGORIES_VALUE = "";
 
+export const EMPTY_NEW_INGREDIENT_ROUTE_STATE = {
+  ingredientName: "",
+  returnsToMealEditor: false,
+};
+
 export const DISPLAY_UNIT_LABELS: Readonly<Record<DisplayUnitCode | "kcal", string>> = {
   ug: "µg",
   mg: "mg",
@@ -40,6 +45,8 @@ export const DISPLAY_UNIT_LABELS: Readonly<Record<DisplayUnitCode | "kcal", stri
 };
 
 export const INGREDIENTS_PATH = "/meals/ingredients";
+
+export const NEW_INGREDIENT_PATH = `${INGREDIENTS_PATH}/new`;
 
 export const PLANNER_FOOD_TYPES = ["breakfast", "lunch", "dinner", "snack"] as const;
 
