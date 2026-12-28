@@ -4,10 +4,12 @@
 import { expect, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { blockingViolationDescriptions } from "../support/accessibility.js";
+import { calendarSectionTitled } from "../support/calendar-section.js";
 import { createCalendar, listCalendars } from "../support/factories/calendar.js";
-import { test, type ScenarioWorld } from "../support/fixtures.js";
-import { accountSessionOf, bearer, memberSessionOf } from "../support/family-sessions.js";
+import { test } from "../support/fixtures.js";
+import { accountSessionOf, memberSessionOf } from "../support/family-sessions.js";
 import { eventually } from "../support/eventually.js";
+import { waitForFamilyCalendarAccess } from "../support/wait-for-family-calendar-access.js";
 import { webBaseUrl } from "../support/stack.js";
 import { calendarIdOf } from "../support/world-calendar-id.js";
 
@@ -45,32 +47,6 @@ const openEditScreenNamed = async (page: Page, name: string): Promise<void> => {
   await openCalendars(page);
   await rowNamed(page, name).click();
   await expect(page.getByRole("heading", { name: "Edit calendar", exact: true })).toBeVisible();
-};
-
-const waitForFamilyCalendarAccess = async (
-  world: ScenarioWorld,
-  familyName: string,
-): Promise<void> => {
-  const family = world.families.find((created) => created.name === familyName);
-  if (family === undefined) {
-    throw new Error("The family this step refers to was not set up in this scenario.");
-  }
-  const session = memberSessionOf(world);
-  await eventually(
-    async () => {
-      const probe = await createCalendar(world.api, session, {
-        name: "Probe",
-        color: "blue",
-        familyId: family.id,
-      });
-      const removed = await world.api.delete(`/api/calendars/${probe.id}`, {
-        headers: bearer(session),
-        failOnStatusCode: false,
-      });
-      expect(removed.status(), "could not remove the probe calendar").toBe(204);
-    },
-    { timeout: 15_000, interval: 250 },
-  );
 };
 
 Given(
@@ -135,7 +111,8 @@ When(
 Then(
   "the calendars list shows {string} owned by {string}",
   async ({ page }, name: string, family: string) => {
-    await expect(rowNamed(page, name)).toContainText(family);
+    const section = calendarSectionTitled(page, page.getByTestId("calendar-list"), family);
+    await expect(section.getByTestId(CALENDAR_ROW).filter({ hasText: name })).toBeVisible();
   },
 );
 

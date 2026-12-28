@@ -4,6 +4,7 @@
 import { Outlet, useLocation, useOutletContext } from "react-router-dom";
 import { useCalendars } from "../../calendars/use-calendars.js";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
+import { FamilyListContext } from "../../families/family-list-context.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
 import { RouteChunkBoundary } from "../../route-loading/route-chunk-boundary/route-chunk-boundary.js";
 import { ToastProvider } from "../../toasts/index.js";
@@ -32,16 +33,18 @@ export const AppShell = () => {
 
   return (
     <ToastProvider placement={phone ? "top" : "bottom-start"}>
-      <AppShellFrame user={user} families={familiesState.families}>
-        <UploadToastBridge />
-        {familiesState.listStatus === "loading" ? (
-          <ShellContentSkeleton />
-        ) : (
-          <RouteChunkBoundary key={boundaryKey} variant="page">
-            <Outlet context={shellContext} />
-          </RouteChunkBoundary>
-        )}
-      </AppShellFrame>
+      <FamilyListContext.Provider value={familiesState.families}>
+        <AppShellFrame user={user} families={familiesState.families}>
+          <UploadToastBridge />
+          {familiesState.listStatus === "loading" ? (
+            <ShellContentSkeleton />
+          ) : (
+            <RouteChunkBoundary key={boundaryKey} variant="page">
+              <Outlet context={shellContext} />
+            </RouteChunkBoundary>
+          )}
+        </AppShellFrame>
+      </FamilyListContext.Provider>
     </ToastProvider>
   );
 };

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { expect, type Locator, type Page } from "@playwright/test";
+import { escapeRegExp } from "./escape-reg-exp.js";
 import { eventsState, sessionOf } from "./factories/calendar-events.js";
 import { bearer } from "./family-sessions.js";
 import type { ScenarioWorld } from "./fixtures.js";
@@ -13,8 +14,6 @@ const EVENT_PREFIX = "/calendar/event/";
 export const DESKTOP_VIEWPORT = { width: 1280, height: 800 };
 export const PHONE_VIEWPORT = { width: 390, height: 844 };
 export const LOAD_TIMEOUT_MS = 15_000;
-
-const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export const accountOf = (world: ScenarioWorld, who: string): WebAccount => {
   if (who === "Anna") {

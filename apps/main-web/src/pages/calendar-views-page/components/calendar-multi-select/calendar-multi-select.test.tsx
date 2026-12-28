@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { calendarSchema } from "@offgrid/contracts";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { NO_HIDDEN_CALENDARS } from "../../../../calendar-views/events-by-calendar.js";
 import type { Calendar } from "../../../../calendars/types.js";
 import { CalendarMultiSelect } from "./calendar-multi-select.js";
@@ -26,6 +26,11 @@ const HOME: Calendar = calendarSchema.parse({
 });
 
 describe("CalendarMultiSelect", () => {
+  afterEach(() => {
+    cleanup();
+    window.localStorage.clear();
+  });
+
   it("shows all calendars as the summary until one is unticked", () => {
     render(
       <CalendarMultiSelect
@@ -97,5 +102,25 @@ describe("CalendarMultiSelect", () => {
     fireEvent.keyDown(screen.getByRole("group", { name: "Calendar filter" }), { key: "Escape" });
 
     expect(screen.queryByRole("group", { name: "Calendar filter" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the calendars of a collapsed section hidden or shown as they were", () => {
+    const onChange = vi.fn();
+    render(
+      <CalendarMultiSelect
+        calendars={[STUDIO, HOME]}
+        hidden={new Set([HOME.id])}
+        onChange={onChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^Calendar filter/ }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Personal" }));
+
+    expect(screen.queryByRole("checkbox", { name: "Home" })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Calendar filter: 1 of 2 calendars" }),
+    ).toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

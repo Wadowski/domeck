@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { calendarSchema } from "@offgrid/contracts";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NO_HIDDEN_CALENDARS } from "../../../../../../calendar-views/events-by-calendar.js";
 import { CalendarSidebarList } from "./calendar-sidebar-list.js";
@@ -34,6 +34,7 @@ const renderList = (
 describe("CalendarSidebarList", () => {
   afterEach(() => {
     cleanup();
+    window.localStorage.clear();
   });
 
   it("lists one show checkbox per calendar, all checked by default", () => {
@@ -72,5 +73,28 @@ describe("CalendarSidebarList", () => {
     renderList([]);
 
     expect(screen.queryByTestId("sidebar-calendar-list")).not.toBeInTheDocument();
+  });
+
+  it("groups personal calendars and family calendars in their own sections", () => {
+    renderList([KITCHEN, STUDIO]);
+
+    const headers = screen.getAllByRole("button").map((header) => header.textContent);
+    expect(headers).toEqual(["Personal", "Family"]);
+    const personal = screen.getByTestId("calendar-section-personal");
+    expect(within(personal).getByRole("checkbox", { name: "Studio" })).toBeInTheDocument();
+    expect(within(personal).queryByRole("checkbox", { name: "Kitchen" })).not.toBeInTheDocument();
+  });
+
+  it("collapses a section without changing which calendars are hidden", () => {
+    const onToggle = vi.fn();
+    renderList([STUDIO, KITCHEN], new Set([KITCHEN.id]), onToggle);
+    const header = screen.getByRole("button", { name: "Family" });
+
+    fireEvent.click(header);
+    expect(screen.queryByRole("checkbox", { name: "Kitchen" })).not.toBeInTheDocument();
+    fireEvent.click(header);
+
+    expect(screen.getByRole("checkbox", { name: "Kitchen" })).not.toBeChecked();
+    expect(onToggle).not.toHaveBeenCalled();
   });
 });

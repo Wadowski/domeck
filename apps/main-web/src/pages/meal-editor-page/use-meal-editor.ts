@@ -5,15 +5,17 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { webFoodClient } from "../../api/web-api-client.js";
 import type { FoodIngredient, NewMealState } from "../../food/types.js";
+import { addIngredientToDraft } from "../../meals/add-ingredient-to-draft.js";
 import { EMPTY_MEAL_DRAFT } from "../../meals/constants.js";
 import { loadMealForEditing } from "../../meals/load-meal-for-editing.js";
 import { toCreateMealRequest } from "../../meals/to-create-meal-request.js";
-import { toDraftLine } from "../../meals/to-draft-line.js";
 import { toDraftValues } from "../../meals/to-draft-values.js";
 import { toMealDraft } from "../../meals/to-meal-draft.js";
 import type { MealDraft } from "../../meals/types.js";
-import type { EditorDestination, MealEditorState, MealEditorStatus } from "./types.js";
 import { toPlannerDestination } from "./to-planner-destination.js";
+import { useCreateMissingIngredient } from "./use-create-missing-ingredient.js";
+import { useRestoredMealEditor } from "./use-restored-meal-editor.js";
+import type { EditorDestination, MealEditorState, MealEditorStatus } from "./types.js";
 
 export const useMealEditor = (
   mealId: string | undefined,
@@ -21,16 +23,16 @@ export const useMealEditor = (
   newMeal: NewMealState | undefined,
 ): MealEditorState => {
   const navigate = useNavigate();
-  const [draft, setDraft] = useState<MealDraft>(() => ({
-    ...EMPTY_MEAL_DRAFT,
-    title: newMeal?.title ?? "",
-  }));
-  const [status, setStatus] = useState<MealEditorStatus>(
-    mealId === undefined ? "ready" : "loading",
+  const restored = useRestoredMealEditor(mealId);
+  const [draft, setDraft] = useState<MealDraft>(
+    () => restored?.draft ?? { ...EMPTY_MEAL_DRAFT, title: newMeal?.title ?? "" },
   );
-  const [owned, setOwned] = useState(true);
-  const [baseVersion, setBaseVersion] = useState<number | undefined>(undefined);
-  const [savedTitle, setSavedTitle] = useState<string | undefined>(undefined);
+  const [status, setStatus] = useState<MealEditorStatus>(
+    restored !== undefined || mealId === undefined ? "ready" : "loading",
+  );
+  const [owned, setOwned] = useState(restored?.owned ?? true);
+  const [baseVersion, setBaseVersion] = useState<number | undefined>(restored?.baseVersion);
+  const [savedTitle, setSavedTitle] = useState<string | undefined>(restored?.savedTitle);
   const [saving, setSaving] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
 
@@ -51,17 +53,21 @@ export const useMealEditor = (
   }, [mealId, currentUserId]);
 
   useEffect(() => {
+    if (restored !== undefined && restored.mealId === mealId) {
+      return;
+    }
     reload();
   }, [reload]);
 
   const change = (patch: Partial<MealDraft>) => setDraft((current) => ({ ...current, ...patch }));
 
   const addIngredient = (ingredient: FoodIngredient) =>
-    setDraft((current) => ({
-      ...current,
-      ingredients: [...current.ingredients, toDraftLine(ingredient)],
-      names: new Map(current.names).set(ingredient.id, ingredient.name),
-    }));
+    setDraft((current) => addIngredientToDraft(current, ingredient));
+
+  const createIngredient = useCreateMissingIngredient(
+    { mealId, draft, owned, baseVersion, savedTitle },
+    newMeal,
+  );
 
   const submit = async (send: () => Promise<EditorDestination>) => {
     setSaving(true);
@@ -109,6 +115,7 @@ export const useMealEditor = (
     saveFailed,
     change,
     addIngredient,
+    createIngredient,
     save,
     branch,
     reload,
