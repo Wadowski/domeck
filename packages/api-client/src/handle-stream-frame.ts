@@ -1,7 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NOTIFICATION_EVENT_NAME, RESET_COMMENT, SIGNAL_EVENT_NAME } from "./constants.js";
+import {
+  CONNECTED_COMMENT,
+  NOTIFICATION_EVENT_NAME,
+  RESET_COMMENT,
+  SIGNAL_EVENT_NAME,
+} from "./constants.js";
 import { handleNotificationFrame } from "./handle-notification-frame.js";
 import { handleSignalFrame } from "./handle-signal-frame.js";
 import type { NotificationStreamHandlers, SseFrame } from "./types.js";
@@ -12,6 +17,9 @@ export const handleStreamFrame = (
   handlers: NotificationStreamHandlers,
 ): string | undefined => {
   let currentId = lastId;
+  if (lastId === undefined && frame.comments.includes(CONNECTED_COMMENT)) {
+    handlers.onConnected?.();
+  }
   if (frame.comments.includes(RESET_COMMENT)) {
     handlers.onReset();
     currentId = undefined;

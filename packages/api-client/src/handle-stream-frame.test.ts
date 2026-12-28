@@ -22,6 +22,13 @@ const frame = (event: string, data: string | undefined): SseFrame => ({
   comments: [],
 });
 
+const connectedFrame: SseFrame = {
+  event: undefined,
+  id: undefined,
+  data: undefined,
+  comments: ["connected"],
+};
+
 const handlersSpy = () => {
   const onNotification = vi.fn();
   const onSignal = vi.fn();
@@ -63,6 +70,20 @@ describe("handleStreamFrame", () => {
     expect(onNotification).toHaveBeenCalledTimes(1);
     expect(onSignal).not.toHaveBeenCalled();
     expect(next).toBe(NOTICE_ID);
+  });
+
+  it("reports a connection that has no notice to replay from", () => {
+    const { handlers } = handlersSpy();
+    const onConnected = vi.fn();
+    handleStreamFrame(connectedFrame, undefined, { ...handlers, onConnected });
+    expect(onConnected).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not report a connection that replays from the last notice", () => {
+    const { handlers } = handlersSpy();
+    const onConnected = vi.fn();
+    handleStreamFrame(connectedFrame, "previous-id", { ...handlers, onConnected });
+    expect(onConnected).not.toHaveBeenCalled();
   });
 
   it("does not call onSignal when the handler is not given", () => {

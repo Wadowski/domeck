@@ -81,6 +81,52 @@ describe("useNotificationsInbox", () => {
     expect(result.current.unreadCount).toBe(2);
   });
 
+  it("shows a notice the first list missed once the stream is connected", async () => {
+    const { result } = await renderInbox(pageOf([]));
+    mocks.list.mockResolvedValueOnce(pageOf([notice("missed")]));
+
+    act(() => streamOptions().onConnected?.());
+
+    expect(result.current.status).toBe("ready");
+    await waitFor(() => expect(result.current.items.map((item) => item.id)).toEqual(["missed"]));
+    expect(result.current.unreadCount).toBe(1);
+  });
+
+  it("keeps a live notice that arrives while the connected refresh is loading", async () => {
+    const { result } = await renderInbox(pageOf([]));
+    mocks.list.mockResolvedValueOnce(pageOf([]));
+
+    await act(async () => {
+      streamOptions().onConnected?.();
+      streamOptions().onNotification(notice("live"));
+    });
+
+    expect(result.current.items.map((item) => item.id)).toEqual(["live"]);
+  });
+
+  it("keeps the loaded list when the connected refresh fails", async () => {
+    const { result } = await renderInbox(pageOf([notice("a")]));
+    mocks.list.mockRejectedValueOnce(new Error("offline"));
+
+    await act(async () => streamOptions().onConnected?.());
+
+    expect(result.current.status).toBe("ready");
+    expect(result.current.errorKind).toBeUndefined();
+    expect(result.current.items.map((item) => item.id)).toEqual(["a"]);
+  });
+
+  it("reports a load error when the connected refresh replaces a pending first load and fails", async () => {
+    mocks.list
+      .mockReturnValueOnce(new Promise(() => undefined))
+      .mockRejectedValueOnce(new Error("offline"));
+    const { result } = renderHook(() => useNotificationsInbox());
+
+    await act(async () => streamOptions().onConnected?.());
+
+    expect(result.current.status).toBe("error");
+    expect(result.current.errorKind).toBe("load");
+  });
+
   it("counts each shared-notes-changed signal from the stream", async () => {
     const { result } = await renderInbox(pageOf([]));
 

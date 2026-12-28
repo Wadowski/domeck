@@ -10,6 +10,7 @@ import { loadInboxPage } from "./load-inbox-page.js";
 import { loadMoreInboxPage } from "./load-more-inbox-page.js";
 import { markAllReadWithReload } from "./mark-all-read-with-reload.js";
 import { markReadWithRollback } from "./mark-read-with-rollback.js";
+import { refreshInboxPage } from "./refresh-inbox-page.js";
 import type { InboxAction, InboxFilters, InboxState, NotificationsInbox } from "./types.js";
 
 export const useNotificationsInbox = (idle = false): NotificationsInbox => {
@@ -36,6 +37,16 @@ export const useNotificationsInbox = (idle = false): NotificationsInbox => {
   );
 
   const reload = useCallback(() => loadWithFilters(latestState.current.filters), [loadWithFilters]);
+
+  const refreshQuietly = useCallback(() => {
+    const generation = ++latestGeneration.current;
+    void refreshInboxPage(
+      dispatchInbox,
+      latestState.current.filters,
+      () => generation === latestGeneration.current,
+      () => latestState.current.status,
+    );
+  }, [dispatchInbox]);
 
   const setFilters = useCallback(
     (filters: InboxFilters) => {
@@ -70,11 +81,12 @@ export const useNotificationsInbox = (idle = false): NotificationsInbox => {
           reloadFromEmpty();
         }
       },
+      onConnected: refreshQuietly,
       onReset: () => void reload(),
       onError: () => dispatchInbox({ type: "streamFailed" }),
     });
     return () => controller.abort();
-  }, [idle, reload, reloadFromEmpty, dispatchInbox]);
+  }, [idle, reload, refreshQuietly, reloadFromEmpty, dispatchInbox]);
 
   const loadMore = useCallback(async () => {
     const { nextCursor, filters } = latestState.current;

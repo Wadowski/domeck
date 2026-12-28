@@ -26,6 +26,7 @@ export type LineEnd = {
 export type NotificationStreamHandlers = {
   readonly onNotification: (notification: Notification) => void;
   readonly onSignal?: (signal: StreamSignal) => void;
+  readonly onConnected?: () => void;
   readonly onReset: () => void;
   readonly onError: (error: Error) => void;
 };

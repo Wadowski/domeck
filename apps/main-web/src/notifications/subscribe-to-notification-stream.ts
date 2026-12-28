@@ -9,7 +9,7 @@ import { sendWithSession } from "../session/send-with-session.js";
 export const subscribeToNotificationStream = (
   options: Pick<
     SubscribeNotificationsOptions,
-    "signal" | "onNotification" | "onSignal" | "onReset" | "onError"
+    "signal" | "onNotification" | "onSignal" | "onConnected" | "onReset" | "onError"
   >,
 ): Promise<void> =>
   subscribeNotifications({
