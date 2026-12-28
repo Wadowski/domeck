@@ -60,6 +60,21 @@ export const restoreListFolderAs = async (
     }),
   );
 
+export const renameListFolderAs = async (
+  api: APIRequestContext,
+  session: Session,
+  folderId: string,
+  name: string,
+  familyId?: string | null,
+): Promise<JsonResponse> =>
+  toJsonResponse(
+    await api.patch(`/api/list-folders/${folderId}`, {
+      headers: headersFor(session, familyId),
+      data: { name },
+      failOnStatusCode: false,
+    }),
+  );
+
 export const moveListAs = async (
   api: APIRequestContext,
   session: Session,

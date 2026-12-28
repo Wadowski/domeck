@@ -10,6 +10,7 @@ import {
   createListFolderAs,
   deleteListFolderAs,
   listListFoldersAs,
+  renameListFolderAs,
 } from "../support/factories/list-folders.js";
 import type { JsonResponse, Session } from "../support/factories/instance-admin.js";
 import type { ListFolderEntry, ListsWorld } from "../support/factories/types.js";
@@ -34,6 +35,7 @@ const POLL_TIMEOUT_MS = 10_000;
 const POLL_INTERVAL_MS = 200;
 const EXPECT_TIMEOUT_MS = 10_000;
 const PERSONAL_SCOPE = "personal";
+const FOLDER_CHAIN_LEVEL_LIMIT = 4;
 const FAMILY_SCOPE = "family";
 
 const listsOf = (world: ScenarioWorld): ListsWorld => {
@@ -97,6 +99,10 @@ const createFolderAs = async (
     familyId,
   );
   return expectCreated(response, `Anna could not create the list folder ${name}`);
+};
+
+const recordFolderStatus = (world: ScenarioWorld, response: JsonResponse): void => {
+  listsOf(world).lastFolderStatus = response.status;
 };
 
 const createListInFolder = async (
@@ -238,6 +244,16 @@ Given(
   },
 );
 
+Given(
+  /^Anna has a personal list folder chain "([^"]*)" four levels deep$/,
+  async ({ world }, baseName: string) => {
+    let parentId: string | null = null;
+    for (let level = 1; level <= FOLDER_CHAIN_LEVEL_LIMIT; level += 1) {
+      parentId = await createFolderAs(world, `${baseName} ${level}`, null, parentId);
+    }
+  },
+);
+
 Given(/^Anna has deleted the list folder "([^"]*)"$/, async ({ world }, name: string) => {
   const folder = await listFolderNamed(world, name);
   const response = await deleteListFolderAs(
@@ -278,6 +294,51 @@ When(
     await page.getByTestId(`rail-new-folder-in-${familyIdNamed(world, family)}`).click();
   },
 );
+
+When(
+  /^Anna creates the personal list folder "([^"]*)" at the top level$/,
+  async ({ world }, name: string) => {
+    const response = await createListFolderAs(world.api, await ownSessionOf(world), {
+      scope: PERSONAL_SCOPE,
+      name,
+      parentId: null,
+    });
+    recordFolderStatus(world, response);
+  },
+);
+
+When(
+  /^Anna creates the list folder "([^"]*)" inside "([^"]*)"$/,
+  async ({ world }, name: string, parentName: string) => {
+    const parent = await listFolderNamed(world, parentName);
+    const response = await createListFolderAs(world.api, await ownSessionOf(world), {
+      scope: PERSONAL_SCOPE,
+      name,
+      parentId: parent.id,
+    });
+    recordFolderStatus(world, response);
+  },
+);
+
+When(
+  /^Cara tries to rename the list folder "([^"]*)" to "([^"]*)"$/,
+  async ({ world }, name: string, newName: string) => {
+    const folder = await listFolderNamed(world, name);
+    const response = await renameListFolderAs(
+      world.api,
+      await sessionOf(world, CARA),
+      folder.id,
+      newName,
+    );
+    recordFolderStatus(world, response);
+  },
+);
+
+When(/^Cara tries to delete the list folder "([^"]*)"$/, async ({ world }, name: string) => {
+  const folder = await listFolderNamed(world, name);
+  const response = await deleteListFolderAs(world.api, await sessionOf(world, CARA), folder.id);
+  recordFolderStatus(world, response);
+});
 
 When(/^Anna saves the new list folder "([^"]*)" in the dialog$/, async ({ page }, name: string) => {
   await saveNewListFolder(page, name);
@@ -521,6 +582,32 @@ Then(
     expect(response.status, `Cara could create a list in ${name}`).toBe(404);
   },
 );
+
+Then(/^the server accepts the list folder$/, async ({ world }) => {
+  expect(listsOf(world).lastFolderStatus).toBe(201);
+});
+
+Then(/^the server refuses the list folder as too deep$/, async ({ world }) => {
+  expect(listsOf(world).lastFolderStatus).toBe(400);
+});
+
+Then(/^the server refuses the list folder name as taken$/, async ({ world }) => {
+  expect(listsOf(world).lastFolderStatus).toBe(409);
+});
+
+Then(/^the server answers not found$/, async ({ world }) => {
+  expect(listsOf(world).lastFolderStatus).toBe(404);
+});
+
+Then(/^Ben's Trash lists the list folder "([^"]*)"$/, async ({ world }, name: string) => {
+  const folders = await listListFoldersAs(world.api, await sessionOf(world, BEN), true);
+  expect(folders.map((folder) => folder.name)).toContain(name);
+});
+
+Then(/^Cara's Trash lists no list folder "([^"]*)"$/, async ({ world }, name: string) => {
+  const folders = await listListFoldersAs(world.api, await sessionOf(world, CARA), true);
+  expect(folders.map((folder) => folder.name)).not.toContain(name);
+});
 
 Then(/^the event "([^"]*)" shows no link to the list "([^"]*)"$/, async () => {
   throw new Error("The event-link check for a hidden list is not written yet (slice E2).");

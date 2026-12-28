@@ -92,6 +92,7 @@ export type ListItemRowBody = {
 export type ListsWorld = {
   lists: Record<string, StoredList>;
   items?: Record<string, StoredListItem>;
+  lastFolderStatus?: number;
 };
 
 export type NotesWorld = {

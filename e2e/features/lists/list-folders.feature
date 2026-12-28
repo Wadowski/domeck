@@ -89,7 +89,7 @@ Feature: Lists in personal and family list folders
     Then the event "Kickoff" shows no link to the list "Project plan"
 
   @ui @screen:lists-restore-folder
-  Scenario: I restore a deleted list folder from the Trash, and its lists, shares and links show again
+  Scenario: I restore a deleted list folder from the Trash, and its subfolder and lists show again
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a subfolder "Clients" and a list "Project plan"
     And Anna has deleted the list folder "Work"
@@ -118,6 +118,37 @@ Feature: Lists in personal and family list folders
     When Anna restores the list "Project plan"
     Then the list "Project plan" is listed in All lists
     And the list "Project plan" is in no list folder
+
+  Scenario: List folders nest up to five levels and no deeper
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal list folder chain "Level" four levels deep
+    When Anna creates the list folder "Level 5" inside "Level 4"
+    Then the server accepts the list folder
+    When Anna creates the list folder "Level 6" inside "Level 5"
+    Then the server refuses the list folder as too deep
+
+  Scenario: A list folder name cannot repeat a sibling name in any letter case
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal list folder "Work"
+    When Anna creates the personal list folder "WORK" at the top level
+    Then the server refuses the list folder name as taken
+
+  Scenario: A person outside the family cannot rename or delete its list folder
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna and Ben belong to the family "Kowalski" with a list folder "Chores"
+    And Cara belongs to a family of her own
+    When Cara tries to rename the list folder "Chores" to "Stolen"
+    Then the server answers not found
+    When Cara tries to delete the list folder "Chores"
+    Then the server answers not found
+
+  Scenario: A person outside the family sees no deleted family list folder in the Trash
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna and Ben belong to the family "Kowalski" with a list folder "Chores"
+    And Anna has deleted the list folder "Chores"
+    And Cara belongs to a family of her own
+    Then Ben's Trash lists the list folder "Chores"
+    And Cara's Trash lists no list folder "Chores"
 
   @ui
   Scenario: A person outside the family sees none of its list folders and cannot add a list to one
