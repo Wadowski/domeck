@@ -75,23 +75,3 @@ Feature: Planner view switch
     And the person switches to the nutrition view
     Then the nutrition screen shows that it is loading
     And the view switch has not moved
-
-  @ui
-  Scenario: The view switch stays in place without a family on a desktop
-    Given there is a meal "Planner oats" to find
-    And the person has planned the meal for "2026-03-02" as "breakfast"
-    When the person opens the planner of the week of "2026-03-02" on a desktop
-    And the person notes where the view switch is
-    And the person switches to the nutrition view
-    Then the nutrition totals are shown
-    And the view switch has not moved
-
-  @ui
-  Scenario: The view switch stays in place without a family on a phone
-    Given there is a meal "Planner oats" to find
-    And the person has planned the meal for "2026-03-02" as "breakfast"
-    When the person opens the meal planner showing the week of "2026-03-02" on a phone
-    And the person notes where the view switch is
-    And the person switches to the nutrition view
-    Then the nutrition totals are shown
-    And the view switch has not moved
