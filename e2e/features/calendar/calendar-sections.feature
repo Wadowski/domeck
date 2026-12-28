@@ -65,7 +65,8 @@ Feature: Calendar sections per family
   Scenario: A long family name does not widen the manage calendars screen on a phone
     Given I also have a family named "The Extraordinarily Long Named Household of Browns and Smiths"
     When I open the manage calendars screen
-    Then the manage calendars screen has no horizontal scroll on a phone
+    Then the manage calendars section "The Extraordinarily Long Named Household of Browns and Smiths" lists "The Extraordinarily Long Named Household of Browns and Smiths"
+    And the manage calendars screen has no horizontal scroll on a phone
 
   @a11y
   Scenario: The calendar sections have no serious accessibility violations in light and dark theme

@@ -87,6 +87,7 @@ const addFamily = async (world: ScenarioWorld, name: string): Promise<void> => {
   });
   expect(response.status(), `could not create the family "${name}"`).toBe(201);
   world.families.push((await response.json()) as { id: string; name: string });
+  await waitForFamilyCalendarAccess(world, name);
 };
 
 Given("I also have a family named {string}", async ({ world }, name: string) => {
