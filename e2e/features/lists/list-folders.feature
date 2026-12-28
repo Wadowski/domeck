@@ -7,7 +7,7 @@ Feature: Lists in personal and family list folders
   A person groups lists into list folders, personal or family, the way notes are grouped.
   List folders nest, can be renamed and moved to the trash, and the trash can bring them back.
 
-  @wip @ui @screen:lists-rail-folders
+  @ui @screen:lists-rail-folders
   Scenario: I create a personal list folder and a list in it
     Given I am signed in as "Anna Kowalska", a regular member
     When Anna opens the lists page on a desktop screen
@@ -16,7 +16,7 @@ Feature: Lists in personal and family list folders
     Then the rail shows the list folder "Work" under Personal
     And the list folder "Work" shows 1 list
 
-  @wip @ui @screen:lists-new-family-folder
+  @ui @screen:lists-new-family-folder
   Scenario: A family with no list folders gets its first one from its section in the rail
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna and Ben belong to the family "Kowalski" with no list folders
@@ -26,7 +26,7 @@ Feature: Lists in personal and family list folders
     And Ben opens the lists page on a desktop screen
     Then Ben sees the list folder "Chores" under the family "Kowalski"
 
-  @wip @ui @screen:lists-mobile-folders
+  @ui @screen:lists-mobile-folders
   Scenario: A family with no list folders gets its first one from the collections screen on a phone
     Given I am signed in as "Anna Kowalska" on a phone
     And Anna and Ben belong to the family "Kowalski" with no list folders
@@ -35,7 +35,7 @@ Feature: Lists in personal and family list folders
     And Anna saves the new list folder "Chores" in the dialog
     Then the collections screen shows the list folder "Chores" under the family "Kowalski"
 
-  @wip @ui @screen:lists-move-to-folder
+  @ui @screen:lists-move-to-folder
   Scenario: I move a list between list folders
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a list "Project plan"
@@ -46,7 +46,7 @@ Feature: Lists in personal and family list folders
     And the list folder "Work" shows no list
     And the list "Project plan" is listed in All lists
 
-  @wip @ui @screen:lists-mobile-folder
+  @ui @screen:lists-mobile-folder
   Scenario: I open a list folder on a phone and see its subfolder and lists
     Given I am signed in as "Anna Kowalska" on a phone
     And Anna has a personal list folder "Work" with a subfolder "Clients" and a list "Project plan"
@@ -55,7 +55,7 @@ Feature: Lists in personal and family list folders
     Then the list folder screen shows the subfolder "Clients"
     And the list folder screen shows the list "Project plan"
 
-  @wip @ui @screen:lists-rename-folder
+  @ui @screen:lists-rename-folder
   Scenario: A family member renames a family list folder
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna and Ben belong to the family "Kowalski" with a list folder "Chores"
@@ -63,7 +63,7 @@ Feature: Lists in personal and family list folders
     And Ben renames the list folder "Chores" to "Household"
     Then Anna sees the list folder "Household" under the family "Kowalski"
 
-  @wip @ui @screen:lists-delete-folder
+  @ui @screen:lists-delete-folder
   Scenario: Deleting a list folder hides its subfolder and lists
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a subfolder "Clients" and a list "Project plan"
@@ -72,14 +72,14 @@ Feature: Lists in personal and family list folders
     Then the rail does not show the list folder "Work"
     And the list "Project plan" is not listed in All lists
 
-  @wip @ui
+  @ui
   Scenario: A person a list is shared with no longer sees it after its list folder is deleted
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a list "Project plan" shared with "Ben Kowalski"
     When Anna deletes the list folder "Work"
     Then Ben does not see the list "Project plan"
 
-  @wip @ui
+  @ui
   Scenario: A linked event no longer shows a list whose list folder was deleted
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna and Ben belong to the family "Kowalski" with a list folder "Work" and a list "Project plan"
@@ -88,7 +88,7 @@ Feature: Lists in personal and family list folders
     When Anna deletes the list folder "Work"
     Then the event "Kickoff" shows no link to the list "Project plan"
 
-  @wip @ui @screen:lists-restore-folder
+  @ui @screen:lists-restore-folder
   Scenario: I restore a deleted list folder from the Trash, and its lists, shares and links show again
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a subfolder "Clients" and a list "Project plan"
@@ -100,7 +100,7 @@ Feature: Lists in personal and family list folders
     And the list folder "Work" shows the subfolder "Clients"
     And the list folder "Work" shows the list "Project plan"
 
-  @wip @ui @screen:lists-mobile-restore-folder
+  @ui @screen:lists-mobile-restore-folder
   Scenario: I restore a deleted family list folder from the Trash on a phone
     Given I am signed in as "Anna Kowalska" on a phone
     And Anna and Ben belong to the family "Kowalski" with a list folder "Chores"
@@ -109,7 +109,7 @@ Feature: Lists in personal and family list folders
     And Anna restores the list folder "Chores" from the Trash
     Then the collections screen shows the list folder "Chores" under the family "Kowalski"
 
-  @wip @ui
+  @ui
   Scenario: A list restored from the trash after its list folder was deleted has no folder
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a list "Project plan"
@@ -119,7 +119,7 @@ Feature: Lists in personal and family list folders
     Then the list "Project plan" is listed in All lists
     And the list "Project plan" is in no list folder
 
-  @wip @ui
+  @ui
   Scenario: A person outside the family sees none of its list folders and cannot add a list to one
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna and Ben belong to the family "Kowalski" with a list folder "Chores"
@@ -128,7 +128,7 @@ Feature: Lists in personal and family list folders
     Then Cara sees no list folder of the family "Kowalski"
     And Cara cannot create a list in the list folder "Chores"
 
-  @wip @ui
+  @ui
   Scenario: A person a list is shared with sees no list folder
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a list "Project plan" shared with "Ben Kowalski"
