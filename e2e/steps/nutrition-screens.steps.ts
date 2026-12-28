@@ -7,8 +7,7 @@ import { test, type ScenarioWorld } from "../support/fixtures.js";
 import { familyHeaders } from "../support/food-family-meal-plan-helpers.js";
 import { bearer, MEALS_PATH, personOf } from "../support/food-meal-helpers.js";
 import { PLANS_PATH } from "../support/food-meal-plan-helpers.js";
-import { signIn } from "../support/food-web-helpers.js";
-import { webBaseUrl } from "../support/stack.js";
+import { openSignedInAt } from "../support/open-signed-in-at.js";
 import type { FoodMealListBody } from "../support/types.js";
 
 const { Given, When, Then } = createBdd(test);
@@ -16,25 +15,14 @@ const { Given, When, Then } = createBdd(test);
 const DESKTOP_VIEWPORT = { width: 1280, height: 900 };
 const PHONE_VIEWPORT = { width: 390, height: 844 };
 
-const openAt = async (
-  page: Page,
-  world: ScenarioWorld,
-  path: string,
-  viewport: { width: number; height: number },
-): Promise<void> => {
-  await signIn(page, personOf(world, "food"));
-  await expect(page.getByTestId("shell-content-skeleton")).toHaveCount(0);
-  await page.setViewportSize(viewport);
-  await page.goto(`${webBaseUrl()}${path}`);
-};
-
 const openNutrition = async (
   page: Page,
   world: ScenarioWorld,
   date: string,
   viewport: { width: number; height: number },
 ): Promise<void> => {
-  await openAt(page, world, `/meals/planner/nutrition?date=${date}`, viewport);
+  const path = `/meals/planner/nutrition?date=${date}`;
+  await openSignedInAt(page, personOf(world, "food"), path, viewport);
   const report = page.getByTestId("nutrition-energy-total");
   await expect(report.or(page.getByTestId("nutrition-no-meals"))).toBeVisible();
 };
@@ -76,7 +64,8 @@ When(
 When(
   "the person opens the planner of the week of {string} on a desktop",
   async ({ page, world }, date: string) => {
-    await openAt(page, world, `/meals/planner?date=${date}`, DESKTOP_VIEWPORT);
+    const path = `/meals/planner?date=${date}`;
+    await openSignedInAt(page, personOf(world, "food"), path, DESKTOP_VIEWPORT);
     await expect(page.getByTestId("meal-planner-week")).toBeVisible();
   },
 );

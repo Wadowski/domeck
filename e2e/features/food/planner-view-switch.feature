@@ -42,9 +42,7 @@ Feature: Planner view switch
 
   @ui
   Scenario: The view switch stays in place when there is nothing planned on a phone
-    Given another signed-in person
-    And the two people are in one family
-    And there are no meals yet
+    Given there are no meals yet
     When the person opens the meal planner showing the week of "2026-03-02" on a phone
     Then the planner offers to create a meal
     When the person notes where the view switch is
@@ -65,9 +63,7 @@ Feature: Planner view switch
 
   @ui
   Scenario: The view switch stays in place while the plan and totals load on a phone
-    Given another signed-in person
-    And the two people are in one family
-    And the planned meals are slow to load
+    Given the planned meals are slow to load
     And the nutrition totals are slow to load
     When the person opens the meal planner showing the week of "2026-03-02" on a phone
     Then the planner shows that it is loading

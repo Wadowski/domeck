@@ -62,6 +62,7 @@ export const NutritionPage = () => {
         actions={
           <TodayButton
             testId="nutrition-today"
+            touch={!wide}
             onClick={() => select({ date: toPlanDate(new Date()) })}
           />
         }

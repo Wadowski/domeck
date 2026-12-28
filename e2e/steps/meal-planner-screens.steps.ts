@@ -4,6 +4,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { discoveryMeal } from "../support/discovery-meals.js";
+import { ensurePlannerFamily } from "../support/ensure-planner-family.js";
 import { blockingViolationDescriptions } from "../support/accessibility.js";
 import { createFamilyAs } from "../support/factories/files.js";
 import { joinFamilyWithInvitation } from "../support/family-sessions.js";
@@ -36,12 +37,6 @@ const OTHER_NAME = "Other";
 
 const signedInPages = new WeakSet<Page>();
 
-const ensureFamily = async (world: ScenarioWorld, person: SignedInPerson): Promise<void> => {
-  if (world.families.length > 0) {
-    return;
-  }
-  world.families.push(await createFamilyAs(world.api, person.session, "Planner family"));
-};
 const openedDate = new WeakMap<Page, string>();
 const failingPlans = new WeakSet<Page>();
 const todayDate = (): string => new Date().toISOString().slice(0, 10);
@@ -67,7 +62,7 @@ const openPlanner = async (
   viewport: { width: number; height: number },
 ): Promise<void> => {
   const person = personOf(world, "food");
-  await ensureFamily(world, person);
+  await ensurePlannerFamily(world, person);
   await ensureSignedIn(page, person);
   await page.setViewportSize(viewport);
   await page.goto(`${webBaseUrl()}${PLANNER_PATH}?date=${date}`);

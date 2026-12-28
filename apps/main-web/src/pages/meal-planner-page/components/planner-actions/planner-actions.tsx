@@ -9,7 +9,7 @@ import { actionsStyle, buttonLabelStyle } from "./styles.js";
 import type { PlannerActionsProps } from "./types.js";
 
 export const PlannerActions = ({ wide, addAllowed, onToday, onAdd }: PlannerActionsProps) => {
-  const todayButton = <TodayButton onClick={onToday} />;
+  const todayButton = <TodayButton testId="planner-today" touch={!wide} onClick={onToday} />;
 
   if (!wide) {
     return (

@@ -3,14 +3,14 @@
 
 import { expect, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
+import { ensurePlannerFamily } from "../support/ensure-planner-family.js";
 import { test } from "../support/fixtures.js";
 import { personOf } from "../support/food-meal-helpers.js";
-import { signIn } from "../support/food-web-helpers.js";
-import { webBaseUrl } from "../support/stack.js";
+import { openSignedInAt } from "../support/open-signed-in-at.js";
+import { PHONE_VIEWPORT } from "../support/page-column.js";
 
 const { Given, When, Then } = createBdd(test);
 
-const PHONE_VIEWPORT = { width: 390, height: 844 };
 const NUTRITION_TOTALS_URL = /\/api\/food\/nutrition\?/;
 
 const notedSwitches = new WeakMap<Page, Record<string, number>>();
@@ -40,10 +40,9 @@ Given("the nutrition totals are slow to load", async ({ page }) => {
 When(
   "the person opens the meal planner showing the week of {string} on a phone",
   async ({ page, world }, date: string) => {
-    await signIn(page, personOf(world, "food"));
-    await expect(page.getByTestId("shell-content-skeleton")).toHaveCount(0);
-    await page.setViewportSize(PHONE_VIEWPORT);
-    await page.goto(`${webBaseUrl()}/meals/planner?date=${date}`);
+    const person = personOf(world, "food");
+    await ensurePlannerFamily(world, person);
+    await openSignedInAt(page, person, `/meals/planner?date=${date}`, PHONE_VIEWPORT);
   },
 );
 

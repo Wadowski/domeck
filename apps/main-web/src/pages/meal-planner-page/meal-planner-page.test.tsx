@@ -5,6 +5,7 @@ import { ApiError } from "@offgrid/api-client";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Link, MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MEAL_DISCOVERY_PATH } from "../../food/constants.js";
 import { ToastProvider } from "../../toasts/index.js";
 import { MealPlannerPage } from "./meal-planner-page.js";
 
@@ -317,6 +318,18 @@ describe("MealPlannerPage", () => {
 
     expect(screen.getByTestId("planner-day-summary")).toHaveTextContent("Tuesday, no meals");
     expect(screen.getByRole("button", { name: "Add breakfast" })).toBeInTheDocument();
+  });
+
+  it("links to meal discovery and offers no add button in the header on a phone", async () => {
+    renderPlanner(390);
+
+    await screen.findByTestId("meal-planner-day");
+
+    expect(screen.getByRole("link", { name: "Find meals" })).toHaveAttribute(
+      "href",
+      MEAL_DISCOVERY_PATH,
+    );
+    expect(screen.queryByTestId("planner-add")).not.toBeInTheDocument();
   });
 
   it("offers to create a meal when there are no meals and nothing is planned", async () => {

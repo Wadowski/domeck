@@ -3,11 +3,23 @@
 
 import { Text } from "@offgrid/ui";
 import { PlannerViewToggle } from "../planner-view-toggle/planner-view-toggle.js";
-import { phoneHeaderStyle, phoneTitleStyle, wideHeaderStyle, wideTitleStyle } from "./styles.js";
+import {
+  phoneHeaderStyle,
+  phoneHeadingStyle,
+  phoneTitleStyle,
+  wideHeaderStyle,
+  wideTitleStyle,
+} from "./styles.js";
 import type { PlannerViewHeaderProps } from "./types.js";
 
 export const PlannerViewHeader = ({ wide, date, view, actions }: PlannerViewHeaderProps) => {
-  const heading = <Text variant="heading" textId="food.planner.heading" />;
+  const heading = (
+    <Text
+      variant="heading"
+      textId="food.planner.heading"
+      style={wide ? undefined : phoneHeadingStyle}
+    />
+  );
   const viewToggle = <PlannerViewToggle view={view} date={date} wide={wide} />;
 
   return wide ? (

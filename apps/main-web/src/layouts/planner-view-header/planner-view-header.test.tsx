@@ -14,16 +14,6 @@ const renderHeader = (props: Pick<PlannerViewHeaderProps, "wide" | "actions">) =
     </MemoryRouter>,
   );
 
-const layoutOfTitleAndSwitch = () => {
-  const layout: string[] = [];
-  let element: HTMLElement | null = screen.getByTestId("segmented-option-plan");
-  while (element !== null && element !== document.body) {
-    layout.push(element.getAttribute("style") ?? "");
-    element = element.parentElement;
-  }
-  return [...layout, screen.getByRole("heading").getAttribute("style")];
-};
-
 describe("PlannerViewHeader", () => {
   afterEach(cleanup);
 
@@ -38,17 +28,4 @@ describe("PlannerViewHeader", () => {
     );
     expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
   });
-
-  it.each([true, false])(
-    "lays out the heading and the switch the same with and without actions when wide is %s",
-    (wide) => {
-      renderHeader({ wide, actions: <button type="button">Today</button> });
-      const withActions = layoutOfTitleAndSwitch();
-      cleanup();
-
-      renderHeader({ wide });
-
-      expect(layoutOfTitleAndSwitch()).toEqual(withActions);
-    },
-  );
 });

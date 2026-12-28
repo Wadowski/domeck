@@ -7,7 +7,11 @@ import type { CSSProperties } from "react";
 export const todayLabelStyle: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
-  gap: tokens.space[1],
   minHeight: "1.5rem",
+  whiteSpace: "nowrap",
+};
+
+export const todayTouchLabelStyle: CSSProperties = {
+  paddingInline: tokens.space[2],
   whiteSpace: "nowrap",
 };

@@ -3,5 +3,6 @@
 
 export type TodayButtonProps = {
   readonly onClick: () => void;
-  readonly testId?: string;
+  readonly testId: string;
+  readonly touch: boolean;
 };

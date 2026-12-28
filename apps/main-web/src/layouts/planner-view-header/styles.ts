@@ -4,7 +4,7 @@
 import { tokens } from "@offgrid/ui";
 import type { CSSProperties } from "react";
 
-const switchHeight = "2.75rem";
+const headerControlHeight = "2.75rem";
 
 export const wideHeaderStyle: CSSProperties = {
   display: "flex",
@@ -12,14 +12,12 @@ export const wideHeaderStyle: CSSProperties = {
   justifyContent: "space-between",
   gap: tokens.space[2],
   flexWrap: "wrap",
-  minHeight: switchHeight,
 };
 
 export const wideTitleStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: tokens.space[5],
-  minHeight: switchHeight,
 };
 
 export const phoneHeaderStyle: CSSProperties = {
@@ -33,6 +31,12 @@ export const phoneTitleStyle: CSSProperties = {
   alignItems: "center",
   justifyContent: "space-between",
   gap: tokens.space[2],
-  flexWrap: "nowrap",
-  minHeight: switchHeight,
+  minHeight: headerControlHeight,
+};
+
+export const phoneHeadingStyle: CSSProperties = {
+  minWidth: 0,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
 };
