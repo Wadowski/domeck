@@ -19,4 +19,7 @@ export const listsRoutes = {
   listItem: "/lists/items/:itemId",
   listItemCheck: "/lists/items/:itemId/check",
   restoreListItem: "/lists/items/:itemId/restore",
+  listFolders: "/list-folders",
+  listFolder: "/list-folders/:id",
+  listInFolder: "/lists/:id/folder",
 } as const;
