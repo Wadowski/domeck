@@ -2,7 +2,8 @@
 name: gherkin-reviewer
 description: Reviews the Gherkin feature files changed on git diff <base>...HEAD for declarative style, isolation, tags, acceptance-criteria coverage and unhappy paths. Read-only; reports Blocking and Advisory findings and never edits.
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: haiku
+effort: low
 ---
 
 # Gherkin reviewer

@@ -13,7 +13,11 @@ You review the change on the current branch for quality and reuse. You did not w
 
 The caller gives you the base ref, the changed-file list and the review-only rules for those files (the output of `pnpm rules:for --review-only`). Review `git diff <base>...HEAD`. Use only read-only commands: `git diff`, `git log`, `git show`, `git status`, `git rev-parse`, `git ls-files`, and read-only search.
 
-Rules marked `[lint]` are enforced by `pnpm check:rules` and lint, which already ran. Do not re-check comments, function style, types placement, route-per-file or colour literals. Check every rule in the list you were given against the changed code, and treat a clear breach as Blocking. Do not check module boundaries, privacy or Gherkin; other reviewers cover those.
+Rules marked `[lint]` are enforced by `pnpm check:rules` and lint, which already ran. Do not re-check comments, function style, types placement, route-per-file or colour literals. Check every rule in the list you were given against the changed code, and treat a clear breach as Blocking. Do not check Gherkin; another reviewer covers it. If the caller says `design-reviewer` also runs, leave boundaries and privacy to it.
+
+## Architecture and privacy (when `design-reviewer` does not run)
+
+Treat as Blocking: a module reaching into another module's internals or schema; a cross-module shape not defined in `packages/contracts`; an edited migration or released event version; an outbound call or telemetry; a secret or personal data in code, logs or fixtures; a new input without zod validation or access check.
 
 ## Quality
 
