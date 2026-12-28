@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Dominik Wadowski
+// SPDX-License-Identifier: FSL-1.1-ALv2
+
 import { Menu } from "@offgrid/ui";
 import type { MenuAction } from "@offgrid/ui";
 import { useState } from "react";

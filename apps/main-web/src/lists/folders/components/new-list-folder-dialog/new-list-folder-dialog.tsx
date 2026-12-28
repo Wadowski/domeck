@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Dominik Wadowski
+// SPDX-License-Identifier: FSL-1.1-ALv2
+
 import { Text } from "@offgrid/ui";
 import { NewFolderDialog } from "../../../../forms/new-folder-dialog/new-folder-dialog.js";
 import { useCreateListFolder } from "../../use-create-list-folder.js";
