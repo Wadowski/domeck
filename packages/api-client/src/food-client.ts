@@ -17,6 +17,7 @@ import type {
 } from "@offgrid/contracts";
 import {
   createFoodMealRequestSchema,
+  foodMealCompositionSchema,
   foodMealSchema,
   foodMealVersionNutritionSchema,
   foodMemberNutritionQuerySchema,
@@ -217,6 +218,13 @@ export const createFoodClient = (client: ApiClient) => ({
       await client.request(
         "GET",
         fillRoute(foodRoutes.mealVersion, { id: mealId, v: String(versionNumber) }),
+      ),
+    ),
+  getMealComposition: async (mealId: string, versionNumber: number) =>
+    foodMealCompositionSchema.parse(
+      await client.request(
+        "GET",
+        mealVersionRoute(mealId, versionNumber, foodRoutes.mealVersionComposition),
       ),
     ),
   getMeal: async (mealId: string) =>
