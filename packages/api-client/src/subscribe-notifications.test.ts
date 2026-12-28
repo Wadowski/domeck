@@ -12,6 +12,7 @@ const FIRST_ID = "018f3c2e-7b1a-7c3d-9e4f-0a1b2c3d4e5f";
 const SECOND_ID = "018f3c2e-7b1a-7c3d-9e4f-0a1b2c3d4e60";
 const RESET_FRAME = ": reset\n\n";
 const HEARTBEAT_FRAME = ": heartbeat\n\n";
+const CONNECTED_FRAME = ": connected\n\n";
 const RANDOM_MIN = () => 0;
 const RANDOM_MAX = () => 1;
 
@@ -111,6 +112,18 @@ describe("subscribeNotifications", () => {
   });
 
   describe("reading frames", () => {
+    it("reports the connection when the server has subscribed the first stream", async () => {
+      const transport = vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(openStreamResponse([CONNECTED_FRAME]));
+      const onConnected = vi.fn();
+      const { controller, done } = subscribeWith(transport, { onConnected });
+
+      await vi.waitFor(() => expect(onConnected).toHaveBeenCalledTimes(1));
+      controller.abort();
+      await done;
+    });
+
     it("calls onNotification once for a frame split across chunks", async () => {
       const frame = notificationFrame(FIRST_ID);
       const transport = sequenceOf(() =>

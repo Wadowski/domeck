@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { Locator, Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
 import { captureScreen } from "../support/screenshots.js";
@@ -11,6 +11,7 @@ import {
   chooseFirstCategoryByKeyboard,
   expectFiltersOffered,
 } from "../support/notification-filters.js";
+import { popoverOf, showPopover } from "../support/notification-popover.js";
 import { signInThroughUi } from "../support/web-session.js";
 
 const { When, Then } = createBdd(test);
@@ -18,7 +19,6 @@ const { When, Then } = createBdd(test);
 const DESKTOP_WIDTH = 1280;
 const DESKTOP_HEIGHT = 800;
 const FEATURE = "Notifications popover on a desktop";
-const POPOVER_TEST_ID = "notifications-popover";
 const PASSWORD_CHANGED_TITLE = "Your password was changed";
 const OUTSIDE_POINT = { x: 20, y: 400 };
 
@@ -28,15 +28,6 @@ const annaOf = (world: ScenarioWorld): SignedInPerson => {
     throw new Error("Anna is not signed in in this scenario.");
   }
   return anna;
-};
-
-const popoverOf = (page: Page): Locator => page.getByTestId(POPOVER_TEST_ID);
-
-const showPopover = async (page: Page): Promise<void> => {
-  if (!(await popoverOf(page).isVisible())) {
-    await page.getByTestId("header-bell").click();
-  }
-  await expect(popoverOf(page)).toBeVisible();
 };
 
 const openPopoverOnDesktop = async (page: Page, anna: SignedInPerson): Promise<void> => {

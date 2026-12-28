@@ -1786,6 +1786,17 @@ export const en = {
       loadMore: "Older notifications could not be loaded.",
     },
     liveUpdatesUnavailable: "Live updates are unavailable. Reload to see new notifications.",
+    eventTitle: {
+      today: "{{name}}, today",
+      todayAt: "{{name}}, today at {{time}}",
+      tomorrow: "{{name}}, tomorrow",
+      tomorrowAt: "{{name}}, tomorrow at {{time}}",
+      yesterday: "{{name}}, yesterday",
+      yesterdayAt: "{{name}}, yesterday at {{time}}",
+      date: "{{name}}, {{date}}",
+      dateAt: "{{name}}, {{date}} at {{time}}",
+    },
+    eventUnavailable: "This event is no longer available.",
     modal: {
       viewAll: "View All Notifications Page",
       close: "Close",
@@ -1809,7 +1820,7 @@ export const en = {
       },
       "event-invited": {
         title: "You were invited to an event",
-        body: "Open the event to see the details and respond.",
+        body: "You were invited. Open the event to see the details and respond.",
       },
       "event-reminder": {
         title: "Event reminder",

@@ -29,6 +29,16 @@ describe("noticeCopy", () => {
     expect(noticeCopy(type).actionId).toBe("notifications.actions.viewEvent");
   });
 
+  it.each(["event-invited", "event-reminder"] as const)("names the event for %s", (type) => {
+    expect(noticeCopy(type).namesEvent).toBe(true);
+  });
+
+  it.each(
+    NOTIFICATION_TYPES.filter((type) => type !== "event-invited" && type !== "event-reminder"),
+  )("does not name an event for %s", (type) => {
+    expect(noticeCopy(type).namesEvent).toBeUndefined();
+  });
+
   it.each(["meal-reminder", "meal-prep-reminder"] as const)(
     "offers Open planner and a name-free fallback title for %s",
     (type) => {

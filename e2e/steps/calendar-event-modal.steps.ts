@@ -19,6 +19,7 @@ const PHONE_VIEWPORT = { width: 375, height: 812 };
 const SHORT_PHONE_VIEWPORT = { width: 390, height: 700 };
 const PHONE_WIDTH_PX = PHONE_VIEWPORT.width;
 const MARKER = "__ogPageMarker";
+const SETTLE_TIMEOUT_MS = 10_000;
 
 const pathOf = (page: Page): string => new URL(page.url()).pathname;
 
@@ -60,12 +61,16 @@ When("I open the new event modal from the calendar footer on a short phone", asy
   await openFromFooterOnPhone(page, SHORT_PHONE_VIEWPORT);
 });
 
-When("I scroll the new event modal to its end", async ({ page }) => {
+const scrollToEnd = async (page: Page): Promise<void> => {
   await modal(page)
     .locator("form")
     .evaluate((form) => {
       form.scrollTop = form.scrollHeight;
     });
+};
+
+When("I scroll the new event modal to its end", async ({ page }) => {
+  await scrollToEnd(page);
 });
 
 Then(
@@ -76,7 +81,10 @@ Then(
       .locator("input:visible, select:visible, textarea:visible, button:visible")
       .last();
     await expect(lastControl).toBeVisible();
-    await expectInsideBox(lastControl, modal(page));
+    await expect(async () => {
+      await scrollToEnd(page);
+      await expectInsideBox(lastControl, modal(page));
+    }).toPass({ timeout: SETTLE_TIMEOUT_MS });
   },
 );
 

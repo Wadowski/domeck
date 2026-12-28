@@ -1,11 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { notificationSchema, type Notice, type NotificationType } from "@offgrid/contracts";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { ApiError } from "@offgrid/api-client";
+import { calendarEventSchema, notificationSchema } from "@offgrid/contracts";
+import type { Notice, NotificationType } from "@offgrid/contracts";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { webCalendarClient } from "../../api/web-api-client.js";
+import { notifyEventsChanged } from "../../calendar-events/notify-events-changed.js";
 import { NotificationCard } from "./notification-card.js";
+
+vi.mock("../../api/web-api-client.js", () => ({
+  webCalendarClient: {
+    getCalendarEvent: vi.fn(() => new Promise(() => {})),
+    getTimeZone: vi.fn(async () => ({ timeZone: "UTC", isSet: false })),
+  },
+}));
+
+const getCalendarEvent = vi.mocked(webCalendarClient.getCalendarEvent);
+const getTimeZone = vi.mocked(webCalendarClient.getTimeZone);
 
 const NOW = new Date("2026-11-19T10:03:00Z");
 
@@ -239,6 +253,155 @@ describe("NotificationCard", () => {
   it("has no axe violations", async () => {
     const { container } = renderCard(notice());
 
+    const results = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
+
+    expect(results.violations).toEqual([]);
+  });
+});
+
+const EVENT_ID = "3d2e1f00-8a7b-4c6d-9e5f-0a1b2c3d4e5f";
+
+const timedEvent = (title: string, startsAt: string) =>
+  calendarEventSchema.parse({
+    id: EVENT_ID,
+    calendarId: "9f1c2a4e-8d3b-4c6a-9e2f-1a2b3c4d5e6f",
+    title,
+    location: null,
+    description: null,
+    isAllDay: false,
+    startsAt,
+    endsAt: startsAt,
+    startDate: null,
+    endDate: null,
+    readOnly: false,
+  });
+
+const allDayEvent = (title: string, startDate: string) =>
+  calendarEventSchema.parse({
+    id: EVENT_ID,
+    calendarId: "9f1c2a4e-8d3b-4c6a-9e2f-1a2b3c4d5e6f",
+    title,
+    location: null,
+    description: null,
+    isAllDay: true,
+    startsAt: `${startDate}T00:00:00Z`,
+    endsAt: `${startDate}T00:00:00Z`,
+    startDate,
+    endDate: startDate,
+    readOnly: false,
+  });
+
+describe("NotificationCard for a notice that names its event", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(NOW);
+    getCalendarEvent.mockReset();
+    getTimeZone.mockReset();
+    getTimeZone.mockResolvedValue({ timeZone: "UTC", isSet: false });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("names a reminder with its event and time", async () => {
+    getCalendarEvent.mockResolvedValue(timedEvent("Dentist", "2026-11-19T14:30:00Z"));
+    renderCard(notice({ type: "event-reminder" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-title")).toHaveTextContent(
+        "Dentist, today at 14:30",
+      ),
+    );
+    expect(getCalendarEvent).toHaveBeenCalledWith(EVENT_ID);
+  });
+
+  it("names an invitation with its event and day", async () => {
+    getCalendarEvent.mockResolvedValue(timedEvent("Picnic", "2026-11-20T12:00:00Z"));
+    renderCard(notice({ type: "event-invited" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-title")).toHaveTextContent(
+        "Picnic, tomorrow at 12:00",
+      ),
+    );
+    expect(screen.getByRole("button", { name: "View Event" })).toBeInTheDocument();
+  });
+
+  it("names an all-day event by its day only", async () => {
+    getCalendarEvent.mockResolvedValue(allDayEvent("Holiday", "2026-11-20"));
+    renderCard(notice({ type: "event-invited" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-title")).toHaveTextContent("Holiday, tomorrow"),
+    );
+  });
+
+  it("shows the current name after the event changes", async () => {
+    getCalendarEvent.mockResolvedValueOnce(timedEvent("Picnic", "2026-11-20T12:00:00Z"));
+    getCalendarEvent.mockResolvedValueOnce(timedEvent("Barbecue", "2026-11-20T15:00:00Z"));
+    renderCard(notice({ type: "event-invited" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-title")).toHaveTextContent("Picnic"),
+    );
+
+    act(() => {
+      notifyEventsChanged();
+    });
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-title")).toHaveTextContent(
+        "Barbecue, tomorrow at 15:00",
+      ),
+    );
+  });
+
+  it("shows the generic title and no event details when the event is no longer available", async () => {
+    getCalendarEvent.mockRejectedValue(new ApiError(404, "not_found", "Not found"));
+    renderCard(notice({ type: "event-invited" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-body")).toHaveTextContent(
+        "This event is no longer available.",
+      ),
+    );
+    expect(screen.getByTestId("notification-card-title")).toHaveTextContent(
+      "You were invited to an event",
+    );
+    expect(screen.queryByRole("button", { name: "View Event" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the generic title and View Event when the event cannot be loaded", async () => {
+    let failLoad: (error: ApiError) => void = () => undefined;
+    getCalendarEvent.mockReturnValue(
+      new Promise((_resolve, reject) => {
+        failLoad = reject;
+      }),
+    );
+    renderCard(notice({ type: "event-reminder" }));
+
+    await waitFor(() => expect(getCalendarEvent).toHaveBeenCalled());
+    await act(async () => {
+      failLoad(new ApiError(500, "server_error", "Failed"));
+    });
+    expect(screen.getByTestId("notification-card-title")).toHaveTextContent("Event reminder");
+    expect(screen.getByRole("button", { name: "View Event" })).toBeInTheDocument();
+  });
+
+  it.each(["meal-reminder", "password-changed"] as const)("makes no request for %s", (type) => {
+    renderCard(notice({ type, category: type === "meal-reminder" ? "meals" : "account-security" }));
+
+    expect(getCalendarEvent).not.toHaveBeenCalled();
+  });
+
+  it("has no axe violations with a named title", async () => {
+    getCalendarEvent.mockResolvedValue(timedEvent("Dentist", "2026-11-19T14:30:00Z"));
+    const { container } = renderCard(notice({ type: "event-reminder" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("notification-card-title")).toHaveTextContent("Dentist"),
+    );
     const results = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
 
     expect(results.violations).toEqual([]);

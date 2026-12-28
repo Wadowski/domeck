@@ -24,6 +24,7 @@ export const noticeCopy = (type: NotificationType): NoticeCopy => {
         bodyId: "notifications.types.event-invited.body",
         iconName: "calendar_clock",
         actionId: "notifications.actions.viewEvent",
+        namesEvent: true,
       };
     case "event-reminder":
       return {
@@ -31,6 +32,7 @@ export const noticeCopy = (type: NotificationType): NoticeCopy => {
         bodyId: "notifications.types.event-reminder.body",
         iconName: "calendar_clock",
         actionId: "notifications.actions.viewEvent",
+        namesEvent: true,
       };
     case "meal-reminder":
       return {
