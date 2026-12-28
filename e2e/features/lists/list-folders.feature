@@ -111,6 +111,31 @@ Feature: Lists in personal and family list folders
     Then the collections screen shows the list folder "Chores" under the family "Kowalski"
 
   @ui
+  Scenario: A deleted list folder is not restored while a list folder with its name exists
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal list folder "Work"
+    And Anna has deleted the list folder "Work"
+    And Anna has a personal list folder "Work"
+    When Anna opens the lists page on a desktop screen
+    And Anna opens the "Trash" collection
+    And Anna restores the list folder "Work" from the Trash
+    Then Anna is told the list folder name is already taken
+    And the list folder "Work" stays in the Trash
+
+  @ui
+  Scenario: A subfolder deleted on its own stays hidden after its parent is restored
+    Given I am signed in as "Anna Kowalska", a regular member
+    And Anna has a personal list folder "Work" with a subfolder "Clients" and a list "Project plan"
+    And Anna has deleted the list folder "Clients"
+    And Anna has deleted the list folder "Work"
+    When Anna opens the lists page on a desktop screen
+    And Anna opens the "Trash" collection
+    And Anna restores the list folder "Work" from the Trash
+    Then the list folder "Work" does not show the subfolder "Clients"
+    And the list folder "Clients" stays in the Trash
+    And the list "Project plan" is listed in All lists
+
+  @ui
   Scenario: A list restored from the trash after its list folder was deleted has no folder
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work" with a list "Project plan"
@@ -124,24 +149,24 @@ Feature: Lists in personal and family list folders
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder chain "Level" four levels deep
     When Anna creates the list folder "Level 5" inside "Level 4"
-    Then the server accepts the list folder
+    Then the list folder is created
     When Anna creates the list folder "Level 6" inside "Level 5"
-    Then the server refuses the list folder as too deep
+    Then the list folder is refused as nested too deep
 
   Scenario: A list folder name cannot repeat a sibling name in any letter case
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna has a personal list folder "Work"
     When Anna creates the personal list folder "WORK" at the top level
-    Then the server refuses the list folder name as taken
+    Then the list folder name is refused as already taken
 
   Scenario: A person outside the family cannot rename or delete its list folder
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna and Ben belong to the family "Kowalski" with a list folder "Chores"
     And Cara belongs to a family of her own
     When Cara tries to rename the list folder "Chores" to "Stolen"
-    Then the server answers not found
+    Then Cara is told the list folder cannot be found
     When Cara tries to delete the list folder "Chores"
-    Then the server answers not found
+    Then Cara is told the list folder cannot be found
 
   Scenario: A person outside the family sees no deleted family list folder in the Trash
     Given I am signed in as "Anna Kowalska", a regular member

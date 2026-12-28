@@ -583,21 +583,44 @@ Then(
   },
 );
 
-Then(/^the server accepts the list folder$/, async ({ world }) => {
+Then(/^the list folder is created$/, async ({ world }) => {
   expect(listsOf(world).lastFolderStatus).toBe(201);
 });
 
-Then(/^the server refuses the list folder as too deep$/, async ({ world }) => {
+Then(/^the list folder is refused as nested too deep$/, async ({ world }) => {
   expect(listsOf(world).lastFolderStatus).toBe(400);
 });
 
-Then(/^the server refuses the list folder name as taken$/, async ({ world }) => {
+Then(/^the list folder name is refused as already taken$/, async ({ world }) => {
   expect(listsOf(world).lastFolderStatus).toBe(409);
 });
 
-Then(/^the server answers not found$/, async ({ world }) => {
+Then(/^Cara is told the list folder cannot be found$/, async ({ world }) => {
   expect(listsOf(world).lastFolderStatus).toBe(404);
 });
+
+Then(/^Anna is told the list folder name is already taken$/, async ({ page }) => {
+  await expect(
+    page.getByTestId("toast").filter({ hasText: "A folder with this name already exists" }),
+  ).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
+});
+
+Then(/^the list folder "([^"]*)" stays in the Trash$/, async ({ page }, name: string) => {
+  await expect(trashFolderRowOf(page, name)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
+});
+
+Then(
+  /^the list folder "([^"]*)" does not show the subfolder "([^"]*)"$/,
+  async ({ page, world }, name: string, subfolderName: string) => {
+    const folder = await listFolderNamed(world, name);
+    const subfolder = await listFolderNamed(world, subfolderName);
+    await expect(railFolderOf(page, folder.id)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
+    await railFolderOf(page, folder.id).click();
+    await expect(railFolderOf(page, subfolder.id)).toHaveCount(0, {
+      timeout: EXPECT_TIMEOUT_MS,
+    });
+  },
+);
 
 Then(/^Ben's Trash lists the list folder "([^"]*)"$/, async ({ world }, name: string) => {
   const folders = await listListFoldersAs(world.api, await sessionOf(world, BEN), true);
