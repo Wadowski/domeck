@@ -411,3 +411,110 @@ describe("createListsClient trashList", () => {
     expect(init?.method).toBe("DELETE");
   });
 });
+
+describe("createListsClient list folders", () => {
+  const FOLDER_ID = "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b";
+  const PARENT_ID = "a0b1c2d3-e4f5-4a6b-8c7d-9e0f1a2b3c4d";
+  const folderFixture = {
+    id: FOLDER_ID,
+    ownerUserId: null,
+    ownerFamilyId: FAMILY_ID,
+    parentId: PARENT_ID,
+    name: "Groceries",
+    listCount: 2,
+    createdAt: "2026-12-01T10:00:00.000Z",
+    updatedAt: "2026-12-01T10:00:00.000Z",
+    deletedAt: null,
+  };
+
+  it("lists folders, trashed only when asked", async () => {
+    const { lists, transport } = listsWith({ items: [folderFixture] });
+
+    const page = await lists.listListFolders({ trashed: true });
+
+    expect(page.items).toEqual([folderFixture]);
+    const [url, init] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/list-folders?trashed=true`);
+    expect(init?.method).toBe("GET");
+  });
+
+  it("lists live folders with no query by default", async () => {
+    const { lists, transport } = listsWith({ items: [] });
+
+    await lists.listListFolders();
+
+    expect(String(transport.mock.calls[0][0])).toBe(`${BASE_URL}/list-folders`);
+  });
+
+  it("creates a family folder with the family header", async () => {
+    const { lists, transport } = listsWith(folderFixture);
+
+    await lists.createListFolder(
+      { scope: "family", parentId: PARENT_ID, name: "Groceries" },
+      FAMILY_ID,
+    );
+
+    const [url, init] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/list-folders`);
+    expect(init?.method).toBe("POST");
+    expect(JSON.parse(String(init?.body))).toEqual({
+      scope: "family",
+      parentId: PARENT_ID,
+      name: "Groceries",
+    });
+    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+  });
+
+  it("creates a personal folder without the family header", async () => {
+    const { lists, transport } = listsWith(folderFixture);
+
+    await lists.createListFolder({ scope: "personal", name: "Groceries" }, FAMILY_ID);
+
+    const [, init] = transport.mock.calls[0];
+    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBeNull();
+  });
+
+  it("renames a folder with PATCH on its path", async () => {
+    const { lists, transport } = listsWith(folderFixture);
+
+    await lists.renameListFolder(FOLDER_ID, "Shopping");
+
+    const [url, init] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/list-folders/${FOLDER_ID}`);
+    expect(init?.method).toBe("PATCH");
+    expect(JSON.parse(String(init?.body))).toEqual({ name: "Shopping" });
+  });
+
+  it("deletes a folder with DELETE on its path", async () => {
+    const { lists, transport } = listsWith({});
+
+    await lists.deleteListFolder(FOLDER_ID);
+
+    const [url, init] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/list-folders/${FOLDER_ID}`);
+    expect(init?.method).toBe("DELETE");
+  });
+
+  it("restores a folder with POST on its restore path", async () => {
+    const { lists, transport } = listsWith(folderFixture);
+
+    const restored = await lists.restoreListFolder(FOLDER_ID);
+
+    expect(restored.id).toBe(FOLDER_ID);
+    const [url, init] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/list-folders/${FOLDER_ID}/restore`);
+    expect(init?.method).toBe("POST");
+  });
+
+  it("moves a list out of its folder with PUT and a null folder id", async () => {
+    const { lists, transport } = listsWith(storedList);
+
+    await lists.moveListToFolder(LIST_ID, null, FAMILY_ID);
+
+    const [url, init] = transport.mock.calls[0];
+    expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/folder`);
+    expect(init?.method).toBe("PUT");
+    expect(JSON.parse(String(init?.body))).toEqual({ folderId: null });
+    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+  });
+});

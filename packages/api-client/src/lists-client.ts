@@ -3,10 +3,13 @@
 
 import type {
   CreateListCalendarEventRequest,
+  CreateListFolderRequest,
   CreateListItemRequest,
   CreateListRequest,
   CreateListShareRequest,
   ListListQuery,
+  MoveListToFolderRequest,
+  RenameListFolderRequest,
   ListSearchQuery,
   ListItemSuggestionListQuery,
   ListShareTargetListQuery,
@@ -18,6 +21,8 @@ import {
   listAssigneeListSchema,
   listCalendarEventSchema,
   listCountsSchema,
+  listFolderListSchema,
+  listFolderSchema,
   listItemPageSchema,
   listItemSchema,
   listItemSuggestionPageSchema,
@@ -42,6 +47,13 @@ const familyHeaders = (familyId?: string): Record<string, string> | undefined =>
 const listRoute = (listId: string, route: string): string => fillRoute(route, { id: listId });
 
 const itemRoute = (itemId: string, route: string): string => fillRoute(route, { itemId });
+
+const renameListFolderInput = (name: string): RenameListFolderRequest => ({ name });
+
+const moveListToFolderInput = (folderId: string | null): MoveListToFolderRequest => ({ folderId });
+
+const listFolderRoute = (folderId: string, route: string): string =>
+  fillRoute(route, { id: folderId });
 
 const listShareRoute = (listId: string, sharedWithUserId: string): string =>
   fillRoute(listsRoutes.listShare, { id: listId, sharedWithUserId });
@@ -307,6 +319,54 @@ export const createListsClient = (client: ApiClient) => ({
         "POST",
         itemRoute(itemId, listsRoutes.restoreListItem),
         undefined,
+        familyHeaders(familyId),
+      ),
+    ),
+
+  listListFolders: async (options: { readonly trashed?: boolean } = {}) =>
+    listFolderListSchema.parse(
+      await client.request(
+        "GET",
+        withNoteListQuery(listsRoutes.listFolders, options),
+        undefined,
+        undefined,
+      ),
+    ),
+
+  createListFolder: async (input: CreateListFolderRequest, familyId?: string) =>
+    listFolderSchema.parse(
+      await client.request(
+        "POST",
+        listsRoutes.listFolders,
+        input,
+        familyHeaders(input.scope === "family" ? familyId : undefined),
+      ),
+    ),
+
+  renameListFolder: async (folderId: string, name: string) =>
+    listFolderSchema.parse(
+      await client.request(
+        "PATCH",
+        listFolderRoute(folderId, listsRoutes.listFolder),
+        renameListFolderInput(name),
+      ),
+    ),
+
+  deleteListFolder: async (folderId: string): Promise<void> => {
+    await client.request("DELETE", listFolderRoute(folderId, listsRoutes.listFolder));
+  },
+
+  restoreListFolder: async (folderId: string) =>
+    listFolderSchema.parse(
+      await client.request("POST", listFolderRoute(folderId, listsRoutes.listFolderRestore)),
+    ),
+
+  moveListToFolder: async (listId: string, folderId: string | null, familyId?: string) =>
+    listSchema.parse(
+      await client.request(
+        "PUT",
+        listRoute(listId, listsRoutes.listInFolder),
+        moveListToFolderInput(folderId),
         familyHeaders(familyId),
       ),
     ),
