@@ -59,6 +59,7 @@ const meal = (owned: boolean, coverFileId?: string) => ({
         storedQuantity: 29.5735,
       },
     ],
+    parts: [],
     steps: [{ instruction: "Pour" }, { instruction: "Whisk" }],
   },
   names: new Map([[OIL_ID, "Olive oil"]]),
