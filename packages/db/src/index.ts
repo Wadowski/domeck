@@ -24,6 +24,8 @@ export { withListsTrashPurgeContext } from "./with-lists-trash-purge-context.js"
 export { withListsFormerMemberCleanupContext } from "./with-lists-former-member-cleanup-context.js";
 export { withNotesTrashPurgeContext } from "./with-notes-trash-purge-context.js";
 export { withInvitationCodeHashContext } from "./with-invitation-code-hash-context.js";
+export { withPlannedMealFamilyRefresh } from "./with-planned-meal-family-refresh.js";
+export { withPlannedMealVersionRefresh } from "./with-planned-meal-version-refresh.js";
 export { withUserContext } from "./with-user-context.js";
 export type {
   ActorContext,
