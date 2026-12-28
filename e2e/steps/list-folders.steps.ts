@@ -608,7 +608,3 @@ Then(/^Cara's Trash lists no list folder "([^"]*)"$/, async ({ world }, name: st
   const folders = await listListFoldersAs(world.api, await sessionOf(world, CARA), true);
   expect(folders.map((folder) => folder.name)).not.toContain(name);
 });
-
-Then(/^the event "([^"]*)" shows no link to the list "([^"]*)"$/, async () => {
-  throw new Error("The event-link check for a hidden list is not written yet (slice E2).");
-});

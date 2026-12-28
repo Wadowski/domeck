@@ -85,8 +85,9 @@ Feature: Lists in personal and family list folders
     And Anna and Ben belong to the family "Kowalski" with a list folder "Work" and a list "Project plan"
     And Anna has an event "Kickoff" in a family calendar of "Kowalski"
     And Anna has linked the list "Project plan" to the event "Kickoff"
+    And Anna sees the list "Project plan" in the links of the event "Kickoff"
     When Anna deletes the list folder "Work"
-    Then the event "Kickoff" shows no link to the list "Project plan"
+    Then Anna sees no list "Project plan" in the links of the event "Kickoff"
 
   @ui @screen:lists-restore-folder
   Scenario: I restore a deleted list folder from the Trash, and its subfolder and lists show again
