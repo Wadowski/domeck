@@ -27,6 +27,26 @@ export const MEAL_VERSION_INCLUDE = {
   },
 };
 
+export const MEAL_NODE_INCLUDE = {
+  ingredients: {
+    orderBy: { sortOrder: "asc" as const },
+    include: {
+      ingredient: {
+        select: {
+          unit: true,
+          nutrients: { select: { nutrientCode: true, amount: true } },
+          allergens: { select: { allergenCode: true } },
+          dietTypes: { select: { dietTypeCode: true } },
+        },
+      },
+    },
+  },
+  steps: { orderBy: { sortOrder: "asc" as const } },
+  translations: true,
+  parts: { orderBy: { sortOrder: "asc" as const } },
+  meal: { select: { archivedAt: true } },
+};
+
 export const MEAL_INCLUDE = {
   currentVersion: { include: MEAL_VERSION_INCLUDE },
   forkedFromVersion: { select: { mealId: true, versionNumber: true } },

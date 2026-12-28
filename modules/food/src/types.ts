@@ -663,3 +663,13 @@ export type NutrientTotal = FoodMemberNutrition["totals"][number];
 export type NutritionMeal = FoodMemberNutrition["days"][number]["meals"][number];
 
 export type DietTypeCount = FoodMemberNutrition["dietTypes"][number];
+
+export type MealGraphIngredientLine = Pick<
+  MealGraphRow["ingredients"][number],
+  "quantity" | "ingredient"
+>;
+
+export interface MealGraphNutritionEntry {
+  readonly factor: number;
+  readonly node: { readonly ingredients: readonly MealGraphIngredientLine[] };
+}
