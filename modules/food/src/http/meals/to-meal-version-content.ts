@@ -33,4 +33,5 @@ export const toMealVersionContent = (body: MealRequestBody): MealVersionContent 
     ...(body.translations?.en === undefined ? {} : { en: toTranslation(body.translations.en) }),
     ...(body.translations?.pl === undefined ? {} : { pl: toTranslation(body.translations.pl) }),
   },
+  parts: body.parts.map((part) => ({ mealId: part.mealId, servings: part.servings })),
 });

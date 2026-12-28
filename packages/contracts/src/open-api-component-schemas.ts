@@ -50,6 +50,7 @@ import {
   createFoodMealRequestSchema,
   foodMealListSchema,
   foodMealSchema,
+  foodMealCompositionSchema,
   foodMealVersionSchema,
   publishFoodMealVersionRequestSchema,
 } from "./food-meal-schemas.js";
@@ -196,6 +197,7 @@ export const openApiComponentSchemas = {
   FoodMeal: foodMealSchema,
   FoodMealList: foodMealListSchema,
   FoodMealVersion: foodMealVersionSchema,
+  FoodMealComposition: foodMealCompositionSchema,
   CreateFoodMealRequest: createFoodMealRequestSchema,
   PublishFoodMealVersionRequest: publishFoodMealVersionRequestSchema,
   FoodMealPlan: foodMealPlanSchema,

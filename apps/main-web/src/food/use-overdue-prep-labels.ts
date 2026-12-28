@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useEffect, useState } from "react";
-import { getMealVersion } from "./food-api.js";
+import { loadPrepSteps } from "./load-prep-steps.js";
 import { overduePrepLabels, planStart } from "./meal-plan-prep.js";
 import { toVersionKey } from "./to-version-key.js";
 import type { FoodMealPlanItem, StepsByVersion } from "./types.js";
@@ -25,8 +25,8 @@ export const useOverduePrepLabels = (
         .map((item) => [toVersionKey(item.mealId, item.versionNumber), item] as const),
     );
     for (const [key, item] of missing) {
-      void getMealVersion(item.mealId, item.versionNumber)
-        .then((version) => setStepsByVersion((current) => ({ ...current, [key]: version.steps })))
+      void loadPrepSteps(item.mealId, item.versionNumber)
+        .then((steps) => setStepsByVersion((current) => ({ ...current, [key]: steps })))
         .catch(() => undefined);
     }
   }, [items, stepsByVersion]);

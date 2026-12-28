@@ -3,8 +3,14 @@
 
 import type { Ref } from "react";
 import type { NavigateOptions } from "react-router-dom";
-import type { FoodIngredient } from "../../food/types.js";
-import type { DraftIngredientLine, MealDraft, MealEditorStep } from "../../meals/types.js";
+import type { FoodIngredient, MealPartCandidate, MealPartSearchState } from "../../food/types.js";
+import type {
+  DraftIngredientLine,
+  DraftMealPart,
+  MealDraft,
+  MealEditorStep,
+  MealSaveErrorTextId,
+} from "../../meals/types.js";
 
 export type MealEditorStatus = "loading" | "ready" | "failed";
 
@@ -16,9 +22,12 @@ export type MealEditorState = {
   readonly owned: boolean;
   readonly savedTitle: string | undefined;
   readonly saving: boolean;
-  readonly saveFailed: boolean;
+  readonly saveErrorTextId: MealSaveErrorTextId | null;
   readonly change: (patch: Partial<MealDraft>) => void;
   readonly addIngredient: (ingredient: FoodIngredient) => void;
+  readonly addPart: (candidate: MealPartCandidate) => void;
+  readonly removePart: (index: number) => void;
+  readonly setPartServings: (index: number, servings: string) => void;
   readonly createIngredient: (ingredientName: string) => Promise<void>;
   readonly save: () => Promise<void>;
   readonly branch: () => Promise<void>;
@@ -54,8 +63,36 @@ export type IngredientPickerProps = {
   readonly onCreate: (ingredientName: string) => void;
 };
 
+export type MealPartsEditorProps = {
+  readonly editMealId: string | undefined;
+  readonly draft: MealDraft;
+  readonly owned: boolean;
+  readonly onAdd: (candidate: MealPartCandidate) => void;
+  readonly onRemove: (index: number) => void;
+  readonly onServingsChange: (index: number, servings: string) => void;
+};
+
+export type EditorPartRowProps = {
+  readonly index: number;
+  readonly part: DraftMealPart;
+  readonly owned: boolean;
+  readonly onServingsChange: (servings: string) => void;
+  readonly onRemove: () => void;
+};
+
+export type MealPartPickerProps = {
+  readonly excludedMealIds: readonly string[];
+  readonly onAdd: (candidate: MealPartCandidate) => void;
+};
+
+export type MealPartResultsProps = {
+  readonly search: MealPartSearchState;
+  readonly onAdd: (candidate: MealPartCandidate) => void;
+};
+
 export type MealStepsEditorProps = {
   readonly steps: readonly MealEditorStep[];
+  readonly hasParts: boolean;
   readonly owned: boolean;
   readonly onChange: (patch: Partial<MealDraft>) => void;
 };

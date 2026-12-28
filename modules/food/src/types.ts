@@ -13,6 +13,7 @@ import type {
   foodMealPlanMemberAccessSchema,
   foodMealPlanScopeFilterSchema,
   foodMealPlanScopeSchema,
+  FoodMealComposition,
   FoodMemberNutrition,
   updateFoodMealPlanItemRequestSchema,
   MealPlanItemPrepStep,
@@ -34,6 +35,12 @@ export interface FoodRouteContext {
 export interface MealPlanActor {
   readonly userId: string;
   readonly familyId: string | null;
+}
+
+export interface PlannedMealItemRef {
+  readonly id: string;
+  readonly familyId: string | null;
+  readonly userId: string | null;
 }
 
 export type MealPlanOwner =
@@ -265,6 +272,25 @@ export interface MealTranslations {
   readonly pl?: MealTranslation | undefined;
 }
 
+export interface MealPartRequest {
+  readonly mealId: string;
+  readonly servings?: number | undefined;
+}
+
+export interface ResolvedMealPart {
+  readonly mealId: string;
+  readonly servings: number;
+}
+
+export interface MealPartRecord {
+  readonly mealId: string;
+  readonly servings: number;
+  readonly mealServings: number;
+  readonly title: string;
+  readonly translations: MealTranslations;
+  readonly archived: boolean;
+}
+
 export interface MealVersionContent {
   readonly title: string;
   readonly description: string | null;
@@ -277,13 +303,72 @@ export interface MealVersionContent {
   readonly steps: readonly MealStep[];
   readonly images: readonly MealImage[];
   readonly translations: MealTranslations;
+  readonly parts: readonly MealPartRequest[];
 }
 
-export interface MealVersionRecord extends MealVersionContent {
+export interface MealVersionRef {
+  readonly id: string;
+  readonly servings: number;
+}
+
+export interface MealVersionRecord extends Omit<MealVersionContent, "parts"> {
   readonly id: string;
   readonly mealId: string;
   readonly versionNumber: number;
   readonly createdAt: Date;
+  readonly parts: readonly MealPartRecord[];
+}
+
+export interface MealGraphNode {
+  readonly mealId: string;
+  readonly servings: number;
+  readonly parts: readonly { readonly partMealId: string; readonly servings: number }[];
+}
+
+export interface MealGraphRow extends MealGraphNode {
+  readonly id: string;
+  readonly title: string;
+  readonly meal: { readonly archivedAt: Date | null };
+  readonly ingredients: readonly {
+    readonly sortOrder: number;
+    readonly ingredientId: string;
+    readonly quantity: { toNumber(): number };
+    readonly note: string | null;
+    readonly optional: boolean;
+    readonly ingredient: {
+      readonly unit: string;
+      readonly nutrients: readonly {
+        readonly nutrientCode: string;
+        readonly amount: { toNumber(): number };
+      }[];
+      readonly allergens: readonly { readonly allergenCode: string }[];
+      readonly dietTypes: readonly { readonly dietTypeCode: string }[];
+    };
+  }[];
+  readonly steps: readonly (MealStep & { readonly sortOrder: number })[];
+  readonly translations: MealVersionRow["translations"];
+  readonly parts: readonly Pick<
+    MealVersionRow["parts"][number],
+    "sortOrder" | "partMealId" | "servings"
+  >[];
+}
+
+export interface MealPartSummaryRow {
+  readonly id: string;
+  readonly archivedAt: Date | null;
+  readonly currentVersion: { readonly servings: number };
+}
+
+export interface ResolveMealPartsInput {
+  readonly mealId: string;
+  readonly requested: readonly MealPartRequest[];
+  readonly carriedMealIds: ReadonlySet<string>;
+}
+
+export interface MealGraphEntry<Node extends MealGraphNode> {
+  readonly node: Node;
+  readonly factor: number;
+  readonly own: boolean;
 }
 
 export interface MealForkOrigin {
@@ -329,6 +414,19 @@ export interface MealVersionRow {
     readonly title: string;
     readonly description: string | null;
   }[];
+  readonly parts: readonly {
+    readonly sortOrder: number;
+    readonly partMealId: string;
+    readonly servings: number;
+    readonly partMeal: {
+      readonly archivedAt: Date | null;
+      readonly currentVersion: {
+        readonly title: string;
+        readonly servings: number;
+        readonly translations: MealVersionRow["translations"];
+      };
+    };
+  }[];
 }
 
 export interface MealRow {
@@ -357,6 +455,7 @@ export interface MealVersionInsert {
   readonly mealId: string;
   readonly versionNumber: number;
   readonly content: MealVersionContent;
+  readonly parts: readonly ResolvedMealPart[];
 }
 
 export interface MealPublishRequest {
@@ -571,3 +670,15 @@ export type NutrientTotal = FoodMemberNutrition["totals"][number];
 export type NutritionMeal = FoodMemberNutrition["days"][number]["meals"][number];
 
 export type DietTypeCount = FoodMemberNutrition["dietTypes"][number];
+
+export type MealGraphIngredientLine = Pick<
+  MealGraphRow["ingredients"][number],
+  "quantity" | "ingredient"
+>;
+
+export type MealCompositionGroup = FoodMealComposition["groups"][number];
+
+export interface MealGraphNutritionEntry {
+  readonly factor: number;
+  readonly node: { readonly ingredients: readonly MealGraphIngredientLine[] };
+}

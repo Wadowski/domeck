@@ -4,8 +4,7 @@
 import { escapeLikePattern, type ModuleDatabase } from "@offgrid/db";
 import type { MealRow, MealSearchInput } from "../../types.js";
 import { MEAL_INCLUDE } from "../../constants.js";
-import { hasEveryDietType } from "./has-every-diet-type.js";
-import { hasNoAllergen } from "./has-no-allergen.js";
+import { findMealIdsExcludedByFilters } from "./find-meal-ids-excluded-by-filters.js";
 import { preparedWithin } from "./prepared-within.js";
 
 const titleMatches = (q: string) => {
@@ -25,19 +24,20 @@ const afterCursor = (cursor: NonNullable<MealSearchInput["cursor"]>) => ({
   OR: [{ titleKey: { gt: cursor.nameKey } }, { titleKey: cursor.nameKey, id: { gt: cursor.id } }],
 });
 
-export const findFoodMeals = (db: ModuleDatabase, input: MealSearchInput): Promise<MealRow[]> =>
-  db.foodMeal.findMany({
+export const findFoodMeals = async (
+  db: ModuleDatabase,
+  input: MealSearchInput,
+): Promise<MealRow[]> => {
+  const excludedMealIds = await findMealIdsExcludedByFilters(db, input);
+  return db.foodMeal.findMany({
     where: {
       AND: [
         input.includeArchived ? {} : { archivedAt: null },
+        excludedMealIds.length === 0 ? {} : { id: { notIn: excludedMealIds } },
         input.q === undefined ? {} : titleMatches(input.q),
         input.typeCodes === undefined || input.typeCodes.length === 0
           ? {}
           : hasAnyType(input.typeCodes),
-        input.dietTypeCodes === undefined ? {} : hasEveryDietType(input.dietTypeCodes),
-        input.excludedAllergenCodes === undefined || input.excludedAllergenCodes.length === 0
-          ? {}
-          : hasNoAllergen(input.excludedAllergenCodes),
         input.maxPrepMinutes === undefined ? {} : preparedWithin(input.maxPrepMinutes),
         input.cursor === undefined ? {} : afterCursor(input.cursor),
       ],
@@ -46,3 +46,4 @@ export const findFoodMeals = (db: ModuleDatabase, input: MealSearchInput): Promi
     take: input.limit + 1,
     include: MEAL_INCLUDE,
   });
+};

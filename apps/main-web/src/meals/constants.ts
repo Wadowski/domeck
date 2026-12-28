@@ -28,6 +28,7 @@ export const EMPTY_MEAL_DRAFT: MealDraft = {
   description: "",
   servings: "2",
   ingredients: [],
+  parts: [],
   steps: [{ instruction: "" }],
   names: new Map(),
 };

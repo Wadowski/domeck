@@ -5,6 +5,7 @@ import { Button, Text } from "@offgrid/ui";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "@offgrid/api-client";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
 import { createdIngredientHandoff } from "../../food/created-ingredient-handoff.js";
 import type { FoodIngredient } from "../../food/types.js";
@@ -16,7 +17,12 @@ const mocks = vi.hoisted(() => ({
   publishMealVersion: vi.fn(),
   createMeal: vi.fn(),
   forkMealVersion: vi.fn(),
+  searchFoodMeals: vi.fn(),
   useIngredientSearch: vi.fn(),
+}));
+
+vi.mock("../../food/food-api.js", () => ({
+  searchFoodMeals: mocks.searchFoodMeals,
 }));
 
 vi.mock("../../meals/load-meal-for-editing.js", () => ({
@@ -47,6 +53,14 @@ vi.mock("../../food/use-ingredient-search.js", () => ({
 
 const OIL_ID = "7f1c2d3e-0000-4000-8000-000000000002";
 
+const CHILI_ID = "7f1c2d3e-0000-4000-8000-000000000004";
+
+const chiliResult = {
+  id: CHILI_ID,
+  archivedAt: null,
+  currentVersion: { title: "Bean chili", servings: 6 },
+};
+
 const COVER_ID = "7f1c2d3e-0000-4000-8000-000000000003";
 
 const meal = (owned: boolean, coverFileId?: string) => ({
@@ -64,6 +78,7 @@ const meal = (owned: boolean, coverFileId?: string) => ({
         storedQuantity: 29.5735,
       },
     ],
+    parts: [],
     steps: [{ instruction: "Pour" }, { instruction: "Whisk" }],
   },
   names: new Map([[OIL_ID, "Olive oil"]]),
@@ -412,6 +427,97 @@ describe("MealEditorPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
 
     expect(await loaded()).toHaveValue("Dressing");
+  });
+
+  it("adds a meal as a part and saves it with its current servings", async () => {
+    mocks.searchFoodMeals.mockResolvedValue({ meals: [chiliResult], nextCursor: null });
+    renderEditor();
+    await loaded();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search meals to include" }), {
+      target: { value: "chi" },
+    });
+    fireEvent.click(await screen.findByTestId(`meal-editor-add-part-${CHILI_ID}`));
+
+    expect(
+      screen.getByRole("spinbutton", { name: "Servings of Bean chili in one batch" }),
+    ).toHaveValue(6);
+    fireEvent.click(screen.getByRole("button", { name: "Save meal" }));
+
+    await waitFor(() => expect(mocks.publishMealVersion).toHaveBeenCalled());
+    expect(mocks.publishMealVersion.mock.calls[0]?.[1]).toMatchObject({
+      parts: [{ mealId: CHILI_ID, servings: 6 }],
+    });
+  });
+
+  it("removes an included meal", async () => {
+    mocks.loadMealForEditing.mockResolvedValue({
+      ...meal(true),
+      values: {
+        ...meal(true).values,
+        parts: [{ mealId: CHILI_ID, title: "Bean chili", servings: 2, archived: false }],
+      },
+    });
+    renderEditor();
+    await loaded();
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove Bean chili" }));
+
+    expect(screen.queryByTestId("meal-editor-part-0")).not.toBeInTheDocument();
+    expect(screen.getByText("No meals included yet. Search to add one.")).toBeInTheDocument();
+  });
+
+  it("leaves out the meal being edited and says when nothing matches", async () => {
+    mocks.searchFoodMeals.mockResolvedValue({
+      meals: [{ ...chiliResult, id: "abc" }],
+      nextCursor: null,
+    });
+    renderEditor();
+    await loaded();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search meals to include" }), {
+      target: { value: "dressing" },
+    });
+
+    expect(await screen.findByText("No meals match your search")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Add Dressing" })).not.toBeInTheDocument();
+  });
+
+  it("offers a retry when the part search fails", async () => {
+    mocks.searchFoodMeals.mockRejectedValueOnce(new Error("offline"));
+    renderEditor();
+    await loaded();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search meals to include" }), {
+      target: { value: "chi" },
+    });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("The meals could not be loaded.");
+    mocks.searchFoodMeals.mockResolvedValueOnce({ meals: [chiliResult], nextCursor: null });
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByTestId(`meal-editor-add-part-${CHILI_ID}`)).toBeInTheDocument();
+  });
+
+  it("explains a save refused because a part would include the meal itself", async () => {
+    mocks.publishMealVersion.mockRejectedValueOnce(
+      new ApiError(409, "MEAL_PART_CYCLE", "Meal parts form a loop."),
+    );
+    mocks.loadMealForEditing.mockResolvedValue({
+      ...meal(true),
+      values: {
+        ...meal(true).values,
+        parts: [{ mealId: CHILI_ID, title: "Bean chili", servings: 2, archived: false }],
+      },
+    });
+    renderEditor();
+    await loaded();
+
+    fireEvent.click(screen.getByRole("button", { name: "Save meal" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "A meal you added already includes this meal.",
+    );
   });
 
   describe("creating a meal from the planner", () => {

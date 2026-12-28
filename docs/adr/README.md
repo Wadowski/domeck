@@ -105,4 +105,5 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0088](0088-meal-reminder-notices.md)                               | Meal reminder notices in a Meals category, withdrawn when the meal moves or goes                     | Accepted                  |
 | [0089](0089-list-assignee-names-for-viewers.md)                     | Assignee names are shown to everyone who can see a list                                              | Accepted                  |
 | [0090](0090-list-folders.md)                                        | List folders: personal and family, nested up to 5 levels, hidden when trashed, restorable from Trash | Accepted                  |
-| [0091](0091-event-notices-read-the-event-when-shown.md)             | Event notices read the event when shown: name and time from the calendar, no copy                    | Accepted                  |
+| [0091](0091-meals-inside-meals.md)                                  | Meals can include other meals as parts, with a cycle refusal and live parts                          | Accepted                  |
+| [0092](0092-event-notices-read-the-event-when-shown.md)             | Event notices read the event when shown: name and time from the calendar, no copy                    | Accepted                  |

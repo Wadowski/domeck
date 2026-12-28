@@ -13,8 +13,10 @@ import type { MealDetailsBodyProps } from "./types.js";
 export const MealDetailsBody = ({ page }: MealDetailsBodyProps) => {
   const wide = useMediaQuery(WIDE_MEAL_DETAILS_MEDIA_QUERY);
   const phone = useMediaQuery(PHONE_CHROME_MEDIA_QUERY);
-  const ingredients = <MealIngredientsCard ingredients={page.details.ingredients} />;
-  const steps = <MealStepsCard steps={page.details.steps} />;
+  const ingredients = (
+    <MealIngredientsCard ingredients={page.details.ingredients} groups={page.details.groups} />
+  );
+  const steps = <MealStepsCard steps={page.details.steps} groups={page.details.groups} />;
   const versions = (
     <Card variant="outlined">
       <VersionHistory versions={page.versions} />

@@ -3,7 +3,7 @@
 
 import { expect } from "@playwright/test";
 import type { ScenarioWorld } from "./fixtures.js";
-import { bearer, MEALS_PATH, personOf } from "./food-meal-helpers.js";
+import { bearer, MEALS_PATH, personOf, rememberMealId } from "./food-meal-helpers.js";
 import { MEAL_PLAN_CALENDAR, waitForCalendar } from "./meal-plan-calendar.js";
 import type { FoodMealBody } from "./types.js";
 
@@ -30,5 +30,6 @@ export const createMealWithPrepStep = async (
   expect(response.status()).toBe(201);
   const created = (await response.json()) as FoodMealBody;
   world.foodMeal = { id: created.id, versionNumber: created.currentVersionNumber };
+  rememberMealId(world, title, created.id);
   world.foodPrepLabel = prepLabel;
 };

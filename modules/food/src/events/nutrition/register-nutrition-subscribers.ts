@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { ingredientUpdatedV1 } from "@offgrid/contracts";
+import { LONG_TRANSACTION_TIMEOUT_MS } from "../../constants.js";
 import { recomputeNutritionForIngredient } from "../../application/nutrition/recompute-nutrition-for-ingredient.js";
 import type { FoodSubscriberContext } from "../../types.js";
 
@@ -11,8 +12,9 @@ export const registerNutritionSubscribers = (context: FoodSubscriberContext): vo
     event: ingredientUpdatedV1,
     runAs: "food",
     handler: (event) =>
-      context.db.$transaction((tx) =>
-        recomputeNutritionForIngredient(tx, event.payload.ingredientId),
+      context.db.$transaction(
+        (tx) => recomputeNutritionForIngredient(tx, event.payload.ingredientId),
+        { timeout: LONG_TRANSACTION_TIMEOUT_MS },
       ),
   });
 };

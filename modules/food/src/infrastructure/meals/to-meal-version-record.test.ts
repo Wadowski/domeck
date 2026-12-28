@@ -23,10 +23,61 @@ const buildRow = (overrides: Partial<MealVersionRow> = {}): MealVersionRow => ({
   steps: [],
   images: [],
   translations: [],
+  parts: [],
   ...overrides,
 });
 
 describe("toMealVersionRecord", () => {
+  it("returns parts in sort order with the part's current title, servings and archived state", () => {
+    const record = toMealVersionRecord(
+      buildRow({
+        parts: [
+          {
+            sortOrder: 1,
+            partMealId: "archived-sauce",
+            servings: 2,
+            partMeal: {
+              archivedAt: new Date("2026-12-21T10:00:00.000Z"),
+              currentVersion: {
+                title: "Old sauce",
+                servings: 4,
+                translations: [{ locale: "pl", title: "Stary sos", description: null }],
+              },
+            },
+          },
+          {
+            sortOrder: 0,
+            partMealId: "stock",
+            servings: 1,
+            partMeal: {
+              archivedAt: null,
+              currentVersion: { title: "Stock", servings: 2, translations: [] },
+            },
+          },
+        ],
+      }),
+    );
+
+    expect(record.parts).toEqual([
+      {
+        mealId: "stock",
+        servings: 1,
+        mealServings: 2,
+        title: "Stock",
+        translations: {},
+        archived: false,
+      },
+      {
+        mealId: "archived-sauce",
+        servings: 2,
+        mealServings: 4,
+        title: "Old sauce",
+        translations: { pl: { title: "Stary sos", description: null } },
+        archived: true,
+      },
+    ]);
+  });
+
   it("returns steps in sort order with their lead time and label", () => {
     const record = toMealVersionRecord(
       buildRow({

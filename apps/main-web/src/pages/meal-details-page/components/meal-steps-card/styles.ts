@@ -12,3 +12,9 @@ export const mealStepsListStyle: CSSProperties = {
   padding: 0,
   margin: 0,
 };
+
+export const mealGroupsStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: tokens.space[4],
+};

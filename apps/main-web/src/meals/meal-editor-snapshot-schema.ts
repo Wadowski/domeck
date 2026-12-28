@@ -28,6 +28,14 @@ const draftIngredientSchema = z.object({
     .optional(),
 });
 
+const draftPartSchema = z.object({
+  mealId: z.string(),
+  title: z.string(),
+  servings: z.string(),
+  mealServings: z.number(),
+  archived: z.boolean(),
+});
+
 const draftSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -41,6 +49,7 @@ const draftSchema = z.object({
     }),
   ),
   ingredients: z.array(draftIngredientSchema),
+  parts: z.array(draftPartSchema),
 });
 
 export const mealEditorSnapshotSchema = z.object({

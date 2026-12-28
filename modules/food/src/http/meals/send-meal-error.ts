@@ -7,6 +7,9 @@ import { MealArchivedError } from "../../application/errors/meal-archived-error.
 import { MealForbiddenError } from "../../application/errors/meal-forbidden-error.js";
 import { MealIngredientUnusableError } from "../../application/errors/meal-ingredient-unusable-error.js";
 import { MealNotFoundError } from "../../application/errors/meal-not-found-error.js";
+import { MealPartArchivedError } from "../../application/errors/meal-part-archived-error.js";
+import { MealPartCycleError } from "../../application/errors/meal-part-cycle-error.js";
+import { MealPartUnknownError } from "../../application/errors/meal-part-unknown-error.js";
 import { MealVersionConflictError } from "../../application/errors/meal-version-conflict-error.js";
 import { MealVersionNotFoundError } from "../../application/errors/meal-version-not-found-error.js";
 import { UnknownMealTypeError } from "../../application/errors/unknown-meal-type-error.js";
@@ -27,6 +30,25 @@ export const sendMealError = (reply: FastifyReply, error: unknown) => {
   }
   if (error instanceof MealArchivedError) {
     return sendError(reply, 409, "CONFLICT", "An archived meal cannot get a new version.");
+  }
+  if (error instanceof MealPartUnknownError) {
+    return sendError(reply, 400, "VALIDATION_FAILED", "A meal added as a part does not exist.");
+  }
+  if (error instanceof MealPartCycleError) {
+    return sendError(
+      reply,
+      409,
+      "MEAL_PART_CYCLE",
+      "A part already includes this meal, directly or through other meals.",
+    );
+  }
+  if (error instanceof MealPartArchivedError) {
+    return sendError(
+      reply,
+      409,
+      "MEAL_PART_ARCHIVED",
+      "A meal part is archived and was not already part of the current version.",
+    );
   }
   if (error instanceof UnknownMealTypeError) {
     return sendError(reply, 400, "VALIDATION_FAILED", "A meal type code is not in the list.");

@@ -2,7 +2,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { z } from "zod";
-import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH, MAX_STEPS_PER_VERSION } from "./constants.js";
+import {
+  FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH,
+  MAX_INGREDIENT_QUANTITY,
+  MAX_MEAL_SERVINGS,
+  MAX_STEPS_PER_VERSION,
+} from "./constants.js";
+import { refineMealContent } from "./refine-meal-content.js";
 import { foodMealVersionNutritionSchema } from "./food-meal-nutrition-schemas.js";
 import { foodIngredientIdSchema } from "./food-ingredient-schemas.js";
 import { foodMealTypeCodesSchema } from "./food-meal-type-schemas.js";
@@ -25,7 +31,7 @@ const versionNumberSchema = z.number().int().min(1);
 
 export const foodMealDifficultySchema = z.enum(["easy", "medium", "hard"]);
 
-const ingredientQuantitySchema = z.number().finite().positive().max(99_999_999);
+const ingredientQuantitySchema = z.number().finite().positive().max(MAX_INGREDIENT_QUANTITY);
 
 const mealIngredientInputSchema = z.strictObject({
   ingredientId: foodIngredientIdSchema,
@@ -66,6 +72,11 @@ const mealStepInputSchema = z
     }
   });
 
+const mealPartInputSchema = z.strictObject({
+  mealId: uuidSchema,
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS).optional(),
+});
+
 const mealImageInputSchema = z.strictObject({
   fileId: uuidSchema,
   caption: imageCaptionSchema.optional(),
@@ -84,12 +95,13 @@ const mealTranslationsSchema = z.strictObject({
 const mealVersionContentFields = {
   title: mealTitleSchema,
   description: mealDescriptionSchema.optional(),
-  servings: z.number().int().min(1).max(1000),
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
   prepMinutes: minutesSchema.optional(),
   cookMinutes: minutesSchema.optional(),
   difficulty: foodMealDifficultySchema.optional(),
   coverFileId: uuidSchema.optional(),
-  ingredients: z.array(mealIngredientInputSchema).min(1).max(MAX_INGREDIENTS_PER_VERSION),
+  ingredients: z.array(mealIngredientInputSchema).max(MAX_INGREDIENTS_PER_VERSION),
+  parts: z.array(mealPartInputSchema).default([]),
   steps: z.array(mealStepInputSchema).max(MAX_STEPS_PER_VERSION).default([]),
   images: z.array(mealImageInputSchema).max(MAX_IMAGES_PER_VERSION).default([]),
   translations: mealTranslationsSchema.optional(),
@@ -104,12 +116,16 @@ export const foodMealVersionParamsSchema = z.strictObject({
   v: z.coerce.number().int().min(1),
 });
 
-export const createFoodMealRequestSchema = z.strictObject(mealVersionContentFields);
+export const createFoodMealRequestSchema = z
+  .strictObject(mealVersionContentFields)
+  .superRefine(refineMealContent);
 
-export const publishFoodMealVersionRequestSchema = z.strictObject({
-  ...mealVersionContentFields,
-  basedOnVersion: versionNumberSchema,
-});
+export const publishFoodMealVersionRequestSchema = z
+  .strictObject({
+    ...mealVersionContentFields,
+    basedOnVersion: versionNumberSchema,
+  })
+  .superRefine(refineMealContent);
 
 const mealIngredientSchema = z.strictObject({
   ingredientId: foodIngredientIdSchema,
@@ -130,12 +146,20 @@ const mealImageSchema = z.strictObject({
   caption: imageCaptionSchema.nullable(),
 });
 
+const mealPartSchema = z.strictObject({
+  mealId: foodMealIdSchema,
+  title: mealTitleSchema,
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
+  mealServings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
+  archived: z.boolean(),
+});
+
 export const foodMealVersionSchema = z.strictObject({
   mealId: foodMealIdSchema,
   versionNumber: versionNumberSchema,
   title: mealTitleSchema,
   description: mealDescriptionSchema.nullable(),
-  servings: z.number().int().min(1).max(1000),
+  servings: z.number().int().min(1).max(MAX_MEAL_SERVINGS),
   prepMinutes: minutesSchema.nullable(),
   cookMinutes: minutesSchema.nullable(),
   difficulty: foodMealDifficultySchema.nullable(),
@@ -143,8 +167,21 @@ export const foodMealVersionSchema = z.strictObject({
   ingredients: z.array(mealIngredientSchema),
   steps: z.array(mealStepSchema),
   images: z.array(mealImageSchema),
+  parts: z.array(mealPartSchema),
   translations: mealTranslationsSchema,
   createdAt: timestampSchema,
+});
+
+const mealCompositionGroupSchema = z.strictObject({
+  mealId: foodMealIdSchema,
+  title: mealTitleSchema,
+  own: z.boolean(),
+  ingredients: z.array(mealIngredientSchema),
+  steps: z.array(mealStepSchema),
+});
+
+export const foodMealCompositionSchema = z.strictObject({
+  groups: z.array(mealCompositionGroupSchema),
 });
 
 export const foodMealForkOriginSchema = z.strictObject({

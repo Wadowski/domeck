@@ -10,5 +10,6 @@ export const toDraftValues = (draft: MealDraft): MealEditorValues => ({
   servings: Number(draft.servings),
   coverFileId: draft.coverFileId,
   ingredients: draft.ingredients.map(toDraftLineValues),
+  parts: draft.parts.map((part) => ({ ...part, servings: Number(part.servings) })),
   steps: draft.steps.filter((step) => step.instruction.trim() !== ""),
 });
