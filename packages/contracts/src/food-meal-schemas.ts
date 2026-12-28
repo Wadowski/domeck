@@ -66,6 +66,11 @@ const mealStepInputSchema = z
     }
   });
 
+const mealPartInputSchema = z.strictObject({
+  mealId: uuidSchema,
+  servings: z.number().int().min(1).max(1000).optional(),
+});
+
 const mealImageInputSchema = z.strictObject({
   fileId: uuidSchema,
   caption: imageCaptionSchema.optional(),
@@ -89,7 +94,8 @@ const mealVersionContentFields = {
   cookMinutes: minutesSchema.optional(),
   difficulty: foodMealDifficultySchema.optional(),
   coverFileId: uuidSchema.optional(),
-  ingredients: z.array(mealIngredientInputSchema).min(1).max(MAX_INGREDIENTS_PER_VERSION),
+  ingredients: z.array(mealIngredientInputSchema).max(MAX_INGREDIENTS_PER_VERSION),
+  parts: z.array(mealPartInputSchema).default([]),
   steps: z.array(mealStepInputSchema).max(MAX_STEPS_PER_VERSION).default([]),
   images: z.array(mealImageInputSchema).max(MAX_IMAGES_PER_VERSION).default([]),
   translations: mealTranslationsSchema.optional(),
@@ -104,12 +110,36 @@ export const foodMealVersionParamsSchema = z.strictObject({
   v: z.coerce.number().int().min(1),
 });
 
-export const createFoodMealRequestSchema = z.strictObject(mealVersionContentFields);
+const refineMealContent = (
+  content: { ingredients: unknown[]; parts: { mealId: string }[] },
+  context: z.RefinementCtx,
+) => {
+  if (content.ingredients.length + content.parts.length === 0) {
+    context.addIssue({
+      code: "custom",
+      path: ["ingredients"],
+      message: "A meal needs at least one ingredient or part.",
+    });
+  }
+  if (new Set(content.parts.map((part) => part.mealId)).size !== content.parts.length) {
+    context.addIssue({
+      code: "custom",
+      path: ["parts"],
+      message: "A meal can be a part only once.",
+    });
+  }
+};
 
-export const publishFoodMealVersionRequestSchema = z.strictObject({
-  ...mealVersionContentFields,
-  basedOnVersion: versionNumberSchema,
-});
+export const createFoodMealRequestSchema = z
+  .strictObject(mealVersionContentFields)
+  .superRefine(refineMealContent);
+
+export const publishFoodMealVersionRequestSchema = z
+  .strictObject({
+    ...mealVersionContentFields,
+    basedOnVersion: versionNumberSchema,
+  })
+  .superRefine(refineMealContent);
 
 const mealIngredientSchema = z.strictObject({
   ingredientId: foodIngredientIdSchema,
@@ -130,6 +160,14 @@ const mealImageSchema = z.strictObject({
   caption: imageCaptionSchema.nullable(),
 });
 
+const mealPartSchema = z.strictObject({
+  mealId: foodMealIdSchema,
+  title: mealTitleSchema,
+  servings: z.number().int().min(1).max(1000),
+  mealServings: z.number().int().min(1).max(1000),
+  archived: z.boolean(),
+});
+
 export const foodMealVersionSchema = z.strictObject({
   mealId: foodMealIdSchema,
   versionNumber: versionNumberSchema,
@@ -143,8 +181,21 @@ export const foodMealVersionSchema = z.strictObject({
   ingredients: z.array(mealIngredientSchema),
   steps: z.array(mealStepSchema),
   images: z.array(mealImageSchema),
+  parts: z.array(mealPartSchema),
   translations: mealTranslationsSchema,
   createdAt: timestampSchema,
+});
+
+const mealCompositionGroupSchema = z.strictObject({
+  mealId: foodMealIdSchema,
+  title: mealTitleSchema,
+  own: z.boolean(),
+  ingredients: z.array(mealIngredientSchema),
+  steps: z.array(mealStepSchema),
+});
+
+export const foodMealCompositionSchema = z.strictObject({
+  groups: z.array(mealCompositionGroupSchema),
 });
 
 export const foodMealForkOriginSchema = z.strictObject({

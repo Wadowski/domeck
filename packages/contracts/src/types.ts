@@ -5,6 +5,7 @@ import type { COVER_MEDIA_TYPES } from "./constants.js";
 import type { z } from "zod";
 import type {
   createFoodMealRequestSchema,
+  foodMealCompositionSchema,
   foodMealSearchQuerySchema,
   publishFoodMealVersionRequestSchema,
 } from "./food-meal-schemas.js";
@@ -187,6 +188,7 @@ export type UpdateFoodIngredientRequest = z.input<typeof updateFoodIngredientReq
 export type FoodIngredientSearchQuery = z.input<typeof foodIngredientSearchQuerySchema>;
 export type CreateFoodMealRequest = z.input<typeof createFoodMealRequestSchema>;
 export type PublishFoodMealVersionRequest = z.input<typeof publishFoodMealVersionRequestSchema>;
+export type FoodMealComposition = z.infer<typeof foodMealCompositionSchema>;
 
 export type AddFoodMealPlanItemRequest = z.input<typeof addFoodMealPlanItemRequestSchema>;
 export type MoveFoodMealPlanItemRequest = z.input<typeof moveFoodMealPlanItemRequestSchema>;
