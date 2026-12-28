@@ -58,6 +58,8 @@ The agent workflow lives in `skills/linear-issue` and `skills/pre-pr-verify`. It
 | `pnpm e2e:changed --screens` | The only local e2e run: captures the changed UI screens, with a manifest and a contact sheet each.                                                                    |
 | `pnpm wt:cleanup`            | After merge, removes the worktree and branch and updates `main`.                                                                                                      |
 
+To keep runs cheap, the skill picks a model for each job (`haiku` for pick-up, building, Gherkin review and log summaries, with a `sonnet` fallback), sizes the process to the issue and never runs Docker. `CLAUDE_CODE_SUBAGENT_MODEL` overrides those choices, so leave it unset.
+
 Reviewers in `agents/` (`design-reviewer`, `quality-reviewer`, `gherkin-reviewer`, `ui-screenshot-reviewer`) only report. A rule bullet ending in `[lint]` is enforced by `check:rules`, so reviewers skip it. When you add a mechanical check, tag the rule `[lint]`.
 
 ## Adding or changing a guardrail
