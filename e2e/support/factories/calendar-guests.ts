@@ -27,6 +27,17 @@ export function createEventWithLocation(
   });
 }
 
+export const removeGuest = (
+  api: APIRequestContext,
+  session: Session,
+  eventId: string,
+  guestUserId: string,
+): Promise<APIResponse> =>
+  api.delete(`${EVENTS}/${eventId}/guests/${guestUserId}`, {
+    headers: bearer(session),
+    failOnStatusCode: false,
+  });
+
 export function inviteGuest(
   api: APIRequestContext,
   session: Session,

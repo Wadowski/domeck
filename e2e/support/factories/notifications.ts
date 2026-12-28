@@ -5,10 +5,10 @@ import { calendarEventSchema } from "@offgrid/contracts";
 import { expect, type APIRequestContext, type APIResponse } from "@playwright/test";
 import { NEW_PASSWORD, signInWith, type Session } from "./instance-admin.js";
 import { registerAccount, STRONG_PASSWORD, uniqueEmail } from "./identity.js";
-import { changeEvent, createTimedEvent } from "./calendar-events.js";
+import { changeEvent, createAllDayEvent, createTimedEvent } from "./calendar-events.js";
 import { createEventWithLocation, inviteGuest } from "./calendar-guests.js";
 import { eventually } from "../eventually.js";
-import type { NoticeType } from "./types.js";
+import type { EventInvitationInput, NoticeType } from "./types.js";
 
 export type Person = {
   userId: string;
@@ -201,21 +201,37 @@ export const createRecoveryCodeNotice = async (
   });
 };
 
+const createInvitedEvent = (
+  api: APIRequestContext,
+  host: SignedInPerson,
+  input: EventInvitationInput,
+): Promise<APIResponse> => {
+  if (input.startDate !== undefined) {
+    return createAllDayEvent(api, host.session, input.calendarId, {
+      title: input.title,
+      startDate: input.startDate,
+      endDate: input.startDate,
+    });
+  }
+  return createEventWithLocation(api, host.session, input.calendarId, {
+    title: input.title,
+    startsAt: input.startsAt ?? INVITED_EVENT_STARTS_AT,
+    endsAt: input.endsAt ?? INVITED_EVENT_ENDS_AT,
+  });
+};
+
 export const createEventInvitation = async (
   api: APIRequestContext,
   host: SignedInPerson,
   guest: SignedInPerson,
-  input: { calendarId: string; title: string },
-): Promise<void> => {
-  const created = await createEventWithLocation(api, host.session, input.calendarId, {
-    title: input.title,
-    startsAt: INVITED_EVENT_STARTS_AT,
-    endsAt: INVITED_EVENT_ENDS_AT,
-  });
+  input: EventInvitationInput,
+): Promise<string> => {
+  const created = await createInvitedEvent(api, host, input);
   expect(created.status(), `${host.email} could not create "${input.title}"`).toBe(201);
   const { id: eventId } = calendarEventSchema.pick({ id: true }).parse(await created.json());
   const invited = await inviteGuestWhenSettled(api, host, eventId, guest.userId);
   expect(invited.status(), `${host.email} could not invite ${guest.email}`).toBe(201);
+  return eventId;
 };
 
 export const createEventReminderNotice = async (

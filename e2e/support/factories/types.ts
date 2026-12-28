@@ -132,3 +132,11 @@ export type MentionNotice = {
 export type ListScopeName = "personal" | "family";
 export type ListTypeName = "general" | "shopping";
 export type ListShareAccess = "view" | "edit";
+
+export type EventInvitationInput = {
+  calendarId: string;
+  title: string;
+  startsAt?: string;
+  endsAt?: string;
+  startDate?: string;
+};
