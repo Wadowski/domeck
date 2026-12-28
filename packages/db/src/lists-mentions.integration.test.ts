@@ -223,6 +223,40 @@ describe("lists mentions migration", { timeout: 120_000 }, () => {
     expect(rows.length).toBe(1);
   });
 
+  it("lets an outsider select no mention rows of a family list or its items", async () => {
+    await db.admin.query(
+      "INSERT INTO lists.list_mention (list_id, mentioned_user_id, family_id, user_id) VALUES ($1, $2, $3, NULL) ON CONFLICT DO NOTHING",
+      [familyListId, mentionedId, familyId],
+    );
+    await db.admin.query(
+      "INSERT INTO lists.item_mention (item_id, mentioned_user_id, family_id, user_id) VALUES ($1, $2, $3, NULL) ON CONFLICT DO NOTHING",
+      [familyItemId, mentionedId, familyId],
+    );
+
+    const ownerRows = await queryAs(
+      app,
+      { userId: authorId },
+      "SELECT mentioned_user_id FROM lists.list_mention WHERE list_id = $1",
+      [familyListId],
+    );
+    const outsiderListRows = await queryAs(
+      app,
+      { userId: outsiderId },
+      "SELECT mentioned_user_id FROM lists.list_mention WHERE list_id = $1",
+      [familyListId],
+    );
+    const outsiderItemRows = await queryAs(
+      app,
+      { userId: outsiderId },
+      "SELECT mentioned_user_id FROM lists.item_mention WHERE item_id = $1",
+      [familyItemId],
+    );
+
+    expect(ownerRows.length).toBeGreaterThan(0);
+    expect(outsiderListRows).toEqual([]);
+    expect(outsiderItemRows).toEqual([]);
+  });
+
   it("lets an edit sharee record an item mention", async () => {
     const editorMentionedId = randomUUID();
 
