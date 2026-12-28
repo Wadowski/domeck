@@ -23,3 +23,5 @@ export type NoticeCopy = {
   readonly actionId?: ParseKeys;
   readonly fallbackTitleId?: ParseKeys;
 };
+
+export type EventDayWord = "today" | "tomorrow" | "yesterday" | "date";
