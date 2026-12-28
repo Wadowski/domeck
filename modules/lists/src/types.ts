@@ -3,6 +3,8 @@
 
 import type {
   ListType,
+  createListFolderRequestSchema,
+  listFolderListQuerySchema,
   NewCalendarEventInput,
   calendarEventSchema,
   crossEntityLinkSchema,
@@ -465,3 +467,51 @@ export type ListCalendarEventOutcome =
   | { readonly outcome: "not-shopping" }
   | { readonly outcome: "invalid" }
   | { readonly outcome: "link-failed" };
+
+export interface ListFolderRow {
+  readonly folderId: string;
+  readonly parentId: string | null;
+  readonly familyId: string | null;
+  readonly userId: string | null;
+  readonly name: string;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+  readonly deletedAt: Date | null;
+}
+
+export interface ListFolderRecord extends ListOwner {
+  readonly id: string;
+  readonly parentId: string | null;
+  readonly name: string;
+  readonly listCount: number;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+  readonly deletedAt: Date | null;
+}
+
+export interface NewListFolderInput extends ListOwner {
+  readonly folderId: string;
+  readonly parentId: string | null;
+  readonly name: string;
+}
+
+export interface ListFolderChanges {
+  readonly name: string;
+}
+
+export interface OwnedListFolder {
+  readonly target: ListFolderRow;
+  readonly folders: ReadonlyMap<string, ListFolderRow>;
+}
+
+export type CreateListFolderInput = z.output<typeof createListFolderRequestSchema>;
+
+export type ListFolderListQuery = z.output<typeof listFolderListQuerySchema>;
+
+export type ListFolderFailureOutcome =
+  | { readonly outcome: "not-found" }
+  | { readonly outcome: "too-deep" }
+  | { readonly outcome: "name-taken" };
+
+export type ListFolderOutcome<Value> =
+  { readonly outcome: "found"; readonly value: Value } | ListFolderFailureOutcome;
