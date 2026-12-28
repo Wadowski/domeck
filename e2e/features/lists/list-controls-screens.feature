@@ -27,8 +27,10 @@ Feature: The controls to trash and share lists
     Given I am signed in as "Anna Kowalska", a regular member
     And Ben has a personal shopping list "Groceries" with the item "Milk"
     And Ben has shared the list "Groceries" with Anna as view
+    And Ben has assigned the item "Milk" to Anna
     When Anna opens the shared list "Groceries"
     Then Anna sees that the list is view only
+    And Anna reads the assignee of the item "Milk" as "Anna Kowalska"
     And Anna has no way to assign the item "Milk"
     And Anna has no actions to share or delete the list
 

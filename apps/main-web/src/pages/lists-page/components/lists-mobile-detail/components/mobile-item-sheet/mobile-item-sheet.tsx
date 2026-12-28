@@ -17,9 +17,13 @@ export const MobileItemSheet = ({
   const { t } = useTranslation();
   const assignee = assignees.find((candidate) => candidate.value === item.assigneeUserId);
   const assignLabel =
-    assignee === undefined
-      ? t("lists.mobile.assignAction")
-      : t("lists.mobile.assignedAction", { name: assignee.label });
+    assignee !== undefined
+      ? t("lists.mobile.assignedAction", { name: assignee.label })
+      : t(
+          item.assigneeUserId === null
+            ? "lists.mobile.assignAction"
+            : "lists.mobile.assignedUnknownAction",
+        );
 
   return (
     <ActionSheet

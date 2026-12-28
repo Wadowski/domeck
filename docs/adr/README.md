@@ -37,7 +37,7 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0020](0020-error-records-in-postgres.md)                           | Error records are kept in Postgres for a retention period                                        | Accepted                  |
 | [0021](0021-family-membership.md)                                   | Family membership: two roles, single-use invitation codes, one admin minimum                     | Proposed                  |
 | [0022](0022-active-family-per-session.md)                           | Active family per session, and personal groups in the request context                            | Proposed                  |
-| [0023](0023-display-names-visible-to-family-members.md)             | Display names are copied to the family module and shown to people who share a family             | Proposed                  |
+| [0023](0023-display-names-visible-to-family-members.md)             | Display names are copied to the family module and shown to people who share a family             | Proposed, amended by 0086 |
 | [0024](0024-browser-notifications-web-push.md)                      | Browser notifications use web push, an exception to the no-outbound rule                         | Proposed                  |
 | [0025](0025-one-module-owns-notifications.md)                       | One module owns every notification                                                               | Partly superseded by 0026 |
 | [0026](0026-notifications-map-domain-facts.md)                      | Notifications map domain facts to notices                                                        | Accepted                  |
@@ -97,9 +97,10 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0080](0080-meal-plan-prep-events.md)                               | Meal plan prep events, the plan item event v2 and the sleep window                               | Accepted                  |
 | [0081](0081-moving-meal-plan-events.md)                             | Moving meal and prep events keeps the meal plan unchanged                                        | Accepted                  |
 | [0082](0082-food-family-meal-plans.md)                              | Food: family meal plans with assignees, view-only access and family member projections           | Proposed                  |
-| [0083](0083-list-mentionables-endpoint.md)                          | List mentionables endpoint and shared web mention code                                           | Accepted                  |
+| [0083](0083-list-mentionables-endpoint.md)                          | List mentionables endpoint and shared web mention code                                           | Accepted, amended by 0086 |
 | [0084](0084-food-member-nutrition-totals.md)                        | Food: member nutrition totals computed on read, with servings, visibility and partial rules      | Proposed                  |
 | [0085](0085-family-meal-plan-events.md)                             | Calendar: family meal events per assigned member and cleanup on departure                        | Accepted                  |
 | [0086](0086-food-member-state-resync.md)                            | Food: one-time re-sync of family members, display names and time zones                           | Accepted                  |
 | [0087](0087-resync-projections-after-pruned-events.md)              | Resync projections after pruned events: re-sent memberships and names, first events stored as is | Accepted                  |
 | [0088](0088-meal-reminder-notices.md)                               | Meal reminder notices in a Meals category, withdrawn when the meal moves or goes                 | Accepted                  |
+| [0089](0089-list-assignee-names-for-viewers.md)                     | Assignee names are shown to everyone who can see a list                                          | Accepted                  |

@@ -52,7 +52,7 @@ export const updateListItemAs = async (
   api: APIRequestContext,
   session: Session,
   itemId: string,
-  data: { expectedVersion: number; text?: string },
+  data: { expectedVersion: number; text?: string; assigneeUserId?: string | null },
   familyId?: string | null,
 ): Promise<JsonResponse> =>
   toJsonResponse(

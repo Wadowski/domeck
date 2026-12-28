@@ -5,6 +5,7 @@ import { Checkbox, Text } from "@offgrid/ui";
 import { useState } from "react";
 import { ListItemActionsMenu } from "../list-item-actions-menu/list-item-actions-menu.js";
 import { ListItemAssigneeMenu } from "../list-item-assignee-menu/list-item-assignee-menu.js";
+import { ListItemAssigneeStatus } from "../list-item-assignee-status/list-item-assignee-status.js";
 import { ListItemTextEditor } from "../list-item-text-editor/list-item-text-editor.js";
 import { listItemDoneTextStyle, listItemRowStyle } from "./styles.js";
 import type { ListItemRowProps } from "./types.js";
@@ -30,6 +31,12 @@ export const ListItemRow = ({ item, readOnly, assignees, handlers }: ListItemRow
     );
   }
 
+  const assignee = assignees.find((candidate) => candidate.value === item.assigneeUserId);
+  const assignedStatus =
+    item.assigneeUserId === null ? null : (
+      <ListItemAssigneeStatus name={assignee?.label} placement="desktop" />
+    );
+
   return (
     <li
       data-testid="list-item-row"
@@ -51,7 +58,9 @@ export const ListItemRow = ({ item, readOnly, assignees, handlers }: ListItemRow
           </span>
         }
       />
-      {readOnly ? null : (
+      {readOnly ? (
+        assignedStatus
+      ) : (
         <ListItemAssigneeMenu
           item={item}
           assignees={assignees}

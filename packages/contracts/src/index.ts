@@ -343,6 +343,7 @@ export * from "./list-item-text-schema.js";
 export * from "./list-item-updated-v1.js";
 export * from "./list-mention-added-payload-schema.js";
 export * from "./list-mention-added-v1.js";
+export * from "./list-assignee-list-schema.js";
 export * from "./list-mention-schema.js";
 export * from "./list-mentionable-list-schema.js";
 export * from "./normalize-list-item-text.js";
