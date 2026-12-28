@@ -101,6 +101,13 @@ export type IngredientSearchState = {
   readonly reload: () => Promise<void>;
 };
 
+export type NewIngredientRouteState = {
+  readonly ingredientName: string;
+  readonly returnsToMealEditor: boolean;
+};
+
+export type CreatedIngredientHandoff = { ingredient: FoodIngredient | undefined };
+
 export type IngredientState = {
   readonly ingredient: FoodIngredient | undefined;
   readonly status: AsyncStatus;

@@ -1,10 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { Button, Text } from "@offgrid/ui";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
+import { createdIngredientHandoff } from "../../food/created-ingredient-handoff.js";
+import type { FoodIngredient } from "../../food/types.js";
+import { readNewIngredientRouteState } from "../../food/read-new-ingredient-route-state.js";
 import { MealEditorPage } from "./meal-editor-page.js";
 
 const mocks = vi.hoisted(() => ({
@@ -12,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   publishMealVersion: vi.fn(),
   createMeal: vi.fn(),
   forkMealVersion: vi.fn(),
+  useIngredientSearch: vi.fn(),
 }));
 
 vi.mock("../../meals/load-meal-for-editing.js", () => ({
@@ -37,7 +42,7 @@ vi.mock("../../session/use-session.js", () => ({
 }));
 
 vi.mock("../../food/use-ingredient-search.js", () => ({
-  useIngredientSearch: () => ({ ingredients: [] }),
+  useIngredientSearch: mocks.useIngredientSearch,
 }));
 
 const OIL_ID = "7f1c2d3e-0000-4000-8000-000000000002";
@@ -79,28 +84,148 @@ const matchQueries = (matching: readonly string[]) => {
   })) as typeof window.matchMedia;
 };
 
-const renderEditor = () =>
+const QUINOA_ID = "7f1c2d3e-0000-4000-8000-000000000009";
+
+const createdQuinoa = { id: QUINOA_ID, name: "Quinoa", unit: "piece" } as unknown as FoodIngredient;
+
+const NewIngredientProbe = () => {
+  const navigate = useNavigate();
+  const { ingredientName } = readNewIngredientRouteState(useLocation().state);
+  return (
+    <>
+      <Text variant="body" value={ingredientName} />
+      <Button variant="secondary" onClick={() => navigate(-1)}>
+        <Text variant="label" value="Back probe" />
+      </Button>
+      <Button
+        variant="primary"
+        onClick={() => {
+          createdIngredientHandoff.ingredient = createdQuinoa;
+          navigate(-1);
+        }}
+      >
+        <Text variant="label" value="Save probe" />
+      </Button>
+    </>
+  );
+};
+
+const renderEditor = (initialPath = "/meals/abc/edit") =>
   render(
-    <MemoryRouter initialEntries={["/meals/abc/edit"]}>
+    <MemoryRouter initialEntries={[initialPath]}>
       <Routes>
+        <Route path="/meals/new" element={<MealEditorPage />} />
         <Route path="/meals/:mealId/edit" element={<MealEditorPage />} />
         <Route path="/meals/:mealId" element={<p>Meal details</p>} />
+        <Route path="/meals/ingredients/new" element={<NewIngredientProbe />} />
       </Routes>
     </MemoryRouter>,
   );
 
 const loaded = () => screen.findByRole("textbox", { name: "Title" });
 
+const searchIngredients = (value: string) =>
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search ingredients" }), {
+    target: { value },
+  });
+
 describe("MealEditorPage", () => {
   beforeEach(() => {
     matchQueries([]);
     mocks.loadMealForEditing.mockResolvedValue(meal(true));
     mocks.publishMealVersion.mockResolvedValue({});
+    mocks.useIngredientSearch.mockReturnValue({ ingredients: [], status: "ready" });
   });
 
   afterEach(() => {
     cleanup();
+    createdIngredientHandoff.ingredient = undefined;
     vi.clearAllMocks();
+  });
+
+  it("offers to create the searched ingredient after a search that found nothing", async () => {
+    renderEditor();
+    await loaded();
+
+    searchIngredients("Quinoa");
+
+    expect(screen.getByTestId("missing-ingredient-create")).toHaveTextContent(
+      "Can't find it? Create a new ingredient",
+    );
+    expect(screen.getByText("No ingredients match your search")).toBeInTheDocument();
+  });
+
+  it("does not offer to create an ingredient while the search is loading or has failed", async () => {
+    mocks.useIngredientSearch.mockReturnValue({ ingredients: [], status: "loading" });
+    renderEditor();
+    await loaded();
+
+    searchIngredients("Quinoa");
+    expect(screen.queryByTestId("missing-ingredient-create")).not.toBeInTheDocument();
+
+    mocks.useIngredientSearch.mockReturnValue({ ingredients: [], status: "failed" });
+    searchIngredients("Quinoa bowl");
+    expect(screen.queryByTestId("missing-ingredient-create")).not.toBeInTheDocument();
+  });
+
+  it("does not offer to create an ingredient for a blank search", async () => {
+    renderEditor();
+    await loaded();
+
+    searchIngredients("   ");
+
+    expect(screen.queryByTestId("missing-ingredient-create")).not.toBeInTheDocument();
+  });
+
+  it("opens the new ingredient form with the trimmed searched name", async () => {
+    renderEditor();
+    await loaded();
+
+    searchIngredients("  Quinoa  ");
+    fireEvent.click(screen.getByTestId("missing-ingredient-create"));
+
+    expect(await screen.findByText("Quinoa")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save probe" })).toBeInTheDocument();
+  });
+
+  it("keeps the unsaved edit meal and adds the created ingredient when the form saves", async () => {
+    renderEditor();
+    fireEvent.change(await loaded(), { target: { value: "Quinoa bowl" } });
+    searchIngredients("Quinoa");
+    fireEvent.click(screen.getByTestId("missing-ingredient-create"));
+
+    fireEvent.click(await screen.findByRole("button", { name: "Save probe" }));
+
+    expect(await loaded()).toHaveValue("Quinoa bowl");
+    expect(screen.getByRole("button", { name: "Remove Quinoa" })).toBeInTheDocument();
+    expect(mocks.loadMealForEditing).toHaveBeenCalledTimes(1);
+    expect(mocks.publishMealVersion).not.toHaveBeenCalled();
+  });
+
+  it("keeps the unsaved meal when the form is left without saving", async () => {
+    renderEditor();
+    fireEvent.change(await loaded(), { target: { value: "Quinoa bowl" } });
+    searchIngredients("Quinoa");
+    fireEvent.click(screen.getByTestId("missing-ingredient-create"));
+
+    fireEvent.click(await screen.findByRole("button", { name: "Back probe" }));
+
+    expect(await loaded()).toHaveValue("Quinoa bowl");
+    expect(screen.queryByRole("button", { name: "Remove Quinoa" })).not.toBeInTheDocument();
+    expect(mocks.loadMealForEditing).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the unsaved new meal and adds the created ingredient when the form saves", async () => {
+    renderEditor("/meals/new");
+    fireEvent.change(await loaded(), { target: { value: "Quinoa bowl" } });
+    searchIngredients("Quinoa");
+    fireEvent.click(screen.getByTestId("missing-ingredient-create"));
+
+    fireEvent.click(await screen.findByRole("button", { name: "Save probe" }));
+
+    expect(await loaded()).toHaveValue("Quinoa bowl");
+    expect(screen.getByRole("button", { name: "Remove Quinoa" })).toBeInTheDocument();
+    expect(mocks.loadMealForEditing).not.toHaveBeenCalled();
   });
 
   it("reveals the lead time and label when a step needs early prep", async () => {

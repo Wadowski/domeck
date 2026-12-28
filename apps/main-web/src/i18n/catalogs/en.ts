@@ -2100,6 +2100,7 @@ export const en = {
         newIngredient: "New ingredient",
         empty: "No ingredients yet",
         noMatch: "No ingredients match your search",
+        createMissing: "Can't find it? Create a new ingredient",
         loadMore: "Load more",
         emptyHint: "Add one, then use it in your meals.",
         tableLabel: "Ingredients table",
@@ -2118,6 +2119,7 @@ export const en = {
       },
       form: {
         newHeading: "New ingredient",
+        backToMeal: "Back to meal",
         editHeading: "Edit ingredient",
         details: "Details",
         name: "Name",

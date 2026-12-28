@@ -82,6 +82,7 @@ export const MealEditorPage = () => {
               owned={editor.owned}
               onChange={editor.change}
               onAdd={editor.addIngredient}
+              onCreateIngredient={(ingredientName) => void editor.createIngredient(ingredientName)}
             />
           </div>
           <MealStepsEditor
