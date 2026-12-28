@@ -35,7 +35,12 @@ export const CreateListDialog = ({
   });
 
   const submit = async (title: string) => {
-    const list = await create({ title, listType, familyId });
+    const list = await create({
+      title,
+      listType,
+      familyId,
+      folderId: familyId === defaults.familyId ? defaults.folderId : null,
+    });
     if (list !== null) {
       onCreated(list);
     }

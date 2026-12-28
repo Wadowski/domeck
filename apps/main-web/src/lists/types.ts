@@ -35,6 +35,7 @@ export type ListsView =
   | { readonly kind: "personal" }
   | { readonly kind: "trash" }
   | { readonly kind: "family"; readonly id: string }
+  | { readonly kind: "folder"; readonly id: string }
   | { readonly kind: "shared"; readonly id: string };
 
 export type ListsListRequest = {
@@ -45,6 +46,10 @@ export type ListsListPage =
   ReturnType<typeof webListsClient.listLists> extends Promise<infer Page> ? Page : never;
 
 export type ListSummary = ListsListPage["items"][number];
+
+export type ListFolder = Awaited<
+  ReturnType<typeof webListsClient.listListFolders>
+>["items"][number];
 
 export type ListCounts =
   ReturnType<typeof webListsClient.countLists> extends Promise<infer Counts> ? Counts : never;
@@ -79,10 +84,17 @@ export type ListsRailState = {
   readonly retry: () => Promise<void>;
 };
 
+export type ListFoldersState = {
+  readonly status: AsyncStatus;
+  readonly folders: readonly ListFolder[];
+  readonly refresh: () => Promise<void>;
+};
+
 export type ListsOutletContext = {
   readonly rail: ListsRailState;
   readonly families: readonly FamilySummary[];
   readonly shared: ReturnType<typeof useListSharedWithMe>;
+  readonly folders: ListFoldersState;
 };
 
 export type ListCardValues = {
@@ -124,10 +136,11 @@ export type ListLinks = EntityLinkItemsState & {
 export type NewListDefaults = {
   readonly listType: ListType;
   readonly familyId: string | null;
+  readonly folderId: string | null;
 };
 
 export type NewList = NewListDefaults & {
   readonly title: string;
 };
 
-export type CreatedList = Pick<ListDetail, "listType" | "ownerFamilyId">;
+export type CreatedList = Pick<ListDetail, "listType" | "ownerFamilyId" | "folderId">;

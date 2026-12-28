@@ -31,6 +31,14 @@ describe("toListQuery", () => {
     expect(toListQuery(select("trash"), "", "updated")?.options.trashed).toBe("true");
   });
 
+  it("filters a folder view by its folder id", () => {
+    expect(toListQuery(select("folder-d1"), "", "updated")?.options).toEqual({
+      folderId: "d1",
+      sort: "updated",
+      direction: "desc",
+    });
+  });
+
   it("sends the trimmed filter text and leaves out the sort", () => {
     expect(toListQuery(select("all"), "  boo ", "title")).toEqual({ options: { q: "boo" } });
   });

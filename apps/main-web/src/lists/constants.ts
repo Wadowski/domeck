@@ -13,6 +13,8 @@ export const LISTS_FAMILY_VIEW_PREFIX = "family-";
 
 export const LISTS_SHARED_VIEW_PREFIX = "shared-";
 
+export const LISTS_FOLDER_VIEW_PREFIX = "folder-";
+
 export const LISTS_LIST_PAGE_SIZE = 50;
 
 export const LISTS_LIST_FILTER_DEBOUNCE_MS = 250;

@@ -21,6 +21,7 @@ const contextWith = (overrides: Record<string, unknown>) =>
   ({
     rail: { status: "ready", counts: COUNTS, refresh: vi.fn(), retry: vi.fn() },
     families: [{ id: "f1", name: "Kowalski" }],
+    folders: { status: "ready", folders: [], refresh: vi.fn() },
     shared: {
       status: "ready",
       groups: [

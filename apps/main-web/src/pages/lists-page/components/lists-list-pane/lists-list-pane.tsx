@@ -28,7 +28,7 @@ import type { ListsListPaneProps } from "./types.js";
 
 export const ListsListPane = ({ selection, title }: ListsListPaneProps) => {
   const { t } = useTranslation();
-  const { rail, families } = useOutletContext<ListsOutletContext>();
+  const { rail, families, folders } = useOutletContext<ListsOutletContext>();
   const [filterInput, setFilterInput] = useState("");
   const filterText = useDebouncedValue(filterInput, LISTS_LIST_FILTER_DEBOUNCE_MS);
   const [sort, setSort] = useState<ListsSortValue>(readListsSortPreference);
@@ -89,7 +89,13 @@ export const ListsListPane = ({ selection, title }: ListsListPaneProps) => {
   };
 
   const createControl = (
-    <ListCreateControl view={selection.view} phone={phone} count={list.total} families={families} />
+    <ListCreateControl
+      view={selection.view}
+      phone={phone}
+      count={list.total}
+      families={families}
+      folders={folders.folders}
+    />
   );
 
   return (

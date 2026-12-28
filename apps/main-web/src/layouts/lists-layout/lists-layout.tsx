@@ -7,6 +7,7 @@ import { LISTS_DEFAULT_PATH } from "../../lists/constants.js";
 import { isKnownListsView } from "../../lists/is-known-lists-view.js";
 import { toListsSelection } from "../../lists/to-lists-selection.js";
 import type { ListsOutletContext } from "../../lists/types.js";
+import { useListFolders } from "../../lists/folders/use-list-folders.js";
 import { useListsChanged } from "../../lists/use-lists-changed.js";
 import { useListsRail } from "../../lists/use-lists-rail.js";
 import { useListSharedWithMe } from "../../list-shares/use-list-shared-with-me.js";
@@ -23,9 +24,11 @@ export const ListsLayout = () => {
   const selection = toListsSelection(params);
   const rail = useListsRail();
   const shared = useListSharedWithMe();
+  const folders = useListFolders();
   useListsChanged(() => {
     void rail.refresh();
     void shared.refresh();
+    void folders.refresh();
   });
 
   if (
@@ -37,7 +40,7 @@ export const ListsLayout = () => {
     return <Navigate to={LISTS_DEFAULT_PATH} replace />;
   }
 
-  const outletContext: ListsOutletContext = { rail, families, shared };
+  const outletContext: ListsOutletContext = { rail, families, shared, folders };
 
   if (phone) {
     return (

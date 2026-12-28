@@ -15,6 +15,7 @@ vi.mock("../../../../lists/use-restore-list.js", () => ({ useRestoreList: vi.fn(
 const context = {
   rail: { status: "ready", counts: {}, refresh: vi.fn(), retry: vi.fn() },
   families: [],
+  folders: { status: "ready", folders: [], refresh: vi.fn() },
   shared: { status: "ready", groups: [] },
 } as unknown as ListsOutletContext;
 
