@@ -36,9 +36,13 @@ const EVENT_ITEM: LinkedItem = {
 const LINK_ACTION: EventLinkAction = {
   eventId: "3c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f" as EventLinkAction["eventId"],
   eventFamilyId: null,
-  linkedEventIds: new Set(),
-  linkedFileIds: new Set(),
-  linkedNoteIds: new Set(),
+  linkedIdsByType: {
+    "calendar-event": new Set(),
+    file: new Set(),
+    note: new Set(),
+    list: new Set(),
+    meal: new Set(),
+  },
   onLinked: vi.fn(),
 };
 

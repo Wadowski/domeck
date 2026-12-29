@@ -184,11 +184,10 @@ describe("cross-entity link routes with a list end", { timeout: 120_000 }, () =>
     expect(reverse.json().id).toBe(first.json().id);
   });
 
-  it("refuses a link that joins two lists with 422 LINK_PAIR_NOT_ALLOWED", async () => {
+  it("links two lists", async () => {
     const response = await link("list", annaList, "list", otherList, owner);
 
-    expect(response.statusCode).toBe(422);
-    expect(response.json()).toMatchObject({ code: "LINK_PAIR_NOT_ALLOWED" });
+    expect(response.statusCode).toBe(201);
   });
 
   it("refuses a link of a list to itself with 422", async () => {

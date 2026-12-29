@@ -20,6 +20,7 @@ export const FileLinks = ({
   onOpenEvent,
   onOpenNote,
   onOpenList,
+  onOpenMeal,
 }: FileLinksProps) => {
   const { t } = useTranslation();
   const [removeTarget, setRemoveTarget] = useState<RemoveLinkTarget | null>(null);
@@ -27,6 +28,7 @@ export const FileLinks = ({
     openEvent: onOpenEvent,
     openNote: onOpenNote,
     openList: onOpenList,
+    openMeal: onOpenMeal,
     requestRemove: mode === "edit" && familyId !== undefined ? setRemoveTarget : undefined,
   });
   return (

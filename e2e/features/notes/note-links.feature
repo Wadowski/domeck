@@ -1,15 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Dominik Wadowski
 # SPDX-License-Identifier: FSL-1.1-ALv2
 
-# Decisions: ADR 0055 section 2 (trash and trashed folders hide a link, restore
-# shows it, permanent delete removes the owner's links), section 3 (both ends
-# must be visible; a hidden end is not found), section 3b (view sharees list
-# links, edit sharees and members create and delete them; a visible note that
-# may not be linked is refused as forbidden), section 4 (note with file and
-# note with event only; the backlinks count), section 5 ("Set a time" creates
-# an event and links it, a failed link step is retried). ADR 0054 section 4
-# (a revoked share hides the sharee's links).
-
 @module:notes @module:relations
 Feature: Links from notes to files and events
 
@@ -410,3 +401,19 @@ Feature: Links from notes to files and events
     And Anna has a personal note "Trip plan"
     When Anna opens the link picker of the note "Trip plan"
     Then Anna sees only the link picker types "Event" and "File"
+
+  Scenario: I link a note to another note
+    Given Anna is signed in
+    And Anna has a personal note "Dinner plan"
+    And Anna has a personal note "Shopping ideas"
+    When Anna connects "Dinner plan" with "Shopping ideas"
+    Then Anna finds "Shopping ideas" among the linked items of "Dinner plan"
+    And Anna finds "Dinner plan" among the linked items of "Shopping ideas"
+
+  Scenario: I link a note to a meal
+    Given Anna is signed in
+    And Anna has a personal note "Dinner plan"
+    And Anna has added the meal "Porridge" to the meal library
+    When Anna connects "Dinner plan" with "Porridge"
+    Then Anna finds "Porridge" among the linked items of "Dinner plan"
+    And Anna finds "Dinner plan" among the linked items of "Porridge"

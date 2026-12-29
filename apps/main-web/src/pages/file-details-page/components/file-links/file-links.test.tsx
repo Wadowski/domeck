@@ -50,6 +50,7 @@ describe("FileLinks", () => {
         onOpenEvent={vi.fn()}
         onOpenNote={vi.fn()}
         onOpenList={vi.fn()}
+        onOpenMeal={vi.fn()}
       />,
     );
 
@@ -66,6 +67,7 @@ describe("FileLinks", () => {
         onOpenEvent={vi.fn()}
         onOpenNote={vi.fn()}
         onOpenList={vi.fn()}
+        onOpenMeal={vi.fn()}
       />,
     );
 
@@ -84,6 +86,7 @@ describe("FileLinks", () => {
         onOpenEvent={vi.fn()}
         onOpenNote={vi.fn()}
         onOpenList={vi.fn()}
+        onOpenMeal={vi.fn()}
       />,
     );
 
@@ -104,6 +107,7 @@ describe("FileLinks", () => {
         onOpenEvent={vi.fn()}
         onOpenNote={vi.fn()}
         onOpenList={vi.fn()}
+        onOpenMeal={vi.fn()}
       />,
     );
 
@@ -127,6 +131,7 @@ describe("FileLinks", () => {
         onOpenEvent={openEvent}
         onOpenNote={vi.fn()}
         onOpenList={vi.fn()}
+        onOpenMeal={vi.fn()}
       />,
     );
 
@@ -147,6 +152,7 @@ describe("FileLinks", () => {
           onOpenEvent={vi.fn()}
           onOpenNote={vi.fn()}
           onOpenList={vi.fn()}
+          onOpenMeal={vi.fn()}
         />,
       ),
     );
@@ -166,6 +172,7 @@ describe("FileLinks", () => {
           onOpenEvent={vi.fn()}
           onOpenNote={vi.fn()}
           onOpenList={vi.fn()}
+          onOpenMeal={vi.fn()}
         />,
       ),
     );
@@ -189,6 +196,7 @@ describe("FileLinks", () => {
           onOpenEvent={vi.fn()}
           onOpenNote={vi.fn()}
           onOpenList={vi.fn()}
+          onOpenMeal={vi.fn()}
         />,
       ),
     );
@@ -207,6 +215,7 @@ describe("FileLinks", () => {
           onOpenEvent={vi.fn()}
           onOpenNote={vi.fn()}
           onOpenList={vi.fn()}
+          onOpenMeal={vi.fn()}
         />,
       ),
     );
@@ -227,6 +236,7 @@ describe("FileLinks", () => {
           onOpenEvent={vi.fn()}
           onOpenNote={vi.fn()}
           onOpenList={vi.fn()}
+          onOpenMeal={vi.fn()}
         />,
       ),
     );
@@ -271,6 +281,7 @@ describe("FileLinks", () => {
           onOpenEvent={vi.fn()}
           onOpenNote={vi.fn()}
           onOpenList={vi.fn()}
+          onOpenMeal={vi.fn()}
         />,
       ),
     );
@@ -302,6 +313,7 @@ describe("FileLinks", () => {
             onOpenEvent={vi.fn()}
             onOpenNote={vi.fn()}
             onOpenList={vi.fn()}
+            onOpenMeal={vi.fn()}
           />,
         ),
       );
@@ -339,6 +351,7 @@ describe("FileLinks", () => {
             onOpenEvent={vi.fn()}
             onOpenNote={vi.fn()}
             onOpenList={vi.fn()}
+            onOpenMeal={vi.fn()}
           />,
         ),
       );
@@ -383,6 +396,7 @@ describe("FileLinks", () => {
             onOpenEvent={vi.fn()}
             onOpenNote={vi.fn()}
             onOpenList={vi.fn()}
+            onOpenMeal={vi.fn()}
           />,
         ),
       );

@@ -12,5 +12,5 @@ export const listLinkableKind = {
     id: uuidSchema,
     title: listTitleSchema,
   }),
-  linksWith: ["calendar-event", "file", "note"],
+  linksWith: ["calendar-event", "file", "list", "meal", "note"],
 } as const;

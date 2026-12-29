@@ -13,5 +13,6 @@ export type FileLinksProps = {
   readonly familyId: Drive["familyId"] | undefined;
   readonly onOpenEvent: (eventId: string) => void;
   readonly onOpenNote: OpenNote;
+  readonly onOpenMeal: (mealId: string) => void;
   readonly onOpenList: OpenList;
 };

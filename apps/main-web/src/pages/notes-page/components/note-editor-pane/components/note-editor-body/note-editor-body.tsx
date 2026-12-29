@@ -252,8 +252,7 @@ export const NoteEditorBody = ({
           linkAction={{
             noteId,
             familyId,
-            linkedFileIds: links.linkedFileIds,
-            linkedEventIds: links.linkedEventIds,
+            linkedIdsByType: links.linkedIdsByType,
             onLinked: links.reload,
           }}
         />

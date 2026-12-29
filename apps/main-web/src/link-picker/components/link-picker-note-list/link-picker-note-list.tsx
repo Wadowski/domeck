@@ -6,6 +6,7 @@ import { useEditableSharedNotes } from "../../../notes/links/use-editable-shared
 import { toEditableSharedNoteRows } from "../../../notes/links/to-editable-shared-note-rows.js";
 import { useLinkableNotes } from "../../../notes/links/use-linkable-notes.js";
 import { toLinkableNoteRows } from "../../../notes/links/to-linkable-note-rows.js";
+import { withoutNote } from "./without-note.js";
 import type { LinkPickerSourceProps } from "../../types.js";
 import { LinkPickerLoadMore } from "../link-picker-load-more/link-picker-load-more.js";
 import { LinkPickerSharedNotes } from "../link-picker-shared-notes/link-picker-shared-notes.js";
@@ -17,13 +18,17 @@ export const LinkPickerNoteList = ({
   searchText,
   familyId,
   linkedIds,
+  excludedId,
   linking,
   onChoose,
 }: LinkPickerSourceProps) => {
   const notes = useLinkableNotes(searchText, familyId ?? undefined);
   const shared = useEditableSharedNotes();
-  const rows = toLinkableNoteRows(notes.items, linkedIds);
-  const sharedGroups = toEditableSharedNoteRows(shared.groups, searchText, linkedIds);
+  const rows = toLinkableNoteRows(notes.items, linkedIds).filter((row) => row.id !== excludedId);
+  const sharedGroups = withoutNote(
+    toEditableSharedNoteRows(shared.groups, searchText, linkedIds),
+    excludedId,
+  );
   const sharedCount = sharedGroups.reduce((total, group) => total + group.rows.length, 0);
   const status =
     shared.status === "loading" && rows.length === 0 && notes.status === "ready"

@@ -4,15 +4,16 @@
 import type { ParseKeys } from "i18next";
 import type { ReactNode } from "react";
 
-export type LinkedItemType = "calendar-event" | "file" | "list" | "note";
+export type LinkedItemType = "calendar-event" | "file" | "list" | "meal" | "note";
 
-export type LinkedItemTone = "event" | "folder" | "file" | "note" | "list";
+export type LinkedItemTone = "event" | "folder" | "file" | "note" | "list" | "meal";
 
 export type LinkedItemTypeTextId =
   | "entityLinks.type.calendar-event"
   | "entityLinks.type.file"
   | "entityLinks.type.folder"
   | "entityLinks.type.list"
+  | "entityLinks.type.meal"
   | "entityLinks.type.note";
 
 export type LinkedItemsMode = "view" | "edit";

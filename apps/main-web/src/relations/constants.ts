@@ -15,5 +15,6 @@ export const LINKED_TEXT_IDS: Readonly<Record<EntityLinkType, LinkedTextId>> = {
   "calendar-event": "linkPicker.linked.calendar-event",
   file: "linkPicker.linked.file",
   list: "linkPicker.linked.list",
+  meal: "linkPicker.linked.meal",
   note: "linkPicker.linked.note",
 };

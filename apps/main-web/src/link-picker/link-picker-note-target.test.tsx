@@ -51,7 +51,13 @@ const renderPicker = (
         subject={{ type: "file", id: FILE_ID }}
         targetTypes={["note"]}
         familyId={familyId}
-        linkedIdsByType={{ "calendar-event": new Set(), file: new Set(), note: linkedIds }}
+        linkedIdsByType={{
+          "calendar-event": new Set(),
+          file: new Set(),
+          note: linkedIds,
+          list: new Set(),
+          meal: new Set(),
+        }}
         onLinked={onLinked}
         onClose={onClose}
       />

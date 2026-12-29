@@ -21,7 +21,7 @@ const MAX_INGREDIENTS_PER_VERSION = 200;
 
 const MAX_IMAGES_PER_VERSION = 20;
 
-const mealTitleSchema = z.string().trim().min(1).max(100);
+export const mealTitleSchema = z.string().trim().min(1).max(100);
 
 const mealDescriptionSchema = z.string().trim().min(1).max(5000);
 

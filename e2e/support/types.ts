@@ -15,7 +15,7 @@ export type PageColumnMeasurement = {
 
 export type HeldRequests = { releases: Array<() => void>; released: boolean };
 
-export type LinkEndpointKind = "calendar-event" | "file" | "list" | "note";
+export type LinkEndpointKind = "calendar-event" | "file" | "list" | "meal" | "note";
 
 export type LinkEndpointRef = {
   readonly entityType: LinkEndpointKind;
@@ -33,6 +33,7 @@ export type RecordedLink = {
 export type LinkScenario = {
   readonly links: RecordedLink[];
   readonly familyOfEntity: Map<string, string>;
+  readonly mealIds: Map<string, string>;
 };
 
 export type EditorPersonRecord = {

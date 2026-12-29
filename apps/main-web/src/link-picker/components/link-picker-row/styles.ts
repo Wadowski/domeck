@@ -4,7 +4,7 @@
 import { cssVar, tokens } from "@offgrid/ui";
 import type { CSSProperties } from "react";
 
-export const linkPickerNoteRowContentStyle: CSSProperties = {
+export const linkPickerRowContentStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: tokens.space[3],
@@ -13,7 +13,7 @@ export const linkPickerNoteRowContentStyle: CSSProperties = {
   textAlign: "start",
 };
 
-export const linkPickerNoteRowTextStyle: CSSProperties = {
+export const linkPickerRowTextStyle: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   flex: 1,
@@ -21,11 +21,11 @@ export const linkPickerNoteRowTextStyle: CSSProperties = {
   overflowWrap: "anywhere",
 };
 
-export const linkPickerNoteRowUnavailableStyle: CSSProperties = {
+export const linkPickerRowUnavailableStyle: CSSProperties = {
   opacity: 0.6,
 };
 
-export const linkPickerNoteRowTrailingStyle: CSSProperties = {
+export const linkPickerRowTrailingStyle: CSSProperties = {
   flexShrink: 0,
   color: cssVar("color-muted"),
 };

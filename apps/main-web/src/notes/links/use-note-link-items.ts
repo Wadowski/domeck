@@ -3,7 +3,7 @@
 
 import type { LinkedItemsMode } from "@offgrid/ui";
 import { useMemo } from "react";
-import { toLinkedIds } from "../../relations/to-linked-ids.js";
+import { toLinkedIdsByType } from "../../relations/to-linked-ids-by-type.js";
 import { useEntityLinkItems } from "../../relations/use-entity-link-items.js";
 import type { Drive } from "../../files/types.js";
 import { subscribeNotesChanged } from "../subscribe-notes-changed.js";
@@ -21,7 +21,6 @@ export const useNoteLinkItems = (
     mode,
     subscribeNotesChanged,
   );
-  const linkedFileIds = useMemo(() => toLinkedIds(state.links, "file"), [state.links]);
-  const linkedEventIds = useMemo(() => toLinkedIds(state.links, "calendar-event"), [state.links]);
-  return { ...state, linkedFileIds, linkedEventIds };
+  const linkedIdsByType = useMemo(() => toLinkedIdsByType(state.links), [state.links]);
+  return { ...state, linkedIdsByType };
 };

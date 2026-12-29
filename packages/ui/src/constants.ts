@@ -144,6 +144,7 @@ export const LINKED_ITEM_TONE_COLORS: Readonly<Record<LinkedItemTone, string>> =
   file: cssVar("color-primary"),
   note: cssVar("color-file-image"),
   list: cssVar("color-warn"),
+  meal: cssVar("color-app-meals-to"),
 };
 
 export const LINKED_ITEM_TONE_ICONS: Readonly<Record<LinkedItemTone, string>> = {
@@ -152,6 +153,7 @@ export const LINKED_ITEM_TONE_ICONS: Readonly<Record<LinkedItemTone, string>> = 
   file: "description",
   note: "sticky_note_2",
   list: "checklist",
+  meal: "restaurant",
 };
 
 export const LINKED_ITEM_TYPE_TEXT_IDS: Readonly<Record<LinkedItemTone, LinkedItemTypeTextId>> = {
@@ -160,6 +162,7 @@ export const LINKED_ITEM_TYPE_TEXT_IDS: Readonly<Record<LinkedItemTone, LinkedIt
   file: "entityLinks.type.file",
   note: "entityLinks.type.note",
   list: "entityLinks.type.list",
+  meal: "entityLinks.type.meal",
 };
 
 export const LINKED_ITEM_TYPE_ORDER: readonly LinkedItemType[] = [
@@ -167,6 +170,7 @@ export const LINKED_ITEM_TYPE_ORDER: readonly LinkedItemType[] = [
   "file",
   "note",
   "list",
+  "meal",
 ];
 
 export const EMPTY_STATE_DEFAULT_ICON_NAME = "inbox";

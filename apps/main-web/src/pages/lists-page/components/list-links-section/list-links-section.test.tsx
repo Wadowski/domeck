@@ -53,6 +53,8 @@ const buildLinks = (overrides: Partial<ListLinks> = {}): ListLinks => ({
     "calendar-event": new Set(),
     file: new Set(),
     note: new Set(["note-1"]),
+    list: new Set<string>(),
+    meal: new Set<string>(),
   },
   cancelRemove: vi.fn(),
   retry: vi.fn(),
@@ -153,7 +155,7 @@ describe("ListLinksSection", () => {
 
     const picker = screen.getByTestId("link-picker");
     expect(picker).toHaveAttribute("data-subject", "list");
-    expect(picker).toHaveAttribute("data-types", "calendar-event,note,file");
+    expect(picker).toHaveAttribute("data-types", "calendar-event,note,list,file,meal");
     expect(picker).toHaveAttribute("data-linked-notes", "note-1");
   });
 

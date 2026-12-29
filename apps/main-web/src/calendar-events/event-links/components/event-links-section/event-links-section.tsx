@@ -29,11 +29,7 @@ export const EventLinksSection = (props: EventLinksSectionProps) => {
               subject={toEventLinkSubject(props.linkAction.eventId)}
               targetTypes={toLinkTargetTypes("calendar-event")}
               familyId={props.linkAction.eventFamilyId}
-              linkedIdsByType={{
-                "calendar-event": props.linkAction.linkedEventIds,
-                file: props.linkAction.linkedFileIds,
-                note: props.linkAction.linkedNoteIds,
-              }}
+              linkedIdsByType={props.linkAction.linkedIdsByType}
               onLinked={props.linkAction.onLinked}
               onPick={props.linkAction.onPick}
             />

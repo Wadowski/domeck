@@ -44,6 +44,7 @@ await i18n.init({
             folder: "Folder",
             note: "Note",
             list: "List",
+            meal: "Meal",
           },
           rowLabel: "{{title}}, {{type}}",
           remove: {

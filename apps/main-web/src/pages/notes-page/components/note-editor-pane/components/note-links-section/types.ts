@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { LinkedItem } from "@offgrid/ui";
+import type { LinkedIdsByType } from "../../../../../../link-picker/types.js";
 import type { AsyncStatus } from "../../../../../../async-resource/types.js";
 import type { Drive, RemoveLinkTarget } from "../../../../../../files/types.js";
 
@@ -29,7 +30,6 @@ export type NoteLinksSectionProps = NoteLinksSectionViewProps | NoteLinksSection
 export type NoteLinkAction = {
   readonly noteId: string;
   readonly familyId: Drive["familyId"];
-  readonly linkedFileIds: ReadonlySet<string>;
-  readonly linkedEventIds: ReadonlySet<string>;
+  readonly linkedIdsByType: LinkedIdsByType;
   readonly onLinked: () => void;
 };

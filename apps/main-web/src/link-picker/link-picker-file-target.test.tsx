@@ -72,7 +72,13 @@ const renderPicker = (linkedFileIds: ReadonlySet<string> = new Set()) => {
         subject={{ type: "calendar-event", id: EVENT_ID }}
         targetTypes={["file"]}
         familyId={FAMILY_ID}
-        linkedIdsByType={{ "calendar-event": new Set(), file: linkedFileIds, note: new Set() }}
+        linkedIdsByType={{
+          "calendar-event": new Set(),
+          file: linkedFileIds,
+          note: new Set(),
+          list: new Set(),
+          meal: new Set(),
+        }}
         onLinked={onLinked}
         onClose={onClose}
       />

@@ -7,6 +7,7 @@ import { registerFamilyMembershipSubscribers } from "./events/family-membership/
 import { registerFileSubscribers } from "./events/files/register-file-subscribers.js";
 import { registerListShareSubscribers } from "./events/list-shares/register-list-share-subscribers.js";
 import { registerListSubscribers } from "./events/lists/register-list-subscribers.js";
+import { registerMealSubscribers } from "./events/meals/register-meal-subscribers.js";
 import { registerNoteFolderSubscribers } from "./events/note-folders/register-note-folder-subscribers.js";
 import { registerNoteShareSubscribers } from "./events/note-shares/register-note-share-subscribers.js";
 import { registerNoteSubscribers } from "./events/notes/register-note-subscribers.js";
@@ -25,6 +26,7 @@ export const relationsModule = {
     registerFileSubscribers(context);
     registerListSubscribers(context);
     registerListShareSubscribers(context);
+    registerMealSubscribers(context);
     registerNoteSubscribers(context);
     registerNoteShareSubscribers(context);
     registerNoteFolderSubscribers(context);

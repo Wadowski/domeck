@@ -1,18 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import type { LinkableEntityType } from "@offgrid/contracts";
 import type { Drive } from "../files/types.js";
 import type { LinkSubject } from "../relations/types.js";
 
-export type LinkPickerTargetType = "calendar-event" | "file" | "note";
+export type LinkPickerTargetType = LinkableEntityType;
 
-export type LinkPickerTypeTextId =
-  "linkPicker.type.calendar-event" | "linkPicker.type.file" | "linkPicker.type.note";
+export type LinkPickerTypeTextId = `linkPicker.type.${LinkPickerTargetType}`;
 
-export type LinkPickerSearchLabelTextId =
-  | "linkPicker.searchLabel.calendar-event"
-  | "linkPicker.searchLabel.file"
-  | "linkPicker.searchLabel.note";
+export type LinkPickerSearchLabelTextId = `linkPicker.searchLabel.${LinkPickerTargetType}`;
 
 export type LinkPickerPick = {
   readonly targetType: LinkPickerTargetType;
@@ -49,6 +46,12 @@ export type LinkPickerMessageTextId =
   | "linkPicker.emptySearch.file"
   | "linkPicker.emptySearch.note"
   | "linkPicker.empty.note"
+  | "linkPicker.empty.list"
+  | "linkPicker.empty.meal"
+  | "linkPicker.emptySearch.list"
+  | "linkPicker.emptySearch.meal"
+  | "linkPicker.loadFailed.list"
+  | "linkPicker.loadFailed.meal"
   | "linkPicker.drives.none"
   | "linkPicker.loadFailed.calendar-event"
   | "linkPicker.loadFailed.file"

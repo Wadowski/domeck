@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import type { LinkedIdsByType } from "../../../../link-picker/types.js";
 import type { LinkedItem } from "@offgrid/ui";
 import type { AsyncStatus } from "../../../../async-resource/types.js";
 import type { Drive, RemoveLinkTarget } from "../../../../files/types.js";
@@ -27,9 +28,7 @@ export type EventLinksSectionProps = EventLinksSectionViewProps | EventLinksSect
 export type EventLinkAction = {
   readonly eventId: string | null;
   readonly eventFamilyId: Drive["familyId"];
-  readonly linkedEventIds: ReadonlySet<string>;
-  readonly linkedFileIds: ReadonlySet<string>;
-  readonly linkedNoteIds: ReadonlySet<string>;
+  readonly linkedIdsByType: LinkedIdsByType;
   readonly onLinked: () => void;
   readonly onPick?: (pick: LinkPickerPick) => void;
 };

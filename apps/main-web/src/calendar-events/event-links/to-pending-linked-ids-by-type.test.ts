@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { LinkPickerPick } from "../../link-picker/types.js";
-import { pendingLinkedIds } from "./pending-linked-ids.js";
+import { toPendingLinkedIdsByType } from "./to-pending-linked-ids-by-type.js";
 
 const PICKS: LinkPickerPick[] = [
   { targetType: "file", targetId: "f1", familyId: null, label: "Plan.pdf" },
@@ -11,10 +11,10 @@ const PICKS: LinkPickerPick[] = [
   { targetType: "calendar-event", targetId: "e1", familyId: null, label: "Dentist" },
 ];
 
-describe("pendingLinkedIds", () => {
+describe("toPendingLinkedIdsByType", () => {
   it("returns the ids of the pending picks of the given type only", () => {
-    expect([...pendingLinkedIds(PICKS, "file")]).toEqual(["f1"]);
-    expect([...pendingLinkedIds(PICKS, "note")]).toEqual(["n1"]);
-    expect([...pendingLinkedIds(PICKS, "calendar-event")]).toEqual(["e1"]);
+    expect([...toPendingLinkedIdsByType(PICKS)["file"]]).toEqual(["f1"]);
+    expect([...toPendingLinkedIdsByType(PICKS)["note"]]).toEqual(["n1"]);
+    expect([...toPendingLinkedIdsByType(PICKS)["calendar-event"]]).toEqual(["e1"]);
   });
 });

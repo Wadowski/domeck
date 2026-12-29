@@ -35,7 +35,7 @@ const scenarios = new WeakMap<ScenarioWorld, LinkScenario>();
 export const linkScenario = (world: ScenarioWorld): LinkScenario => {
   let found = scenarios.get(world);
   if (found === undefined) {
-    found = { links: [], familyOfEntity: new Map() };
+    found = { links: [], familyOfEntity: new Map(), mealIds: new Map() };
     scenarios.set(world, found);
   }
   return found;
@@ -75,6 +75,10 @@ export const endpointNamed = async (
   const noteId = world.notes?.notes[title]?.id;
   if (noteId !== undefined) {
     return { entityType: "note", entityId: noteId };
+  }
+  const mealId = linkScenario(world).mealIds.get(title);
+  if (mealId !== undefined) {
+    return { entityType: "meal", entityId: mealId };
   }
   const listId = world.lists?.lists[title]?.id;
   if (listId !== undefined) {

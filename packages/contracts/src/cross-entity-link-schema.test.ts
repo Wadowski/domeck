@@ -48,10 +48,11 @@ describe("createCrossEntityLinkRequestSchema", () => {
     ).toBe("note");
   });
 
-  it("rejects a link that joins two notes", () => {
-    expect(() =>
-      createCrossEntityLinkRequestSchema.parse({ ...link, sourceType: "note", targetType: "note" }),
-    ).toThrow();
+  it("accepts a link that joins two notes", () => {
+    expect(
+      createCrossEntityLinkRequestSchema.parse({ ...link, sourceType: "note", targetType: "note" })
+        .targetType,
+    ).toBe("note");
   });
 
   it("rejects an entity id that is not a uuid", () => {

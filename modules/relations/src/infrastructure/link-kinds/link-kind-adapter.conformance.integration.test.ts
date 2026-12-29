@@ -116,6 +116,19 @@ describe("link kind adapter conformance", { timeout: 120_000 }, () => {
       [id],
     );
 
+  const seedMeal = async (id: string) => {
+    await db.admin.query(
+      `INSERT INTO relations.linkable_entity (entity_type, entity_id, user_id, title, source_version)
+       VALUES ('meal', $1, $2, 'Soup', 1)`,
+      [id, owner],
+    );
+  };
+  const removeMeal = (id: string) =>
+    db.admin.query(
+      "UPDATE relations.linkable_entity SET is_removed = true WHERE entity_type = 'meal' AND entity_id = $1",
+      [id],
+    );
+
   const cases = [
     {
       kind: "calendar-event" as const,
@@ -137,6 +150,14 @@ describe("link kind adapter conformance", { timeout: 120_000 }, () => {
       seed: seedList,
       trash: trashList,
       sharedAccess: "read" as const,
+    },
+    {
+      kind: "meal" as const,
+      governs: false,
+      seed: seedMeal,
+      trash: removeMeal,
+      sharedAccess: "write" as const,
+      strangerAccess: "write" as const,
     },
     {
       kind: "note" as const,
@@ -169,11 +190,15 @@ describe("link kind adapter conformance", { timeout: 120_000 }, () => {
         expect(ends[0]).toMatchObject({ entityType: testCase.kind, entityId: id, access: "write" });
       });
 
-      it("hides the end from a stranger", async () => {
+      it("shows the end to a stranger only when the kind is shared with everyone", async () => {
         const id = randomUUID();
         await testCase.seed(id);
 
-        expect(await resolveAs(strangerActing, testCase.kind, id)).toEqual([]);
+        const ends = await resolveAs(strangerActing, testCase.kind, id);
+
+        expect(ends.map((end) => end.access)).toEqual(
+          "strangerAccess" in testCase ? [testCase.strangerAccess] : [],
+        );
       });
 
       it("hides a trashed or removed end from its owner", async () => {

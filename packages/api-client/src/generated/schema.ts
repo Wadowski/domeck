@@ -2413,9 +2413,9 @@ export interface components {
         };
         CrossEntityLink: {
             id: string;
-            sourceType: "calendar-event" | "file" | "list" | "note";
+            sourceType: "calendar-event" | "file" | "list" | "meal" | "note";
             sourceId: string;
-            targetType: "calendar-event" | "file" | "list" | "note";
+            targetType: "calendar-event" | "file" | "list" | "meal" | "note";
             targetId: string;
             createdAt: string;
         };
@@ -2434,6 +2434,10 @@ export interface components {
             id: string;
             title: string;
         } | {
+            type: "meal";
+            id: string;
+            title: string;
+        } | {
             type: "note";
             id: string;
             title: string;
@@ -2441,9 +2445,9 @@ export interface components {
         CrossEntityLinkList: {
             links: {
                 id: string;
-                sourceType: "calendar-event" | "file" | "list" | "note";
+                sourceType: "calendar-event" | "file" | "list" | "meal" | "note";
                 sourceId: string;
-                targetType: "calendar-event" | "file" | "list" | "note";
+                targetType: "calendar-event" | "file" | "list" | "meal" | "note";
                 targetId: string;
                 createdAt: string;
                 title: string;
@@ -2462,6 +2466,10 @@ export interface components {
                     id: string;
                     title: string;
                 } | {
+                    type: "meal";
+                    id: string;
+                    title: string;
+                } | {
                     type: "note";
                     id: string;
                     title: string;
@@ -2470,9 +2478,9 @@ export interface components {
             }[];
         };
         CreateCrossEntityLinkRequest: {
-            sourceType: "calendar-event" | "file" | "list" | "note";
+            sourceType: "calendar-event" | "file" | "list" | "meal" | "note";
             sourceId: string;
-            targetType: "calendar-event" | "file" | "list" | "note";
+            targetType: "calendar-event" | "file" | "list" | "meal" | "note";
             targetId: string;
         };
         CalendarList: {
@@ -3437,9 +3445,9 @@ export interface components {
             };
             link: {
                 id: string;
-                sourceType: "calendar-event" | "file" | "list" | "note";
+                sourceType: "calendar-event" | "file" | "list" | "meal" | "note";
                 sourceId: string;
-                targetType: "calendar-event" | "file" | "list" | "note";
+                targetType: "calendar-event" | "file" | "list" | "meal" | "note";
                 targetId: string;
                 createdAt: string;
             };
@@ -7003,7 +7011,7 @@ export interface operations {
     listCrossEntityLinks: {
         parameters: {
             query: {
-                entityType: "calendar-event" | "file" | "list" | "note";
+                entityType: "calendar-event" | "file" | "list" | "meal" | "note";
                 entityId: string;
             };
             header?: never;

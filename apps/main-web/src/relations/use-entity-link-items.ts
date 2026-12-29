@@ -3,6 +3,7 @@
 
 import type { LinkedItemsMode } from "@offgrid/ui";
 import { useMemo, useState } from "react";
+import { useOpenMealRoute } from "../food/use-open-meal-route.js";
 import { useNavigate } from "react-router-dom";
 import { useOpenEventRoute } from "../calendar-events/use-open-event-route.js";
 import { toFileDetailsPath } from "../files/to-file-details-path.js";
@@ -26,16 +27,18 @@ export const useEntityLinkItems = (
   const openEvent = useOpenEventRoute();
   const openNote = useOpenNoteRoute();
   const openList = useOpenListRoute();
+  const openMeal = useOpenMealRoute();
   const items = useMemo(
     () =>
       toEntityLinkItems(state.links, {
         openEvent,
         openNote,
         openList,
+        openMeal,
         openFile: (driveId, fileId) => navigate(toFileDetailsPath(driveId, fileId)),
         requestRemove: mode === "edit" ? setRemoveTarget : undefined,
       }),
-    [state.links, navigate, openEvent, openNote, openList, mode],
+    [state.links, navigate, openEvent, openNote, openList, openMeal, mode],
   );
   return {
     status: state.status,
