@@ -64,7 +64,6 @@ export const tokens = {
   size: {
     header: "3.5rem",
     popover: "430px",
-    popoverListMax: "460px",
     popoverGutter: "1.5rem",
     detailsPanel: "22.5rem",
     fileTableMin: "36rem",

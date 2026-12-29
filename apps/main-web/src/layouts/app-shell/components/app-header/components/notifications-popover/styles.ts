@@ -5,7 +5,7 @@ import { cssVar, tokens } from "@offgrid/ui";
 import type { CSSProperties } from "react";
 import {
   NOTIFICATIONS_POPOVER_GUTTER,
-  NOTIFICATIONS_POPOVER_MAX_LIST_HEIGHT,
+  NOTIFICATIONS_POPOVER_MAX_HEIGHT,
   NOTIFICATIONS_POPOVER_MAX_WIDTH,
   NOTIFICATIONS_POPOVER_TOP,
   NOTIFICATIONS_POPOVER_WIDTH,
@@ -31,7 +31,7 @@ export const notificationsPopoverDialogStyle: CSSProperties = {
 export const notificationsPopoverSheetStyle: CSSProperties = {
   display: "flex",
   flexDirection: "column",
-  maxHeight: NOTIFICATIONS_POPOVER_MAX_LIST_HEIGHT,
+  maxHeight: NOTIFICATIONS_POPOVER_MAX_HEIGHT,
   minHeight: 0,
 };
 
