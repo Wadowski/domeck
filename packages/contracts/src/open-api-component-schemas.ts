@@ -121,6 +121,8 @@ import { systemUpdateSchema } from "./system-update-schema.js";
 import { systemUpdateCheckSchema } from "./system-update-check-schema.js";
 import { systemUpdateApplyResultSchema } from "./system-update-apply-result-schema.js";
 import { systemUpdateNightlySchema } from "./system-update-nightly-schema.js";
+import { systemUpdateChannelSchema } from "./system-update-channel-schema.js";
+import { updaterNightlySchema } from "./updater-nightly-schema.js";
 import { noteSchema } from "./note-schema.js";
 import { noteListSchema } from "./note-list-schema.js";
 import { noteTagCountListSchema } from "./note-tag-count-list-schema.js";
@@ -275,6 +277,8 @@ export const openApiComponentSchemas = {
   SystemUpdateCheck: systemUpdateCheckSchema,
   SystemUpdateApplyResult: systemUpdateApplyResultSchema,
   SystemUpdateNightly: systemUpdateNightlySchema,
+  SystemUpdateChannel: systemUpdateChannelSchema,
+  UpdaterNightly: updaterNightlySchema,
   Note: noteSchema,
   NoteList: noteListSchema,
   NoteTagCountList: noteTagCountListSchema,

@@ -46,7 +46,19 @@ describe("readNightlySetting", () => {
   });
 
   it.each([true, false])("returns the stored setting %s", async (enabled) => {
-    await expect(readWith(fetchReplying(() => jsonResponse({ enabled })))).resolves.toBe(enabled);
+    await expect(readWith(fetchReplying(() => jsonResponse({ enabled })))).resolves.toEqual({
+      enabled,
+      channel: "stable",
+    });
+  });
+
+  it("returns the release candidate channel when the server sends it", async () => {
+    const reply = () => jsonResponse({ enabled: true, channel: "candidate" });
+
+    await expect(readWith(fetchReplying(reply))).resolves.toEqual({
+      enabled: true,
+      channel: "candidate",
+    });
   });
 
   it.each([

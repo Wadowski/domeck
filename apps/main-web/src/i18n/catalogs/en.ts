@@ -715,6 +715,9 @@ export const en = {
       nightlyToggle: "Update automatically every night",
       nightlyHelp:
         "When this is on, the system checks for a new version at night and updates itself. A failed update rolls back automatically.",
+      channelToggle: "Get release candidates",
+      channelHelp:
+        "Also offer test versions that come out before a release. They can have bugs, and you cannot go back to an older version.",
       checkFailed: "The update check failed. Try again.",
       loadFailed: "Update status could not be loaded. Try again.",
       errors: {
@@ -725,6 +728,8 @@ export const en = {
         releaseSourceUnreachable:
           "The release source could not be reached. Check the network and try again.",
         currentVersionUnknown: "The running version is unknown, so the update cannot start.",
+        updaterOutdated:
+          "The updater is too old for release candidates. Run the install script again to update it.",
         generic: "The update could not start. Try again.",
       },
     },

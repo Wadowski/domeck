@@ -59,3 +59,17 @@ Feature: System update
     Given I am the admin
     When I turn on the nightly automatic update
     Then the nightly automatic update is turned on
+
+  Scenario: Release candidates are not offered by default
+    Given I am the admin
+    And a release candidate has been published
+    When I open the system update screen
+    Then release candidates are turned off
+    And the release candidate is not offered
+
+  Scenario: Admin who asks for release candidates is offered one
+    Given I am the admin
+    And a release candidate has been published
+    When I turn on release candidates
+    And I check for updates
+    Then the release candidate is offered

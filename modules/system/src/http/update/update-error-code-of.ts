@@ -7,6 +7,7 @@ import { NoUpdateAvailableError } from "../../application/errors/no-update-avail
 import { UpdateAlreadyRunningError } from "../../application/errors/update-already-running-error.js";
 import { UpdateNotAllowedError } from "../../application/errors/update-not-allowed-error.js";
 import { UpdaterFailedError } from "../../application/errors/updater-failed-error.js";
+import { UpdaterOutdatedError } from "../../application/errors/updater-outdated-error.js";
 import { UpdaterUnavailableError } from "../../application/errors/updater-unavailable-error.js";
 import type { UpdateErrorCode } from "../../types.js";
 
@@ -31,6 +32,9 @@ export const updateErrorCodeOf = (error: unknown): UpdateErrorCode | null => {
   }
   if (error instanceof UpdateNotAllowedError) {
     return "UPDATE_NOT_ALLOWED";
+  }
+  if (error instanceof UpdaterOutdatedError) {
+    return "UPDATER_OUTDATED";
   }
   return null;
 };

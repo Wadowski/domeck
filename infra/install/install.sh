@@ -17,7 +17,7 @@ DEFAULT_RELEASE_DOWNLOAD_BASE_URL=https://github.com
 RELEASE_DOWNLOAD_BASE_URL_PATTERN='^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$'
 WAIT_TIMEOUT_SECONDS=300
 RELEASE_REPOSITORY_PATTERN='^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'
-SEMVER_PATTERN='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+SEMVER_PATTERN='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(beta|rc)\.[1-9][0-9]*)?$'
 
 fail() {
   printf 'FAIL %s\n' "$1" >&2
@@ -268,7 +268,7 @@ is_semver() {
 }
 
 check_release_version() {
-  is_semver "$1" || fail "release: $2 must be X.Y.Z, got $1"
+  is_semver "$1" || fail "release: $2 must be X.Y.Z, X.Y.Z-rc.N or X.Y.Z-beta.N, got $1"
   printf '%s\n' "$1"
 }
 
@@ -382,9 +382,18 @@ start_stack() {
   compose_command "$1" up -d --wait --wait-timeout "$WAIT_TIMEOUT_SECONDS" || wait_failed_message
 }
 
+prerelease_number() {
+  case "$1" in
+    *-beta.*) printf '%s\n' $((1000000 + ${1##*.})) ;;
+    *-rc.*) printf '%s\n' $((2000000 + ${1##*.})) ;;
+    *) printf '%s\n' 3000000 ;;
+  esac
+}
+
 version_number() {
-  major=${1%%.*}
-  rest=${1#*.}
+  core=${1%%-*}
+  major=${core%%.*}
+  rest=${core#*.}
   minor=${rest%%.*}
   patch=${rest#*.}
   printf '%s\n' $((major * 1000000000000 + minor * 1000000 + patch))
@@ -393,6 +402,10 @@ version_number() {
 version_order() {
   first=$(version_number "$1")
   second=$(version_number "$2")
+  if [ "$first" -eq "$second" ]; then
+    first=$(prerelease_number "$1")
+    second=$(prerelease_number "$2")
+  fi
   if [ "$first" -gt "$second" ]; then
     printf '%s\n' gt
   elif [ "$first" -eq "$second" ]; then

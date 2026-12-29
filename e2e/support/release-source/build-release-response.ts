@@ -6,6 +6,7 @@ import { assetResponse } from "./asset-response.js";
 import { matchReleaseRoute } from "./match-release-route.js";
 import { readLatestVersion } from "./read-latest-version.js";
 import { readReleaseFile } from "./read-release-file.js";
+import { releaseListResponse } from "./release-list-response.js";
 import { releaseJsonResponse } from "./release-json-response.js";
 import type { ReleaseResponse } from "./types.js";
 
@@ -18,6 +19,8 @@ export const buildReleaseResponse = async (
     return NOT_FOUND_RESPONSE;
   }
   switch (route.kind) {
+    case "release-list":
+      return releaseListResponse(directory);
     case "latest-release":
       return releaseJsonResponse(directory, await readLatestVersion(directory));
     case "tagged-release":

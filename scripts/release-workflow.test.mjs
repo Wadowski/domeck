@@ -29,10 +29,12 @@ describe("release workflow", () => {
       "push:",
       "tags:",
       '- "v[0-9]+.[0-9]+.[0-9]+"',
+      '- "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"',
+      '- "v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]+"',
       "workflow_dispatch:",
       "inputs:",
       "version:",
-      "description: Version to release from main, as X.Y.Z",
+      "description: X.Y.Z to release from main, or X.Y.Z-rc.N or X.Y.Z-beta.N to release from next",
       "required: true",
       "type: string",
     ]);
@@ -47,9 +49,9 @@ describe("release workflow", () => {
     ]);
   });
 
-  it("releases manually only from main, after CI passed, and tags after the checks", () => {
+  it("releases manually only from the release branch, after CI passed, and tags after the checks", () => {
     const steps = [
-      '"$GITHUB_REF" != "refs/heads/main"',
+      '"$GITHUB_REF" != "refs/heads/$BRANCH"',
       "actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA",
       "git merge-base --is-ancestor",
       "MINIMUM_UPDATE_FROM",
@@ -98,6 +100,19 @@ describe("release workflow", () => {
 
   it("waits for the updater image before publishing the release", () => {
     assert.match(WORKFLOW, /needs: \[verify-tag, build-server, build-web, build-updater\]/);
+  });
+
+  it("takes pre-releases from next and stable releases from main", () => {
+    assert.match(WORKFLOW, /\*-\*\) branch=next prerelease=true ;;/);
+    assert.match(WORKFLOW, /\*\) branch=main prerelease=false ;;/);
+  });
+
+  it("keeps a pre-release away from stable installations", () => {
+    assert.match(WORKFLOW, /set -- --prerelease --latest=false/);
+    const minorTags = WORKFLOW.split("\n").filter((line) => line.includes("{{major}}.{{minor}}"));
+    for (const line of minorTags) {
+      assert.match(line, /enable=\$\{\{ needs\.verify-tag\.outputs\.prerelease != 'true' \}\}/);
+    }
   });
 
   it("never pushes a latest tag", () => {

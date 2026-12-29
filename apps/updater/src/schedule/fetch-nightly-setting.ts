@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { systemRoutes, systemUpdateNightlySchema } from "@offgrid/contracts";
+import { systemRoutes, updaterNightlySchema } from "@offgrid/contracts";
 import { NIGHTLY_SETTING_TIMEOUT_MILLISECONDS } from "../constants.js";
-import type { HttpFetch } from "../types.js";
+import type { HttpFetch, NightlySetting } from "../types.js";
 
-export const fetchNightlyEnabled = async (
+export const fetchNightlySetting = async (
   serverUrl: string,
   apiToken: string,
   httpFetch: HttpFetch,
-): Promise<boolean | undefined> => {
+): Promise<NightlySetting | undefined> => {
   try {
     const response = await httpFetch(
       new URL(`/api${systemRoutes.updaterNightly}`, serverUrl).toString(),
@@ -23,7 +23,8 @@ export const fetchNightlyEnabled = async (
     if (!response.ok) {
       return undefined;
     }
-    return systemUpdateNightlySchema.parse(await response.json()).enabled;
+    const { enabled, channel = "stable" } = updaterNightlySchema.parse(await response.json());
+    return { enabled, channel };
   } catch {
     return undefined;
   }

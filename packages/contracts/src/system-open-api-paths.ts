@@ -102,6 +102,21 @@ export const systemOpenApiPaths = {
       },
     },
   },
+  "/system/update/channel": {
+    put: {
+      operationId: "setSystemUpdateChannel",
+      requestBody: { required: true, content: jsonContent("SystemUpdateChannel") },
+      responses: {
+        "200": {
+          description: "The stored release channel. The last check result is cleared.",
+          content: jsonContent("SystemUpdateChannel"),
+        },
+        "400": validationFailed,
+        "401": unauthenticated,
+        "403": accessDenied,
+      },
+    },
+  },
   "/system/updater/nightly": {
     get: {
       operationId: "getSystemUpdaterNightly",
@@ -109,8 +124,8 @@ export const systemOpenApiPaths = {
         "Read by the updater with the shared updater bearer token, never by a browser or a signed-in person. The token is compared in constant time.",
       responses: {
         "200": {
-          description: "The stored nightly setting.",
-          content: jsonContent("SystemUpdateNightly"),
+          description: "The stored nightly setting, with the channel when it is not stable.",
+          content: jsonContent("UpdaterNightly"),
         },
         "401": errorResponse("UNAUTHENTICATED: the bearer token is missing or wrong."),
         "503": updaterUnavailable,

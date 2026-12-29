@@ -643,7 +643,10 @@ test("rejects an OFFGRID_VERSION that is not X.Y.Z", () => {
     });
 
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /^FAIL release: OFFGRID_VERSION must be X\.Y\.Z, got 1\.2$/m);
+    assert.match(
+      result.stderr,
+      /^FAIL release: OFFGRID_VERSION must be X\.Y\.Z, X\.Y\.Z-rc\.N or X\.Y\.Z-beta\.N, got 1\.2$/m,
+    );
     assert.equal(requestedUrls(root), "");
   });
 });
@@ -1247,5 +1250,25 @@ test("a fresh install prints the address, the admin step and the backup pointer"
     assert.match(result.stdout, /^Open Offgrid: http:\/\/\S+:8080$/m);
     assert.match(result.stdout, /create the admin account \(the first account becomes the admin\)/);
     assert.match(result.stdout, /^Back up: see infra\/README\.md, Backups$/m);
+  });
+});
+
+test("orders pre-releases before the release they lead to", () => {
+  const order = (left, right) =>
+    callFunction("version_order", { args: [left, right] }).stdout.trim();
+
+  assert.equal(order("1.3.0-rc.1", "1.3.0"), "lt");
+  assert.equal(order("1.3.0-beta.2", "1.3.0-rc.1"), "lt");
+  assert.equal(order("1.3.0-rc.10", "1.3.0-rc.9"), "gt");
+  assert.equal(order("1.3.0-rc.1", "1.2.9"), "gt");
+  assert.equal(order("1.3.0-rc.1", "1.3.0-rc.1"), "eq");
+});
+
+test("installs a release candidate that is named in OFFGRID_VERSION", () => {
+  withWorkspace((root) => {
+    const result = installCall(root, { env: { OFFGRID_VERSION: "1.3.0-rc.1" } });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^ok {2}stack: Offgrid 1\.3\.0-rc\.1 is running$/m);
   });
 });

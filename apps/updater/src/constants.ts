@@ -109,3 +109,5 @@ export const API_BODY_LIMIT_BYTES = 1024;
 export const NIGHTLY_SETTING_TIMEOUT_MILLISECONDS = 10000;
 
 export const NIGHTLY_SETTING_UNREADABLE_MESSAGE = "nightly setting could not be read";
+
+export const RELEASE_LIST_PAGE_SIZE = 100;

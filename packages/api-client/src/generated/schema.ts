@@ -1042,6 +1042,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/system/update/channel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setSystemUpdateChannel"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/system/updater/nightly": {
         parameters: {
             query?: never;
@@ -2947,6 +2963,7 @@ export interface components {
             } | null;
             running: boolean;
             nightlyEnabled: boolean;
+            channel: "stable" | "candidate";
         };
         SystemUpdateCheck: {
             currentVersion: string;
@@ -2961,6 +2978,13 @@ export interface components {
         };
         SystemUpdateNightly: {
             enabled: boolean;
+        };
+        SystemUpdateChannel: {
+            channel: "stable" | "candidate";
+        };
+        UpdaterNightly: {
+            enabled: boolean;
+            channel?: "candidate";
         };
         Note: {
             id: string;
@@ -7395,6 +7419,53 @@ export interface operations {
             };
         };
     };
+    setSystemUpdateChannel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SystemUpdateChannel"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SystemUpdateChannel"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     getSystemUpdaterNightly: {
         parameters: {
             query?: never;
@@ -7409,7 +7480,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SystemUpdateNightly"];
+                    "application/json": components["schemas"]["UpdaterNightly"];
                 };
             };
             401: {

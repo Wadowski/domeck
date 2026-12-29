@@ -6120,17 +6120,74 @@
         }
       }
     },
+    "/system/update/channel": {
+      "put": {
+        "operationId": "setSystemUpdateChannel",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemUpdateChannel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The stored release channel. The last check result is cleared.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemUpdateChannel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED: the request body does not match the request schema.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED: the request has no signed-in person.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ACCESS_DENIED: the signed-in person is not an instance admin.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/system/updater/nightly": {
       "get": {
         "operationId": "getSystemUpdaterNightly",
         "description": "Read by the updater with the shared updater bearer token, never by a browser or a signed-in person. The token is compared in constant time.",
         "responses": {
           "200": {
-            "description": "The stored nightly setting.",
+            "description": "The stored nightly setting, with the channel when it is not stable.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SystemUpdateNightly"
+                  "$ref": "#/components/schemas/UpdaterNightly"
                 }
               }
             }
@@ -18102,7 +18159,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+                "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-(beta|rc)\\.[1-9]\\d*)?$"
               },
               {
                 "type": "null"
@@ -18151,11 +18208,11 @@
                   },
                   "currentVersion": {
                     "type": "string",
-                    "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+                    "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-(beta|rc)\\.[1-9]\\d*)?$"
                   },
                   "targetVersion": {
                     "type": "string",
-                    "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+                    "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-(beta|rc)\\.[1-9]\\d*)?$"
                   },
                   "startedAt": {
                     "type": "string",
@@ -18341,6 +18398,13 @@
           },
           "nightlyEnabled": {
             "type": "boolean"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "candidate"
+            ]
           }
         },
         "required": [
@@ -18352,7 +18416,8 @@
           "runState",
           "lastRun",
           "running",
-          "nightlyEnabled"
+          "nightlyEnabled",
+          "channel"
         ],
         "additionalProperties": false
       },
@@ -18362,11 +18427,11 @@
         "properties": {
           "currentVersion": {
             "type": "string",
-            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-(beta|rc)\\.[1-9]\\d*)?$"
           },
           "latestVersion": {
             "type": "string",
-            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-(beta|rc)\\.[1-9]\\d*)?$"
           },
           "updateAvailable": {
             "type": "boolean"
@@ -18399,7 +18464,7 @@
           },
           "targetVersion": {
             "type": "string",
-            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-(beta|rc)\\.[1-9]\\d*)?$"
           }
         },
         "required": [
@@ -18414,6 +18479,40 @@
         "properties": {
           "enabled": {
             "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "SystemUpdateChannel": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "candidate"
+            ]
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "additionalProperties": false
+      },
+      "UpdaterNightly": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "channel": {
+            "type": "string",
+            "const": "candidate"
           }
         },
         "required": [
