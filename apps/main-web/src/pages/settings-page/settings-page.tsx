@@ -20,10 +20,10 @@ export const SettingsPage = () => {
   }
   if (!isCompact) {
     return (
-      <>
+      <div data-testid="settings-home">
         <SettingsProfilePage />
         <SettingsVersionRow />
-      </>
+      </div>
     );
   }
 

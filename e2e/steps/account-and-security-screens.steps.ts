@@ -89,6 +89,7 @@ const openSettingsSection = async (page: Page, sectionLabel: string): Promise<vo
   await openSettings(page);
   await page.getByRole("link", { name: new RegExp(`^${sectionLabel}`) }).click();
   await page.waitForURL((url) => url.pathname !== "/settings");
+  await expect(page.getByTestId("settings-home")).toHaveCount(0);
 };
 
 const fillPasswordForm = async (
