@@ -4,15 +4,29 @@
 import { tokens } from "@offgrid/ui";
 import type { CSSProperties } from "react";
 
-const DRIVE_SWITCHER_COLUMN = "20rem";
+const DRIVE_SWITCHER_COLUMN = "15rem";
 
-export const filesLayoutStyle = (narrow: boolean, detailsOpen: boolean): CSSProperties => ({
+const toColumns = (narrow: boolean, detailsOpen: boolean, drivesShown: boolean): string => {
+  if (narrow) {
+    return "minmax(0, 1fr)";
+  }
+  const columns = [
+    drivesShown ? DRIVE_SWITCHER_COLUMN : null,
+    "minmax(0, 1fr)",
+    detailsOpen ? tokens.size.detailsPanel : null,
+  ];
+  return columns.filter((column) => column !== null).join(" ");
+};
+
+export const filesLayoutStyle = (
+  narrow: boolean,
+  detailsOpen: boolean,
+  drivesShown: boolean,
+): CSSProperties => ({
   display: "grid",
-  gridTemplateColumns: narrow
-    ? "minmax(0, 1fr)"
-    : `minmax(0, 1fr) ${detailsOpen ? tokens.size.detailsPanel : DRIVE_SWITCHER_COLUMN}`,
+  gridTemplateColumns: toColumns(narrow, detailsOpen, drivesShown),
   alignItems: "start",
-  gap: detailsOpen ? tokens.space[5] : tokens.space[6],
+  gap: tokens.space[5],
   minWidth: 0,
 });
 

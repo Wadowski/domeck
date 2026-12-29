@@ -6,7 +6,7 @@ import { Outlet, useLocation, useMatch, useOutletContext, useParams } from "reac
 import { useIsNarrow } from "../../media/use-is-narrow.js";
 import { useDrives } from "../../files/use-drives.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
-import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
+import { PHONE_CHROME_MEDIA_QUERY, WIDE_MEDIA_QUERY } from "../../constants.js";
 import { FileDetailsPanel } from "../../pages/files-page/components/file-details-panel/file-details-panel.js";
 import { MoveResultNotice } from "../../pages/files-page/components/move-result-notice/move-result-notice.js";
 import { focusSelectedRow } from "../../pages/files-page/components/folder-contents/focus-selected-row.js";
@@ -34,8 +34,11 @@ export const FilesLayout = () => {
   const [moveNotice, setMoveNotice] = useState<MoveNotice | null>(null);
   const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
   const phone = useMediaQuery(PHONE_CHROME_MEDIA_QUERY);
+  const wide = useMediaQuery(WIDE_MEDIA_QUERY);
   const contentRef = useRef<HTMLDivElement>(null);
   const selectedFileId = toSelectedFileId(selection, location.pathname, narrow);
+  const detailsOpen = selectedFileId !== null;
+  const drivesShown = !narrow && (!detailsOpen || wide);
   const switcher: DriveSwitcherProps = {
     drives,
     status,
@@ -65,25 +68,26 @@ export const FilesLayout = () => {
   };
 
   const grid = (
-    <div style={filesLayoutStyle(narrow, selectedFileId !== null)} data-testid="files-layout">
+    <div style={filesLayoutStyle(narrow, detailsOpen, drivesShown)} data-testid="files-layout">
+      {drivesShown && (
+        <div style={filesLayoutAsideStyle}>
+          <DriveSwitcher {...switcher} />
+        </div>
+      )}
       <div ref={contentRef} style={filesLayoutContentStyle}>
         <MoveResultNotice notice={moveNotice} onDismiss={() => setMoveNotice(null)} />
         <Outlet context={context} />
       </div>
-      {!narrow && (
+      {!narrow && selectedFileId !== null && (
         <div style={filesLayoutAsideStyle}>
-          {selectedFileId === null ? (
-            <DriveSwitcher {...switcher} />
-          ) : (
-            <FileDetailsPanel
-              fileId={selectedFileId}
-              drives={drives}
-              changeCount={filesChangedCount}
-              onClose={closeDetails}
-              onFileChanged={onFileChanged}
-              onFileMoved={onFileMoved}
-            />
-          )}
+          <FileDetailsPanel
+            fileId={selectedFileId}
+            drives={drives}
+            changeCount={filesChangedCount}
+            onClose={closeDetails}
+            onFileChanged={onFileChanged}
+            onFileMoved={onFileMoved}
+          />
         </div>
       )}
     </div>
