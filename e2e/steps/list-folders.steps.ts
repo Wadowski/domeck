@@ -164,6 +164,17 @@ const createFamilyWithBen = async (world: ScenarioWorld, family: string): Promis
   return created.id;
 };
 
+const waitUntilFamilyFoldersListed = async (
+  world: ScenarioWorld,
+  familyId: string,
+): Promise<void> => {
+  const probeId = await createFolderAs(world, "Membership probe", familyId);
+  await waitUntilFolderListedFor(world, probeId, BEN);
+  const session = await ownSessionOf(world);
+  const removed = await deleteListFolderAs(world.api, session, probeId, familyId);
+  expect(removed.status, "Anna could not remove the membership probe folder").toBeLessThan(300);
+};
+
 const railFolderOf = (page: Page, folderId: string): Locator =>
   page.getByTestId(`rail-folder-${folderId}`);
 
@@ -201,7 +212,8 @@ const trashFolderRowOf = (page: Page, name: string): Locator =>
 Given(
   /^Anna and Ben belong to the family "([^"]*)" with no list folders$/,
   async ({ world }, family: string) => {
-    await createFamilyWithBen(world, family);
+    const familyId = await createFamilyWithBen(world, family);
+    await waitUntilFamilyFoldersListed(world, familyId);
   },
 );
 
