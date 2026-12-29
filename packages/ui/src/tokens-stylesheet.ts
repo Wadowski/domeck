@@ -94,6 +94,7 @@ export const tokensStylesheet = [
   .og-menu-panel { opacity: 0; transform: scale(0.96); transition: opacity var(--og-motion-duration-base) var(--og-motion-ease-exit), transform var(--og-motion-duration-base) var(--og-motion-ease-exit), overlay var(--og-motion-duration-base) allow-discrete, display var(--og-motion-duration-base) allow-discrete; }
   .og-menu-panel:popover-open { opacity: 1; transform: scale(1); transition-timing-function: var(--og-motion-ease-enter); }
   @starting-style { .og-menu-panel:popover-open { opacity: 0; transform: scale(0.96); } }
+  @media (max-width: 639px) { .og-menu-panel { transform: translateY(100%); } .og-menu-panel:popover-open { transform: translateY(0); } @starting-style { .og-menu-panel:popover-open { opacity: 0; transform: translateY(100%); } } }
   .og-menu-panel[data-placement="below"] { transform-origin: top right; }
   .og-menu-panel[data-placement="above"] { transform-origin: bottom right; }
 }`,
@@ -169,6 +170,8 @@ export const tokensStylesheet = [
   `.og-reveal-host:hover .og-reveal-add, .og-reveal-add:focus-within { opacity: 1; }`,
   `@media (hover: none) { .og-reveal-add { opacity: 1; } }`,
   `.og-dialog-sheet-handle { display: none; }`,
+  `.og-action-title { margin: 0; padding: var(--og-space-2) var(--og-space-3); overflow-wrap: anywhere; }`,
+  `.og-menu-title { display: none; }`,
   `@media (max-width: 639px) {
   .og-text-field-shell { position: relative; display: flex; align-items: center; gap: var(--og-space-7); padding: var(--og-space-8) var(--og-space-3); border-radius: var(--og-radius-lg); background: var(--og-color-surface-2); box-shadow: var(--og-elevation-1), inset 0 0 0 1px var(--og-color-outline); }
   .og-text-field-shell:focus-within { background: var(--og-color-surface); box-shadow: var(--og-elevation-focus); }
@@ -189,6 +192,11 @@ export const tokensStylesheet = [
   dialog.og-dialog-sheet.og-dialog-sheet-full { height: calc(100dvh - 2.5rem); max-height: none; }
   .og-dialog-sheet .og-dialog-sheet-handle { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: var(--og-space-2) 0; cursor: grab; touch-action: none; }
   .og-dialog-sheet-handle-pill { width: 2.5rem; height: 0.25rem; border-radius: var(--og-radius-full); background: color-mix(in srgb, var(--og-color-muted) 45%, transparent); }
+  .og-menu-title { display: block; }
+  .og-menu-panel { top: auto !important; right: 0 !important; bottom: 0 !important; left: 0 !important; width: 100%; max-width: none; max-height: 90dvh; overflow-y: auto; padding: 0 var(--og-space-3) calc(var(--og-space-3) + env(safe-area-inset-bottom, 0px)) !important; border-width: 1px 0 0 !important; border-radius: var(--og-radius-lg) var(--og-radius-lg) 0 0 !important; transform: translateY(100%); }
+  .og-menu-panel::before { content: ""; display: block; width: 2.5rem; height: 0.25rem; margin: 1.25rem auto; border-radius: var(--og-radius-full); background: color-mix(in srgb, var(--og-color-muted) 45%, transparent); }
+  .og-menu-panel:popover-open { transform: translateY(0); }
+  .og-menu-panel::backdrop { background: color-mix(in srgb, var(--og-color-fg) 15%, transparent); }
   @supports (transition-behavior: allow-discrete) {
   dialog.og-dialog-sheet { transition: transform var(--og-motion-duration-slow) var(--og-motion-ease-exit), overlay var(--og-motion-duration-slow) allow-discrete, display var(--og-motion-duration-slow) allow-discrete; }
   dialog.og-dialog-sheet[open] { transition-timing-function: var(--og-motion-ease-enter); }

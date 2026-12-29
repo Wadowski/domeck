@@ -8,5 +8,5 @@ export const actionSheetStyle: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   gap: cssVar("space-1"),
-  padding: cssVar("space-5"),
+  padding: cssVar("space-3"),
 };
