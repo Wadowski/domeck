@@ -15,7 +15,7 @@ export const driveSwitcherRowStyle = (active: boolean): CSSProperties => ({
   textDecoration: "none",
   color: cssVar("color-fg"),
   background: active
-    ? `color-mix(in srgb, ${cssVar("color-primary")} 6%, transparent)`
+    ? `color-mix(in srgb, ${cssVar("color-primary")} 6%, ${cssVar("color-surface")})`
     : cssVar("color-surface-low"),
   boxShadow: active ? `inset 0 0 0 2px ${cssVar("color-primary")}` : "none",
   minWidth: 0,

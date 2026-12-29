@@ -140,9 +140,11 @@ export const Menu = ({
         data-testid={menuTestId}
         onKeyDown={toMenuKeyDown(panelRef, close)}
       >
-        <div className="og-action-title og-menu-title" aria-hidden="true">
-          <Text variant="subheading" element="span" value={label} />
-        </div>
+        {isOpen && (
+          <div className="og-action-title og-menu-title" aria-hidden="true">
+            <Text variant="subheading" element="span" value={label} />
+          </div>
+        )}
         {items.map((item, index) => (
           <Fragment key={item.id}>
             {item.tone === "danger" && index > 0 ? (
