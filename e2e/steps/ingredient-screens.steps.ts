@@ -337,6 +337,18 @@ When("the person loads more ingredients", async ({ page }) => {
   await page.getByTestId(LOAD_MORE_TEST_ID).click();
 });
 
+Given("the person's browser prefers Polish", async ({ page }) => {
+  const session = await page.context().newCDPSession(page);
+  const userAgent = await page.evaluate(() => navigator.userAgent);
+  await session.send("Emulation.setUserAgentOverride", { userAgent, acceptLanguage: "pl-PL" });
+});
+
+Then("the form offers the category {string}", async ({ page }, category: string) => {
+  await expect(
+    page.getByTestId(CATEGORY_SELECT_TEST_ID).getByRole("option", { name: category, exact: true }),
+  ).toBeAttached();
+});
+
 When("the person opens the new ingredient form", async ({ page, world }) => {
   await openNewIngredientForm(page, world);
 });

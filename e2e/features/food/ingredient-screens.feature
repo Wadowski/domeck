@@ -216,3 +216,10 @@ Feature: Ingredient screens
     Then the page has no blocking accessibility violations
     When the person opens the ingredient "Oats" from the list
     Then the page has no blocking accessibility violations
+
+  @ui
+  Scenario: The create form stays in English for a person whose browser prefers Polish
+    Given a signed-in person
+    And the person's browser prefers Polish
+    When the person opens the new ingredient form
+    Then the form offers the category "Meat"
