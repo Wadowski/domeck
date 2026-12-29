@@ -32,7 +32,6 @@ import { ShareButton } from "../share-button/share-button.js";
 import { SharedChip } from "../shared-chip/shared-chip.js";
 import {
   mobileNoteEditorBodyStyle,
-  mobileSaveRowStyle,
   mobileTopBarStyle,
   noteEditorBodyStyle,
   noteEditorStackStyle,
@@ -138,12 +137,12 @@ export const NoteEditorBody = ({
             mode={formatting.mode}
             onModeChange={formatting.setMode}
             trailing={phoneTrailing}
+            status={
+              visibleSaveStatus === null ? null : (
+                <SaveIndicator status={visibleSaveStatus} onRetry={onFlush} />
+              )
+            }
           />
-          {visibleSaveStatus === null ? null : (
-            <div style={mobileSaveRowStyle}>
-              <SaveIndicator status={visibleSaveStatus} onRetry={onFlush} />
-            </div>
-          )}
         </div>
       ) : (
         <EditorHeader

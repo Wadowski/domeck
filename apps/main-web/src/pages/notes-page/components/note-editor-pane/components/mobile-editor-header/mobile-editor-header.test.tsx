@@ -65,4 +65,10 @@ describe("MobileEditorHeader", () => {
     renderHeader({ trailing: null });
     expect(screen.queryByTestId("mobile-editor-actions-row")).not.toBeInTheDocument();
   });
+
+  it("shows the save status in the actions row, even without actions", () => {
+    renderHeader({ status: <span data-testid="save-status">Saved</span> });
+    const actionsRow = screen.getByTestId("mobile-editor-actions-row");
+    expect(within(actionsRow).getByTestId("save-status")).toBeInTheDocument();
+  });
 });

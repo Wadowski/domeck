@@ -10,4 +10,5 @@ export type MobileEditorHeaderProps = {
   readonly mode?: NoteEditorMode;
   readonly onModeChange?: (mode: NoteEditorMode) => void;
   readonly trailing?: ReactNode;
+  readonly status?: ReactNode;
 };

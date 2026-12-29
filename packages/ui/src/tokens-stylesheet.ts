@@ -34,6 +34,7 @@ export const tokensStylesheet = [
   `.og-select-field { width: 100%; min-width: 0; box-sizing: border-box; min-height: 2.25rem; padding: var(--og-space-2) var(--og-space-9) var(--og-space-2) var(--og-space-3); border: none; border-radius: var(--og-radius-md); background: var(--og-color-surface-low); box-shadow: inset 0 0 0 1px var(--og-color-outline); color: var(--og-color-fg); font-family: var(--og-font-family-base); font-size: var(--og-font-size-body-md); line-height: var(--og-line-height-body-md); letter-spacing: var(--og-letter-spacing-body-md); }`,
   `.og-textarea { min-height: 4.5rem; resize: vertical; }`,
   `.og-textarea.og-textarea-bare { border-radius: var(--og-radius-sm); padding: var(--og-space-1) 0; background: transparent; border: none; box-shadow: none; }`,
+  `.og-textarea.og-textarea-bare.og-textarea-mono { field-sizing: content; min-height: 16rem; }`,
   `.og-textarea.og-textarea-bare:focus { background: transparent; box-shadow: var(--og-elevation-focus); }`,
   `.og-textarea.og-textarea-mono { font-family: var(--og-font-family-mono); }`,
   `.og-text-field-leading, .og-text-field-trailing { position: absolute; top: 50%; transform: translateY(-50%); display: flex; align-items: center; }`,
@@ -176,6 +177,8 @@ export const tokensStylesheet = [
   .og-text-field-shell .og-input:focus { background: transparent; box-shadow: none; }
   .og-text-field-shell.og-text-field-has-leading .og-input, .og-text-field-shell.og-text-field-has-trailing .og-input { padding: 0; }
   .og-text-field-leading, .og-text-field-trailing { position: static; transform: none; }
+  .og-text-field-shell:has(.og-text-field-title), .og-text-field-shell:has(.og-textarea-bare) { padding: 0; background: transparent; box-shadow: none; }
+  .og-text-field-shell:has(.og-text-field-title):focus-within, .og-text-field-shell:has(.og-textarea-bare):focus-within { background: transparent; box-shadow: var(--og-elevation-focus); }
   .og-text-field-invalid .og-input { box-shadow: none; }
   .og-select-field { min-height: 3rem; border-radius: var(--og-radius-lg); background: var(--og-color-surface-2); font-size: var(--og-font-size-body-lg); line-height: var(--og-line-height-body-lg); letter-spacing: var(--og-letter-spacing-body-lg); }
   dialog.og-dialog-sheet { position: fixed; top: auto; right: 0; bottom: 0; left: 0; width: 100%; max-width: none; max-height: 90dvh; height: auto; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); border: none; border-top: 1px solid var(--og-color-line); border-radius: var(--og-radius-lg) var(--og-radius-lg) 0 0; background: var(--og-color-surface); box-shadow: var(--og-elevation-2); overflow: hidden; opacity: 1; transform: translateY(100%); }

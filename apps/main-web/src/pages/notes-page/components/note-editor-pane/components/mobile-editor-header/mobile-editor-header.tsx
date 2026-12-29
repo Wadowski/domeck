@@ -2,16 +2,20 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { MaterialIcon, Text } from "@offgrid/ui";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { RouteMotionLink } from "../../../../../../route-transitions/route-motion-link/route-motion-link.js";
 import { ModeToggle } from "../mode-toggle/mode-toggle.js";
 import {
   mobileEditorActionsRowStyle,
+  mobileEditorActionsStyle,
   mobileEditorBackStyle,
   mobileEditorHeaderStyle,
   mobileEditorTopRowStyle,
 } from "./styles.js";
 import type { MobileEditorHeaderProps } from "./types.js";
+
+const hasContent = (node: ReactNode): boolean => node !== undefined && node !== null;
 
 export const MobileEditorHeader = ({
   backTo,
@@ -19,6 +23,7 @@ export const MobileEditorHeader = ({
   mode,
   onModeChange,
   trailing,
+  status,
 }: MobileEditorHeaderProps) => {
   const { t } = useTranslation();
   const folderName =
@@ -54,11 +59,12 @@ export const MobileEditorHeader = ({
           <ModeToggle mode={mode} onChange={onModeChange} size="touch" />
         )}
       </div>
-      {trailing === undefined || trailing === null ? null : (
+      {hasContent(trailing) || hasContent(status) ? (
         <div style={mobileEditorActionsRowStyle} data-testid="mobile-editor-actions-row">
-          {trailing}
+          <div>{status}</div>
+          <div style={mobileEditorActionsStyle}>{trailing}</div>
         </div>
-      )}
+      ) : null}
     </header>
   );
 };
