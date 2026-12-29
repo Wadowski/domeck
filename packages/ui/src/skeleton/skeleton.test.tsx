@@ -17,7 +17,7 @@ describe("Skeleton", () => {
 
     expect(block).toHaveAttribute("aria-hidden", "true");
     expect(block).toHaveAttribute("data-testid", "block");
-    expect(block).toHaveClass("og-pulse");
+    expect(block).toHaveClass("og-skeleton");
   });
 
   it.each([

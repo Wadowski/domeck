@@ -120,12 +120,13 @@ describe("tokens", () => {
     );
   });
 
-  it("defines four motion durations and three motion easings", () => {
+  it("defines five motion durations and three motion easings", () => {
     expect(tokens.motion.duration).toEqual({
       instant: "75ms",
       fast: "150ms",
       base: "200ms",
       slow: "300ms",
+      skeleton: "1600ms",
     });
     expect(tokens.motion.ease).toEqual({
       standard: "ease-in-out",
@@ -170,7 +171,7 @@ describe("tokens", () => {
 
   it("collapses every motion duration and caps transitions and loops under reduced motion", () => {
     expect(tokensStylesheet).toContain(
-      "@media (prefers-reduced-motion: reduce) { :root { --og-motion-duration-instant: 0.01ms; --og-motion-duration-fast: 0.01ms; --og-motion-duration-base: 0.01ms; --og-motion-duration-slow: 0.01ms; }",
+      "@media (prefers-reduced-motion: reduce) { :root { --og-motion-duration-instant: 0.01ms; --og-motion-duration-fast: 0.01ms; --og-motion-duration-base: 0.01ms; --og-motion-duration-slow: 0.01ms; --og-motion-duration-skeleton: 0.01ms; }",
     );
     expect(tokensStylesheet).toContain(
       "*, *::before, *::after { animation-duration: var(--og-motion-duration-instant) !important; transition-duration: var(--og-motion-duration-instant) !important; animation-iteration-count: 1 !important; scroll-behavior: auto; }",

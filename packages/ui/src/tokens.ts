@@ -79,7 +79,7 @@ export const tokens = {
   focusRing: { width: "3px", offset: "2px" },
   selectedRow: { barWidth: "3px" },
   motion: {
-    duration: { instant: "75ms", fast: "150ms", base: "200ms", slow: "300ms" },
+    duration: { instant: "75ms", fast: "150ms", base: "200ms", slow: "300ms", skeleton: "1600ms" },
     ease: {
       standard: "ease-in-out",
       enter: "cubic-bezier(0, 0, 0.2, 1)",
