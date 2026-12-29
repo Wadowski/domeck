@@ -156,12 +156,17 @@ describe("cross-entity link routes with a note end", { timeout: 120_000 }, () =>
   });
 
   it("links two notes", async () => {
-    const response = await send("POST", "/links", owner, {
-      sourceType: "note",
-      sourceId: annaNote,
-      targetType: "note",
-      targetId: familyNote,
-    });
+    const response = await send(
+      "POST",
+      "/links",
+      { userId: anna, familyId: home },
+      {
+        sourceType: "note",
+        sourceId: annaNote,
+        targetType: "note",
+        targetId: familyNote,
+      },
+    );
 
     expect(response.statusCode).toBe(201);
   });
