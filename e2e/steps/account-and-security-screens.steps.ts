@@ -88,6 +88,7 @@ const openSettings = async (page: Page): Promise<void> => {
 const openSettingsSection = async (page: Page, sectionLabel: string): Promise<void> => {
   await openSettings(page);
   await page.getByRole("link", { name: new RegExp(`^${sectionLabel}`) }).click();
+  await page.waitForURL((url) => url.pathname !== "/settings");
 };
 
 const fillPasswordForm = async (

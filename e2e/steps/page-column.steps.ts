@@ -37,11 +37,11 @@ const measurementsOf = (page: Page): PageColumnMeasurement[] => {
   return measurements;
 };
 
-const openPagesOnLaptop = async (page: Page, paths: readonly string[]) => {
+const openPagesOnLaptop = async (page: Page, paths: readonly string[], readyTestId?: string) => {
   await page.setViewportSize(LAPTOP_VIEWPORT);
   const measurements: PageColumnMeasurement[] = [];
   for (const path of paths) {
-    measurements.push(await measureContentPage(page, path));
+    measurements.push(await measureContentPage(page, path, readyTestId));
   }
   measurementsByPage.set(page, measurements);
 };
@@ -56,7 +56,7 @@ const openPagesOnPhone = async (page: Page, paths: readonly string[]) => {
 };
 
 When("I open each settings page on a laptop", async ({ page }) => {
-  await openPagesOnLaptop(page, SETTINGS_PATHS);
+  await openPagesOnLaptop(page, SETTINGS_PATHS, "settings-nav");
 });
 
 When("I open each family page on a laptop", async ({ page }) => {

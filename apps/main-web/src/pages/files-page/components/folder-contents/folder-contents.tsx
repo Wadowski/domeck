@@ -112,7 +112,10 @@ export const FolderContents = ({
     <div style={folderContentsStyle} data-testid="files-folder-contents">
       <MoveResultNotice notice={moveNotice} onDismiss={() => setMoveNotice(null)} />
       {listRows.rows.length > 0 ? (
-        <div style={view === "grid" && !phone ? folderContentsListStyle : folderContentsCardStyle}>
+        <div
+          style={view === "grid" && !phone ? folderContentsListStyle : folderContentsCardStyle}
+          data-testid="files-folder-card"
+        >
           {phone ? (
             <FolderList {...listProps} />
           ) : view === "grid" ? (

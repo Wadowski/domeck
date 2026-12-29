@@ -13,8 +13,12 @@ export const PHONE_VIEWPORT = { width: 390, height: 844 };
 export const measureContentPage = async (
   page: Page,
   path: string,
+  readyTestId?: string,
 ): Promise<PageColumnMeasurement> => {
   await page.goto(`${webBaseUrl()}${path}`);
+  if (readyTestId !== undefined) {
+    await expect(page.getByTestId(readyTestId), `${path} finished loading`).toBeVisible();
+  }
   const columns = page.getByTestId("page-column");
   await expect(columns.first(), `${path} shows a page column`).toBeVisible();
   await expect
