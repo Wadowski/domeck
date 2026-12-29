@@ -57,10 +57,10 @@ Feature: Account and security screens
     Then I am taken to the sign-in page
 
   @ui
-  Scenario: Settings pages share one centered column on desktop
+  Scenario: Settings pages keep one column beside the settings menu on desktop
     Given I am signed in
     When I open each settings page on a laptop
-    Then every opened page shows one centered column of the shared width
+    Then every opened page keeps one column of the shared width beside the menu
 
   @ui
   Scenario: Settings pages do not scroll sideways on a phone

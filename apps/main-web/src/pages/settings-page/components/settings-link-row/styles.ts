@@ -3,7 +3,7 @@
 
 import { cssVar, tokens } from "@offgrid/ui";
 import type { CSSProperties } from "react";
-import type { SettingsIconTone } from "../../types.js";
+import type { SettingsIconTone } from "./types.js";
 
 export const linkRowStyle = (isFirst: boolean): CSSProperties => ({
   display: "flex",

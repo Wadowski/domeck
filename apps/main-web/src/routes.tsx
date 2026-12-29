@@ -62,6 +62,7 @@ const NewIngredientPageRoute = lazyPage(loadFoodPages, "NewIngredientPage");
 const EditIngredientPageRoute = lazyPage(loadFoodPages, "EditIngredientPage");
 const MealDetailsPageRoute = lazyPage(loadFoodPages, "MealDetailsPage");
 const MealEditorPageRoute = lazyPage(loadFoodPages, "MealEditorPage");
+const SettingsShellRoute = lazyPage(loadSettingsPages, "SettingsShell");
 const SettingsRoute = lazyPage(loadSettingsPages, "SettingsPage");
 const SettingsFamiliesRoute = lazyPage(loadSettingsPages, "SettingsFamiliesPage");
 const FamilyManagerRoute = lazyPage(loadSettingsPages, "FamilyManagerPage");
@@ -134,17 +135,19 @@ export const appRoutes = createRoutesFromElements(
               <Route path="calendar/:calendarId" element={<EditCalendarRoute />} />
             </Route>
             <Route path="families/new" element={<CreateFamilySpaceRoute />} />
-            <Route path="settings" element={<SettingsRoute />} />
-            <Route path="settings/families" element={<SettingsFamiliesRoute />}>
-              <Route path=":familyId" element={<FamilyManagerRoute />} />
-            </Route>
-            <Route path="settings/profile" element={<SettingsProfileRoute />} />
-            <Route path="settings/password" element={<SettingsPasswordRoute />} />
-            <Route path="settings/devices" element={<SettingsDevicesRoute />} />
-            <Route path="settings/recovery-code" element={<SettingsRecoveryCodeRoute />} />
-            <Route element={<RequireAdmin />}>
-              <Route path="admin" element={<AdminRoute />} />
-              <Route path="admin/email" element={<AdminEmailRoute />} />
+            <Route element={<SettingsShellRoute />}>
+              <Route path="settings" element={<SettingsRoute />} />
+              <Route path="settings/families" element={<SettingsFamiliesRoute />}>
+                <Route path=":familyId" element={<FamilyManagerRoute />} />
+              </Route>
+              <Route path="settings/profile" element={<SettingsProfileRoute />} />
+              <Route path="settings/password" element={<SettingsPasswordRoute />} />
+              <Route path="settings/devices" element={<SettingsDevicesRoute />} />
+              <Route path="settings/recovery-code" element={<SettingsRecoveryCodeRoute />} />
+              <Route element={<RequireAdmin />}>
+                <Route path="admin" element={<AdminRoute />} />
+                <Route path="admin/email" element={<AdminEmailRoute />} />
+              </Route>
             </Route>
           </Route>
         </Route>

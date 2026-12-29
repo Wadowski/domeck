@@ -6,5 +6,6 @@ import type { ReactNode } from "react";
 
 export type SettingsSubpageProps = {
   readonly titleTextId: ParseKeys;
+  readonly descriptionTextId?: ParseKeys;
   readonly children: ReactNode;
 };

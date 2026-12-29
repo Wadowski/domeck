@@ -4,7 +4,7 @@
 import { IconTile, Text } from "@offgrid/ui";
 import {
   profileAvatarColors,
-  profileCardStyle,
+  profileHeaderStyle,
   profileRoleChipStyle,
   profileTextStyle,
 } from "./styles.js";
@@ -16,7 +16,7 @@ export const SettingsProfileCard = ({
   email,
   roleTextId,
 }: SettingsProfileCardProps) => (
-  <div style={profileCardStyle}>
+  <div style={profileHeaderStyle}>
     <IconTile size="3.5rem" shape="circle" {...profileAvatarColors}>
       {initials}
     </IconTile>

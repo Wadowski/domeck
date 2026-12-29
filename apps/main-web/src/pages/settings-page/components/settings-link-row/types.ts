@@ -7,3 +7,5 @@ export type SettingsLinkRowProps = {
   readonly link: SettingsLink;
   readonly isFirst: boolean;
 };
+
+export type SettingsIconTone = "accent" | "soft" | "good";

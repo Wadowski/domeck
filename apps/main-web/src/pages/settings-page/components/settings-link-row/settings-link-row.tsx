@@ -9,7 +9,7 @@ import type { SettingsLinkRowProps } from "./types.js";
 export const SettingsLinkRow = ({ link, isFirst }: SettingsLinkRowProps) => (
   <RouteMotionLink motion="fade" to={link.path} style={linkRowStyle(isFirst)}>
     <span style={{ display: "flex", alignItems: "center", gap: "0.75rem", minWidth: 0 }}>
-      <IconTile size="2rem" {...settingsIconColors(link.tone)}>
+      <IconTile size="2rem" {...settingsIconColors("soft")}>
         <MaterialIcon name={link.iconName} size="19px" color="currentColor" />
       </IconTile>
       <span style={linkTextStyle}>

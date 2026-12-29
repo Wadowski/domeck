@@ -22,6 +22,11 @@ const sessionAs = (instanceRole: "admin" | "member") => ({
 });
 
 const renderSettingsAs = (instanceRole: "admin" | "member") => {
+  vi.spyOn(window, "matchMedia").mockReturnValue({
+    matches: true,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  } as unknown as MediaQueryList);
   vi.mocked(useSession).mockReturnValue(sessionAs(instanceRole) as ReturnType<typeof useSession>);
   vi.mocked(webSystemClient.version).mockResolvedValue({ version: "1.2.3" });
   render(
@@ -39,14 +44,14 @@ describe("SettingsPage", () => {
   it("offers the admin settings link to an admin", () => {
     renderSettingsAs("admin");
 
-    expect(screen.getByText("Administration", { exact: true })).toBeInTheDocument();
+    expect(screen.getByText("Server", { exact: true })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Admin settings/ })).toHaveAttribute("href", "/admin");
   });
 
   it("does not show the administration section to a member", () => {
     renderSettingsAs("member");
 
-    expect(screen.queryByText("Administration", { exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByText("Server", { exact: true })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Admin settings/ })).not.toBeInTheDocument();
   });
 });

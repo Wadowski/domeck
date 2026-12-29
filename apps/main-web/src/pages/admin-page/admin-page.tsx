@@ -61,7 +61,7 @@ const AdminContent = () => {
   };
 
   return (
-    <SettingsSubpage titleTextId="admin.heading">
+    <SettingsSubpage titleTextId="admin.heading" descriptionTextId="settings.adminDescription">
       <AsyncResourceView
         resource={toAsyncResource(status, { users, registrationOpen })}
         skeleton={<AdminPageSkeleton />}

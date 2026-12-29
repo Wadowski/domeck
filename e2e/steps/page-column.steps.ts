@@ -7,6 +7,7 @@ import { test } from "../support/fixtures.js";
 import {
   expectNoSidewaysScroll,
   expectSharedCenteredColumn,
+  expectSharedColumnBesideMenu,
   LAPTOP_VIEWPORT,
   measureContentPage,
   PHONE_VIEWPORT,
@@ -84,4 +85,8 @@ Then("every opened page shows one centered column of the shared width", async ({
 
 Then("no opened page scrolls sideways", async ({ page }) => {
   expectNoSidewaysScroll(measurementsOf(page));
+});
+
+Then("every opened page keeps one column of the shared width beside the menu", async ({ page }) => {
+  expectSharedColumnBesideMenu(measurementsOf(page));
 });

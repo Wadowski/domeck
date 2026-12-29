@@ -17,7 +17,6 @@ export const measureContentPage = async (
   await page.goto(`${webBaseUrl()}${path}`);
   const columns = page.getByTestId("page-column");
   await expect(columns.first(), `${path} shows a page column`).toBeVisible();
-  // A column can be visible before it has a layout box (mid-transition); poll until both are laid out.
   await expect
     .poll(
       async () =>
@@ -65,5 +64,21 @@ export const expectNoSidewaysScroll = (measurements: readonly PageColumnMeasurem
     expect(measurement.scrollsSideways, `${measurement.path} scrolls sideways on a phone`).toBe(
       false,
     );
+  }
+};
+
+export const expectSharedColumnBesideMenu = (
+  measurements: readonly PageColumnMeasurement[],
+): void => {
+  for (const measurement of measurements) {
+    expect(measurement.columnCount, `${measurement.path} has one page column`).toBe(1);
+    expect(
+      Math.abs(measurement.width - PAGE_COLUMN_WIDTH_PX),
+      `${measurement.path} column width`,
+    ).toBeLessThanOrEqual(CENTERING_TOLERANCE_PX);
+    expect(
+      Math.abs(measurement.leftGap - (measurements[0]?.leftGap ?? 0)),
+      `${measurement.path} column position`,
+    ).toBeLessThanOrEqual(CENTERING_TOLERANCE_PX);
   }
 };

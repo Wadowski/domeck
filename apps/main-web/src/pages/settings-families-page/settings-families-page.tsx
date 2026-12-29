@@ -3,6 +3,7 @@
 
 import { Outlet, useOutletContext } from "react-router-dom";
 import { FamilySpaceList } from "../../lists/family-space-list/family-space-list.js";
+import { SettingsCard } from "../../layouts/settings-card/settings-card.js";
 import { SettingsSubpage } from "../../layouts/settings-subpage/settings-subpage.js";
 import type { FamiliesContext } from "../../types.js";
 
@@ -10,9 +11,14 @@ export const SettingsFamiliesPage = () => {
   const familiesContext = useOutletContext<FamiliesContext>();
 
   return (
-    <SettingsSubpage titleTextId="families.managerHeading">
-      <FamilySpaceList />
-      <Outlet context={familiesContext} />
+    <SettingsSubpage
+      titleTextId="families.managerHeading"
+      descriptionTextId="settings.familyDescription"
+    >
+      <SettingsCard>
+        <FamilySpaceList />
+        <Outlet context={familiesContext} />
+      </SettingsCard>
     </SettingsSubpage>
   );
 };

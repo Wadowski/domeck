@@ -8,3 +8,4 @@ export { SettingsPage } from "../../pages/settings-page/settings-page.js";
 export { SettingsPasswordPage } from "../../pages/settings-password-page/settings-password-page.js";
 export { SettingsProfilePage } from "../../pages/settings-profile-page/settings-profile-page.js";
 export { SettingsRecoveryCodePage } from "../../pages/settings-recovery-code-page/settings-recovery-code-page.js";
+export { SettingsShell } from "../../layouts/settings-shell/settings-shell.js";

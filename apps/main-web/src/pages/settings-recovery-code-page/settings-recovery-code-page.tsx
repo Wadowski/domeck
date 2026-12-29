@@ -7,7 +7,9 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { webAuthClient } from "../../api/web-api-client.js";
 import { RecoveryCodeActions } from "../create-account-page/components/recovery-code-actions/recovery-code-actions.js";
-import { actionBlockStyle, errorBannerStyle, formStyle } from "../../forms/shared/styles.js";
+import { errorBannerStyle, formStyle } from "../../forms/shared/styles.js";
+import { SettingsCard } from "../../layouts/settings-card/settings-card.js";
+import { settingsActionStyle } from "../../layouts/settings-card/styles.js";
 import { SettingsSubpage } from "../../layouts/settings-subpage/settings-subpage.js";
 
 export const SettingsRecoveryCodePage = () => {
@@ -32,50 +34,55 @@ export const SettingsRecoveryCodePage = () => {
   };
 
   return (
-    <SettingsSubpage titleTextId="settings.recoveryLabel">
-      <Text variant="body" textId="settings.recoveryBody" />
-      <form
-        data-testid="settings-recovery-form"
-        onSubmit={handleSubmit}
-        noValidate
-        style={formStyle}
-      >
-        <TextField
-          data-testid="settings-recovery-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          label={<Text variant="label" textId="settings.recoveryConfirmPassword" />}
-          error={
-            passwordIncorrect ? (
-              <Text variant="error" textId="settings.currentPasswordIncorrect" />
-            ) : undefined
-          }
-        />
-        <div style={actionBlockStyle}>
-          <Button
-            type="submit"
-            data-testid="settings-recovery-generate"
-            disabled={status === "saving"}
-          >
-            <Text variant="action" textId="settings.recoveryGenerate" />
-          </Button>
-          <div role="status" style={errorBannerStyle}>
-            {status === "failed" && !passwordIncorrect && (
-              <Text variant="error" textId="settings.failed" />
-            )}
+    <SettingsSubpage
+      titleTextId="settings.recoveryLabel"
+      descriptionTextId="settings.recoveryDescription"
+    >
+      <SettingsCard>
+        <Text variant="body" textId="settings.recoveryBody" />
+        <form
+          data-testid="settings-recovery-form"
+          onSubmit={handleSubmit}
+          noValidate
+          style={formStyle}
+        >
+          <TextField
+            data-testid="settings-recovery-password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            label={<Text variant="label" textId="settings.recoveryConfirmPassword" />}
+            error={
+              passwordIncorrect ? (
+                <Text variant="error" textId="settings.currentPasswordIncorrect" />
+              ) : undefined
+            }
+          />
+          <div style={settingsActionStyle}>
+            <Button
+              type="submit"
+              data-testid="settings-recovery-generate"
+              disabled={status === "saving"}
+            >
+              <Text variant="action" textId="settings.recoveryGenerate" />
+            </Button>
+            <div role="status" style={errorBannerStyle}>
+              {status === "failed" && !passwordIncorrect && (
+                <Text variant="error" textId="settings.failed" />
+              )}
+            </div>
           </div>
-        </div>
-      </form>
-      {recoveryCode !== undefined && (
-        <div>
-          <Text variant="status" textId="settings.recoveryGenerated" />
-          <Text variant="label" value={recoveryCode} />
-          <RecoveryCodeActions recoveryCode={recoveryCode} />
-        </div>
-      )}
+        </form>
+        {recoveryCode !== undefined && (
+          <div>
+            <Text variant="status" textId="settings.recoveryGenerated" />
+            <Text variant="label" value={recoveryCode} />
+            <RecoveryCodeActions recoveryCode={recoveryCode} />
+          </div>
+        )}
+      </SettingsCard>
     </SettingsSubpage>
   );
 };

@@ -17,7 +17,6 @@ const WRONG_PASSWORD = "not the right passphrase";
 const RENAMED = "Anna Kowalska";
 const FAMILY_NAME = "Rostova Family";
 const UNAUTHORIZED = 401;
-const SETTINGS_PATH = /^\/settings(\/|$)/;
 const FIREFOX_LINUX_USER_AGENT =
   "Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0";
 
@@ -82,11 +81,7 @@ const openSettings = async (page: Page): Promise<void> => {
   if (pathOf(page) === "/settings") {
     return;
   }
-  if (SETTINGS_PATH.test(pathOf(page))) {
-    await page.getByRole("link", { name: "Back to settings" }).click();
-  } else {
-    await openSettingsFromSidebar(page);
-  }
+  await openSettingsFromSidebar(page);
   await page.waitForURL(`${webBaseUrl()}/settings`);
 };
 
