@@ -10,7 +10,7 @@ export const DevicesListSkeleton = () => (
   <SkeletonGroup testId="settings-devices-skeleton">
     <ul style={settingsDeviceListStyle}>
       {DEVICE_ROW_SKELETON_ROWS.map((row) => (
-        <li key={row} style={settingsDeviceRowStyle}>
+        <li key={row} style={settingsDeviceRowStyle(row === DEVICE_ROW_SKELETON_ROWS[0])}>
           <div style={deviceRowSkeletonTextStyle}>
             <Skeleton variant="line" width="50%" height="1rem" />
             <Skeleton variant="line" width="35%" height="0.75rem" />

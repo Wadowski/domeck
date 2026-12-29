@@ -10,7 +10,7 @@ import { MealStepsCard } from "../meal-steps-card/meal-steps-card.js";
 import { mealDetailsColumnStyle, mealDetailsGridStyle } from "./styles.js";
 import type { MealDetailsBodyProps } from "./types.js";
 
-export const MealDetailsBody = ({ page }: MealDetailsBodyProps) => {
+export const MealDetailsBody = ({ page, links }: MealDetailsBodyProps) => {
   const wide = useMediaQuery(WIDE_MEAL_DETAILS_MEDIA_QUERY);
   const phone = useMediaQuery(PHONE_CHROME_MEDIA_QUERY);
   const ingredients = (
@@ -29,6 +29,7 @@ export const MealDetailsBody = ({ page }: MealDetailsBodyProps) => {
       {ingredients}
       <div style={mealDetailsColumnStyle}>
         {steps}
+        {links}
         {versions}
       </div>
       {nutrition}
@@ -38,6 +39,7 @@ export const MealDetailsBody = ({ page }: MealDetailsBodyProps) => {
       {phone ? nutrition : null}
       {ingredients}
       {steps}
+      {links}
       {versions}
       {phone ? null : nutrition}
     </div>

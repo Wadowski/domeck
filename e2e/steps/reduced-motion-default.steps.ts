@@ -13,16 +13,16 @@ After(({ page }) => {
   releaseEveryHeld(page);
 });
 
-const PULSE_SELECTOR = ".og-pulse";
-const MOTION_DURATION_SLOW_SECONDS = 0.3;
+const SKELETON_SELECTOR = ".og-skeleton";
+const SKELETON_SWEEP_SECONDS = 1.6;
 const NO_MOTION_SECONDS = 0.001;
 const INFINITE = "infinite";
 const SINGLE_RUN = "1";
 
 const pulseTimingOf = (page: Page): Promise<{ iterations: string[]; seconds: number[] }> =>
   page.evaluate(
-    ([testId, pulseSelector]) => {
-      const element = document.querySelector(`[data-testid="${testId}"] ${pulseSelector}`);
+    ([testId, skeletonSelector]) => {
+      const element = document.querySelector(`[data-testid="${testId}"] ${skeletonSelector}`);
       if (element === null) {
         return { iterations: [], seconds: [] };
       }
@@ -32,7 +32,7 @@ const pulseTimingOf = (page: Page): Promise<{ iterations: string[]; seconds: num
         seconds: style.animationDuration.split(",").map((value) => parseFloat(value.trim())),
       };
     },
-    [FILES_FOLDER_LOADING_TEST_ID, PULSE_SELECTOR] as const,
+    [FILES_FOLDER_LOADING_TEST_ID, SKELETON_SELECTOR] as const,
   );
 
 Then("the loading skeleton does not pulse", async ({ page }) => {
@@ -44,5 +44,5 @@ Then("the loading skeleton does not pulse", async ({ page }) => {
 Then("the loading skeleton pulses", async ({ page }) => {
   const timing = await pulseTimingOf(page);
   expect(timing.iterations).toEqual([INFINITE]);
-  expect(timing.seconds).toEqual([MOTION_DURATION_SLOW_SECONDS]);
+  expect(timing.seconds).toEqual([SKELETON_SWEEP_SECONDS]);
 });

@@ -107,11 +107,11 @@ Then("the file details panel is not shown", async ({ page }) => {
 });
 
 Then("the table takes the full width", async ({ page }) => {
-  const table = page.getByRole("table", { name: "Folder contents" });
+  const card = page.getByTestId("files-folder-card");
   const container = page.getByTestId("files-folder-contents");
-  const tableBox = await table.boundingBox();
+  const cardBox = await card.boundingBox();
   const containerBox = await container.boundingBox();
-  expect(tableBox?.width ?? 0).toBeGreaterThanOrEqual((containerBox?.width ?? 0) - 1);
+  expect(cardBox?.width ?? 0).toBeGreaterThanOrEqual((containerBox?.width ?? 0) - 1);
 });
 
 Then("the file details panel is on the right of the table", async ({ page }) => {

@@ -26,7 +26,7 @@ export const MenuItem = ({
     onClick={onSelect}
   >
     <MaterialIcon name={icon} size="1.25rem" color={menuItemIconColor(tone)} />
-    {label !== undefined ? <Text variant="action" value={label} /> : null}
-    {label === undefined && textId !== undefined ? <Text variant="action" textId={textId} /> : null}
+    {label !== undefined ? <Text variant="body" value={label} /> : null}
+    {label === undefined && textId !== undefined ? <Text variant="body" textId={textId} /> : null}
   </button>
 );

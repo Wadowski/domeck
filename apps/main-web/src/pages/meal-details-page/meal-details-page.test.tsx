@@ -13,6 +13,10 @@ vi.mock("../../meals/load-meal-details-page.js", () => ({
   loadMealDetailsPage: mocks.loadMealDetailsPage,
 }));
 
+vi.mock("./components/meal-links-section/meal-links-section.js", () => ({
+  MealLinksSection: () => null,
+}));
+
 const page = {
   details: {
     title: "Porridge",

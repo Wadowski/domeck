@@ -33,9 +33,16 @@ export const mobileEditorBackStyle: CSSProperties = {
 export const mobileEditorActionsRowStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
-  justifyContent: "flex-end",
+  justifyContent: "space-between",
   flexWrap: "wrap",
   gap: tokens.space[2],
   minWidth: 0,
   minHeight: "2.75rem",
+};
+
+export const mobileEditorActionsStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: tokens.space[2],
+  marginLeft: "auto",
 };

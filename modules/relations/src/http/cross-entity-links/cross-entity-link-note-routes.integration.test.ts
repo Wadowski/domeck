@@ -155,16 +155,20 @@ describe("cross-entity link routes with a note end", { timeout: 120_000 }, () =>
     expect(reverse.json().id).toBe(first.json().id);
   });
 
-  it("refuses a link that joins two notes with 422", async () => {
-    const response = await send("POST", "/links", owner, {
-      sourceType: "note",
-      sourceId: annaNote,
-      targetType: "note",
-      targetId: familyNote,
-    });
+  it("links two notes", async () => {
+    const response = await send(
+      "POST",
+      "/links",
+      { userId: anna, familyId: home },
+      {
+        sourceType: "note",
+        sourceId: annaNote,
+        targetType: "note",
+        targetId: familyNote,
+      },
+    );
 
-    expect(response.statusCode).toBe(422);
-    expect(response.json()).toMatchObject({ code: "LINK_PAIR_NOT_ALLOWED" });
+    expect(response.statusCode).toBe(201);
   });
 
   it("refuses a link with an unknown end type with 400", async () => {

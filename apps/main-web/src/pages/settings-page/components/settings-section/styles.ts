@@ -22,6 +22,6 @@ export const sectionCardStyle: CSSProperties = {
   flexDirection: "column",
   borderRadius: cssVar("radius-lg"),
   background: cssVar("color-surface"),
-  boxShadow: cssVar("elevation-1"),
+  border: `1px solid ${cssVar("color-line")}`,
   overflow: "hidden",
 };

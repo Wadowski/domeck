@@ -16,7 +16,7 @@ export const CalendarsPanel = () => {
   const { calendars, listStatus, refreshCalendars } = calendarsState;
 
   return (
-    <div style={calendarsPageStyle}>
+    <div style={calendarsPageStyle} data-testid="calendars-panel">
       <div style={calendarsHeaderStyle}>
         <Text variant="heading" textId="calendar.calendars.heading" />
         <Button

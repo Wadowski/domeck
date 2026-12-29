@@ -26,8 +26,13 @@ const FILE_ITEM: LinkedItem = {
 const LINK_ACTION: NoteLinkAction = {
   noteId: "note-1",
   familyId: null,
-  linkedFileIds: new Set(),
-  linkedEventIds: new Set(),
+  linkedIdsByType: {
+    "calendar-event": new Set(),
+    file: new Set(),
+    note: new Set(),
+    list: new Set(),
+    meal: new Set(),
+  },
   onLinked: vi.fn(),
 };
 
@@ -103,7 +108,7 @@ describe("NoteLinksSection", () => {
     expect(screen.queryByTestId("note-links-add")).not.toBeInTheDocument();
   });
 
-  it("opens the picker on the event and file types only, with the event type first", () => {
+  it("opens the picker on every linkable type, with the event type first", () => {
     renderEditSection();
 
     fireEvent.click(screen.getByTestId("note-links-add"));
@@ -111,7 +116,9 @@ describe("NoteLinksSection", () => {
     expect(screen.getByRole("dialog", { name: "Link an entity" })).toBeInTheDocument();
     expect(screen.getByTestId("segmented-option-calendar-event")).toBeInTheDocument();
     expect(screen.getByTestId("segmented-option-file")).toBeInTheDocument();
-    expect(screen.queryByTestId("segmented-option-note")).not.toBeInTheDocument();
+    expect(screen.getByTestId("segmented-option-note")).toBeInTheDocument();
+    expect(screen.getByTestId("segmented-option-list")).toBeInTheDocument();
+    expect(screen.getByTestId("segmented-option-meal")).toBeInTheDocument();
   });
 
   it("closes the picker when cancelled", () => {

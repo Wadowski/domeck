@@ -5,6 +5,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { cssVar } from "../css-var.js";
 import { Button } from "../button/button.js";
 import { MaterialIcon } from "../material-icon/material-icon.js";
+import { Text } from "../text/text.js";
 import { MenuItem } from "./components/menu-item/menu-item.js";
 import { menuDividerStyle, menuPanelStyle } from "./styles.js";
 import { toMenuKeyDown } from "./to-menu-key-down.js";
@@ -139,6 +140,11 @@ export const Menu = ({
         data-testid={menuTestId}
         onKeyDown={toMenuKeyDown(panelRef, close)}
       >
+        {isOpen && (
+          <div className="og-action-title og-menu-title" aria-hidden="true">
+            <Text variant="subheading" element="span" value={label} />
+          </div>
+        )}
         {items.map((item, index) => (
           <Fragment key={item.id}>
             {item.tone === "danger" && index > 0 ? (

@@ -9,7 +9,7 @@ import { linkableEntityTypeSchema } from "./linkable-entity-type-schema.js";
 import { linkableKinds } from "./linkable-kinds.js";
 
 const uuid = "11111111-1111-4111-8111-111111111111";
-const kinds = ["calendar-event", "file", "list", "note"] as const;
+const kinds = ["calendar-event", "file", "list", "meal", "note"] as const;
 
 describe("linkable kind registry", () => {
   it("derives the type enum from the registry", () => {
@@ -22,47 +22,32 @@ describe("linkable kind registry", () => {
     );
   });
 
-  it("refuses note with note and list with list, and allows every other pair", () => {
-    const allowed = kinds.flatMap((source) =>
+  it("allows every kind to link with every kind", () => {
+    const refused = kinds.flatMap((source) =>
       kinds
-        .filter((target) => isLinkablePair(source, target))
+        .filter((target) => !isLinkablePair(source, target))
         .map((target) => `${source}>${target}`),
     );
-    expect(allowed.sort()).toEqual(
-      [
-        "calendar-event>calendar-event",
-        "calendar-event>file",
-        "calendar-event>list",
-        "calendar-event>note",
-        "file>calendar-event",
-        "file>file",
-        "file>list",
-        "file>note",
-        "list>calendar-event",
-        "list>file",
-        "list>note",
-        "note>calendar-event",
-        "note>file",
-        "note>list",
-      ].sort(),
-    );
+    expect(refused).toEqual([]);
   });
 
-  it("refuses a note linked to a note at the request boundary", () => {
+  it("accepts a note linked to a note and a meal at the request boundary", () => {
+    for (const targetType of ["note", "meal"]) {
+      const result = createCrossEntityLinkRequestSchema.safeParse({
+        sourceType: "note",
+        sourceId: uuid,
+        targetType,
+        targetId: uuid,
+      });
+      expect(result.success).toBe(true);
+    }
+  });
+
+  it("refuses a kind that is not registered at the request boundary", () => {
     const result = createCrossEntityLinkRequestSchema.safeParse({
       sourceType: "note",
       sourceId: uuid,
-      targetType: "note",
-      targetId: uuid,
-    });
-    expect(result.success).toBe(false);
-  });
-
-  it("refuses a list linked to a list at the request boundary", () => {
-    const result = createCrossEntityLinkRequestSchema.safeParse({
-      sourceType: "list",
-      sourceId: uuid,
-      targetType: "list",
+      targetType: "ingredient",
       targetId: uuid,
     });
     expect(result.success).toBe(false);

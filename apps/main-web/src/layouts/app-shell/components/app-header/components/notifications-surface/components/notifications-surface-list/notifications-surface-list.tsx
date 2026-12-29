@@ -30,6 +30,7 @@ export const NotificationsSurfaceList = ({
       empty={<NotificationsEmptyState layout="sheet" />}
       errorTextId="notifications.error.title"
       onRetry={() => void inbox.reload()}
+      fill
     >
       {() => (
         <div style={notificationsSurfaceListStyle}>

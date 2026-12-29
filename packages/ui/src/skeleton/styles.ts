@@ -3,7 +3,6 @@
 
 import type { CSSProperties } from "react";
 import { SKELETON_VARIANT_DEFAULTS } from "../constants.js";
-import { cssVar } from "../css-var.js";
 import type { SkeletonVariant } from "./types.js";
 
 export const skeletonStyle = (
@@ -18,6 +17,5 @@ export const skeletonStyle = (
     height: height ?? defaults.height,
     flexShrink: 0,
     borderRadius: defaults.radius,
-    background: cssVar("color-surface-high"),
   };
 };

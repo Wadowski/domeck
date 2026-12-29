@@ -18,6 +18,7 @@ const { When, Then } = createBdd(test);
 
 const DESKTOP_WIDTH = 1280;
 const DESKTOP_HEIGHT = 800;
+const SHORT_DESKTOP_HEIGHT = 520;
 const FEATURE = "Notifications popover on a desktop";
 const PASSWORD_CHANGED_TITLE = "Your password was changed";
 const OUTSIDE_POINT = { x: 20, y: 400 };
@@ -30,9 +31,13 @@ const annaOf = (world: ScenarioWorld): SignedInPerson => {
   return anna;
 };
 
-const openPopoverOnDesktop = async (page: Page, anna: SignedInPerson): Promise<void> => {
+const openPopoverOnDesktop = async (
+  page: Page,
+  anna: SignedInPerson,
+  height = DESKTOP_HEIGHT,
+): Promise<void> => {
   await signInThroughUi(page, { email: anna.email, password: anna.password, displayName: "Anna" });
-  await page.setViewportSize({ width: DESKTOP_WIDTH, height: DESKTOP_HEIGHT });
+  await page.setViewportSize({ width: DESKTOP_WIDTH, height });
   await page.getByTestId("header-bell").click();
   await expect(popoverOf(page)).toBeVisible();
 };
@@ -114,4 +119,23 @@ Then("the notifications popover is closed", async ({ page }) => {
 
 Then("the bell has focus", async ({ page }) => {
   await expect(page.getByTestId("header-bell")).toBeFocused();
+});
+
+When(
+  "Anna opens the notifications popover from the bell on a short desktop screen",
+  async ({ page, world }) => {
+    await openPopoverOnDesktop(page, annaOf(world), SHORT_DESKTOP_HEIGHT);
+  },
+);
+
+Then("the link to view all notifications is fully in view", async ({ page }) => {
+  await expect(popoverOf(page).getByTestId("notifications-popover-view-all")).toBeInViewport({
+    ratio: 1,
+  });
+});
+
+Then("she can scroll the notifications popover to the last listed notice", async ({ page }) => {
+  const last = popoverOf(page).getByTestId("notification-card").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport({ ratio: 1 });
 });

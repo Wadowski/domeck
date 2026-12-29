@@ -17,6 +17,7 @@ import { MealDetailsActions } from "./components/meal-details-actions/meal-detai
 import { MealDetailsBody } from "./components/meal-details-body/meal-details-body.js";
 import { MealDetailsSkeleton } from "./components/meal-details-skeleton/meal-details-skeleton.js";
 import { MealDetailsSubtitle } from "./components/meal-details-subtitle/meal-details-subtitle.js";
+import { MealLinksSection } from "./components/meal-links-section/meal-links-section.js";
 import { mealDetailsPageStyle } from "./styles.js";
 
 export const MealDetailsPage = () => {
@@ -61,7 +62,7 @@ export const MealDetailsPage = () => {
         subtitle={<MealDetailsSubtitle details={page.details} />}
         actions={phone ? undefined : actions}
       />
-      <MealDetailsBody page={page} />
+      <MealDetailsBody page={page} links={<MealLinksSection key={mealId} mealId={mealId} />} />
       {phone ? <PhoneActionBar>{actions}</PhoneActionBar> : null}
       {planning ? (
         <AddToPlanDialog

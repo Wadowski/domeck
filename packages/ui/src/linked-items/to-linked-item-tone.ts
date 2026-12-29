@@ -16,5 +16,8 @@ export const toLinkedItemTone = (
   if (entityType === "list") {
     return "list";
   }
+  if (entityType === "meal") {
+    return "meal";
+  }
   return isFolder === true ? "folder" : "file";
 };

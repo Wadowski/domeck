@@ -15,6 +15,8 @@ export const LIST_SUBSCRIBER = "relations-lists";
 
 export const MAX_ANCESTOR_DEPTH = 256;
 
+export const MEAL_SUBSCRIBER = "relations-meals";
+
 export const NOTE_SUBSCRIBER = "relations-notes";
 
 export const NOTE_SHARE_SUBSCRIBER = "relations-note-shares";

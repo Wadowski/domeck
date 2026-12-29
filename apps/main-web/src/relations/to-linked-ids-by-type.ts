@@ -9,4 +9,6 @@ export const toLinkedIdsByType = (links: readonly EntityLinkRecord[]): LinkedIds
   "calendar-event": toLinkedIds(links, "calendar-event"),
   file: toLinkedIds(links, "file"),
   note: toLinkedIds(links, "note"),
+  list: toLinkedIds(links, "list"),
+  meal: toLinkedIds(links, "meal"),
 });

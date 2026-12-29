@@ -88,3 +88,11 @@ Feature: Notifications popover on a desktop
     When Anna opens the notifications popover from the bell on a desktop screen
     And Anna clicks outside the notifications popover
     Then the notifications popover is closed
+
+  Scenario: Every notice can be reached on a short screen and the full page link stays in view
+    Given Anna is signed in
+    And Anna belongs to a family of her own
+    And she has 7 unread inbox items
+    When Anna opens the notifications popover from the bell on a short desktop screen
+    Then the link to view all notifications is fully in view
+    And she can scroll the notifications popover to the last listed notice

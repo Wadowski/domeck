@@ -9,12 +9,7 @@ export const driveSwitcherStyle: CSSProperties = {
   alignContent: "start",
   gap: tokens.space[4],
   boxSizing: "border-box",
-  padding: tokens.space[4],
-  borderRadius: tokens.radius.lg,
-  border: `1px solid ${cssVar("color-line")}`,
-  background: cssVar("color-surface"),
   color: cssVar("color-fg"),
-  boxShadow: cssVar("elevation-1"),
   minWidth: 0,
 };
 

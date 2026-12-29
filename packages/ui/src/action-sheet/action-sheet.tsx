@@ -22,8 +22,8 @@ export const ActionSheet = ({
   return (
     <Dialog labelledBy={titleId} onClose={onClose} placement="sheet" testId={testId}>
       <div style={actionSheetStyle}>
-        <h2 id={titleId}>
-          <Text variant="heading" textId={title} values={titleValues} />
+        <h2 id={titleId} className="og-action-title">
+          <Text variant="subheading" element="span" textId={title} values={titleValues} />
         </h2>
         {items.map((item, index) => (
           <Fragment key={item.id}>

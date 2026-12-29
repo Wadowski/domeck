@@ -4,15 +4,16 @@ Motion in Offgrid is a set of design tokens in `packages/ui`, not a library. Eve
 
 ## Tokens
 
-| Token                          | Value                      | Use for                                                                            |
-| ------------------------------ | -------------------------- | ---------------------------------------------------------------------------------- |
-| `--og-motion-duration-instant` | 75ms                       | Press and hover feedback, and state flips with no travel                           |
-| `--og-motion-duration-fast`    | 150ms                      | Small controls: switch, switch thumb, progress fill, checkbox, chips               |
-| `--og-motion-duration-base`    | 200ms                      | Menus, popovers and tooltips                                                       |
-| `--og-motion-duration-slow`    | 300ms                      | Dialogs, sheets, larger surface changes, the file drop zone and the skeleton pulse |
-| `--og-motion-ease-standard`    | ease-in-out                | A state changing in place                                                          |
-| `--og-motion-ease-enter`       | cubic-bezier(0, 0, 0.2, 1) | Something appearing (decelerates into place)                                       |
-| `--og-motion-ease-exit`        | cubic-bezier(0.4, 0, 1, 1) | Something leaving (accelerates away)                                               |
+| Token                           | Value                      | Use for                                                              |
+| ------------------------------- | -------------------------- | -------------------------------------------------------------------- |
+| `--og-motion-duration-instant`  | 75ms                       | Press and hover feedback, and state flips with no travel             |
+| `--og-motion-duration-fast`     | 150ms                      | Small controls: switch, switch thumb, progress fill, checkbox, chips |
+| `--og-motion-duration-base`     | 200ms                      | Menus, popovers and tooltips                                         |
+| `--og-motion-duration-slow`     | 300ms                      | Dialogs, sheets, larger surface changes, the file drop zone          |
+| `--og-motion-duration-skeleton` | 1600ms                     | The skeleton sweep only                                              |
+| `--og-motion-ease-standard`     | ease-in-out                | A state changing in place                                            |
+| `--og-motion-ease-enter`        | cubic-bezier(0, 0, 0.2, 1) | Something appearing (decelerates into place)                         |
+| `--og-motion-ease-exit`         | cubic-bezier(0.4, 0, 1, 1) | Something leaving (accelerates away)                                 |
 
 Use them in styles as `transition: ... ${cssVar("motion-duration-fast")} ${cssVar("motion-ease-standard")}`. Do not write a literal `ms` or `s` duration in a `transition` or `animation`; `pnpm check:rules` flags it. The token files and tests are the only exceptions.
 
@@ -154,12 +155,12 @@ The active destination in the desktop sidebar (`app-nav`) and in the phone botto
 - Focus rings. The keyboard focus outline is drawn instantly. Only the field
   highlight (background and focus shadow of a text field or select) eases in.
 - Anything essential to meaning.
-- Looping decorative motion, except the skeleton pulse.
+- Looping decorative motion, except the skeleton sweep.
 - The first paint of data in a table or list.
 
-## Skeleton pulse
+## Skeleton sweep
 
-The skeleton pulse loop moved from 1.5s to the `slow` token (300ms), approved as decision D1 in [ADR 0045](adr/0045-motion-tokens-and-reduced-motion.md). It is about five times faster than before and looks busier. This is the only visible change in normal-motion mode. If it looks wrong in review, the fix is a follow-up decision, not a literal duration.
+A soft highlight sweeps across a skeleton from left to right every 1.6s, using the `skeleton` duration token. It replaces the 300ms pulse, which read as blinking. Decision: [ADR 0094](adr/0094-skeleton-sweep.md).
 
 ## Skeleton
 
@@ -167,7 +168,7 @@ The skeleton pulse loop moved from 1.5s to the `slow` token (300ms), approved as
 
 - Variants: `line` (text line, default `100%` x `0.875rem`), `block` (default `100%` x `4rem`), `circle` (`1.25rem` square), `avatar` (`2.5rem` square, same as `Avatar`). The default variant is `block`.
 - `width` and `height` override the variant defaults. Pass the size of the loaded content so the layout does not shift when content arrives.
-- The shape pulses with the `og-pulse` class (the `slow` and `standard` motion tokens). Reduced motion is handled only by the global rule.
+- The shape sweeps with the `og-skeleton` class (the `skeleton` and `standard` motion tokens). Reduced motion is handled only by the global rule.
 - Colour is `color-surface-high` in both themes.
 - `SkeletonGroup` renders `role="status"` with `aria-busy="true"`, hides its shapes from assistive technology, and holds one visually hidden "Loading…" label from the catalog key `skeleton.loading`. Its default test id is `skeleton-group`; pass `testId` to override it.
 

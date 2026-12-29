@@ -7,10 +7,14 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { webAuthClient } from "../../api/web-api-client.js";
 import { DISPLAY_NAME_MAX_LENGTH } from "../../constants.js";
-import { actionBlockStyle, errorBannerStyle, formStyle } from "../../forms/shared/styles.js";
+import { errorBannerStyle, formStyle } from "../../forms/shared/styles.js";
+import { SettingsCard } from "../../layouts/settings-card/settings-card.js";
+import { settingsActionStyle } from "../../layouts/settings-card/styles.js";
 import { SettingsSubpage } from "../../layouts/settings-subpage/settings-subpage.js";
+import { initialsOf } from "../../session/initials-of.js";
 import { loadProfile } from "../../session/load-profile.js";
 import { useSession } from "../../session/use-session.js";
+import { SettingsProfileCard } from "../settings-page/components/settings-profile-card/settings-profile-card.js";
 
 export const SettingsProfilePage = () => {
   const session = useSession();
@@ -46,35 +50,54 @@ export const SettingsProfilePage = () => {
   };
 
   return (
-    <SettingsSubpage titleTextId="settings.profileLabel">
-      <form
-        data-testid="settings-profile-form"
-        onSubmit={handleSubmit}
-        noValidate
-        style={formStyle}
-      >
-        <TextField
-          data-testid="settings-profile-name"
-          name="displayName"
-          autoComplete="name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          label={<Text variant="label" textId="settings.nameLabel" />}
-          error={nameError === undefined ? undefined : <Text variant="error" textId={nameError} />}
+    <SettingsSubpage
+      titleTextId="settings.profileLabel"
+      descriptionTextId="settings.profileDescription"
+    >
+      <SettingsCard>
+        <SettingsProfileCard
+          initials={initialsOf(session.user.displayName)}
+          displayName={session.user.displayName}
+          email={session.user.email}
+          roleTextId={
+            session.user.instanceRole === "admin" ? "userMenu.roleAdmin" : "userMenu.roleMember"
+          }
         />
-        <div style={actionBlockStyle}>
-          <Button type="submit" data-testid="settings-profile-save" disabled={status === "saving"}>
-            <Text
-              variant="action"
-              textId={status === "saving" ? "settings.saving" : "settings.save"}
-            />
-          </Button>
-          <div role="status" style={errorBannerStyle}>
-            {status === "saved" && <Text variant="status" textId="settings.saved" />}
-            {status === "failed" && <Text variant="error" textId="settings.failed" />}
+        <form
+          data-testid="settings-profile-form"
+          onSubmit={handleSubmit}
+          noValidate
+          style={formStyle}
+        >
+          <TextField
+            data-testid="settings-profile-name"
+            name="displayName"
+            autoComplete="name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            label={<Text variant="label" textId="settings.nameLabel" />}
+            error={
+              nameError === undefined ? undefined : <Text variant="error" textId={nameError} />
+            }
+          />
+          <div style={settingsActionStyle}>
+            <Button
+              type="submit"
+              data-testid="settings-profile-save"
+              disabled={status === "saving"}
+            >
+              <Text
+                variant="action"
+                textId={status === "saving" ? "settings.saving" : "settings.save"}
+              />
+            </Button>
+            <div role="status" style={errorBannerStyle}>
+              {status === "saved" && <Text variant="status" textId="settings.saved" />}
+              {status === "failed" && <Text variant="error" textId="settings.failed" />}
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </SettingsCard>
     </SettingsSubpage>
   );
 };

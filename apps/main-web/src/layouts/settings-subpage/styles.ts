@@ -19,12 +19,14 @@ export const settingsBackLinkStyle: CSSProperties = {
   textDecoration: "none",
 };
 
+export const settingsSubpageHeadingStyle: CSSProperties = {
+  display: "grid",
+  gap: tokens.space[1],
+  minWidth: 0,
+};
+
 export const settingsSubpageContentStyle: CSSProperties = {
   display: "grid",
   gap: tokens.space[3],
-  padding: tokens.space[4],
-  borderRadius: cssVar("radius-lg"),
-  background: cssVar("color-surface"),
-  boxShadow: cssVar("elevation-1"),
   minWidth: 0,
 };

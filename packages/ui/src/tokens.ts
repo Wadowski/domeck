@@ -64,7 +64,6 @@ export const tokens = {
   size: {
     header: "3.5rem",
     popover: "430px",
-    popoverListMax: "460px",
     popoverGutter: "1.5rem",
     detailsPanel: "22.5rem",
     fileTableMin: "36rem",
@@ -80,7 +79,7 @@ export const tokens = {
   focusRing: { width: "3px", offset: "2px" },
   selectedRow: { barWidth: "3px" },
   motion: {
-    duration: { instant: "75ms", fast: "150ms", base: "200ms", slow: "300ms" },
+    duration: { instant: "75ms", fast: "150ms", base: "200ms", slow: "300ms", skeleton: "1600ms" },
     ease: {
       standard: "ease-in-out",
       enter: "cubic-bezier(0, 0, 0.2, 1)",

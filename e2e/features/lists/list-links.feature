@@ -1,14 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Dominik Wadowski
 # SPDX-License-Identifier: FSL-1.1-ALv2
 
-# Decisions: ADR 0066 section 10 (a list is a linkable entity; a link is visible
-# only to people who can see both ends; items are not linkable). ADR 0060 and
-# ADR 0055 (the same rules as notes: trash hides a link, restore shows it, a
-# view sharee cannot create or delete a link). ADR 0071 (a person a list is
-# shared with sees its links; two lists cannot be linked).
-
 @module:lists @module:relations
-Feature: Links from lists to notes, files and events
+Feature: Links from lists to notes, files, events and other lists
 
   A person can link a list to a note, a file or a calendar event, and sees the
   link on both ends. A link never reveals an item the person cannot see.
@@ -48,12 +42,13 @@ Feature: Links from lists to notes, files and events
     Then Anna sees no note "Dinner plan" in the links of the list "Groceries"
     And Anna sees no list "Groceries" in the links of the note "Dinner plan"
 
-  Scenario: A list cannot be linked to another list
+  Scenario: I link a list to another list
     Given Anna is signed in
     And Anna has a personal shopping list "Groceries"
     And Anna has a personal shopping list "Hardware"
-    When Anna tries to link the list "Groceries" to the list "Hardware"
-    Then Anna is told lists cannot be linked to each other
+    When Anna connects "Groceries" with "Hardware"
+    Then Anna finds "Hardware" among the linked items of "Groceries"
+    And Anna finds "Groceries" among the linked items of "Hardware"
 
   Scenario: A trashed list is hidden from the links of a note and shows again when restored
     Given Anna is signed in

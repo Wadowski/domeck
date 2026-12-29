@@ -15,12 +15,15 @@ describe("toLinkedIdsByType", () => {
       linkTo("file", "f1"),
       linkTo("note", "n2"),
       linkTo("list", "l1"),
+      linkTo("meal", "m1"),
     ];
 
     expect(toLinkedIdsByType(links)).toEqual({
       "calendar-event": new Set(["e1"]),
       file: new Set(["f1"]),
       note: new Set(["n1", "n2"]),
+      list: new Set(["l1"]),
+      meal: new Set(["m1"]),
     });
   });
 });

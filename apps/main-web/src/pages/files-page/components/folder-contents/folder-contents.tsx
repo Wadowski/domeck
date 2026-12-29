@@ -16,7 +16,7 @@ import { FolderList } from "../folder-list/folder-list.js";
 import { FolderLoading } from "../folder-loading/folder-loading.js";
 import { MoveResultNotice } from "../move-result-notice/move-result-notice.js";
 import { toFolderLoadingLayout } from "../../to-folder-loading-layout.js";
-import { folderContentsListStyle, folderContentsStyle } from "./styles.js";
+import { folderContentsCardStyle, folderContentsListStyle, folderContentsStyle } from "./styles.js";
 import type {
   FolderContentsProps,
   PendingEntryAction,
@@ -112,7 +112,10 @@ export const FolderContents = ({
     <div style={folderContentsStyle} data-testid="files-folder-contents">
       <MoveResultNotice notice={moveNotice} onDismiss={() => setMoveNotice(null)} />
       {listRows.rows.length > 0 ? (
-        <div style={folderContentsListStyle}>
+        <div
+          style={view === "grid" && !phone ? folderContentsListStyle : folderContentsCardStyle}
+          data-testid="files-folder-card"
+        >
           {phone ? (
             <FolderList {...listProps} />
           ) : view === "grid" ? (

@@ -9,9 +9,16 @@ export const profileCardStyle: CSSProperties = {
   alignItems: "center",
   gap: tokens.space[3],
   padding: tokens.space[3],
+  border: `1px solid ${cssVar("color-line")}`,
   borderRadius: cssVar("radius-lg"),
   background: cssVar("color-surface"),
-  boxShadow: cssVar("elevation-1"),
+  minWidth: 0,
+};
+
+export const profileHeaderStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: tokens.space[3],
   minWidth: 0,
 };
 

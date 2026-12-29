@@ -9,7 +9,8 @@ Feature: File details panel on the desktop Files page
   the location of the file. The panel has three tabs in this order: Details,
   Links and Activity. Details shows the file properties and its versions, Links
   shows the links to the file and Activity lists its versions, newest first.
-  While the panel is open it takes the place of the drive switcher on the right,
+  The drive switcher sits on the left and the panel opens on the right. On a
+  screen too narrow for both, the panel takes the place of the drive switcher,
   and the table keeps all its columns. Selecting another file replaces the
   details but keeps the tab that is selected, and closing the panel clears the
   selection and brings the drive switcher back.

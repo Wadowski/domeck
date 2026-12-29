@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { errorResponseSchema } from "@offgrid/contracts";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { eventually } from "../support/eventually.js";
@@ -160,7 +159,7 @@ When(
 );
 
 When(
-  /^(\w+) tries to link the list "([^"]*)" to the (?:note|file|event|list) "([^"]*)"$/,
+  /^(\w+) tries to link the list "([^"]*)" to the (?:note|file|event) "([^"]*)"$/,
   async ({ world }, who: string, listTitle: string, targetTitle: string) => {
     await expect
       .poll(async () => {
@@ -242,11 +241,6 @@ Then(
     await expectLinkTitle(world, who, listTitle, linkTitle, false);
   },
 );
-
-Then(/^\w+ is told lists cannot be linked to each other$/, ({ world }) => {
-  expect(world.response?.status).toBe(422);
-  expect(errorResponseSchema.parse(world.response?.body).code).toBe("LINK_PAIR_NOT_ALLOWED");
-});
 
 Then(/^\w+ is told he may not change the links of the list$/, ({ world }) => {
   expect(world.response?.status).toBe(403);

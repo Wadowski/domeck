@@ -107,3 +107,6 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0090](0090-list-folders.md)                                        | List folders: personal and family, nested up to 5 levels, hidden when trashed, restorable from Trash | Accepted                  |
 | [0091](0091-meals-inside-meals.md)                                  | Meals can include other meals as parts, with a cycle refusal and live parts                          | Accepted                  |
 | [0092](0092-event-notices-read-the-event-when-shown.md)             | Event notices read the event when shown: name and time from the calendar, no copy                    | Accepted                  |
+| [0093](0093-meals-as-linkable-entities.md)                          | Meals are linkable, and every kind links with every kind, its own included                           | Accepted                  |
+| [0094](0094-skeleton-sweep.md)                                      | Skeletons sweep a highlight every 1.6s instead of pulsing                                            | Accepted                  |
+| [0095](0095-settings-side-menu.md)                                  | Settings has a side menu on wide screens                                                             | Accepted                  |

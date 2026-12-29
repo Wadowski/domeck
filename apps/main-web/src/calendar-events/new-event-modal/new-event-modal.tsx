@@ -24,7 +24,7 @@ import { toUpdateEventRequest } from "../to-update-event-request.js";
 import { EventLinksSection } from "../event-links/components/event-links-section/event-links-section.js";
 import { linkPendingItems } from "../event-links/link-pending-items.js";
 import { useEventLinkItems } from "../event-links/use-event-link-items.js";
-import { pendingLinkedIds } from "../event-links/pending-linked-ids.js";
+import { toPendingLinkedIdsByType } from "../event-links/to-pending-linked-ids-by-type.js";
 import { toPendingLinkItems } from "../event-links/to-pending-link-items.js";
 import type { LinkPickerPick } from "../../link-picker/types.js";
 import type { EventFormErrors, EventFormValues, GuestChanges } from "../types.js";
@@ -431,15 +431,9 @@ export const NewEventModal = ({
       linkAction={{
         eventId: editing?.eventId ?? null,
         eventFamilyId: linkFamilyId,
-        linkedEventIds: isEditing
-          ? savedLinks.linkedEventIds
-          : pendingLinkedIds(pendingLinks, "calendar-event"),
-        linkedFileIds: isEditing
-          ? savedLinks.linkedFileIds
-          : pendingLinkedIds(pendingLinks, "file"),
-        linkedNoteIds: isEditing
-          ? savedLinks.linkedNoteIds
-          : pendingLinkedIds(pendingLinks, "note"),
+        linkedIdsByType: isEditing
+          ? savedLinks.linkedIdsByType
+          : toPendingLinkedIdsByType(pendingLinks),
         onLinked: savedLinks.reload,
         onPick: isEditing ? undefined : addPendingLink,
       }}

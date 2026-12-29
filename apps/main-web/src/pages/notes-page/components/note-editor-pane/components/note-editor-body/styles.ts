@@ -35,11 +35,6 @@ export const mobileTopBarStyle: CSSProperties = {
   borderBottom: `1px solid ${cssVar("color-line")}`,
 };
 
-export const mobileSaveRowStyle: CSSProperties = {
-  display: "flex",
-  justifyContent: "flex-end",
-};
-
 export const noteEditorStackStyle: CSSProperties = {
   display: "grid",
   gridTemplateColumns: "minmax(0, 1fr)",

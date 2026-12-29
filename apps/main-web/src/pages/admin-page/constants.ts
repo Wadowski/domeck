@@ -11,7 +11,6 @@ export const ADMIN_MAIL_SECTION: SettingsSection = {
       labelTextId: "admin.emailLink",
       descriptionTextId: "admin.emailDescription",
       iconName: "mail",
-      tone: "soft",
     },
   ],
 };

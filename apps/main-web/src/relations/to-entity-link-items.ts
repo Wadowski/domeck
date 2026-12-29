@@ -50,6 +50,17 @@ export const toEntityLinkItems = (
         },
       ];
     }
+    if (end.type === "meal") {
+      return [
+        {
+          id: link.id,
+          entityType: "meal",
+          title: end.title,
+          onActivate: () => actions.openMeal(end.id),
+          onRemove,
+        },
+      ];
+    }
     return [
       {
         id: link.id,

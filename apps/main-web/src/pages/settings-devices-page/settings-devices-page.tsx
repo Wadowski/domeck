@@ -10,6 +10,7 @@ import { toAsyncResource } from "../../async-resource/to-async-resource.js";
 import { SettingsSubpage } from "../../layouts/settings-subpage/settings-subpage.js";
 import { DeviceList } from "./components/device-list/device-list.js";
 import { DevicesListSkeleton } from "./components/devices-list-skeleton/devices-list-skeleton.js";
+import { settingsDevicesStackStyle } from "./styles.js";
 import type { DeviceSession } from "./types.js";
 import type { AsyncStatus } from "../../async-resource/types.js";
 
@@ -49,7 +50,10 @@ export const SettingsDevicesPage = () => {
   };
 
   return (
-    <SettingsSubpage titleTextId="settings.devicesLabel">
+    <SettingsSubpage
+      titleTextId="settings.devicesLabel"
+      descriptionTextId="settings.devicesDescription"
+    >
       <AsyncResourceView
         resource={toAsyncResource(listStatus, sessions)}
         skeleton={<DevicesListSkeleton />}
@@ -59,7 +63,7 @@ export const SettingsDevicesPage = () => {
         {(loadedSessions) => {
           const otherSessions = loadedSessions.filter((session) => !session.current);
           return (
-            <>
+            <div style={settingsDevicesStackStyle}>
               <DeviceList
                 sessions={loadedSessions}
                 onEndSession={(sessionId) => void endSession(sessionId)}
@@ -86,7 +90,7 @@ export const SettingsDevicesPage = () => {
                   )}
                 </div>
               )}
-            </>
+            </div>
           );
         }}
       </AsyncResourceView>

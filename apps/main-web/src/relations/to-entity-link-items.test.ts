@@ -59,6 +59,7 @@ const actions = (overrides: Partial<EntityLinkActions> = {}): EntityLinkActions 
   openEvent: vi.fn(),
   openNote: vi.fn(),
   openList: vi.fn(),
+  openMeal: vi.fn(),
   openFile: vi.fn(),
   requestRemove: vi.fn(),
   ...overrides,
