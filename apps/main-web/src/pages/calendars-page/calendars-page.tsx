@@ -10,7 +10,11 @@ export const CalendarsPage = () => {
   const compact = useIsCompact();
 
   if (!compact) {
-    return <Text variant="body" textId="calendar.calendars.chooseOne" />;
+    return (
+      <div data-testid="calendar-choose-one">
+        <Text variant="body" textId="calendar.calendars.chooseOne" />
+      </div>
+    );
   }
 
   return (

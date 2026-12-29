@@ -21,6 +21,7 @@ export const measureContentPage = async (
   }
   const columns = page.getByTestId("page-column");
   await expect(columns.first(), `${path} shows a page column`).toBeVisible();
+  await expect(page.getByTestId("route-fallback"), `${path} loaded its page`).toHaveCount(0);
   await expect
     .poll(
       async () =>
