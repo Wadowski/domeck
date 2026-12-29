@@ -42,7 +42,7 @@ Then("the loading skeleton does not pulse", async ({ page }) => {
 });
 
 Then("the loading skeleton pulses", async ({ page }) => {
-  const timing = await pulseTimingOf(page);
-  expect(timing.iterations).toEqual([INFINITE]);
-  expect(timing.seconds).toEqual([SKELETON_SWEEP_SECONDS]);
+  await expect
+    .poll(() => pulseTimingOf(page))
+    .toEqual({ iterations: [INFINITE], seconds: [SKELETON_SWEEP_SECONDS] });
 });
