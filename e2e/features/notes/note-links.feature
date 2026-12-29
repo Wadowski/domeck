@@ -164,14 +164,6 @@ Feature: Links from notes to files and events
     Then Anna sees the event "Flight" in the links of the note "Trip plan" on her phone
 
   @wip
-  Scenario: A note cannot be linked to another note
-    Given Anna is signed in
-    And Anna has a personal note "Trip plan"
-    And Anna has a personal note "Packing"
-    When Anna tries to link the note "Trip plan" to the note "Packing"
-    Then Anna is told a note cannot be linked to another note
-
-  @wip
   Scenario: Setting a time for a note creates a linked event
     Given Anna is signed in
     And Anna and Ben are both members of the family "Home"
@@ -393,14 +385,6 @@ Feature: Links from notes to files and events
     And Anna has an event "Flight" in a family calendar of "Home"
     When Ben tries to link the note "Trip plan" to the event "Flight"
     Then Ben is told the note cannot be found
-
-  @wip
-  Scenario: The link picker of a note offers only the event and file types
-    Given Anna is signed in
-    And Anna and Ben are both members of the family "Home"
-    And Anna has a personal note "Trip plan"
-    When Anna opens the link picker of the note "Trip plan"
-    Then Anna sees only the link picker types "Event" and "File"
 
   Scenario: I link a note to another note
     Given Anna is signed in
