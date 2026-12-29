@@ -40,7 +40,7 @@ export const settingsNavLinkStyle = (isActive: boolean): CSSProperties => ({
   padding: `0 ${tokens.space[2]}`,
   borderRadius: cssVar("radius-md"),
   background: isActive ? cssVar("color-accent-soft") : "transparent",
-  color: isActive ? cssVar("color-accent") : cssVar("color-muted"),
+  color: isActive ? cssVar("color-fg") : cssVar("color-muted"),
   textDecoration: "none",
 });
 
