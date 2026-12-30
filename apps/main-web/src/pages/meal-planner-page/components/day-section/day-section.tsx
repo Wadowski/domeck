@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_PLAN_DEFAULT_START_TIMES } from "@offgrid/contracts";
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { FOOD_PLAN_DEFAULT_START_TIMES } from "@domeck/contracts";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { DayMealRow } from "../day-meal-row/day-meal-row.js";
 import {
   nothingPlannedStyle,

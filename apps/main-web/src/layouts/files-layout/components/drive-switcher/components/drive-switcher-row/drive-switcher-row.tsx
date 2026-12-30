@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cssVar, IconTile, MaterialIcon, Text } from "@offgrid/ui";
+import { cssVar, IconTile, MaterialIcon, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { ACTIVE_DRIVE_GLYPH, DRIVE_KIND_GLYPHS } from "./constants.js";
 import {

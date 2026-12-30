@@ -3,10 +3,10 @@
 
 import { AsyncResourceView } from "../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../async-resource/to-async-resource.js";
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { useState } from "react";
 import { useMatch, useNavigate, useOutletContext } from "react-router-dom";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { leaveFamily } from "../../families/leave-family.js";
 import {
   setSessionActiveFamilyId,

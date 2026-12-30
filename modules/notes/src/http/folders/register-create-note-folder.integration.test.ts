@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { noteFolderSchema } from "@offgrid/contracts";
+import { noteFolderSchema } from "@domeck/contracts";
 import type { FastifyInstance } from "fastify";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createNotesTestApp } from "../../../test/create-notes-test-app.js";

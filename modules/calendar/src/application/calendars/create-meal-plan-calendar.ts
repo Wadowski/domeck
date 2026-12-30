@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
 import { insertMealPlanCalendar } from "../../infrastructure/calendars/insert-meal-plan-calendar.js";
 
 export const createMealPlanCalendar = async (

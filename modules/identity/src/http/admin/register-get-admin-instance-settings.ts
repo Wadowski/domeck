@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { adminRoutes } from "@offgrid/contracts";
-import { withUser } from "@offgrid/http";
+import { adminRoutes } from "@domeck/contracts";
+import { withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { getAdminInstanceSettings } from "../../application/admin/get-admin-instance-settings.js";
 import type { IdentityRouteContext } from "../../types.js";

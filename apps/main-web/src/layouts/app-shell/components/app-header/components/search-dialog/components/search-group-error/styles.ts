@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { CSSProperties } from "react";
-import { cssVar } from "@offgrid/ui";
+import { cssVar } from "@domeck/ui";
 
 export const searchGroupErrorStyle: CSSProperties = {
   display: "flex",

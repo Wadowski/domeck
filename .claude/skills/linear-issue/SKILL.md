@@ -39,7 +39,7 @@ Pass `model` on every `general-purpose` Agent call. The review agents set their 
 - The session title is `<ID>: <short issue title>` (under 60 characters), set by you with the session-title tool right after the pickup report arrives. If there is none, say so.
 - Board order is sacred: never sort or re-pick Todo by number or priority.
 - No attribution or co-author lines. Commits use `git commit -s`. Never weaken checks, skip hooks, or use `--force`.
-- **Docker-based tests run in CI.** That covers every `*.integration.test.ts` file (they start a Postgres container through `@offgrid/test-db`), the full `pnpm test`, `pnpm e2e*`, `pnpm e2e:stack:up` and `docker compose up`. Local gates are `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm check:rules`, and `pnpm verify` once (it runs `test:unit`, not Docker tests). CI's `test` job runs `pnpm test` and the `e2e-*` jobs run the scenarios on the PR.
+- **Docker-based tests run in CI.** That covers every `*.integration.test.ts` file (they start a Postgres container through `@domeck/test-db`), the full `pnpm test`, `pnpm e2e*`, `pnpm e2e:stack:up` and `docker compose up`. Local gates are `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm check:rules`, and `pnpm verify` once (it runs `test:unit`, not Docker tests). CI's `test` job runs `pnpm test` and the `e2e-*` jobs run the scenarios on the PR.
 - **Heavy local work is serial.** `pnpm verify` takes the machine lock itself (`scripts/heavy-lock.mjs`). Use a 600000 ms tool timeout; if a run waits for the lock, say so.
 - **One builder or fixer at a time.** They share the worktree.
 - If a step fails, say so and ask how to proceed. Report faithfully: failing and skipped checks are stated.

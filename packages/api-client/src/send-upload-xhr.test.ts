@@ -65,7 +65,7 @@ describe("sendUploadXhr", () => {
 
     const pending = sendUploadXhr("http://localhost/api/drives/1/files", {
       method: "POST",
-      headers: { authorization: "Bearer token", "x-offgrid-file-name": "a.txt" },
+      headers: { authorization: "Bearer token", "x-domeck-file-name": "a.txt" },
       body: BLOB,
     });
     const request = lastRequest();
@@ -78,7 +78,7 @@ describe("sendUploadXhr", () => {
     expect(request.url).toBe("http://localhost/api/drives/1/files");
     expect(request.headers).toEqual({
       authorization: "Bearer token",
-      "x-offgrid-file-name": "a.txt",
+      "x-domeck-file-name": "a.txt",
     });
     expect(request.withCredentials).toBe(true);
     expect(request.body).toBe(BLOB);

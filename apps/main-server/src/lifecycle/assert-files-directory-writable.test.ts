@@ -22,7 +22,7 @@ describe("assertFilesDirectoryWritable", () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "offgrid-files-"));
+    root = mkdtempSync(join(tmpdir(), "domeck-files-"));
   });
 
   afterEach(() => {
@@ -39,7 +39,7 @@ describe("assertFilesDirectoryWritable", () => {
 
   it("names the variable when the directory is missing", async () => {
     await expect(assertFilesDirectoryWritable(join(root, "absent"))).rejects.toThrow(
-      "OFFGRID_FILES_DIRECTORY must name an existing directory",
+      "DOMECK_FILES_DIRECTORY must name an existing directory",
     );
   });
 
@@ -49,7 +49,7 @@ describe("assertFilesDirectoryWritable", () => {
 
     const message = await failureOf(assertFilesDirectoryWritable(file));
 
-    expect(message).toBe("OFFGRID_FILES_DIRECTORY must name a directory, not a file");
+    expect(message).toBe("DOMECK_FILES_DIRECTORY must name a directory, not a file");
   });
 
   it.skipIf(isRunningAsRoot())("names the variable when the directory is read-only", async () => {
@@ -59,7 +59,7 @@ describe("assertFilesDirectoryWritable", () => {
 
     try {
       await expect(assertFilesDirectoryWritable(directory)).rejects.toThrow(
-        "OFFGRID_FILES_DIRECTORY must name a directory the server can write to",
+        "DOMECK_FILES_DIRECTORY must name a directory the server can write to",
       );
     } finally {
       chmodSync(directory, 0o700);

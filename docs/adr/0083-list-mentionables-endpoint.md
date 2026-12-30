@@ -4,7 +4,7 @@
 
 ## Context
 
-The web app offers a mention picker in list titles and item text. It needs the people who can see a list. [ADR 0066](0066-lists-module-data-model.md) section 4 defines who that is, and [ADR 0057](0057-note-mentions.md) sets the mention rules that notes and lists share. The share list is only for people who may manage a list, and the family member list does not include share recipients. The web app can import only `contracts`, `api-client`, `ui` and `units`, so it cannot use `@offgrid/mentions`, and its matching and picker logic lived in the notes folder.
+The web app offers a mention picker in list titles and item text. It needs the people who can see a list. [ADR 0066](0066-lists-module-data-model.md) section 4 defines who that is, and [ADR 0057](0057-note-mentions.md) sets the mention rules that notes and lists share. The share list is only for people who may manage a list, and the family member list does not include share recipients. The web app can import only `contracts`, `api-client`, `ui` and `units`, so it cannot use `@domeck/mentions`, and its matching and picker logic lived in the notes folder.
 
 ## Decision
 

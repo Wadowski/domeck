@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { parseArgs } from "node:util";
-import { createModuleDb } from "@offgrid/db";
+import { createModuleDb } from "@domeck/db";
 import { Pool } from "pg";
 import { CONNECTION_TIMEOUT_MS } from "./constants.js";
 import { loadConfigOrExit } from "./config/load-config-or-exit.js";

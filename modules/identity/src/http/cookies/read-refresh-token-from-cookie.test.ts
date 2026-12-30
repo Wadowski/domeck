@@ -6,7 +6,7 @@ import { readRefreshTokenFromCookie } from "./read-refresh-token-from-cookie.js"
 
 describe("readRefreshTokenFromCookie", () => {
   it("finds the refresh cookie among other cookies", () => {
-    expect(readRefreshTokenFromCookie("theme=dark; offgrid_refresh=abc_DEF-123; lang=en")).toBe(
+    expect(readRefreshTokenFromCookie("theme=dark; domeck_refresh=abc_DEF-123; lang=en")).toBe(
       "abc_DEF-123",
     );
   });

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { findPasswordProblems } from "../../domain/password/find-password-problems.js";
 import { normalizePassword } from "../../domain/password/normalize-password.js";
 import { personalPasswordFragments } from "../../domain/password/personal-password-fragments.js";
@@ -9,7 +9,7 @@ import { findAccount } from "../../infrastructure/accounts/find-account.js";
 import { hashPassword } from "../../infrastructure/credentials/hash-password.js";
 import { setCredentialHash } from "../../infrastructure/credentials/set-credential-hash.js";
 import { revokeOtherSessions } from "../../infrastructure/sessions/revoke-other-sessions.js";
-import { passwordChangedV1 } from "@offgrid/contracts";
+import { passwordChangedV1 } from "@domeck/contracts";
 import { publishUserFact } from "../../events/publish-user-fact.js";
 import type { ChangePasswordInput } from "../../types.js";
 import { AccountNotFoundError } from "../errors/account-not-found-error.js";

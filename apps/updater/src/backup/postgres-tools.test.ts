@@ -10,8 +10,8 @@ import { postgresTools } from "./postgres-tools.js";
 const TARGET = {
   host: "db.internal",
   port: 5432,
-  database: "offgrid",
-  user: "offgrid_migrator",
+  database: "domeck",
+  user: "domeck_migrator",
   password: "migrator-secret-value",
 };
 
@@ -19,7 +19,7 @@ let root: string;
 let argsFile: string;
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "offgrid-postgres-tools-"));
+  root = await mkdtemp(join(tmpdir(), "domeck-postgres-tools-"));
   argsFile = join(root, "args.txt");
   await writeFile(join(root, "pg_restore"), `#!/bin/sh\nprintf '%s\\n' "$@" > "${argsFile}"\n`, {
     mode: 0o755,
@@ -47,9 +47,9 @@ describe("postgresTools.restore", () => {
       "--port",
       "5432",
       "--username",
-      "offgrid_migrator",
+      "domeck_migrator",
       "--dbname",
-      "offgrid",
+      "domeck",
       "/backups/x/database.dump",
     ]);
   });

@@ -13,7 +13,7 @@ const failingHealthStep = (service: ReleaseService, plan: ReleaseVersionPlan): s
 export const derivedDockerfile = (service: ReleaseService, plan: ReleaseVersionPlan): string =>
   [
     `FROM ${stackImageName(service)}`,
-    `ENV OFFGRID_VERSION=${plan.version}`,
+    `ENV DOMECK_VERSION=${plan.version}`,
     `LABEL ${VERSION_LABEL}=${plan.version}`,
     ...failingHealthStep(service, plan),
     "",

@@ -10,7 +10,7 @@ CREATE TABLE relations.linkable_note (
   deleted_at     timestamptz,
   source_version integer     NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_note', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_note', 'family-or-user');
 CREATE INDEX linkable_note_family_idx ON relations.linkable_note (family_id);
 CREATE INDEX linkable_note_user_idx ON relations.linkable_note (user_id);
 CREATE INDEX linkable_note_folder_idx ON relations.linkable_note (folder_id);
@@ -25,7 +25,7 @@ CREATE TABLE relations.linkable_note_share (
   source_version      integer     NOT NULL CHECK (source_version >= 1),
   PRIMARY KEY (note_id, shared_with_user_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_note_share', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_note_share', 'family-or-user');
 CREATE INDEX linkable_note_share_shared_with_idx ON relations.linkable_note_share (shared_with_user_id);
 
 CREATE TABLE relations.linkable_note_folder (
@@ -37,7 +37,7 @@ CREATE TABLE relations.linkable_note_folder (
   source_version integer     NOT NULL CHECK (source_version >= 1),
   CHECK (parent_id IS NULL OR parent_id <> folder_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_note_folder', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_note_folder', 'family-or-user');
 CREATE INDEX linkable_note_folder_parent_idx ON relations.linkable_note_folder (parent_id);
 
 CREATE POLICY linkable_note_share_sharee_read ON relations.linkable_note_share

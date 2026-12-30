@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton, SkeletonGroup } from "@offgrid/ui";
+import { Skeleton, SkeletonGroup } from "@domeck/ui";
 import { pageColumnStyle } from "../../../page-column/styles.js";
 import {
   SKELETON_CARD_HEIGHT,

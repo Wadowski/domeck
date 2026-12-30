@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { STATUS_FILE_MODE } from "../constants.js";
 import { createFileStatusStore } from "./create-file-status-store.js";
 import { readUpdateStatus } from "./read-update-status.js";
-import { updateStatusSchema } from "@offgrid/contracts";
+import { updateStatusSchema } from "@domeck/contracts";
 
 const RUN_ID = "0b6f5a3e-2d4c-4f1a-9a8b-7c6d5e4f3a21";
 
@@ -31,7 +31,7 @@ let folder: string;
 let statusFile: string;
 
 beforeEach(async () => {
-  folder = await mkdtemp(join(tmpdir(), "offgrid-status-"));
+  folder = await mkdtemp(join(tmpdir(), "domeck-status-"));
   statusFile = join(folder, "data", "status.json");
 });
 

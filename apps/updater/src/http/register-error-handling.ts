@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyError, FastifyInstance } from "fastify";
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 import { statusOf } from "./status-of.js";
 
 export const registerErrorHandling = (app: FastifyInstance, logger: Logger): void => {

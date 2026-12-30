@@ -10,4 +10,4 @@ CREATE TABLE observability.error_record (
   context         jsonb       NOT NULL
 );
 CREATE INDEX error_record_recorded_at_idx ON observability.error_record (recorded_at);
-SELECT public.offgrid_declare_scope('observability', 'error_record', 'instance');
+SELECT public.domeck_declare_scope('observability', 'error_record', 'instance');

@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { DAY_MS } from "@offgrid/background-worker";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import { DAY_MS } from "@domeck/background-worker";
+import type { ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { purgeExpiredTrashedNotes } from "../../application/notes/purge-expired-trashed-notes.js";
 import { runNotesTrashPurge } from "./run-notes-trash-purge.js";

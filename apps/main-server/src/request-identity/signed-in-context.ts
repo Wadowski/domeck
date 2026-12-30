@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { accessGroupIdSchema, familyIdSchema, userIdSchema } from "@offgrid/contracts";
+import { accessGroupIdSchema, familyIdSchema, userIdSchema } from "@domeck/contracts";
 import type { RequestContext } from "../types.js";
 
 export const signedInContext = (

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createApiClient, createAuthClient } from "@offgrid/api-client";
+import { createApiClient, createAuthClient } from "@domeck/api-client";
 import { API_PATH } from "../constants.js";
 import { serverOrigin } from "./server-origin.js";
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { releaseManifestSchema } from "@offgrid/contracts";
+import { releaseManifestSchema } from "@domeck/contracts";
 import type { ReleaseManifest } from "../types.js";
 import { ReleaseSourceError } from "./errors/release-source-error.js";
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Dialog, Text, VisuallyHidden } from "@offgrid/ui";
+import { Dialog, Text, VisuallyHidden } from "@domeck/ui";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useOpenEventRoute } from "../../../../../../calendar-events/use-open-event-route.js";

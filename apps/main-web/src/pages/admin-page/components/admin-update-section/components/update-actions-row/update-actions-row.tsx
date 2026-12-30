@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { adminRowStyle } from "../../../../styles.js";
 import { updateButtonGroupStyle } from "./styles.js";
 import type { UpdateActionsRowProps } from "./types.js";

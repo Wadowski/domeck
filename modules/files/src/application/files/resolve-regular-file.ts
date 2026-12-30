@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { findLiveFile } from "../../infrastructure/files/find-file.js";
 import type { RegularFileOutcome, RegularFileTarget } from "../../types.js";
 import { ownerOfVisibleFile } from "./owner-of-visible-file.js";

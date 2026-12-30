@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { OwnerSectionEmptyLabels } from "@offgrid/ui";
+import type { OwnerSectionEmptyLabels } from "@domeck/ui";
 
 export const OWNER_SECTION_EMPTY_LABELS: OwnerSectionEmptyLabels = {
   titleTextId: "notes.empty.folders.title",

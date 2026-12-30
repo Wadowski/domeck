@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { optionElementId } from "@offgrid/ui";
+import { optionElementId } from "@domeck/ui";
 import { useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { useMentionInput } from "../../mentions/use-mention-input.js";
 import { toListItemText } from "../items/to-list-item-text.js";

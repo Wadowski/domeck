@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { TreeNode } from "@offgrid/ui";
+import type { TreeNode } from "@domeck/ui";
 import type { TreeFolder } from "./types.js";
 
 const FOLDER_ICON = "folder";

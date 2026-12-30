@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, Text, TextField } from "@offgrid/ui";
+import { MaterialIcon, Text, TextField } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { FAMILY_NAME_INPUT_MAX_LENGTH } from "../../../../constants.js";
 import type { FamilyNameFieldProps } from "./types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH } from "@offgrid/contracts";
+import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH } from "@domeck/contracts";
 import { searchFoodMeals } from "../../food/food-api.js";
 import { SEARCH_FETCH_LIMIT } from "../constants.js";
 import type { MealSearchHit, SearchSourceHits } from "../types.js";

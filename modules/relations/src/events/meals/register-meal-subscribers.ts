@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { mealCreatedV1, mealVersionPublishedV1 } from "@offgrid/contracts";
+import { mealCreatedV1, mealVersionPublishedV1 } from "@domeck/contracts";
 import { MEAL_SUBSCRIBER } from "../../constants.js";
 import type { RelationsSubscriberContext } from "../../types.js";
 import { mealProjectionHandler } from "./meal-projection-handler.js";

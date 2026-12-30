@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createModuleDb, migrateDeploy } from "@offgrid/db";
-import { startMigratedTestDatabase } from "@offgrid/test-db";
+import { createModuleDb, migrateDeploy } from "@domeck/db";
+import { startMigratedTestDatabase } from "@domeck/test-db";
 import { RESET_SQL } from "./constants.js";
 import type { RelationsTestDatabase } from "./types.js";
 

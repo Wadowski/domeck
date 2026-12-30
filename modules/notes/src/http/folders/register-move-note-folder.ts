@@ -5,8 +5,8 @@ import {
   moveNoteFolderRequestSchema,
   moveNoteFolderResultSchema,
   noteFolderParamsSchema,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { moveNoteFolder } from "../../application/folders/move-note-folder.js";
 import type { NotesRouteContext } from "../../types.js";

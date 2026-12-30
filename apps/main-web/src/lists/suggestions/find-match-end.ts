@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { normalizeListItemText } from "@offgrid/contracts";
+import { normalizeListItemText } from "@domeck/contracts";
 import { COMBINING_MARK } from "./constants.js";
 
 export const findMatchEnd = (label: string, start: number, target: string): number | null => {

@@ -3,12 +3,12 @@
 
 import { createHash } from "node:crypto";
 import type { FastifyInstance } from "fastify";
-import { migrateDeploy } from "@offgrid/db";
+import { migrateDeploy } from "@domeck/db";
 import {
   accountProfileSchema,
   recoveryCodeIssuedSchema,
   sessionListSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { LightMyRequestResponse } from "fastify";
 import { z } from "zod";
 import { Pool } from "pg";

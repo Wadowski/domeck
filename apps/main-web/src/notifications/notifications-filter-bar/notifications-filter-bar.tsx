@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FilterChip, MaterialIcon, Text, cssVar } from "@offgrid/ui";
+import { FilterChip, MaterialIcon, Text, cssVar } from "@domeck/ui";
 import { CHIP_FILTER_OPTIONS } from "../constants.js";
 import { NotificationsCategorySelect } from "./components/notifications-category-select/notifications-category-select.js";
 import {

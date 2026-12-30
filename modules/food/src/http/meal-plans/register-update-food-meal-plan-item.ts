@@ -5,8 +5,8 @@ import {
   foodMealPlanItemParamsSchema,
   foodMealPlanItemSchema,
   updateFoodMealPlanItemRequestSchema,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { updateMealPlanItem } from "../../application/meal-plans/update-meal-plan-item.js";
 import type { FoodRouteContext } from "../../types.js";

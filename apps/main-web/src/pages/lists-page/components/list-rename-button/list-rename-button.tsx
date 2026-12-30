@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon } from "@offgrid/ui";
+import { Button, MaterialIcon } from "@domeck/ui";
 import type { ListRenameButtonProps } from "./types.js";
 
 export const ListRenameButton = ({ onClick }: ListRenameButtonProps) => (

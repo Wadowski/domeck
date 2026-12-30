@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MAX_REMINDER_OFFSET_MINUTES } from "@offgrid/contracts";
+import { MAX_REMINDER_OFFSET_MINUTES } from "@domeck/contracts";
 import { REMINDER_UNIT_MINUTES } from "./constants.js";
 import type { ReminderOffsetResult, ReminderUnit } from "./types.js";
 

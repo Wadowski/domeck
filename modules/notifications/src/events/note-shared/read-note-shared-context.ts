@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { findNoteSharedNotice } from "../../infrastructure/inbox/find-note-shared-notice.js";
 import type { NoteSharedContext } from "../../types.js";
 import { findUserDisplayName } from "../../infrastructure/user-names/find-user-display-name.js";

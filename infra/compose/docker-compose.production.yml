@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Dominik Wadowski
 # SPDX-License-Identifier: FSL-1.1-ALv2
 
-name: offgrid
+name: domeck
 
-x-server-image: &server-image ghcr.io/${OFFGRID_IMAGE_OWNER:-wadowski}/offgrid-main-server:${OFFGRID_VERSION:?set OFFGRID_VERSION to a released version}
+x-server-image: &server-image ghcr.io/${DOMECK_IMAGE_OWNER:-wadowski}/domeck-main-server:${DOMECK_VERSION:?set DOMECK_VERSION to a released version}
 
 services:
   secrets-init:
@@ -14,14 +14,14 @@ services:
       - source: secrets-init.sh
         target: /init/secrets-init.sh
     volumes:
-      - offgrid-secrets:/data/secrets
-      - offgrid-files:/data/files
+      - domeck-secrets:/data/secrets
+      - domeck-files:/data/files
 
   db:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: offgrid
+      POSTGRES_DB: domeck
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
     configs:
@@ -34,10 +34,10 @@ services:
       - source: init-03-migrator-ownership.sql
         target: /docker-entrypoint-initdb.d/03-migrator-ownership.sql
     volumes:
-      - offgrid-db:/var/lib/postgresql/data
-      - offgrid-secrets:/run/secrets:ro
+      - domeck-db:/var/lib/postgresql/data
+      - domeck-secrets:/run/secrets:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d offgrid"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d domeck"]
       interval: 5s
       retries: 30
     depends_on:
@@ -50,12 +50,12 @@ services:
     command:
       - sh
       - -c
-      - PGPASSWORD="$$(cat /run/secrets/postgres-password)" exec psql --host db --username postgres --dbname offgrid --set ON_ERROR_STOP=1 --file /init/03-migrator-ownership.sql
+      - PGPASSWORD="$$(cat /run/secrets/postgres-password)" exec psql --host db --username postgres --dbname domeck --set ON_ERROR_STOP=1 --file /init/03-migrator-ownership.sql
     configs:
       - source: init-03-migrator-ownership.sql
         target: /init/03-migrator-ownership.sql
     volumes:
-      - offgrid-secrets:/run/secrets:ro
+      - domeck-secrets:/run/secrets:ro
     depends_on:
       db:
         condition: service_healthy
@@ -67,13 +67,13 @@ services:
     restart: "no"
     command: ["node", "--import", "tsx", "src/migrate.ts"]
     environment:
-      OFFGRID_DATABASE_HOST: db
-      OFFGRID_DATABASE_NAME: offgrid
-      OFFGRID_DATABASE_USER: offgrid_migrator
-      OFFGRID_DATABASE_PASSWORD_FILE: /run/secrets/migrator-password
-      OFFGRID_MAIL_ENCRYPTION_KEY_FILE: /run/secrets/mail-encryption-key
+      DOMECK_DATABASE_HOST: db
+      DOMECK_DATABASE_NAME: domeck
+      DOMECK_DATABASE_USER: domeck_migrator
+      DOMECK_DATABASE_PASSWORD_FILE: /run/secrets/migrator-password
+      DOMECK_MAIL_ENCRYPTION_KEY_FILE: /run/secrets/mail-encryption-key
     volumes:
-      - offgrid-secrets:/run/secrets:ro
+      - domeck-secrets:/run/secrets:ro
     depends_on:
       db-ownership:
         condition: service_completed_successfully
@@ -84,21 +84,21 @@ services:
     image: *server-image
     restart: unless-stopped
     environment:
-      OFFGRID_HTTP_HOST: 0.0.0.0
-      OFFGRID_HTTP_PORT: 3000
-      OFFGRID_DATABASE_HOST: db
-      OFFGRID_DATABASE_NAME: offgrid
-      OFFGRID_DATABASE_USER: offgrid_app
-      OFFGRID_DATABASE_PASSWORD_FILE: /run/secrets/app-password
-      OFFGRID_MAIL_ENCRYPTION_KEY_FILE: /run/secrets/mail-encryption-key
-      OFFGRID_CORS_ORIGINS: ${OFFGRID_CORS_ORIGINS:-http://localhost:${OFFGRID_WEB_PORT:-8080}}
-      OFFGRID_FILES_DIRECTORY: /data/files
-      OFFGRID_UPDATER_URL: http://updater:3100
-      OFFGRID_UPDATER_TOKEN_FILE: /run/secrets/updater-token
+      DOMECK_HTTP_HOST: 0.0.0.0
+      DOMECK_HTTP_PORT: 3000
+      DOMECK_DATABASE_HOST: db
+      DOMECK_DATABASE_NAME: domeck
+      DOMECK_DATABASE_USER: domeck_app
+      DOMECK_DATABASE_PASSWORD_FILE: /run/secrets/app-password
+      DOMECK_MAIL_ENCRYPTION_KEY_FILE: /run/secrets/mail-encryption-key
+      DOMECK_CORS_ORIGINS: ${DOMECK_CORS_ORIGINS:-http://localhost:${DOMECK_WEB_PORT:-8080}}
+      DOMECK_FILES_DIRECTORY: /data/files
+      DOMECK_UPDATER_URL: http://updater:3100
+      DOMECK_UPDATER_TOKEN_FILE: /run/secrets/updater-token
       TZ: ${TZ:-UTC}
     volumes:
-      - offgrid-secrets:/run/secrets:ro
-      - offgrid-files:/data/files
+      - domeck-secrets:/run/secrets:ro
+      - domeck-files:/data/files
     healthcheck:
       test:
         - CMD
@@ -112,48 +112,48 @@ services:
         condition: service_completed_successfully
 
   updater:
-    image: ghcr.io/${OFFGRID_IMAGE_OWNER:-wadowski}/offgrid-updater:${OFFGRID_VERSION:?set OFFGRID_VERSION to a released version}
+    image: ghcr.io/${DOMECK_IMAGE_OWNER:-wadowski}/domeck-updater:${DOMECK_VERSION:?set DOMECK_VERSION to a released version}
     restart: unless-stopped
     group_add:
-      - "${OFFGRID_DOCKER_GID:-0}"
+      - "${DOMECK_DOCKER_GID:-0}"
     environment:
-      OFFGRID_UPDATER_DATABASE_HOST: db
-      OFFGRID_UPDATER_DATABASE_NAME: offgrid
-      OFFGRID_UPDATER_DATABASE_USER: offgrid_migrator
-      OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE: /run/secrets/migrator-password
-      OFFGRID_UPDATER_SECRETS_DIRECTORY: /run/secrets
-      OFFGRID_UPDATER_TOKEN_FILE: /run/secrets/updater-token
-      OFFGRID_UPDATER_BACKUP_ROOT: /backups
-      OFFGRID_UPDATER_STATUS_FILE: /var/lib/offgrid-updater/status.json
-      OFFGRID_UPDATER_HEALTH_URL: http://server:3000/api/health
-      OFFGRID_UPDATER_SERVER_URL: http://server:3000
-      OFFGRID_UPDATER_WEB_HEALTH_URL: http://web:8080/
-      OFFGRID_UPDATER_RELEASE_REPOSITORY: ${OFFGRID_RELEASE_REPOSITORY:-Wadowski/off-grid}
-      OFFGRID_UPDATER_HTTP_HOST: 0.0.0.0
-      OFFGRID_UPDATER_DOCKER_SOCKET: /var/run/docker.sock
-      OFFGRID_UPDATER_COMPOSE_PROJECT: offgrid
+      DOMECK_UPDATER_DATABASE_HOST: db
+      DOMECK_UPDATER_DATABASE_NAME: domeck
+      DOMECK_UPDATER_DATABASE_USER: domeck_migrator
+      DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE: /run/secrets/migrator-password
+      DOMECK_UPDATER_SECRETS_DIRECTORY: /run/secrets
+      DOMECK_UPDATER_TOKEN_FILE: /run/secrets/updater-token
+      DOMECK_UPDATER_BACKUP_ROOT: /backups
+      DOMECK_UPDATER_STATUS_FILE: /var/lib/domeck-updater/status.json
+      DOMECK_UPDATER_HEALTH_URL: http://server:3000/api/health
+      DOMECK_UPDATER_SERVER_URL: http://server:3000
+      DOMECK_UPDATER_WEB_HEALTH_URL: http://web:8080/
+      DOMECK_UPDATER_RELEASE_REPOSITORY: ${DOMECK_RELEASE_REPOSITORY:-Wadowski/domeck}
+      DOMECK_UPDATER_HTTP_HOST: 0.0.0.0
+      DOMECK_UPDATER_DOCKER_SOCKET: /var/run/docker.sock
+      DOMECK_UPDATER_COMPOSE_PROJECT: domeck
       TZ: ${TZ:-UTC}
     volumes:
-      - offgrid-secrets:/run/secrets:ro
-      - offgrid-backups:/backups
-      - offgrid-updater-state:/var/lib/offgrid-updater
-      - ${OFFGRID_DOCKER_SOCKET_PATH:-/var/run/docker.sock}:/var/run/docker.sock
+      - domeck-secrets:/run/secrets:ro
+      - domeck-backups:/backups
+      - domeck-updater-state:/var/lib/domeck-updater
+      - ${DOMECK_DOCKER_SOCKET_PATH:-/var/run/docker.sock}:/var/run/docker.sock
     depends_on:
       secrets-init:
         condition: service_completed_successfully
 
   web:
-    image: ghcr.io/${OFFGRID_IMAGE_OWNER:-wadowski}/offgrid-main-web:${OFFGRID_VERSION:?set OFFGRID_VERSION to a released version}
+    image: ghcr.io/${DOMECK_IMAGE_OWNER:-wadowski}/domeck-main-web:${DOMECK_VERSION:?set DOMECK_VERSION to a released version}
     restart: unless-stopped
     ports:
-      - "${OFFGRID_WEB_PORT:-8080}:8080"
+      - "${DOMECK_WEB_PORT:-8080}:8080"
 
 volumes:
-  offgrid-db:
-  offgrid-secrets:
-  offgrid-files:
-  offgrid-backups:
-  offgrid-updater-state:
+  domeck-db:
+  domeck-secrets:
+  domeck-files:
+  domeck-backups:
+  domeck-updater-state:
 
 configs:
   init-00-login-roles.sh:
@@ -171,8 +171,8 @@ configs:
         cat <<'SQL'
       \set app_password `cat /run/secrets/app-password`
       \set migrator_password `cat /run/secrets/migrator-password`
-      CREATE ROLE offgrid_migrator LOGIN PASSWORD :'migrator_password';
-      CREATE ROLE offgrid_app LOGIN PASSWORD :'app_password';
+      CREATE ROLE domeck_migrator LOGIN PASSWORD :'migrator_password';
+      CREATE ROLE domeck_app LOGIN PASSWORD :'app_password';
       SQL
       } | psql -v ON_ERROR_STOP=1 --username "$$POSTGRES_USER" --dbname "$$POSTGRES_DB"
   init-01-roles-and-schemas.sql:
@@ -186,24 +186,24 @@ configs:
           'system'
         ];
       BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'offgrid_migrator') THEN
-          CREATE ROLE offgrid_migrator NOLOGIN;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'domeck_migrator') THEN
+          CREATE ROLE domeck_migrator NOLOGIN;
         END IF;
-        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'offgrid_app') THEN
-          CREATE ROLE offgrid_app NOLOGIN;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'domeck_app') THEN
+          CREATE ROLE domeck_app NOLOGIN;
         END IF;
 
         FOREACH m IN ARRAY modules LOOP
-          EXECUTE format('CREATE SCHEMA IF NOT EXISTS %I AUTHORIZATION offgrid_migrator', m);
+          EXECUTE format('CREATE SCHEMA IF NOT EXISTS %I AUTHORIZATION domeck_migrator', m);
           EXECUTE format('REVOKE ALL ON SCHEMA %I FROM PUBLIC', m);
-          EXECUTE format('GRANT USAGE ON SCHEMA %I TO offgrid_app', m);
+          EXECUTE format('GRANT USAGE ON SCHEMA %I TO domeck_app', m);
         END LOOP;
       END $$$$;
 
-      GRANT CREATE ON SCHEMA public TO offgrid_migrator;
+      GRANT CREATE ON SCHEMA public TO domeck_migrator;
   init-02-scope-helpers.sql:
     content: |
-      CREATE OR REPLACE FUNCTION public.offgrid_declare_scope(
+      CREATE OR REPLACE FUNCTION public.domeck_declare_scope(
         p_schema text,
         p_table text,
         p_scope text
@@ -212,7 +212,7 @@ configs:
       AS $$fn$$
       DECLARE
         rel text := format('%I.%I', p_schema, p_table);
-        app_role text := 'offgrid_app';
+        app_role text := 'domeck_app';
         has_family boolean;
         has_user boolean;
         family_required boolean;
@@ -233,7 +233,7 @@ configs:
                    WHERE table_schema = p_schema AND table_name = p_table AND column_name = 'user_id')
         INTO has_family, has_user;
 
-        EXECUTE format('COMMENT ON TABLE %s IS %L', rel, 'offgrid:scope=' || p_scope);
+        EXECUTE format('COMMENT ON TABLE %s IS %L', rel, 'domeck:scope=' || p_scope);
 
         IF p_scope = 'instance' THEN
           IF has_family OR has_user THEN
@@ -298,8 +298,8 @@ configs:
     content: |
       DO $$$$
       BEGIN
-        EXECUTE format('ALTER DATABASE %I OWNER TO offgrid_migrator', current_database());
-        EXECUTE 'ALTER FUNCTION public.offgrid_declare_scope(text, text, text) OWNER TO offgrid_migrator';
+        EXECUTE format('ALTER DATABASE %I OWNER TO domeck_migrator', current_database());
+        EXECUTE 'ALTER FUNCTION public.domeck_declare_scope(text, text, text) OWNER TO domeck_migrator';
       END $$$$;
   secrets-init.sh:
     content: |

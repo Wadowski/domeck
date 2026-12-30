@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyInstance } from "fastify";
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 
 export const registerRequestLogging = (app: FastifyInstance, logger: Logger): void => {
   app.addHook("onResponse", async (request, reply) => {

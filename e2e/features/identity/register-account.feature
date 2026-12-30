@@ -10,7 +10,7 @@ Feature: Account registration
  
   @wip
   Scenario: The first account becomes the admin
-    Given a fresh Offgrid server with no accounts
+    Given a fresh Domeck server with no accounts
     When someone registers with a valid name, email and password
     Then the account is created with the admin role
     And a recovery code is shown once
@@ -26,7 +26,7 @@ Feature: Account registration
     Then registration is refused with a "registration closed" message
 
   Scenario: Weak password
-    Given Offgrid is running
+    Given Domeck is running
     When someone registers with a password shorter than 12 characters
     Then the account is not created and the reason is explained
 
@@ -36,13 +36,13 @@ Feature: Account registration
     Then the account is not created
 
   Scenario: A new user is signed in right after registering
-    Given Offgrid is running
+    Given Domeck is running
     When someone registers with a valid name, email and password
     Then the new user has an active session
 
  
   @wip
   Scenario: The web app can learn whether this is a fresh server
-    Given a fresh Offgrid server with no accounts
+    Given a fresh Domeck server with no accounts
     When the web app asks for the registration status
     Then it is told that the server is fresh and registration is open

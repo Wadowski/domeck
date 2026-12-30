@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { authRoutes, passwordRecoveryRequestSchema } from "@offgrid/contracts";
-import { sendValidationFailed } from "@offgrid/http";
+import { authRoutes, passwordRecoveryRequestSchema } from "@domeck/contracts";
+import { sendValidationFailed } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { recoverWithRecoveryCode } from "../../application/password-recovery/recover-with-recovery-code.js";
 import { PASSWORD_RECOVERY_RATE_LIMIT_PER_MINUTE, RATE_WINDOW_MS } from "../../constants.js";

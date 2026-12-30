@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text, cssVar } from "@offgrid/ui";
+import { Button, MaterialIcon, Text, cssVar } from "@domeck/ui";
 import { toSaveIndicatorTextId } from "../../../../../../notes/editor/to-save-indicator-text-id.js";
 import { saveIndicatorStyle } from "./styles.js";
 import type { SaveIndicatorProps } from "./types.js";

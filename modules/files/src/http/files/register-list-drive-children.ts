@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { driveParamsSchema, fileListSchema } from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+import { driveParamsSchema, fileListSchema } from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listDriveChildren } from "../../application/files/list-drive-children.js";
 import type { FilesRouteContext } from "../../types.js";

@@ -6,8 +6,8 @@ import {
   listCalendarEventSchema,
   listParamsSchema,
   listsRoutes,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { createListCalendarEvent } from "../../application/calendar-event/create-list-calendar-event.js";
 import type { ListsRouteContext } from "../../types.js";

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withFamilyContext, withUserContext } from "@offgrid/db";
+import { withFamilyContext, withUserContext } from "@domeck/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { applyFamilyMembership } from "../events/family-membership/apply-family-membership.js";
 import { startCalendarTestDatabase } from "../../test/start-calendar-test-database.js";

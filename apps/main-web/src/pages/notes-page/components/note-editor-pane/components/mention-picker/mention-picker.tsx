@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MentionPicker as MentionPickerView } from "@offgrid/ui";
+import { MentionPicker as MentionPickerView } from "@domeck/ui";
 import { mentionPickerLabels, mentionPickerTestIds } from "./constants.js";
 import { toMentionPickerViewModel } from "../../../../../../mentions/to-mention-picker-view-model.js";
 import type { MentionPickerProps } from "./types.js";

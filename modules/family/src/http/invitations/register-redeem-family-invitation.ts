@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { redeemFamilyInvitationRequestSchema } from "@offgrid/contracts";
-import { sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { redeemFamilyInvitationRequestSchema } from "@domeck/contracts";
+import { sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { redeemFamilyInvitation } from "../../application/invitations/redeem-family-invitation.js";
 import type { FamilyRouteContext } from "../../types.js";

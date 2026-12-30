@@ -4,7 +4,7 @@
 @module:identity
 Feature: Sign in screen
 
-  A person signs in to their Offgrid server from a clear, friendly screen.
+  A person signs in to their Domeck server from a clear, friendly screen.
   Wrong or missing details get a plain message, and the create account link
   appears only while registration is open.
 

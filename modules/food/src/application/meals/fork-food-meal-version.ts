@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { normalizeName } from "../../domain/names/normalize-name.js";
 import { publishMealCreated } from "../../events/meals/publish-meal-created.js";
 import { insertFoodMeal } from "../../infrastructure/meals/insert-food-meal.js";

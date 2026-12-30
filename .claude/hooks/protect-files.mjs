@@ -6,7 +6,7 @@
 // repository (licence, secret scanning, boundaries, CI, agent guardrails) and
 // to Accepted ADRs, unless the user has asked for that change.
 //
-// Set OFFGRID_ALLOW_PROTECTED_EDITS=1 for the session when the user has asked
+// Set DOMECK_ALLOW_PROTECTED_EDITS=1 for the session when the user has asked
 // for the change. Exit code 2 blocks the tool call and shows the message to
 // the agent.
 
@@ -66,7 +66,7 @@ async function readStdin() {
 }
 
 async function main() {
-  if (process.env.OFFGRID_ALLOW_PROTECTED_EDITS === "1") return 0;
+  if (process.env.DOMECK_ALLOW_PROTECTED_EDITS === "1") return 0;
 
   const input = JSON.parse((await readStdin()) || "{}");
   const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
@@ -83,7 +83,7 @@ async function main() {
 
   process.stderr.write(
     `Blocked: ${reason}.\n` +
-      "If the user asked for this change, restart the session with OFFGRID_ALLOW_PROTECTED_EDITS=1. " +
+      "If the user asked for this change, restart the session with DOMECK_ALLOW_PROTECTED_EDITS=1. " +
       "See .claude/README.md.\n",
   );
   return 2;

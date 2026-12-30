@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH } from "@offgrid/contracts";
+import { FOOD_MEAL_SEARCH_MAX_QUERY_LENGTH } from "@domeck/contracts";
 import { expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { test, type ScenarioWorld } from "../support/fixtures.js";

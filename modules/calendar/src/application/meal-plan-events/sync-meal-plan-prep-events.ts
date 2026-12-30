@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MealPlanItemPrepStep } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import type { MealPlanItemPrepStep } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import { PREP_SUB_KEY_PREFIX } from "../../constants.js";
 import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { publishMealReminderWithdrawn } from "../../events/event-reminders/publish-meal-reminder-withdrawn.js";

@@ -3,8 +3,8 @@
 
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { migrateDeploy } from "@offgrid/db";
-import { startTestDatabase as startSharedTestDatabase } from "@offgrid/test-db";
+import { migrateDeploy } from "@domeck/db";
+import { startTestDatabase as startSharedTestDatabase } from "@domeck/test-db";
 import type { TestDatabase } from "./types.js";
 
 const FAMILY_SUMMARY_FIXTURE = fileURLToPath(

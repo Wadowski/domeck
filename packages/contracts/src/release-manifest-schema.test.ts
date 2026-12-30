@@ -13,11 +13,11 @@ const validManifest: ReleaseManifest = {
   commit: "b".repeat(40),
   images: {
     server: {
-      reference: `ghcr.io/wadowski/offgrid-main-server@sha256:${digest("a")}`,
+      reference: `ghcr.io/wadowski/domeck-main-server@sha256:${digest("a")}`,
       platforms: ["linux/amd64", "linux/arm64"],
     },
     web: {
-      reference: `ghcr.io/wadowski/offgrid-main-web@sha256:${digest("c")}`,
+      reference: `ghcr.io/wadowski/domeck-main-web@sha256:${digest("c")}`,
       platforms: ["linux/amd64", "linux/arm64"],
     },
   },
@@ -45,7 +45,7 @@ describe("releaseManifestSchema", () => {
         ...validManifest.images,
         server: {
           ...validManifest.images.server,
-          reference: "ghcr.io/wadowski/offgrid-main-server:1.2.3",
+          reference: "ghcr.io/wadowski/domeck-main-server:1.2.3",
         },
       },
     });
@@ -58,7 +58,7 @@ describe("releaseManifestSchema", () => {
         ...validManifest.images,
         web: {
           ...validManifest.images.web,
-          reference: `docker.io/wadowski/offgrid-main-web@sha256:${digest("c")}`,
+          reference: `docker.io/wadowski/domeck-main-web@sha256:${digest("c")}`,
         },
       },
     });

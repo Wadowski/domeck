@@ -6,13 +6,13 @@ import type { HttpFetch } from "../types.js";
 import { ReleaseSourceError } from "./errors/release-source-error.js";
 import { fetchAllowingHosts } from "./fetch-allowing-hosts.js";
 
-const API_URL = "https://api.github.com/repos/owner/offgrid/releases/latest";
+const API_URL = "https://api.github.com/repos/owner/domeck/releases/latest";
 const DOWNLOAD_URL = "https://release-assets.githubusercontent.com/asset/7";
 const ALLOWED_HOSTS = ["api.github.com", "release-assets.githubusercontent.com"];
 const HEADERS = {
   accept: "application/octet-stream",
   authorization: "Bearer secret-token",
-  "user-agent": "offgrid-updater",
+  "user-agent": "domeck-updater",
 };
 
 const redirectTo = (location: string): Response =>
@@ -61,7 +61,7 @@ describe("fetchAllowingHosts", () => {
     expect(calls[0]?.headers).toEqual(HEADERS);
     expect(calls[1]).toEqual({
       url: DOWNLOAD_URL,
-      headers: { accept: "application/octet-stream", "user-agent": "offgrid-updater" },
+      headers: { accept: "application/octet-stream", "user-agent": "domeck-updater" },
     });
   });
 

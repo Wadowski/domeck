@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ServerConfig, ServerRuntime } from "../types.js";
-import { createLogger, createMemoryErrorSink } from "@offgrid/observability";
-import { createModuleDb } from "@offgrid/db";
+import { createLogger, createMemoryErrorSink } from "@domeck/observability";
+import { createModuleDb } from "@domeck/db";
 import { Pool } from "pg";
 import { CONNECTION_TIMEOUT_MS } from "../constants.js";
-import { createEventBus } from "@offgrid/event-bus";
+import { createEventBus } from "@domeck/event-bus";
 import { persistErrorRecord } from "../error-log/persist-error-record.js";
 
 export const createRuntime = (config: ServerConfig): ServerRuntime => {

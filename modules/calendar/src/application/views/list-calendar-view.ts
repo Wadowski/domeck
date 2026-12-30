@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarColorSchema, type CalendarViewKind } from "@offgrid/contracts";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { calendarColorSchema, type CalendarViewKind } from "@domeck/contracts";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";
 import { viewRange } from "../../domain/view-range.js";
 import { listEventsOverlapping } from "../../infrastructure/calendar-events/list-events-overlapping.js";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { foodMealPlanAccessTypeSchema } from "@offgrid/contracts";
-import type { ModuleDatabase, ModuleTransaction } from "@offgrid/db";
+import { foodMealPlanAccessTypeSchema } from "@domeck/contracts";
+import type { ModuleDatabase, ModuleTransaction } from "@domeck/db";
 import type { MealPlanMembership } from "../../types.js";
 
 export const findPlanAccess = async (

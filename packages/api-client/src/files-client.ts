@@ -6,7 +6,7 @@ import type {
   CreateUploadRequest,
   MoveFileRequest,
   RenameFileRequest,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   driveListSchema,
   fileDetailsSchema,
@@ -19,7 +19,7 @@ import {
   moveFileResultSchema,
   uploadLimitSchema,
   uploadSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { fillRoute } from "./fill-route.js";
 import { uploadFileRequest } from "./upload-file-request.js";
 import { withFileSearchQuery } from "./with-file-search-query.js";

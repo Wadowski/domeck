@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FileTypeIcon, ProgressBar, Text, fileKindFromMimeType } from "@offgrid/ui";
+import { FileTypeIcon, ProgressBar, Text, fileKindFromMimeType } from "@domeck/ui";
 import { useRef } from "react";
 import { useRowExit } from "../../use-row-exit.js";
 import { UploadQueueRowActions } from "./components/upload-queue-row-actions/upload-queue-row-actions.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, ChoiceChips, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, ChoiceChips, MaterialIcon, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { DriveName } from "./components/drive-name/drive-name.js";
 import { pickerRowStyle } from "./styles.js";

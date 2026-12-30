@@ -15,9 +15,9 @@ The database package spike (OG-30) tested the original decision against a real P
 
 - Prisma is the data access layer. It is not the migration tool.
 - The Prisma schema is one file, `packages/db/prisma/schema.prisma`, listing every module schema in its `schemas` option. Module models are added there by the module that owns the schema. Isolation between modules comes from database roles and RLS, not from separate Prisma files.
-- Migrations are raw SQL files in each module's folder (`NNNN_name.sql`). The migration runner in `packages/db` applies them in dependency order. It connects as `offgrid_migrator`, switches to the module's owner role (`SET LOCAL ROLE <module>_owner`) for each migration, and records each migration with a checksum in `public.schema_migrations`, in the same transaction. An applied migration whose file changed is refused, and a failing migration rolls back with no history row.
+- Migrations are raw SQL files in each module's folder (`NNNN_name.sql`). The migration runner in `packages/db` applies them in dependency order. It connects as `domeck_migrator`, switches to the module's owner role (`SET LOCAL ROLE <module>_owner`) for each migration, and records each migration with a checksum in `public.schema_migrations`, in the same transaction. An applied migration whose file changed is refused, and a failing migration rolls back with no history row.
 - Each module has an owner role (runs its migrations) and an app role (runtime, DML on its own schema only). The application connects with the app role through `createModuleDb`.
-- Ownership scopes (ADR 0009) are declared with the SQL helper `public.offgrid_declare_scope`, which adds the owner check, enables row-level security with its policy, and grants the app role its privileges. Migrations call it instead of writing RLS by hand. `assertOwnershipScopes` checks every table after migrations.
+- Ownership scopes (ADR 0009) are declared with the SQL helper `public.domeck_declare_scope`, which adds the owner check, enables row-level security with its policy, and grants the app role its privileges. Migrations call it instead of writing RLS by hand. `assertOwnershipScopes` checks every table after migrations.
 - Prisma's generated client is written to `packages/db/src/generated` and is not committed. `pnpm generate` creates it before typecheck, lint and test.
 
 ## Consequences

@@ -104,11 +104,11 @@ describe("notes init migration", { timeout: 120_000 }, () => {
     );
 
     expect(rows).toEqual([
-      { relname: "family_membership", comment: "offgrid:scope=family" },
-      { relname: "folder", comment: "offgrid:scope=family-or-user" },
-      { relname: "note", comment: "offgrid:scope=family-or-user" },
-      { relname: "note_mention", comment: "offgrid:scope=family-or-user" },
-      { relname: "note_tag", comment: "offgrid:scope=family-or-user" },
+      { relname: "family_membership", comment: "domeck:scope=family" },
+      { relname: "folder", comment: "domeck:scope=family-or-user" },
+      { relname: "note", comment: "domeck:scope=family-or-user" },
+      { relname: "note_mention", comment: "domeck:scope=family-or-user" },
+      { relname: "note_tag", comment: "domeck:scope=family-or-user" },
     ]);
   });
 

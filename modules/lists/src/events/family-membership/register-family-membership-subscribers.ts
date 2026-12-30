@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyMemberRemovedV1 } from "@offgrid/contracts";
-import { familyMembershipSubscriptionOf } from "@offgrid/family-projection";
+import { familyMemberRemovedV1 } from "@domeck/contracts";
+import { familyMembershipSubscriptionOf } from "@domeck/family-projection";
 import type { ListsSubscriberContext } from "../../types.js";
 import { familyMembershipHandler } from "./family-membership-handler.js";
 import { removeSharesOfFormerMember } from "./remove-shares-of-former-member.js";

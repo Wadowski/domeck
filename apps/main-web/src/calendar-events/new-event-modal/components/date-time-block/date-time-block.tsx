@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { TextField } from "@offgrid/ui";
+import { TextField } from "@domeck/ui";
 import { dateTimeBlockCardStyle, dateTimeBlockRowStyle } from "./styles.js";
 import type { DateTimeBlockProps } from "./types.js";
 

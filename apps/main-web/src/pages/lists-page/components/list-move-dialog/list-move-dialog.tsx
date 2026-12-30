@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MoveDialog } from "@offgrid/ui";
+import { MoveDialog } from "@domeck/ui";
 import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { toOwnerFolders } from "../../../../lists/folders/to-owner-folders.js";

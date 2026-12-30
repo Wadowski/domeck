@@ -130,8 +130,8 @@ describe("lists mentions migration", { timeout: 120_000 }, () => {
     );
 
     expect(rows).toEqual([
-      { table_name: "item_mention", comment: "offgrid:scope=family-or-user" },
-      { table_name: "list_mention", comment: "offgrid:scope=family-or-user" },
+      { table_name: "item_mention", comment: "domeck:scope=family-or-user" },
+      { table_name: "list_mention", comment: "domeck:scope=family-or-user" },
     ]);
   });
 

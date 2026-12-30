@@ -1,6 +1,6 @@
-# Contributing to Offgrid
+# Contributing to Domeck
 
-Thank you for your interest. Offgrid is **source-available** under the [Functional Source License](LICENSE) (FSL-1.1-ALv2). It is not open source. You may run, modify and redistribute it for any purpose except offering a competing commercial product or service. Two years after each release, that release becomes available under Apache-2.0. See [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md).
+Thank you for your interest. Domeck is **source-available** under the [Functional Source License](LICENSE) (FSL-1.1-ALv2). It is not open source. You may run, modify and redistribute it for any purpose except offering a competing commercial product or service. Two years after each release, that release becomes available under Apache-2.0. See [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md).
 
 ## Before you start
 
@@ -69,7 +69,7 @@ pnpm reuse:lint
 
 ## Secrets and dependencies
 
-Offgrid is a public repository. Never commit real credentials, tokens or keys, including in examples. `.env.example` holds placeholders only.
+Domeck is a public repository. Never commit real credentials, tokens or keys, including in examples. `.env.example` holds placeholders only.
 
 Secrets are caught in three places:
 
@@ -120,18 +120,18 @@ A release is a `vX.Y.Z` tag on a commit of `main`. The release workflow in `.git
 3. Tag the commit with a signed tag and push the tag. A GPG key or an SSH signing key is accepted. With GPG:
 
    ```bash
-   git tag -s v1.2.3 -m "OffGrid 1.2.3"
+   git tag -s v1.2.3 -m "Domeck 1.2.3"
    git push origin v1.2.3
    ```
 
    With an SSH key (`gpg.format=ssh`):
 
    ```bash
-   git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519.pub tag -s v1.2.3 -m "OffGrid 1.2.3"
+   git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519.pub tag -s v1.2.3 -m "Domeck 1.2.3"
    git push origin v1.2.3
    ```
 
-4. The workflow refuses the tag if it is not on `main`, if the version is below `MINIMUM_UPDATE_FROM`, or if a release for the tag already exists. Otherwise it builds `offgrid-main-server`, `offgrid-main-web` and `offgrid-updater` for `linux/amd64` and `linux/arm64`, pushes them to `ghcr.io/<owner>/offgrid-main-server`, `ghcr.io/<owner>/offgrid-main-web` and `ghcr.io/<owner>/offgrid-updater` with the tags `1.2.3` and `1.2`, and creates a GitHub Release with `release-manifest.json`, `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` attached. The last three are the install script's files; `SHA256SUMS` holds their SHA-256 checksums, which the install script checks before it uses them.
+4. The workflow refuses the tag if it is not on `main`, if the version is below `MINIMUM_UPDATE_FROM`, or if a release for the tag already exists. Otherwise it builds `domeck-main-server`, `domeck-main-web` and `domeck-updater` for `linux/amd64` and `linux/arm64`, pushes them to `ghcr.io/<owner>/domeck-main-server`, `ghcr.io/<owner>/domeck-main-web` and `ghcr.io/<owner>/domeck-updater` with the tags `1.2.3` and `1.2`, and creates a GitHub Release with `release-manifest.json`, `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` attached. The last three are the install script's files; `SHA256SUMS` holds their SHA-256 checksums, which the install script checks before it uses them.
 5. On the first push GitHub creates the three packages as private. Set each package to public in the repository's package settings, or the updater cannot pull the images without credentials.
 
 The workflow never pushes a `latest` tag. Images are referenced by digest in the manifest, and the manifest is not signed yet; see [ADR 0032](docs/adr/0032-outbound-update-check-and-image-pull.md).

@@ -1,4 +1,4 @@
-# @offgrid/family
+# @domeck/family
 
 Purpose: the reference module. It creates families and lists the families a user belongs to. Every later module copies this layout.
 Public API: only what `src/index.ts` exports (`familyModule`, `FamilyModuleContext`, `listMyFamilies`); never import from `src/` internals. `listMyFamilies` is read by the server middleware to check a caller's current families on each request ([request context](../../.claude/rules/modules.md)).
@@ -6,8 +6,8 @@ Owner: module team (family)
 
 ## Schema and role
 
-- Schema `family`, owned by the migration role `offgrid_migrator`. The runtime role `offgrid_app` has DML on its tables (ADR 0017).
-- Data access uses a Prisma client for this module, created by `createModuleDb` and logged in as `offgrid_app` ([ADR 0017](../../docs/adr/0017-shared-database-roles-and-prisma-migrate.md)). Each request runs in a Prisma transaction that sets the request context with `withUserContext` or `withFamilyContext`. The outbox write uses `rawSqlExecutor` in the same transaction.
+- Schema `family`, owned by the migration role `domeck_migrator`. The runtime role `domeck_app` has DML on its tables (ADR 0017).
+- Data access uses a Prisma client for this module, created by `createModuleDb` and logged in as `domeck_app` ([ADR 0017](../../docs/adr/0017-shared-database-roles-and-prisma-migrate.md)). Each request runs in a Prisma transaction that sets the request context with `withUserContext` or `withFamilyContext`. The outbox write uses `rawSqlExecutor` in the same transaction.
 - `family.family` (scope `family`): one row per family, keyed by `family_id`.
 - `family.family_member` (scope `family`): membership with a `role` of `admin` or `member` ([ADR 0021](../../docs/adr/0021-family-membership.md)). The creator is the first member and the first admin.
 - `family.invitation` (scope `family`): one row per invitation, keyed by `invitation_id`. Only the SHA-256 hash of the code is stored (`code_hash`), and the code is shown once at creation. Admins of the family can read and write its rows. A joiner can read a row, and set `used_by`, `used_at` and `revoked_at` on it, only while presenting its code. Both policies are keyed on `app.invitation_code_hash`, as in [ADR 0021](../../docs/adr/0021-family-membership.md). The database role may update only those three columns. No `SECURITY DEFINER` function is used.
@@ -77,6 +77,6 @@ Name validation lives in `packages/contracts` (`familyNameSchema`), so the route
 
 1. Copy `modules/family` to `modules/<name>` and rename the package in `package.json`.
 2. Write the module's migrations as a new folder in `packages/db/prisma/migrations` and replace the schema name in them, the `"family"` strings in `with-family-transaction.ts`, `set-*-context.ts` and `family-module.ts`.
-3. Declare each table's ownership scope with `offgrid_declare_scope` ([packages/db README](../../packages/db/README.md)).
+3. Declare each table's ownership scope with `domeck_declare_scope` ([packages/db README](../../packages/db/README.md)).
 4. Add the module to `MODULES` in `apps/main-server/src/constants.ts` and the workspace dependency in `apps/main-server/package.json`.
 5. Keep the tests: real Postgres for the store, isolation, events and routes.

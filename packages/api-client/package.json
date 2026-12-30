@@ -1,5 +1,5 @@
 {
-  "name": "@offgrid/api-client",
+  "name": "@domeck/api-client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "gen:api": "node scripts/generate-schema.ts"
   },
   "dependencies": {
-    "@offgrid/contracts": "workspace:*"
+    "@domeck/contracts": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",

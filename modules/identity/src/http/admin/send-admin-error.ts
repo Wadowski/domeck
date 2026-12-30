@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { sendAccessDenied, sendError, sendNotFound, sendValidationFailed } from "@offgrid/http";
+import { sendAccessDenied, sendError, sendNotFound, sendValidationFailed } from "@domeck/http";
 import type { FastifyReply } from "fastify";
 import { z } from "zod";
 import { MAIL_FAILURE_MESSAGES } from "../../constants.js";

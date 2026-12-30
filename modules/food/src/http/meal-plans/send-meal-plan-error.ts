@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { sendError, sendNotFound } from "@offgrid/http";
+import { sendError, sendNotFound } from "@domeck/http";
 import type { FastifyReply } from "fastify";
 import { MealPlanAdminRequiredError } from "../../application/errors/meal-plan-admin-required-error.js";
 import { MealNotFoundError } from "../../application/errors/meal-not-found-error.js";

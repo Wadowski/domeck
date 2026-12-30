@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, TextField } from "@offgrid/ui";
+import { Text, TextField } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { CALENDAR_NAME_MAX_LENGTH } from "../../../../calendars/constants.js";
 import type { CalendarNameErrorTextId } from "../../validate-calendar-name.js";

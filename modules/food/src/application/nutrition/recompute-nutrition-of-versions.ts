@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { computeMealVersionNutrition } from "../../domain/nutrition/compute-meal-version-nutrition.js";
 import { toGraphIngredientLines } from "../../domain/nutrition/to-graph-ingredient-lines.js";
 import { loadMealGraphs } from "../../infrastructure/meals/load-meal-graphs.js";

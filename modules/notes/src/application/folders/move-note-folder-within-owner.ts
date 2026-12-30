@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import {
   folderAncestorIds,
   folderDepth,
   isFolderVisible,
   isWithinFolderDepthLimit,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { folderSubtreeHeight } from "../../domain/folders/folder-subtree-height.js";
 import { isSelfOrDescendantTarget } from "../../domain/folders/is-self-or-descendant-target.js";
 import { publishNoteFolderUpdated } from "../../events/folders/publish-note-folder-updated.js";

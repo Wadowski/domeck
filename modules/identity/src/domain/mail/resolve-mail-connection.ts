@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MAIL_PRESETS } from "@offgrid/contracts";
+import { MAIL_PRESETS } from "@domeck/contracts";
 import type { MailSettingsRequest, MailConnection } from "../../types.js";
 import { normalizeAppPassword } from "./normalize-app-password.js";
 

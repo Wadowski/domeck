@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFilesContentTicketContext, type ModuleDatabase } from "@offgrid/db";
+import { withFilesContentTicketContext, type ModuleDatabase } from "@domeck/db";
 import { hashContentTicket } from "../../domain/content-tickets/hash-content-ticket.js";
 import { findRedeemableContentTicket } from "../../infrastructure/content-tickets/find-redeemable-content-ticket.js";
 import { markContentTicketUsed } from "../../infrastructure/content-tickets/mark-content-ticket-used.js";

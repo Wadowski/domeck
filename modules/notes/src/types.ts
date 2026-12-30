@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { BackgroundWorker } from "@offgrid/background-worker";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
-import type { EventBus } from "@offgrid/event-bus";
+import type { BackgroundWorker } from "@domeck/background-worker";
+import type { ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
+import type { EventBus } from "@domeck/event-bus";
 import type { FastifyRequest } from "fastify";
 import type {
   createNoteFolderRequestSchema,
@@ -21,7 +21,7 @@ import type {
   noteTrashListQuerySchema,
   toggleNoteTodoRequestSchema,
   updateNoteRequestSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { z } from "zod";
 
 export interface NotesModuleOptions {

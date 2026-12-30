@@ -6,7 +6,7 @@ import {
   NOTE_CONTENT_MAX_LENGTH,
   NOTE_TAG_MAX_LENGTH,
   NOTE_TITLE_MAX_LENGTH,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNotesTestDatabase } from "../test/start-notes-test-database.js";
 import type { NotesTestDatabase } from "../test/types.js";

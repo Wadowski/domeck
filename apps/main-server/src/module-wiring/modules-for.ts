@@ -1,16 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarModule } from "@offgrid/calendar";
-import { createNotificationsModule } from "@offgrid/notifications";
-import { relationsModule } from "@offgrid/relations";
-import { createSystemModule } from "@offgrid/system";
-import { familyModule } from "@offgrid/family";
-import { foodModule } from "@offgrid/food";
-import { createFilesModule } from "@offgrid/files";
-import { createIdentityModule } from "@offgrid/identity";
-import { createListsModule } from "@offgrid/lists";
-import { createNotesModule } from "@offgrid/notes";
+import { calendarModule } from "@domeck/calendar";
+import { createNotificationsModule } from "@domeck/notifications";
+import { relationsModule } from "@domeck/relations";
+import { createSystemModule } from "@domeck/system";
+import { familyModule } from "@domeck/family";
+import { foodModule } from "@domeck/food";
+import { createFilesModule } from "@domeck/files";
+import { createIdentityModule } from "@domeck/identity";
+import { createListsModule } from "@domeck/lists";
+import { createNotesModule } from "@domeck/notes";
 import type { ModuleDescriptor, ServerConfig } from "../types.js";
 import { createListCalendarPorts } from "./cross-module-api/create-list-calendar-ports.js";
 

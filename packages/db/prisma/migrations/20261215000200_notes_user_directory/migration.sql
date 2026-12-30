@@ -11,7 +11,7 @@ CREATE TABLE notes.user_directory (
   active         boolean NOT NULL DEFAULT true,
   source_version integer NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('notes', 'user_directory', 'user');
+SELECT public.domeck_declare_scope('notes', 'user_directory', 'user');
 
 DROP POLICY user_directory_scope ON notes.user_directory;
 

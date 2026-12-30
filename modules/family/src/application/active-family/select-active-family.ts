@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
-import type { ReadOutcome } from "@offgrid/access-control";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
+import type { ReadOutcome } from "@domeck/access-control";
 import { isMember } from "../../infrastructure/is-member.js";
 import { upsertActiveFamily } from "../../infrastructure/active-family/upsert-active-family.js";
 import type { ActiveFamily } from "../../types.js";

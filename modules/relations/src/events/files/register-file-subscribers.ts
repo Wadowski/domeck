@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileCreatedV1, fileRemovedV1, fileUpdatedV1 } from "@offgrid/contracts";
+import { fileCreatedV1, fileRemovedV1, fileUpdatedV1 } from "@domeck/contracts";
 import { FILE_SUBSCRIBER } from "../../constants.js";
 import type { RelationsSubscriberContext } from "../../types.js";
 import { fileProjectionHandler } from "./file-projection-handler.js";

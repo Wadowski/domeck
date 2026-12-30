@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { NEW_INGREDIENT_PATH } from "../../../../food/constants.js";
 import { ingredientsHeaderStyle } from "./styles.js";

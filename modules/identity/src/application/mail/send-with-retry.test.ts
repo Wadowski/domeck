@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { describe, expect, it, vi } from "vitest";
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 import { sendWithRetry } from "./send-with-retry.js";
 
 const fakeLogger = (): Logger & { warn: ReturnType<typeof vi.fn> } => {

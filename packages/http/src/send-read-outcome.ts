@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyReply } from "fastify";
-import type { ReadOutcome } from "@offgrid/access-control";
+import type { ReadOutcome } from "@domeck/access-control";
 import { sendNotFound } from "./send-not-found.js";
 import { sendAccessDenied } from "./send-access-denied.js";
 

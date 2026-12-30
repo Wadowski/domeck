@@ -12,7 +12,7 @@ import type {
   PreviewKind,
 } from "./types.js";
 
-export const FILES_VIEW_PREFERENCE_KEY = "offgrid.files.viewPreference";
+export const FILES_VIEW_PREFERENCE_KEY = "domeck.files.viewPreference";
 
 export const FILES_SORT_FIELDS: readonly FilesSortField[] = ["name", "modified", "size"];
 

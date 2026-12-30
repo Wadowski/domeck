@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { findDefaultListItemStatus } from "../infrastructure/items/find-list-item-status.js";
 import type { ListItemOutcome, ListItemRecord, ListsActor } from "../types.js";
 import { applyListItemChanges } from "./apply-list-item-changes.js";

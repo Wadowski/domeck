@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyAccentSchema, familyPurposeSchema, familyRoleSchema } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import { familyAccentSchema, familyPurposeSchema, familyRoleSchema } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import type { FamilyListEntry } from "../types.js";
 
 export const listFamiliesForUser = async (

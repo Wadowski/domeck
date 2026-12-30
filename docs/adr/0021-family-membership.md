@@ -4,7 +4,7 @@
 
 ## Context
 
-Offgrid shares data by family and by access group, as set out in the "Offgrid: Architecture Handoff for Initial Implementation" document in Claude Docs. A person can belong to several families, and every person also has a personal access group that no one else can read. Session and family-context rules are set by [ADR 0016](0016-local-authentication-model.md).
+Domeck shares data by family and by access group, as set out in the "Domeck: Architecture Handoff for Initial Implementation" document in Claude Docs. A person can belong to several families, and every person also has a personal access group that no one else can read. Session and family-context rules are set by [ADR 0016](0016-local-authentication-model.md).
 
 The family module, invitations and access groups all need one agreed model before they are built. Four questions are open:
 

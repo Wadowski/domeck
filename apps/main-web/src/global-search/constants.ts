@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FILE_SEARCH_MAX_DRIVE_IDS } from "@offgrid/contracts";
+import { FILE_SEARCH_MAX_DRIVE_IDS } from "@domeck/contracts";
 import type { SearchListType, SearchSourceId, SearchTab } from "./types.js";
 
 export const SEARCH_DEBOUNCE_MS = 250;

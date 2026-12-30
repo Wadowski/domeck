@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { familyMemberRemovedV1 } from "@offgrid/contracts";
-import { createEventBus } from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
-import { withFamilyContext } from "@offgrid/db";
+import { familyMemberRemovedV1 } from "@domeck/contracts";
+import { createEventBus } from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
+import { withFamilyContext } from "@domeck/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   startFamilyTestDatabase,

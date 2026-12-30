@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { APIRequestContext } from "@playwright/test";
-import { calendarEventListSchema } from "@offgrid/contracts";
+import { calendarEventListSchema } from "@domeck/contracts";
 import { bearer } from "../family-sessions.js";
 import type { Session } from "./instance-admin.js";
 

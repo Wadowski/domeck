@@ -12,13 +12,13 @@ import { createBackupService } from "./create-backup-service.js";
 const TARGET = {
   host: "db.internal",
   port: 5432,
-  database: "offgrid",
-  user: "offgrid_migrator",
+  database: "domeck",
+  user: "domeck_migrator",
   password: "migrator-secret-value",
 };
 
 const CREATED_AT = Date.parse("2026-11-17T19:45:00.000Z");
-const BACKUP_NAME = "offgrid-1.4.0-20261117T194500Z";
+const BACKUP_NAME = "domeck-1.4.0-20261117T194500Z";
 
 const fixedClock: Clock = {
   now: () => CREATED_AT,
@@ -48,7 +48,7 @@ const buildService = () =>
   );
 
 beforeEach(async () => {
-  folder = await mkdtemp(join(tmpdir(), "offgrid-backup-service-"));
+  folder = await mkdtemp(join(tmpdir(), "domeck-backup-service-"));
   backupRoot = join(folder, "backups");
   secretsDirectory = join(folder, "secrets");
   restoredDumps = [];

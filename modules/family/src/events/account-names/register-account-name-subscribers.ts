@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { EventBus } from "@offgrid/event-bus";
-import { userNameSubscriptionsOf } from "@offgrid/user-projection";
+import type { EventBus } from "@domeck/event-bus";
+import { userNameSubscriptionsOf } from "@domeck/user-projection";
 import { applyAccountName } from "./apply-account-name.js";
 
 export const registerAccountNameSubscribers = (eventBus: EventBus): void => {

@@ -11,7 +11,7 @@ import {
   Text,
   foldersHeaderCountStyle,
   foldersHeaderTitleStyle,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router-dom";
 import {

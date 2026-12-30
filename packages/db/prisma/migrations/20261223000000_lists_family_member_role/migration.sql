@@ -10,7 +10,7 @@ CREATE TABLE lists.family_member_role (
   source_version integer NOT NULL CHECK (source_version >= 1),
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('lists', 'family_member_role', 'family');
+SELECT public.domeck_declare_scope('lists', 'family_member_role', 'family');
 
 CREATE POLICY family_member_role_own_rows ON lists.family_member_role
   FOR SELECT
@@ -27,4 +27,4 @@ CREATE FUNCTION lists.is_family_admin(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION lists.is_family_admin(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION lists.is_family_admin(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION lists.is_family_admin(uuid) TO domeck_app;

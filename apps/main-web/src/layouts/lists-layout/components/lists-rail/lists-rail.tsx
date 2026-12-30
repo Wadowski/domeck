@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { RailError, RailHeader, RailSkeleton, Text } from "@offgrid/ui";
+import { RailError, RailHeader, RailSkeleton, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { LISTS_FAMILY_VIEW_PREFIX } from "../../../../lists/constants.js";
 import { toOwnerFolders } from "../../../../lists/folders/to-owner-folders.js";

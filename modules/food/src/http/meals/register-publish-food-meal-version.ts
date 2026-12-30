@@ -5,8 +5,8 @@ import {
   foodMealParamsSchema,
   foodMealVersionSchema,
   publishFoodMealVersionRequestSchema,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { publishFoodMealVersion } from "../../application/meals/publish-food-meal-version.js";
 import type { FoodRouteContext } from "../../types.js";

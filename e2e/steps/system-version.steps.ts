@@ -20,7 +20,7 @@ Then("I see the version the server is running", async ({ page, world }) => {
   const response = await world.api.get(VERSION_PATH);
   expect(response.status()).toBe(200);
   const { version } = (await response.json()) as { version: string };
-  await expect(page.getByTestId("settings-version")).toHaveText(`Offgrid version ${version}`);
+  await expect(page.getByTestId("settings-version")).toHaveText(`Domeck version ${version}`);
 });
 
 When("the running version of the server is checked without signing in", async ({ world }) => {

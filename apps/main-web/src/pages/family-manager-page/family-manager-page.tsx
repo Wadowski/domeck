@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
-import { Button, Text } from "@offgrid/ui";
+import { ApiError } from "@domeck/api-client";
+import { Button, Text } from "@domeck/ui";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams, useSearchParams } from "react-router-dom";
 import { FamilyInviteDialog } from "../../families/family-invite-dialog/family-invite-dialog.js";

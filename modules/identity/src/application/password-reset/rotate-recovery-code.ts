@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { userIdSchema } from "@offgrid/contracts";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { userIdSchema } from "@domeck/contracts";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { recoveryCodeHashSchema } from "../../domain/accounts/recovery-code-hash-schema.js";
 import { insertRecoveryCode } from "../../infrastructure/recovery-codes/insert-recovery-code.js";
 import { retireActiveRecoveryCodes } from "../../infrastructure/recovery-codes/retire-active-recovery-codes.js";

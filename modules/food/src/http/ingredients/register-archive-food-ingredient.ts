@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { foodIngredientParamsSchema, foodIngredientSchema } from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+import { foodIngredientParamsSchema, foodIngredientSchema } from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { archiveFoodIngredient } from "../../application/ingredients/archive-food-ingredient.js";
 import type { FoodRouteContext } from "../../types.js";

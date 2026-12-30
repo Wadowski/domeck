@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text, TextField, VisuallyHidden } from "@offgrid/ui";
+import { Button, Text, TextField, VisuallyHidden } from "@domeck/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useItemAddField } from "../../../../../../lists/suggestions/use-item-add-field.js";

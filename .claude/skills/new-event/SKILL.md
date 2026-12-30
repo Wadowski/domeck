@@ -17,7 +17,7 @@ Note: the runtime exists in `packages/event-bus`: `publish(tx, definition, input
    Verify: `grep -rn "<entity>-" packages/contracts modules --include=*.ts` returns nothing for the new name.
 
 2. **Write the contract.** In `packages/contracts`, add the zod schema for the payload and export the event type. Include only the fields a consumer needs, with no personal data beyond that ([events rule](../../rules/events.md)).
-   Verify: `pnpm --filter @offgrid/contracts typecheck` passes.
+   Verify: `pnpm --filter @domeck/contracts typecheck` passes.
 
 3. **Publish via the outbox.** In the producing module, write the event to the outbox in the same transaction as the data change. Never publish for a rolled-back change.
    Verify: a unit test in the module asserts the outbox row exists after commit and is absent when the transaction rolls back.

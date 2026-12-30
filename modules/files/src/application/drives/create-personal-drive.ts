@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
 import { PERSONAL_DRIVE_NAME } from "../../constants.js";
 import { insertPersonalDrive } from "../../infrastructure/drives/insert-personal-drive.js";
 import { publishDriveCreated } from "../../events/drives/publish-drive-created.js";

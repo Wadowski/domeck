@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
-import { Button, IconTile, MaterialIcon, Text, TextField } from "@offgrid/ui";
+import { ApiError } from "@domeck/api-client";
+import { Button, IconTile, MaterialIcon, Text, TextField } from "@domeck/ui";
 import type { FormEvent } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { webAdminClient } from "../../api/web-api-client.js";

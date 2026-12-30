@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, ChoiceChips, type ChoiceChip, Dialog, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, ChoiceChips, type ChoiceChip, Dialog, MaterialIcon, Text } from "@domeck/ui";
 import { useRef } from "react";
 import {
   ANY_PREP_TIME_CODE,

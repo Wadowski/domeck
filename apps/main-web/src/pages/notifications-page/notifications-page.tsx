@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
 import { PageColumn } from "../../layouts/page-column/page-column.js";
 import { useMediaQuery } from "../../media/use-media-query.js";

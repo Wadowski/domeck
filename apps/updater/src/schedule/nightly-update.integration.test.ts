@@ -25,8 +25,8 @@ const SERVER_URL = "http://server.internal:3000";
 const API_TOKEN = "updater-test-token-value";
 const CURRENT_VERSION = "1.2.3";
 const TARGET_VERSION = "1.2.4";
-const OLD_SERVER = `ghcr.io/owner/offgrid-main-server@sha256:${"a".repeat(64)}`;
-const OLD_WEB = `ghcr.io/owner/offgrid-main-web@sha256:${"b".repeat(64)}`;
+const OLD_SERVER = `ghcr.io/owner/domeck-main-server@sha256:${"a".repeat(64)}`;
+const OLD_WEB = `ghcr.io/owner/domeck-main-web@sha256:${"b".repeat(64)}`;
 const NIGHTLY_TIME = { hour: 3, minute: 30 };
 const START = new Date(2026, 10, 19, 10, 0);
 const NIGHT_SLOT = new Date(2026, 10, 20, 3, 30);
@@ -77,7 +77,7 @@ describe("nightly update through the scheduler", () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "offgrid-updater-nightly-"));
+    directory = mkdtempSync(join(tmpdir(), "domeck-updater-nightly-"));
   });
 
   afterEach(() => {

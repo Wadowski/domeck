@@ -16,7 +16,7 @@ import type {
   UpdateListItemRequest,
   UpdateListRequest,
   UpdateListShareRequest,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   listAssigneeListSchema,
   listCalendarEventSchema,
@@ -35,7 +35,7 @@ import {
   listShareTargetListSchema,
   listsRoutes,
   sharedListsGroupListSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { FAMILY_HEADER } from "./constants.js";
 import { fillRoute } from "./fill-route.js";
 import { withNoteListQuery } from "./with-note-list-query.js";

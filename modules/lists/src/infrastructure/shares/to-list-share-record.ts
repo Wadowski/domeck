@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listShareAccessSchema } from "@offgrid/contracts";
+import { listShareAccessSchema } from "@domeck/contracts";
 import type { ListShareFullRow, ListShareRecord } from "../../types.js";
 
 export const toListShareRecord = (

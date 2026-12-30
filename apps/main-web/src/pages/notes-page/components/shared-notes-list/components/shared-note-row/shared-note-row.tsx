@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SharedItemRow } from "@offgrid/ui";
+import { SharedItemRow } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { toShortDate } from "../../../../../../notes/to-short-date.js";
 import { toSharedNotePath } from "../../../../../../notes/to-shared-note-path.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button } from "@offgrid/ui";
+import { Button } from "@domeck/ui";
 import { calendarAccentColor } from "../../../../../../calendars/calendar-accents.js";
 import { distinctCalendarColors } from "../../../../../../calendar-views/events-by-calendar.js";
 import {

@@ -5,13 +5,13 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { join } from "node:path";
 
-const LOCK_NAME = "offgrid-heavy.lock";
+const LOCK_NAME = "domeck-heavy.lock";
 const WAIT_SECONDS = 900;
 const WAIT_TIMED_OUT = 75;
 const USAGE_ERROR = 2;
 
 const lockFile = () => {
-  if (process.env.OFFGRID_HEAVY_LOCK_FILE) return process.env.OFFGRID_HEAVY_LOCK_FILE;
+  if (process.env.DOMECK_HEAVY_LOCK_FILE) return process.env.DOMECK_HEAVY_LOCK_FILE;
   const commonDir = execFileSync(
     "git",
     ["rev-parse", "--path-format=absolute", "--git-common-dir"],

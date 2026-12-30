@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { MealPlanItemPrepStep } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import type { MealPlanItemPrepStep } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import {
   DEFAULT_PREP_DURATION_MINUTES,
   MINUTE_MS,

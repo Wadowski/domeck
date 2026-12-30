@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { publishFileCreated } from "../../events/files/publish-file-created.js";
 import { findDrive } from "../../infrastructure/drives/find-drive.js";
 import { insertFolder } from "../../infrastructure/files/insert-folder.js";

@@ -8,4 +8,4 @@ CREATE TABLE identity.attempt_counter (
   requested_at  timestamptz,
   updated_at    timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('identity', 'attempt_counter', 'instance');
+SELECT public.domeck_declare_scope('identity', 'attempt_counter', 'instance');

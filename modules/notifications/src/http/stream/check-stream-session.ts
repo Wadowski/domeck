@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyRequest } from "fastify";
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 import { errorTypeName } from "../../infrastructure/realtime/error-type-name.js";
 import type { SessionVerifier, StreamSessionState } from "../../types.js";
 

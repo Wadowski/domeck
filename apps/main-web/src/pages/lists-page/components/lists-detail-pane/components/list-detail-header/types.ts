@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListType } from "@offgrid/contracts";
+import type { ListType } from "@domeck/contracts";
 import type { ReactNode } from "react";
 import type { MentionedTextProps } from "../../../../../../mentions/components/mentioned-text/types.js";
 

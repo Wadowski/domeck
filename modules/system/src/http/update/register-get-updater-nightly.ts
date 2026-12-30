@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { systemRoutes } from "@offgrid/contracts";
-import { matchesBearerToken, sendError } from "@offgrid/http";
+import { systemRoutes } from "@domeck/contracts";
+import { matchesBearerToken, sendError } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { readNightlyForUpdater } from "../../application/update/read-nightly-for-updater.js";
 import { UPDATE_ERROR_RESPONSES } from "../../constants.js";

@@ -5,8 +5,8 @@ import {
   listItemParamsSchema,
   listItemSchema,
   setListItemCheckedRequestSchema,
-} from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import { setListItemChecked } from "../../application/set-list-item-checked.js";
 import { VersionConflictError } from "../../application/errors/version-conflict-error.js";
 import type { ListsRouteContext } from "../../types.js";

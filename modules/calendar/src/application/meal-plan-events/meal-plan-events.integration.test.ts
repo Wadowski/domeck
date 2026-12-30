@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { setPgUserContext } from "@offgrid/db";
-import { withTransaction } from "@offgrid/event-bus";
+import { setPgUserContext } from "@domeck/db";
+import { withTransaction } from "@domeck/event-bus";
 import type { PoolClient } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startCalendarTestDatabase } from "../../../test/start-calendar-test-database.js";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { contentTicketParamsSchema } from "@offgrid/contracts";
-import { sendNotFound } from "@offgrid/http";
+import { contentTicketParamsSchema } from "@domeck/contracts";
+import { sendNotFound } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { redeemContentTicket } from "../../application/content-tickets/redeem-content-ticket.js";
 import type { FilesRouteContext } from "../../types.js";

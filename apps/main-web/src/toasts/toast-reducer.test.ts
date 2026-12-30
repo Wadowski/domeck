@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { describe, expect, it } from "vitest";
-import type { ToastRegionEntry } from "@offgrid/ui";
+import type { ToastRegionEntry } from "@domeck/ui";
 import { toastReducer } from "./toast-reducer.js";
 import type { ToastState } from "./types.js";
 

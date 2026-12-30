@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase, ModuleTransaction } from "@offgrid/db";
+import type { ModuleDatabase, ModuleTransaction } from "@domeck/db";
 import { describe, expect, it } from "vitest";
 import { moduleUserNameSubscriptionsOf } from "./module-user-name-subscriptions-of.js";
 import type { UserNameChange } from "./types.js";

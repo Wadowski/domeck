@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, SegmentedControl } from "@offgrid/ui";
+import { MaterialIcon, SegmentedControl } from "@domeck/ui";
 import type { NoteEditorMode } from "../../../../../../notes/types.js";
 import type { ModeToggleProps } from "./types.js";
 

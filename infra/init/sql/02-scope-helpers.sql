@@ -1,7 +1,7 @@
 -- SPDX-FileCopyrightText: 2026 Dominik Wadowski
 -- SPDX-License-Identifier: FSL-1.1-ALv2
 
-CREATE OR REPLACE FUNCTION public.offgrid_declare_scope(
+CREATE OR REPLACE FUNCTION public.domeck_declare_scope(
   p_schema text,
   p_table text,
   p_scope text
@@ -10,7 +10,7 @@ LANGUAGE plpgsql
 AS $fn$
 DECLARE
   rel text := format('%I.%I', p_schema, p_table);
-  app_role text := 'offgrid_app';
+  app_role text := 'domeck_app';
   has_family boolean;
   has_user boolean;
   family_required boolean;
@@ -31,7 +31,7 @@ BEGIN
              WHERE table_schema = p_schema AND table_name = p_table AND column_name = 'user_id')
   INTO has_family, has_user;
 
-  EXECUTE format('COMMENT ON TABLE %s IS %L', rel, 'offgrid:scope=' || p_scope);
+  EXECUTE format('COMMENT ON TABLE %s IS %L', rel, 'domeck:scope=' || p_scope);
 
   IF p_scope = 'instance' THEN
     IF has_family OR has_user THEN

@@ -5,7 +5,7 @@ import { ConfigError } from "../config/config-error.js";
 import { directoryKindOf } from "./directory-kind.js";
 import { probeDirectoryWritable } from "./probe-directory-writable.js";
 
-const FILES_DIRECTORY_VARIABLE = "OFFGRID_FILES_DIRECTORY";
+const FILES_DIRECTORY_VARIABLE = "DOMECK_FILES_DIRECTORY";
 
 export const assertFilesDirectoryWritable = async (directory: string): Promise<void> => {
   const kind = await directoryKindOf(directory);

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { isShareInsertRefused } from "../../infrastructure/shares/is-share-insert-refused.js";
 import type { NotesActor, ShareNoteInput, ShareNoteOutcome } from "../../types.js";
 import { loadVisibleNote } from "../notes/load-visible-note.js";

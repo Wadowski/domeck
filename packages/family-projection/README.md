@@ -1,4 +1,4 @@
-# @offgrid/family-projection
+# @domeck/family-projection
 
 Purpose: the shared part of each module's local copy of family membership. It holds the version check, the mapping from `family-member-added-v1` and `family-member-removed-v1` to a membership change, the member role copy, the handlers, and the subscription definitions.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.

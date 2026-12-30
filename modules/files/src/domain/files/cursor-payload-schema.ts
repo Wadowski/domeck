@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileListDirectionSchema, fileListSortSchema } from "@offgrid/contracts";
+import { fileListDirectionSchema, fileListSortSchema } from "@domeck/contracts";
 import { z } from "zod";
 import { isValidSortValue } from "./is-valid-sort-value.js";
 import { toSortKeyField } from "./to-sort-key-field.js";

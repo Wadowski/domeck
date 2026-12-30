@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import { createLogger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import { createLogger } from "@domeck/observability";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createReminderDispatchWorker } from "./create-reminder-dispatch-worker.js";
 

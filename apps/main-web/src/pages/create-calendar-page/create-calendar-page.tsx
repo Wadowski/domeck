@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyIdSchema } from "@offgrid/contracts";
-import { Text } from "@offgrid/ui";
+import { familyIdSchema } from "@domeck/contracts";
+import { Text } from "@domeck/ui";
 import { useState } from "react";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import { createCalendar } from "../../calendars/calendar-api.js";

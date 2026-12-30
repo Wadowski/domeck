@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton, SkeletonGroup } from "@offgrid/ui";
+import { Skeleton, SkeletonGroup } from "@domeck/ui";
 import { settingsDeviceListStyle, settingsDeviceRowStyle } from "../../styles.js";
 import { DEVICE_ROW_SKELETON_ROWS } from "./constants.js";
 import { deviceRowSkeletonTextStyle } from "./styles.js";

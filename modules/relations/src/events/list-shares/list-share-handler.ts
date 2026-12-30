@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listShareAddedV1, listShareRemovedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventOf } from "@offgrid/event-bus";
+import { listShareAddedV1, listShareRemovedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventOf } from "@domeck/event-bus";
 import { listEndpointOf } from "../../infrastructure/link-kinds/list/list-endpoint-of.js";
 import { setOwnerContext } from "../../infrastructure/linkable-entities/set-owner-context.js";
 import { applyLinkableGrantAdded } from "../apply-linkable-grant-added.js";

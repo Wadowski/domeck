@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { describe, expect, it, vi } from "vitest";
 import { EMPTY_NOTE_EDITOR_DATA } from "../constants.js";
 import { runNoteSave } from "./run-note-save.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { isMealOwner } from "../../domain/meals/is-meal-owner.js";
 import type { MealRecord } from "../../types.js";
 import { MealForbiddenError } from "../errors/meal-forbidden-error.js";

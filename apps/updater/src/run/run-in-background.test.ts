@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { describe, expect, it } from "vitest";
-import { updateStatusSchema } from "@offgrid/contracts";
+import { updateStatusSchema } from "@domeck/contracts";
 import { createSilentLogger } from "../../test/silent-logger.js";
 import { waitUntil } from "../../test/wait-until.js";
 import type { UpdateStatus } from "../types.js";
@@ -18,7 +18,7 @@ const succeededStatus = (): UpdateStatus =>
     outcome: "succeeded",
     failedStep: null,
     steps: [],
-    backupName: "offgrid-1.2.3-20261118T100000Z",
+    backupName: "domeck-1.2.3-20261118T100000Z",
     previousImages: null,
     writesAfterBackupLost: false,
     message: "Update finished and the new version is healthy.",

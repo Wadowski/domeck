@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { normalizeListItemText } from "@offgrid/contracts";
-import type { SuggestionMatch } from "@offgrid/ui";
+import { normalizeListItemText } from "@domeck/contracts";
+import type { SuggestionMatch } from "@domeck/ui";
 import { findMatchEnd } from "./find-match-end.js";
 import { LEADING_OR_TRAILING_SPACE } from "./constants.js";
 

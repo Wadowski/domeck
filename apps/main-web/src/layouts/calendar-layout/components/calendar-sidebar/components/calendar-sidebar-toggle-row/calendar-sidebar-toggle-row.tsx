@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Checkbox, Text } from "@offgrid/ui";
+import { Checkbox, Text } from "@domeck/ui";
 import { calendarAccentColor } from "../../../../../../calendars/calendar-accents.js";
 import type { CalendarSidebarToggleRowProps } from "./types.js";
 import { toggleRowDotStyle, toggleRowNameStyle } from "./styles.js";

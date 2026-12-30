@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Card, Text } from "@offgrid/ui";
+import { Card, Text } from "@domeck/ui";
 import { MealCardHeading } from "../../../../layouts/meal-card-heading/meal-card-heading.js";
 import type { MealPartsEditorProps } from "../../types.js";
 import { EditorPartRow } from "../editor-part-row/editor-part-row.js";

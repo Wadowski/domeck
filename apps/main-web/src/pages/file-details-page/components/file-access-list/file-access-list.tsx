@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Card, Text } from "@offgrid/ui";
+import { Button, Card, Text } from "@domeck/ui";
 import { AccessRow } from "./components/access-row/access-row.js";
 import { FileAccessSkeleton } from "./components/file-access-skeleton/file-access-skeleton.js";
 import { accessListStyle, accessSectionStyle, accessStatusStyle } from "./styles.js";

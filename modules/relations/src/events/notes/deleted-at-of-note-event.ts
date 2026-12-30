@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { noteCreatedV1, noteUpdatedV1 } from "@offgrid/contracts";
-import type { EventOf } from "@offgrid/event-bus";
+import type { noteCreatedV1, noteUpdatedV1 } from "@domeck/contracts";
+import type { EventOf } from "@domeck/event-bus";
 
 export const deletedAtOfNoteEvent = (
   event: EventOf<typeof noteCreatedV1> | EventOf<typeof noteUpdatedV1>,

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFilesContentTicketPruneContext, type ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import { withFilesContentTicketPruneContext, type ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import { deleteExpiredContentTickets } from "../../infrastructure/content-tickets/delete-expired-content-tickets.js";
 
 export const runContentTicketPrune = async (

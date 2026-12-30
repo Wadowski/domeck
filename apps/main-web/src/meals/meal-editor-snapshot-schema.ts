@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { DISPLAY_UNITS, type DisplayUnitCode } from "@offgrid/units";
+import { DISPLAY_UNITS, type DisplayUnitCode } from "@domeck/units";
 import { z } from "zod";
 
 const unitCodeSchema = z.custom<DisplayUnitCode>((code) =>

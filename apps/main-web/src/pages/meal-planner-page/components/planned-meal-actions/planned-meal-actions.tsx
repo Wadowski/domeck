@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ActionSheet } from "@offgrid/ui";
+import { ActionSheet } from "@domeck/ui";
 import { toPlannedMealActions } from "../../to-planned-meal-actions.js";
 import type { PlannedMealActionsProps } from "./types.js";
 

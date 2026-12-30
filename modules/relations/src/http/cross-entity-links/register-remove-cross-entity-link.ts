@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { crossEntityLinkParamsSchema, relationsRoutes } from "@offgrid/contracts";
-import { sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { crossEntityLinkParamsSchema, relationsRoutes } from "@domeck/contracts";
+import { sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { removeCrossEntityLink } from "../../application/cross-entity-links/remove-cross-entity-link.js";
 import type { RelationsRouteContext } from "../../types.js";

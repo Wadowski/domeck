@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MoveDialogSection } from "@offgrid/ui";
+import type { MoveDialogSection } from "@domeck/ui";
 import type { MoveTargetSection } from "../../../../notes/types.js";
 
 export const toMoveDialogSections = (sections: readonly MoveTargetSection[]): MoveDialogSection[] =>

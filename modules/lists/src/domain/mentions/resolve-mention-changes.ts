@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { findMentionCandidates, selectNewMentions, type MentionCandidate } from "@offgrid/mentions";
+import { findMentionCandidates, selectNewMentions, type MentionCandidate } from "@domeck/mentions";
 import type { MentionChanges } from "../../types.js";
 
 export const resolveMentionChanges = (

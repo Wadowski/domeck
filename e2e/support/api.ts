@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createApiClient } from "@offgrid/api-client";
+import { createApiClient } from "@domeck/api-client";
 
 export type ApiClient = ReturnType<typeof createApiClient>;
 
-const USER_ID_HEADER = "x-offgrid-dev-user-id";
+const USER_ID_HEADER = "x-domeck-dev-user-id";
 
 export function apiClientFor(baseUrl: string, userId?: string): ApiClient {
   if (userId === undefined) {

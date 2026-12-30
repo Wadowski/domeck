@@ -4,7 +4,7 @@
 
 set -eu
 
-DEFAULT_INSTALL_DIR=/opt/offgrid
+DEFAULT_INSTALL_DIR=/opt/domeck
 MINIMUM_FREE_KIB=2097152
 KIB_PER_GIB=1048576
 SUPPORTED_SYSTEMS="RHEL, CentOS Stream, Fedora, Debian, Ubuntu"
@@ -12,7 +12,7 @@ PASTE_IN_POINTER="install Docker yourself and follow the paste-in path in infra/
 DOCKER_DOWNLOAD_URL=https://download.docker.com/linux
 DOCKER_DEB_FINGERPRINT=9DC858229FC7DD38854AE2D88D81803C0EBFCD88
 DOCKER_RPM_FINGERPRINT=060A61C51B558A7F742B77AAC52FEB6B621E9F35
-DEFAULT_RELEASE_REPOSITORY=Wadowski/off-grid
+DEFAULT_RELEASE_REPOSITORY=Wadowski/domeck
 DEFAULT_RELEASE_DOWNLOAD_BASE_URL=https://github.com
 RELEASE_DOWNLOAD_BASE_URL_PATTERN='^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$'
 WAIT_TIMEOUT_SECONDS=300
@@ -61,7 +61,7 @@ unsupported_debian_derivative() {
 }
 
 detect_os_family() {
-  os_release_file=${OFFGRID_OS_RELEASE_FILE:-/etc/os-release}
+  os_release_file=${DOMECK_OS_RELEASE_FILE:-/etc/os-release}
   [ -r "$os_release_file" ] || fail "os: cannot read $os_release_file"
   os_id=$(os_release_value ID)
   os_id_like=$(os_release_value ID_LIKE)
@@ -88,10 +88,10 @@ detect_os_family() {
 }
 
 resolve_install_home() {
-  install_dir=${OFFGRID_INSTALL_DIR:-$DEFAULT_INSTALL_DIR}
+  install_dir=${DOMECK_INSTALL_DIR:-$DEFAULT_INSTALL_DIR}
   case "$install_dir" in
     /*) printf '%s\n' "$install_dir" ;;
-    *) fail "install folder: OFFGRID_INSTALL_DIR must be an absolute path, got $install_dir" ;;
+    *) fail "install folder: DOMECK_INSTALL_DIR must be an absolute path, got $install_dir" ;;
   esac
 }
 
@@ -257,9 +257,9 @@ install_docker_rhel() {
 }
 
 resolve_release_repository() {
-  repository=${OFFGRID_RELEASE_REPOSITORY:-$DEFAULT_RELEASE_REPOSITORY}
+  repository=${DOMECK_RELEASE_REPOSITORY:-$DEFAULT_RELEASE_REPOSITORY}
   printf '%s\n' "$repository" | grep -Eq "$RELEASE_REPOSITORY_PATTERN" \
-    || fail "release: OFFGRID_RELEASE_REPOSITORY must be owner/name, got $repository"
+    || fail "release: DOMECK_RELEASE_REPOSITORY must be owner/name, got $repository"
   printf '%s\n' "$repository"
 }
 
@@ -275,13 +275,13 @@ check_release_version() {
 read_pinned_version() {
   env_file=$install_home/.env
   [ -f "$env_file" ] || return 0
-  sed -n 's/^OFFGRID_VERSION=//p' "$env_file" | tail -n 1
+  sed -n 's/^DOMECK_VERSION=//p' "$env_file" | tail -n 1
 }
 
 resolve_release_download_base_url() {
-  base_url=${OFFGRID_RELEASE_DOWNLOAD_BASE_URL:-$DEFAULT_RELEASE_DOWNLOAD_BASE_URL}
+  base_url=${DOMECK_RELEASE_DOWNLOAD_BASE_URL:-$DEFAULT_RELEASE_DOWNLOAD_BASE_URL}
   printf '%s\n' "$base_url" | grep -Eq "$RELEASE_DOWNLOAD_BASE_URL_PATTERN" \
-    || fail "release: OFFGRID_RELEASE_DOWNLOAD_BASE_URL must be an https URL with a host and an optional port, got $base_url"
+    || fail "release: DOMECK_RELEASE_DOWNLOAD_BASE_URL must be an https URL with a host and an optional port, got $base_url"
   printf '%s\n' "$base_url"
 }
 
@@ -307,13 +307,13 @@ manifest_version() {
 
 resolve_release_version() {
   staging_dir=$1
-  if [ -n "${OFFGRID_VERSION:-}" ]; then
-    check_release_version "${OFFGRID_VERSION#v}" OFFGRID_VERSION
+  if [ -n "${DOMECK_VERSION:-}" ]; then
+    check_release_version "${DOMECK_VERSION#v}" DOMECK_VERSION
     return 0
   fi
   pinned=$(read_pinned_version)
   if [ -n "$pinned" ]; then
-    check_release_version "$pinned" "OFFGRID_VERSION in $install_home/.env"
+    check_release_version "$pinned" "DOMECK_VERSION in $install_home/.env"
     return 0
   fi
   download_release_file "$(release_download_url "")" release-manifest.json "$staging_dir"
@@ -341,10 +341,10 @@ verify_release_files() {
 
 write_pinned_env() {
   temporary=$3/env.tmp
-  if grep -q '^OFFGRID_VERSION=' "$1"; then
-    sed "s/^OFFGRID_VERSION=.*/OFFGRID_VERSION=$2/" "$1" > "$temporary"
+  if grep -q '^DOMECK_VERSION=' "$1"; then
+    sed "s/^DOMECK_VERSION=.*/DOMECK_VERSION=$2/" "$1" > "$temporary"
   else
-    { cat "$1"; if [ -n "$(tail -c 1 "$1")" ]; then printf '\n'; fi; printf 'OFFGRID_VERSION=%s\n' "$2"; } > "$temporary"
+    { cat "$1"; if [ -n "$(tail -c 1 "$1")" ]; then printf '\n'; fi; printf 'DOMECK_VERSION=%s\n' "$2"; } > "$temporary"
   fi
   chmod 600 "$temporary"
   mv "$temporary" "$4"
@@ -363,17 +363,17 @@ pin_env_version() {
 compose_command() {
   compose_file=$1
   shift
-  OFFGRID_VERSION=$release_version docker compose --project-name offgrid --project-directory "$install_home" \
+  DOMECK_VERSION=$release_version docker compose --project-name domeck --project-directory "$install_home" \
     --env-file "$install_home/.env" -f "$compose_file" "$@"
 }
 
 pull_images() {
   compose_command "$1" pull \
-    || fail "images: could not pull the Offgrid $release_version images. Check the network, and that the ghcr.io packages are public (see CONTRIBUTING.md, Cutting a release)"
+    || fail "images: could not pull the Domeck $release_version images. Check the network, and that the ghcr.io packages are public (see CONTRIBUTING.md, Cutting a release)"
 }
 
 wait_failed_message() {
-  printf 'FAIL stack: Offgrid %s is not healthy after %s seconds. The stack was left as it is. Look at it with: cd %s && docker compose --project-name offgrid ps, and docker compose --project-name offgrid logs --tail 50. Run this script again once the cause is fixed.\n' \
+  printf 'FAIL stack: Domeck %s is not healthy after %s seconds. The stack was left as it is. Look at it with: cd %s && docker compose --project-name domeck ps, and docker compose --project-name domeck logs --tail 50. Run this script again once the cause is fixed.\n' \
     "$release_version" "$WAIT_TIMEOUT_SECONDS" "$install_home" >&2
   exit 1
 }
@@ -421,12 +421,12 @@ ensure_pin() {
 }
 
 refuse_downgrade() {
-  if [ -n "${OFFGRID_VERSION:-}" ]; then
-    fail "downgrade: OFFGRID_VERSION $release_version is older than the installed Offgrid $1. Downgrades are not supported, nothing was changed"
+  if [ -n "${DOMECK_VERSION:-}" ]; then
+    fail "downgrade: DOMECK_VERSION $release_version is older than the installed Domeck $1. Downgrades are not supported, nothing was changed"
   fi
   pin_env_version "$2" "$1"
   release_version=$1
-  info_ok "stack: .env pin was older than the installed Offgrid $1, corrected it to $1. Nothing was pulled or restarted"
+  info_ok "stack: .env pin was older than the installed Domeck $1, corrected it to $1. Nothing was pulled or restarted"
 }
 
 reconcile_stack() {
@@ -477,9 +477,9 @@ first_non_loopback_address() {
 }
 
 print_next_steps() {
-  web_port=$(sed -n 's/^OFFGRID_WEB_PORT=//p' "$install_home/.env" | tail -n 1)
-  info_ok "stack: Offgrid $release_version is running"
-  printf 'Open Offgrid: http://%s:%s\n' "$(first_non_loopback_address)" "${web_port:-8080}"
+  web_port=$(sed -n 's/^DOMECK_WEB_PORT=//p' "$install_home/.env" | tail -n 1)
+  info_ok "stack: Domeck $release_version is running"
+  printf 'Open Domeck: http://%s:%s\n' "$(first_non_loopback_address)" "${web_port:-8080}"
   printf '%s\n' 'Next: open that address and create the admin account (the first account becomes the admin).'
   printf '%s\n' 'Back up: see infra/README.md, Backups'
 }
@@ -491,13 +491,13 @@ main() {
   detect_os_family
   check_disk_space
   check_docker
-  if [ "${OFFGRID_INSTALL_PREREQUISITES_ONLY:-0}" = 1 ]; then
+  if [ "${DOMECK_INSTALL_PREREQUISITES_ONLY:-0}" = 1 ]; then
     return 0
   fi
   run_install
   print_group_step
 }
 
-if [ "${OFFGRID_INSTALL_SOURCE_ONLY:-0}" != 1 ]; then
+if [ "${DOMECK_INSTALL_SOURCE_ONLY:-0}" != 1 ]; then
   main "$@"
 fi

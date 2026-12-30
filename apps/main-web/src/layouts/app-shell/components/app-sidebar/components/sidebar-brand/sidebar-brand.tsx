@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
-import markUrl from "../../../../../../media/offgrid-mark-192.png";
+import { Text } from "@domeck/ui";
+import markUrl from "../../../../../../media/domeck-mark-192.png";
 
 export const SidebarBrand = () => (
   <div className="og-sidebar-brand">

@@ -57,7 +57,7 @@ const composeConfigOf = (files) =>
         encoding: "utf8",
         env: {
           ...process.env,
-          OFFGRID_VERSION: process.env.OFFGRID_VERSION || PLACEHOLDER_VERSION,
+          DOMECK_VERSION: process.env.DOMECK_VERSION || PLACEHOLDER_VERSION,
         },
       },
     ),

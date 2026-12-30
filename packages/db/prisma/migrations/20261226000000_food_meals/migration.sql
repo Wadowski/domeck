@@ -12,8 +12,8 @@ CREATE TABLE food.meal (
   updated_at              timestamptz NOT NULL DEFAULT now(),
   version                 integer     NOT NULL DEFAULT 1 CHECK (version >= 1)
 );
-SELECT public.offgrid_declare_scope('food', 'meal', 'shared');
-GRANT INSERT, UPDATE ON food.meal TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal', 'shared');
+GRANT INSERT, UPDATE ON food.meal TO domeck_app;
 CREATE INDEX meal_title_key_id_idx ON food.meal (title_key, id);
 CREATE INDEX meal_created_by_idx ON food.meal (created_by);
 CREATE INDEX meal_forked_from_version_id_idx ON food.meal (forked_from_version_id);
@@ -32,8 +32,8 @@ CREATE TABLE food.meal_version (
   created_at     timestamptz NOT NULL DEFAULT now(),
   UNIQUE (meal_id, version_number)
 );
-SELECT public.offgrid_declare_scope('food', 'meal_version', 'shared');
-GRANT INSERT ON food.meal_version TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal_version', 'shared');
+GRANT INSERT ON food.meal_version TO domeck_app;
 
 ALTER TABLE food.meal
   ADD CONSTRAINT meal_current_version_id_fkey
@@ -51,8 +51,8 @@ CREATE TABLE food.meal_version_ingredient (
   optional        boolean       NOT NULL DEFAULT false,
   PRIMARY KEY (meal_version_id, sort_order)
 );
-SELECT public.offgrid_declare_scope('food', 'meal_version_ingredient', 'shared');
-GRANT INSERT ON food.meal_version_ingredient TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal_version_ingredient', 'shared');
+GRANT INSERT ON food.meal_version_ingredient TO domeck_app;
 CREATE INDEX meal_version_ingredient_ingredient_id_idx ON food.meal_version_ingredient (ingredient_id);
 
 CREATE TABLE food.meal_translation (
@@ -62,5 +62,5 @@ CREATE TABLE food.meal_translation (
   description     text CHECK (char_length(description) <= 5000),
   PRIMARY KEY (meal_version_id, locale)
 );
-SELECT public.offgrid_declare_scope('food', 'meal_translation', 'shared');
-GRANT INSERT ON food.meal_translation TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal_translation', 'shared');
+GRANT INSERT ON food.meal_translation TO domeck_app;

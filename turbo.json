@@ -14,7 +14,7 @@
     },
     "test": {
       "dependsOn": ["^build", "generate"],
-      "passThroughEnv": ["OFFGRID_TEST_DATABASE_FILE"]
+      "passThroughEnv": ["DOMECK_TEST_DATABASE_FILE"]
     },
     "generate": {
       "cache": false,

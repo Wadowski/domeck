@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Dialog, Select, Text, TextField } from "@offgrid/ui";
+import { Button, Dialog, Select, Text, TextField } from "@domeck/ui";
 import { useId, useState } from "react";
 import { PLANNER_FOOD_TYPES } from "../../../../food/constants.js";
 import { addMealPlanItem } from "../../../../food/food-api.js";

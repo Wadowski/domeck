@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFamilyContext, type ModuleTransaction } from "@offgrid/db";
-import { classifySourceVersion } from "@offgrid/event-bus";
+import { withFamilyContext, type ModuleTransaction } from "@domeck/db";
+import { classifySourceVersion } from "@domeck/event-bus";
 import { FamilyMembershipOutOfOrderError } from "../../application/errors/family-membership-out-of-order-error.js";
 import { findFamilyMember } from "../../infrastructure/family-member/find-family-member.js";
 import { upsertFamilyMember } from "../../infrastructure/family-member/upsert-family-member.js";

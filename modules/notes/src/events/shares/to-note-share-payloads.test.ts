@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteShareAddedPayloadSchema, noteShareRemovedPayloadSchema } from "@offgrid/contracts";
+import { noteShareAddedPayloadSchema, noteShareRemovedPayloadSchema } from "@domeck/contracts";
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { toNoteShareAddedPayload } from "./to-note-share-added-payload.js";

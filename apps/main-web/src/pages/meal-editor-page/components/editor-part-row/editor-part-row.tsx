@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MAX_MEAL_SERVINGS } from "@offgrid/contracts";
-import { Button, MaterialIcon, Text, TextField } from "@offgrid/ui";
+import { MAX_MEAL_SERVINGS } from "@domeck/contracts";
+import { Button, MaterialIcon, Text, TextField } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { useIsNarrow } from "../../../../media/use-is-narrow.js";
 import type { EditorPartRowProps } from "../../types.js";

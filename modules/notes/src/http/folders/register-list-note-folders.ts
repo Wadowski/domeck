@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteFolderListQuerySchema, noteFolderListSchema } from "@offgrid/contracts";
-import { sendError, sendValidationFailed, withUser } from "@offgrid/http";
+import { noteFolderListQuerySchema, noteFolderListSchema } from "@domeck/contracts";
+import { sendError, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { NO_FAMILY_MESSAGE } from "../../constants.js";
 import { listNoteFolders } from "../../application/folders/list-note-folders.js";

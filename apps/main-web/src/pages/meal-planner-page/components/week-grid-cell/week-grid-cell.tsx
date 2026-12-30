@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon } from "@offgrid/ui";
+import { Button, MaterialIcon } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { formatWeekdayDay } from "../../../../food/format-weekday-day.js";
 import { PlannedMealCard } from "../planned-meal-card/planned-meal-card.js";

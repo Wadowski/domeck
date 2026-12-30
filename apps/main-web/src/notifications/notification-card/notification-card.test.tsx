@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
-import { calendarEventSchema, notificationSchema } from "@offgrid/contracts";
-import type { Notice, NotificationType } from "@offgrid/contracts";
+import { ApiError } from "@domeck/api-client";
+import { calendarEventSchema, notificationSchema } from "@domeck/contracts";
+import type { Notice, NotificationType } from "@domeck/contracts";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createListRequestSchema, listSchema } from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { createListRequestSchema, listSchema } from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { createList } from "../../application/create-list.js";
 import { FolderNotFoundError } from "../../application/errors/folder-not-found-error.js";

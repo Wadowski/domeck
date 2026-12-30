@@ -12,8 +12,8 @@ A multipart body would need a parser dependency and buffers each part for the fo
 
 - `POST /api/files/drives/{id}/files` takes the file bytes as the raw request body, as they are, without a wrapper.
 - The declared media type travels in `Content-Type`. When it is absent, the server derives the type from the file name extension and falls back to `application/octet-stream`.
-- The file name travels in the `X-Offgrid-File-Name` header, percent-encoded. The parent folder travels in `X-Offgrid-Parent-Id`; when the header is absent, the file goes to the root of the drive.
-- The server reads the body as a stream, enforces `OFFGRID_FILES_MAX_UPLOAD_BYTES` while it reads, and answers 413 `PAYLOAD_TOO_LARGE` when the limit is passed.
+- The file name travels in the `X-Domeck-File-Name` header, percent-encoded. The parent folder travels in `X-Domeck-Parent-Id`; when the header is absent, the file goes to the root of the drive.
+- The server reads the body as a stream, enforces `DOMECK_FILES_MAX_UPLOAD_BYTES` while it reads, and answers 413 `PAYLOAD_TOO_LARGE` when the limit is passed.
 - No multipart parser and no new dependency are added. The raw body parser applies only to the upload route, so the JSON routes keep their parsing.
 
 ## Consequences

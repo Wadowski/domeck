@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteShareRemovedV1 } from "@offgrid/contracts";
+import { noteShareRemovedV1 } from "@domeck/contracts";
 import {
   INBOX_SUBSCRIBER_PREFIX,
   NOTIFICATIONS_MODULE_NAME,

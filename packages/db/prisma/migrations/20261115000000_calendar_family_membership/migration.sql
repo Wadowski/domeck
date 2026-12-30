@@ -8,7 +8,7 @@ CREATE TABLE calendar.family_membership (
   is_member      boolean NOT NULL,
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('calendar', 'family_membership', 'family');
+SELECT public.domeck_declare_scope('calendar', 'family_membership', 'family');
 
 CREATE POLICY family_membership_own_rows ON calendar.family_membership
   FOR SELECT

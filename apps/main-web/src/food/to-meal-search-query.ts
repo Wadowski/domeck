@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FoodMealSearchQuery } from "@offgrid/contracts";
+import type { FoodMealSearchQuery } from "@domeck/contracts";
 import { FOOD_PAGE_SIZE } from "./constants.js";
 import type { MealDiscoveryFilters } from "./types.js";
 

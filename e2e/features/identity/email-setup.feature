@@ -4,7 +4,7 @@
 @module:identity
 Feature: Email setup
 
-  The admin connects an outgoing mail account once. Offgrid then uses it to email people.
+  The admin connects an outgoing mail account once. Domeck then uses it to email people.
   Email is optional: the rest of the app works without it.
 
   Scenario Outline: Choosing a provider fills in its server details

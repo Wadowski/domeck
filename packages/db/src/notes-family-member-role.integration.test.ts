@@ -48,7 +48,7 @@ describe("notes family member role migration", { timeout: 120_000 }, () => {
       `SELECT obj_description('notes.family_member_role'::regclass, 'pg_class') AS comment`,
     );
 
-    expect(rows).toEqual([{ comment: "offgrid:scope=family" }]);
+    expect(rows).toEqual([{ comment: "domeck:scope=family" }]);
     await expect(assertOwnershipScopes(db.migrator, DATABASE_SCHEMAS)).resolves.toBeUndefined();
   });
 

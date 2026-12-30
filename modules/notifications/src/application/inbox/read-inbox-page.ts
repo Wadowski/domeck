@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { countOwnNotifications } from "../../infrastructure/inbox/count-own-notifications.js";
 import { countOwnUnreadNotifications } from "../../infrastructure/inbox/count-own-unread-notifications.js";
 import { findOwnNotifications } from "../../infrastructure/inbox/find-own-notifications.js";

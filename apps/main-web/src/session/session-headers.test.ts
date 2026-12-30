@@ -27,20 +27,20 @@ describe("sessionHeaders", () => {
   it("sends the active family when the caller names none", () => {
     vi.mocked(getSessionState).mockReturnValue(signedIn(ACTIVE_FAMILY));
 
-    expect(sessionHeaders(undefined, null).get("x-offgrid-family-id")).toBe(ACTIVE_FAMILY);
+    expect(sessionHeaders(undefined, null).get("x-domeck-family-id")).toBe(ACTIVE_FAMILY);
   });
 
   it("keeps a family id the caller set explicitly", () => {
     vi.mocked(getSessionState).mockReturnValue(signedIn(ACTIVE_FAMILY));
 
-    const headers = sessionHeaders({ "x-offgrid-family-id": OTHER_FAMILY }, null);
+    const headers = sessionHeaders({ "x-domeck-family-id": OTHER_FAMILY }, null);
 
-    expect(headers.get("x-offgrid-family-id")).toBe(OTHER_FAMILY);
+    expect(headers.get("x-domeck-family-id")).toBe(OTHER_FAMILY);
   });
 
   it("sends no family header when no family is active", () => {
     vi.mocked(getSessionState).mockReturnValue(signedIn(null));
 
-    expect(sessionHeaders(undefined, null).has("x-offgrid-family-id")).toBe(false);
+    expect(sessionHeaders(undefined, null).has("x-domeck-family-id")).toBe(false);
   });
 });

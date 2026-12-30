@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarViewKind } from "@offgrid/contracts";
-import { cssVar, tokens } from "@offgrid/ui";
+import type { CalendarViewKind } from "@domeck/contracts";
+import { cssVar, tokens } from "@domeck/ui";
 import type { CSSProperties } from "react";
 import { PHONE_TAB_BAR_HEIGHT } from "../../constants.js";
 

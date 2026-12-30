@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Readable } from "node:stream";
-import type { ModuleDatabase } from "@offgrid/db";
-import { createLogger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import { createLogger } from "@domeck/observability";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createInMemoryFileStorage } from "@offgrid/file-storage";
+import { createInMemoryFileStorage } from "@domeck/file-storage";
 import { createStorageIntegritySweepWorker } from "./create-storage-integrity-sweep-worker.js";
 
 const INTERVAL_MS = 24 * 60 * 60 * 1000;

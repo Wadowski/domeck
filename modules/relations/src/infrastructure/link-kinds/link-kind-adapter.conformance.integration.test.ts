@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { linkableKinds } from "@offgrid/contracts";
+import { linkableKinds } from "@domeck/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startRelationsTestDatabase } from "../../../test/start-relations-test-database.js";
 import type { RelationsTestDatabase } from "../../../test/types.js";

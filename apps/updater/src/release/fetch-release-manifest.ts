@@ -24,7 +24,7 @@ export const fetchReleaseManifest = async (
   const response = await fetchAllowingHosts(
     httpFetch,
     releaseAssetApiUrl(apiBaseUrl, repository, asset.id),
-    { accept: "application/octet-stream", "user-agent": "offgrid-updater" },
+    { accept: "application/octet-stream", "user-agent": "domeck-updater" },
     releaseAllowedHosts(apiBaseUrl),
   );
   if (!response.ok) {

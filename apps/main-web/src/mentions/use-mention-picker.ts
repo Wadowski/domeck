@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useId, useState } from "react";
-import { optionElementId } from "@offgrid/ui";
+import { optionElementId } from "@domeck/ui";
 import type {
   MentionCombobox,
   MentionPickerControls,

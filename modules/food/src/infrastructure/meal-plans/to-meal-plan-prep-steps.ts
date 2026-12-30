@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MealPlanItemPrepStep } from "@offgrid/contracts";
+import type { MealPlanItemPrepStep } from "@domeck/contracts";
 import type { MealPlanStepRow } from "../../types.js";
 
 export const toMealPlanPrepSteps = (rows: readonly MealPlanStepRow[]): MealPlanItemPrepStep[] =>

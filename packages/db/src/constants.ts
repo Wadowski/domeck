@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const MIGRATOR_ROLE = "offgrid_migrator";
+export const MIGRATOR_ROLE = "domeck_migrator";
 
 export const DATABASE_SCHEMAS = [
   "identity",
@@ -26,7 +26,7 @@ export const DATABASE_SCHEMAS = [
 
 export const OWNERSHIP_SCOPES = ["family-or-user", "family", "user", "shared", "instance"] as const;
 
-export const SCOPE_COMMENT = /^offgrid:scope=(.+)$/;
+export const SCOPE_COMMENT = /^domeck:scope=(.+)$/;
 
 export const IDENTIFIER = /^[a-z_][a-z0-9_]*$/;
 

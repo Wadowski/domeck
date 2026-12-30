@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { meetsAccess } from "../domain/lists/meets-access.js";
 import { toViewerList } from "../domain/lists/to-viewer-list.js";
 import { publishListUpdated } from "../events/publish-list-updated.js";

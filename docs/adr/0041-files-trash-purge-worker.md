@@ -46,6 +46,6 @@ A family drive with no current member is skipped and counted. It stays in trash 
 
 ## Consequences
 
-- Trashed data stays on disk and in the database for `OFFGRID_FILES_TRASH_RETENTION_DAYS` days (default 30, range 1 to 3650).
+- Trashed data stays on disk and in the database for `DOMECK_FILES_TRASH_RETENTION_DAYS` days (default 30, range 1 to 3650).
 - Purge is destructive and has no undo. The web view, and any permanent-delete prompt in it, is out of scope here.
 - The `file-removed-v1` `sourceVersion` changed for moves that already emitted events. No consumer exists yet.

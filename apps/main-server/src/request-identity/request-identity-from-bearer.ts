@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyRequest } from "fastify";
-import { verifyAccessToken } from "@offgrid/identity";
+import { verifyAccessToken } from "@domeck/identity";
 import { moduleDatabaseFor } from "../module-wiring/module-database-for.js";
 import { BEARER_PATTERN } from "../constants.js";
 import type { ServerRuntime, SessionCheck } from "../types.js";

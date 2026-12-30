@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { webListsClient } from "../../../../api/web-api-client.js";
 import { ListShareDialog } from "./list-share-dialog.js";

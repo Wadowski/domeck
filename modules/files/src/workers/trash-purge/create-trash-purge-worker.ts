@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createPeriodicWorker } from "@offgrid/background-worker";
+import { createPeriodicWorker } from "@domeck/background-worker";
 import type { FilesWorker, TrashPurgeWorkerOptions } from "../../types.js";
 import { runTrashPurge } from "./run-trash-purge.js";
 

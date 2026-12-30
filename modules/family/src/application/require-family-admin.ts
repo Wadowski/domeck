@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { canManageFamilyMembers, type ReadOutcome } from "@offgrid/access-control";
-import { withFamilyContext, withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { canManageFamilyMembers, type ReadOutcome } from "@domeck/access-control";
+import { withFamilyContext, withUserContext, type ModuleTransaction } from "@domeck/db";
 import { findMembership } from "../infrastructure/find-membership.js";
 import { lockFamilyMembership } from "../infrastructure/lock-family-membership.js";
 import type { FamilyMember } from "../types.js";

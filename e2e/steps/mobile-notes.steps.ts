@@ -36,7 +36,7 @@ const ROW_TEST_IDS: Record<string, string> = {
 const FOLDER_NOTES_ROUTE = /\/api\/notes\?(?:.*&)?folderId=/;
 const NOTE_ROW_SELECTOR = '[data-testid^="note-row-"]';
 const NOTE_GRID_CARD_SELECTOR = '[data-testid^="note-grid-card-"]';
-const NOTES_VIEW_PREFERENCE_KEY = "offgrid.notes.view-mode";
+const NOTES_VIEW_PREFERENCE_KEY = "domeck.notes.view-mode";
 const FOLDER_LIST_HEADER_TEST_ID = "folder-list-header";
 const VIEW_GROUP_NAME = "View";
 

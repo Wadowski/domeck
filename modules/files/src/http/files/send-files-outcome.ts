@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { sendNotFound } from "@offgrid/http";
+import { sendNotFound } from "@domeck/http";
 import type { FastifyReply } from "fastify";
 import type { FilesOutcome } from "../../types.js";
 

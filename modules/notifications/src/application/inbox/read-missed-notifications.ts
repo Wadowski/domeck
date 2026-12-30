@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { MAX_REPLAY_NOTICES } from "../../constants.js";
 import { findOwnNotificationCursor } from "../../infrastructure/inbox/find-own-notification-cursor.js";
 import { findOwnNotificationsAfter } from "../../infrastructure/inbox/find-own-notifications-after.js";

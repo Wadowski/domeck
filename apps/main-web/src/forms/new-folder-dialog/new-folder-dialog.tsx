@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Dialog, Text } from "@offgrid/ui";
+import { Dialog, Text } from "@domeck/ui";
 import { useEffect, useRef, useState } from "react";
 import { DiscardChangesDialog } from "../discard-changes-dialog/discard-changes-dialog.js";
 import { useDiscardGuard } from "../discard-changes-dialog/use-discard-guard.js";

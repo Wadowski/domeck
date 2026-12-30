@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { resolveMailConnection } from "../../domain/mail/resolve-mail-connection.js";
 import { toMailSettingsView } from "../../domain/mail/to-mail-settings-view.js";
 import { sealMailPassword } from "../../infrastructure/mail/seal-mail-password.js";

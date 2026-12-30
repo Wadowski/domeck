@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Readable } from "node:stream";
-import type { FileStorage, StoredObject } from "@offgrid/file-storage";
+import type { FileStorage, StoredObject } from "@domeck/file-storage";
 import type { Client } from "pg";
 
 export const bodyOf = (text: string): AsyncIterable<Uint8Array> =>

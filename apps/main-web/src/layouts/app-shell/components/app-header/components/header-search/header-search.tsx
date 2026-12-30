@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { platformOfNavigator } from "./platform-of-navigator.js";
 import { shortcutLabelFor } from "./shortcut-label-for.js";
 import type { HeaderSearchProps } from "./types.js";

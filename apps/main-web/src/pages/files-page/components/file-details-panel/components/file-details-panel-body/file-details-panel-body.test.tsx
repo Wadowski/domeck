@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileSchema } from "@offgrid/contracts";
+import { fileSchema } from "@domeck/contracts";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { FileEntry, Drive, RegularFileEntry } from "../../../../../../files/types.js";

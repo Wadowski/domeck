@@ -4,7 +4,7 @@
 
 ## Context
 
-[ADR 0015](0015-no-reverse-proxy-cors-on-the-server.md) removed the reverse proxy and had the browser call the server on its own port, 3000, with CORS. A home server with other services on the same host cannot keep port 3000 free, and an address such as `http://host:3000` is awkward to type and share. The published web image also baked the API port into the build, so changing `OFFGRID_SERVER_PORT` never reached the browser.
+[ADR 0015](0015-no-reverse-proxy-cors-on-the-server.md) removed the reverse proxy and had the browser call the server on its own port, 3000, with CORS. A home server with other services on the same host cannot keep port 3000 free, and an address such as `http://host:3000` is awkward to type and share. The published web image also baked the API port into the build, so changing `DOMECK_SERVER_PORT` never reached the browser.
 
 The web container already serves the web app on one published port. Its nginx can forward requests on the same origin to the server container over the Compose network.
 
@@ -14,9 +14,9 @@ The web app calls the API at `/api` on its own origin. `serverOrigin` returns th
 
 The web container's nginx forwards `/api/` to `server:3000` on the Compose network. The forwarding turns off response and request buffering, so uploads stream through unchanged and Server-Sent Events arrive as they are sent. It sets the read and send timeouts to one hour and removes the body size limit, which the server enforces itself.
 
-The `server` service no longer publishes a host port. The only published port is `OFFGRID_WEB_PORT`, and `OFFGRID_SERVER_PORT` is removed from the configuration.
+The `server` service no longer publishes a host port. The only published port is `DOMECK_WEB_PORT`, and `DOMECK_SERVER_PORT` is removed from the configuration.
 
-`OFFGRID_CORS_ORIGINS` still limits cross-origin requests to the server. Requests from the web app are same-origin, so the default needs no change for a browser on the page's own address.
+`DOMECK_CORS_ORIGINS` still limits cross-origin requests to the server. Requests from the web app are same-origin, so the default needs no change for a browser on the page's own address.
 
 ## Addendum: access log without query strings
 

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { NewCalendarEventInput } from "@offgrid/contracts";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import type { NewCalendarEventInput } from "@domeck/contracts";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { SystemCalendarEventError } from "../errors/system-calendar-event-error.js";
 import { allDayBounds } from "../../domain/all-day-bounds.js";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";

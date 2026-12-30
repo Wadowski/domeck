@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ParseKeys } from "i18next";
-import type { Notice } from "@offgrid/contracts";
+import type { Notice } from "@domeck/contracts";
 import type { CalendarEventDetails } from "../../calendar-events/event-details/types.js";
 import type { NotificationTextValues } from "../types.js";
 

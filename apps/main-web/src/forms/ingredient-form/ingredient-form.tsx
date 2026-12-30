@@ -3,7 +3,7 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";
 import { UNIT_CHOICE_TEXT_IDS } from "../../food/unit-choice-text-ids.js";
 import type {

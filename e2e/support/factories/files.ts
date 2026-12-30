@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { APIRequestContext } from "@playwright/test";
-import { FILE_NAME_HEADER, PARENT_ID_HEADER } from "@offgrid/contracts";
+import { FILE_NAME_HEADER, PARENT_ID_HEADER } from "@domeck/contracts";
 import { eventually } from "../eventually.js";
 import type { JsonResponse, Session } from "./instance-admin.js";
 import type { Container, Drive, DownloadResponse, FileItem } from "./types.js";
@@ -10,7 +10,7 @@ import type { Container, Drive, DownloadResponse, FileItem } from "./types.js";
 const DEFAULT_E2E_UPLOAD_LIMIT_BYTES = 64 * 1024 * 1024;
 
 export const E2E_UPLOAD_LIMIT_BYTES = Number(
-  process.env.OFFGRID_FILES_MAX_UPLOAD_BYTES ?? DEFAULT_E2E_UPLOAD_LIMIT_BYTES,
+  process.env.DOMECK_FILES_MAX_UPLOAD_BYTES ?? DEFAULT_E2E_UPLOAD_LIMIT_BYTES,
 );
 
 export const oversizedUploadBody = (): string => "x".repeat(E2E_UPLOAD_LIMIT_BYTES + 1);

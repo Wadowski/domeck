@@ -58,7 +58,7 @@ Given("a host that is not Linux", async ({ world }) => {
 });
 
 Given(
-  "Offgrid is installed on a host with a family named Kowalski that has a shopping list",
+  "Domeck is installed on a host with a family named Kowalski that has a shopping list",
   async ({ world, playwright }) => {
     await prepareHost(world, "with-docker");
     await runInstall(world);
@@ -83,7 +83,7 @@ When("the owner runs the install script again", async ({ world }) => {
   await runInstall(world);
 });
 
-Then("the owner can open Offgrid in a browser", async ({ world, page, playwright }) => {
+Then("the owner can open Domeck in a browser", async ({ world, page, playwright }) => {
   const install = installOf(world);
   expect(install.lastRun?.exitCode, install.lastRun?.output).toBe(0);
   const api = await installedStackClient(playwright);
@@ -93,7 +93,7 @@ Then("the owner can open Offgrid in a browser", async ({ world, page, playwright
     await api.dispose();
   }
   await page.goto(installedWebUrl());
-  await expect(page).toHaveTitle("Offgrid");
+  await expect(page).toHaveTitle("Domeck");
 });
 
 Then("Docker is installed", async ({ world }) => {

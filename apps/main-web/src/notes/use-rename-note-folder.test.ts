@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { act, renderHook } from "@testing-library/react";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { describe, expect, it, vi } from "vitest";
 import { renameNoteFolder } from "./rename-note-folder.js";
 import { useRenameNoteFolder } from "./use-rename-note-folder.js";

@@ -5,7 +5,7 @@ import {
   calendarEventCreatedV1,
   calendarEventRemovedV1,
   calendarEventUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { RelationsSubscriberContext } from "../../types.js";
 import { CALENDAR_EVENT_SUBSCRIBER } from "../../constants.js";
 import { calendarEventProjectionHandler } from "./calendar-event-projection-handler.js";

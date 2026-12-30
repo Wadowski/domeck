@@ -6,9 +6,9 @@ import {
   familyMemberAddedV1,
   familyMemberRemovedV1,
   familyMemberUpdatedV1,
-} from "@offgrid/contracts";
-import { createEventBus, publishOwnedEvent, withTransaction } from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
+} from "@domeck/contracts";
+import { createEventBus, publishOwnedEvent, withTransaction } from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { readFamilyMemberRole } from "../../../test/read-family-member-role.js";
 import { startNotesTestDatabase } from "../../../test/start-notes-test-database.js";

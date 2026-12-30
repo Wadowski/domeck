@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { actionRowStyle } from "../../forms/shared/styles.js";
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { useEffect, useState } from "react";
 import { webAuthClient } from "../../api/web-api-client.js";
 import { AsyncResourceView } from "../../async-resource/async-resource-view/async-resource-view.js";

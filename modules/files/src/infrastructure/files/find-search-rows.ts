@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
-import { escapeLikePattern } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
+import { escapeLikePattern } from "@domeck/db";
 import type { FileRecord, FileSearchCursor, FileSearchQuery } from "../../types.js";
 import { afterSearchCursorCondition } from "./after-search-cursor-condition.js";
 import { toFileRecord } from "./to-file-record.js";

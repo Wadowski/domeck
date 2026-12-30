@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { findUsableIngredientIds } from "../../infrastructure/meals/find-usable-ingredient-ids.js";
 import type { MealIngredientLine } from "../../types.js";
 import { MealIngredientUnusableError } from "../errors/meal-ingredient-unusable-error.js";

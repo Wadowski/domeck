@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { familyMemberAddedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import { familyMemberAddedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import { describe, expect, it } from "vitest";
 import { createFamilyMembershipHandler } from "./create-family-membership-handler.js";
 import { fakeTransaction } from "../test/fake-transaction.js";

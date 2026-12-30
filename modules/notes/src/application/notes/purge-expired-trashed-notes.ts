@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import { NOTES_TRASH_PURGE_PAGE_SIZE } from "../../constants.js";
 import type { NoteTrashCursor, NotesTrashPurgeCounts } from "../../types.js";
 import { countPurgeOutcome } from "./count-purge-outcome.js";

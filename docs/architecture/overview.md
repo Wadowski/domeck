@@ -1,6 +1,6 @@
 # Architecture overview
 
-Offgrid is a self-hosted app suite. It runs as one server process with one Postgres database on the user's own machine. This page describes how the parts fit together and where each concern lives. The decisions behind it are in the [architecture decision records](../adr/README.md).
+Domeck is a self-hosted app suite. It runs as one server process with one Postgres database on the user's own machine. This page describes how the parts fit together and where each concern lives. The decisions behind it are in the [architecture decision records](../adr/README.md).
 
 ## Shape of the system
 
@@ -30,7 +30,7 @@ flowchart LR
 
 ## Module layout
 
-Each folder in `modules/` is one feature module (`@offgrid/<name>`). The standard layout is in [modules/README.md](../../modules/README.md), and `modules/family` is the reference implementation for the layers. The code lives under `modules/<name>/src/`:
+Each folder in `modules/` is one feature module (`@domeck/<name>`). The standard layout is in [modules/README.md](../../modules/README.md), and `modules/family` is the reference implementation for the layers. The code lives under `modules/<name>/src/`:
 
 - `domain/`: pure business logic, with no I/O.
 - `application/`: commands and queries (use cases).
@@ -48,9 +48,9 @@ The rules are enforced by `pnpm check:boundaries`. See [boundaries.md](boundarie
 
 ## Request flow
 
-1. The browser loads the web app from the `web` service on `OFFGRID_WEB_PORT` (default 8080).
+1. The browser loads the web app from the `web` service on `DOMECK_WEB_PORT` (default 8080).
 2. The web app calls the API at `/api` on the same origin, using the typed client in `packages/api-client`. The web container's nginx forwards `/api` to the server on the Compose network.
-3. The server routes the request to a module's `http/` routes. Cross-origin requests are checked against `OFFGRID_CORS_ORIGINS`.
+3. The server routes the request to a module's `http/` routes. Cross-origin requests are checked against `DOMECK_CORS_ORIGINS`.
 4. The module runs its use case in a database transaction. It sets the request context (user or family) so that Postgres row policies apply. Today there is no sign-in: the server builds an anonymous context for every request, so user-scoped routes return `UNAUTHENTICATED`. The identity module that will supply the user is still an empty stub.
 5. If the use case changed data that other modules care about, the same transaction writes an event to the outbox. Subscribers pick it up after the commit.
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withFamilyContext, withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { withFamilyContext, withUserContext, type ModuleTransaction } from "@domeck/db";
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startCalendarTestDatabase } from "../../../test/start-calendar-test-database.js";

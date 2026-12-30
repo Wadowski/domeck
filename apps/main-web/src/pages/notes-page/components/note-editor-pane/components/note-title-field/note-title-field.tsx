@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NOTE_TITLE_MAX_LENGTH } from "@offgrid/contracts";
-import { Text, TextField, VisuallyHidden } from "@offgrid/ui";
+import { NOTE_TITLE_MAX_LENGTH } from "@domeck/contracts";
+import { Text, TextField, VisuallyHidden } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import type { NoteTitleFieldProps } from "./types.js";
 

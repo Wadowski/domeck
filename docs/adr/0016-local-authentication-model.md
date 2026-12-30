@@ -4,7 +4,7 @@
 
 ## Context
 
-Offgrid runs as a self-hosted server on a home network. Several people share one instance, and each person has private data and shared family data. Today the identity module is a stub and every request is anonymous (see [docs/architecture/overview.md](../architecture/overview.md)). Every issue in the user and auth milestone depends on one agreed model for signing up, signing in, staying signed in and recovering access, so it is decided here before the code is written.
+Domeck runs as a self-hosted server on a home network. Several people share one instance, and each person has private data and shared family data. Today the identity module is a stub and every request is anonymous (see [docs/architecture/overview.md](../architecture/overview.md)). Every issue in the user and auth milestone depends on one agreed model for signing up, signing in, staying signed in and recovering access, so it is decided here before the code is written.
 
 The design atlas and architecture handoff linked from OG-45 describe a zero-knowledge "master passphrase" model, in which the server never holds a key that can read user data. The architecture assumes a trusted local server. The MVP takes the second path. End-to-end keys would make recovery impossible without the passphrase, would need client-side key management on every device, and would not help a household that runs its own server. This is deferred.
 

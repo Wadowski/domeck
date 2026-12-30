@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Card, Skeleton, SkeletonGroup } from "@offgrid/ui";
+import { Card, Skeleton, SkeletonGroup } from "@domeck/ui";
 
 export const MealDetailsSkeleton = () => (
   <SkeletonGroup testId="meal-details-loading">

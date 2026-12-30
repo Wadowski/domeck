@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, IconTile, Text } from "@offgrid/ui";
+import { Button, IconTile, Text } from "@domeck/ui";
 import { useState } from "react";
 import { webAdminClient } from "../../../../api/web-api-client.js";
 import { initialsOf } from "../../../../session/initials-of.js";

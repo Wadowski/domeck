@@ -8,7 +8,7 @@ describe("derivedDockerfile", () => {
   it("sets the version label and environment on top of the stack image", () => {
     const text = derivedDockerfile("web", { version: "1.2.0", failsHealthCheck: false });
 
-    expect(text).toContain("FROM offgrid-main-web:1.0.0");
+    expect(text).toContain("FROM domeck-main-web:1.0.0");
     expect(text).toContain("LABEL org.opencontainers.image.version=1.2.0");
     expect(text).not.toContain("sed");
   });

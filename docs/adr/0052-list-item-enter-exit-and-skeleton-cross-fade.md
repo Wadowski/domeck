@@ -16,7 +16,7 @@ We will:
 - keep a removed item in the DOM as a ghost with `data-state="leaving"`, `inert` and `aria-hidden`, so assistive technology and tests see it gone at once. The ghost fades out and collapses its height over `base` with `exit`, then unmounts through `scheduleDeferredClose`. The collapse uses a CSS grid `1fr` to `0fr` on the item with an inner `overflow: hidden` wrapper, the same technique as the upload queue body. No JavaScript measures heights;
 - move focus when a leaving item holds it: to the next live item's first focusable, or the previous one when the removed item was last, or to `main`. The move runs in a layout effect so it happens before `inert` removes focus;
 - cross-fade a skeleton into its content in `AsyncResourceView` and the guest lists. `CrossFade` stacks both in one grid cell, so there is no layout jump. The skeleton fades out as the content fades in, both over `base`;
-- put the shared logic in `packages/ui/src/exit-motion/` (`useExitingItems`, `useEnteringIds`) and `packages/ui/src/list-item/` (`ListItem`), and `packages/ui/src/cross-fade/` (`CrossFade`). Application code imports only from `@offgrid/ui`.
+- put the shared logic in `packages/ui/src/exit-motion/` (`useExitingItems`, `useEnteringIds`) and `packages/ui/src/list-item/` (`ListItem`), and `packages/ui/src/cross-fade/` (`CrossFade`). Application code imports only from `@domeck/ui`.
 
 The layout exception is limited to the height of a leaving list item. Moved or reordered items do not animate beyond enter and exit, and siblings do not animate.
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { hashInvitationCode } from "../../infrastructure/invitations/hash-invitation-code.js";
 import type { RedeemOutcome } from "../../types.js";
 import { isAccountLockedOut } from "./is-account-locked-out.js";

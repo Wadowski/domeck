@@ -6,7 +6,7 @@ import { bearer } from "../family-sessions.js";
 import type { JsonResponse, Session } from "./instance-admin.js";
 import type { NoteListEntry, NoteQuery, NoteTagCountEntry } from "./types.js";
 
-const FAMILY_HEADER = "x-offgrid-family-id";
+const FAMILY_HEADER = "x-domeck-family-id";
 
 export const headersFor = (session: Session, familyId?: string | null): Record<string, string> =>
   familyId ? { ...bearer(session), [FAMILY_HEADER]: familyId } : bearer(session);

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { DAY_MS } from "@offgrid/background-worker";
+import { DAY_MS } from "@domeck/background-worker";
 
 export const VERSION_CONFLICT_MESSAGE = "The note was changed in the meantime.";
 

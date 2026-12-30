@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { normalizeListItemText } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import { normalizeListItemText } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import { publishListItemCreated } from "../events/publish-list-item.js";
 import {
   findDefaultListItemStatus,

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { accountRoutes, changePasswordRequestSchema } from "@offgrid/contracts";
-import { sendUnauthenticated, sendValidationFailed, withUser } from "@offgrid/http";
+import { accountRoutes, changePasswordRequestSchema } from "@domeck/contracts";
+import { sendUnauthenticated, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { ACCOUNT_SECRET_RATE_LIMIT_PER_MINUTE, RATE_WINDOW_MS } from "../../constants.js";
 import { changeOwnPassword } from "../../application/account/change-own-password.js";

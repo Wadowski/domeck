@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Checkbox, IconTile, MaterialIcon, Text } from "@offgrid/ui";
+import { Checkbox, IconTile, MaterialIcon, Text } from "@domeck/ui";
 import { useEffect, useState } from "react";
 import { webSystemClient } from "../../../../../../api/web-api-client.js";
 import { settingsIconColors } from "../../../../../settings-page/components/settings-link-row/styles.js";

@@ -3,7 +3,7 @@
 
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { withUserContext } from "@offgrid/db";
+import { withUserContext } from "@domeck/db";
 import {
   startFamilyTestDatabase,
   type FamilyTestDatabase,

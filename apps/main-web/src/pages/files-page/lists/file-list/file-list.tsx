@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, FileTable, FileTableRow, Text, useEnteringIds } from "@offgrid/ui";
-import type { ExitingItem } from "@offgrid/ui";
+import { Button, FileTable, FileTableRow, Text, useEnteringIds } from "@domeck/ui";
+import type { ExitingItem } from "@domeck/ui";
 import { toFileRowValues } from "../../../../files/to-file-row-values.js";
 import { toFolderPath } from "../../../../files/to-folder-path.js";
 import type { FileListItem } from "../../../../files/types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { toFolderPath } from "../../../../files/to-folder-path.js";
 import { BackLink } from "../../../files-page/components/back-link/back-link.js";
 import { EmptyTrashButton } from "../empty-trash-button/empty-trash-button.js";

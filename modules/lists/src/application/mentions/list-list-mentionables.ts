@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import { sortMentionCandidates, type MentionCandidate } from "@offgrid/mentions";
+import type { ModuleDatabase } from "@domeck/db";
+import { sortMentionCandidates, type MentionCandidate } from "@domeck/mentions";
 import { findListRow } from "../../infrastructure/lists/find-list-row.js";
 import type { ListOutcome, ListsActor } from "../../types.js";
 import { loadListAccess } from "../access/load-list-access.js";

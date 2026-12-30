@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
-import type { InvitationPreview } from "@offgrid/contracts";
+import { ApiError } from "@domeck/api-client";
+import type { InvitationPreview } from "@domeck/contracts";
 import { useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { joinFamily } from "../../families/join-family.js";

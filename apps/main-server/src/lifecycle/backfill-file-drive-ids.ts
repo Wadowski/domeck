@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { replayFileDriveIds } from "@offgrid/relations";
+import { replayFileDriveIds } from "@domeck/relations";
 import { moduleDatabaseFor } from "../module-wiring/module-database-for.js";
 import type { ServerRuntime } from "../types.js";
 

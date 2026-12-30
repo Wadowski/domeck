@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { resolvePlanAccess } from "../../domain/meal-plans/resolve-plan-access.js";
 import { findPlanAccess } from "../../infrastructure/meal-plans/find-plan-access.js";
 import type { MealPlanActor, MealPlanOwner } from "../../types.js";

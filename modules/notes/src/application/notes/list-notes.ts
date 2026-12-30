@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase, ModuleTransaction } from "@offgrid/db";
+import type { ModuleDatabase, ModuleTransaction } from "@domeck/db";
 import { decodeNoteCursor } from "../../domain/notes/decode-note-cursor.js";
 import { encodeNoteCursor } from "../../domain/notes/encode-note-cursor.js";
 import { noteIdsWithAllTags } from "../../domain/notes/note-ids-with-all-tags.js";

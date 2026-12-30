@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { userCreatedV1 } from "@offgrid/contracts";
+import { userCreatedV1 } from "@domeck/contracts";
 import { createDefaultCalendar } from "../../application/calendars/create-default-calendar.js";
 import { createMealPlanCalendar } from "../../application/calendars/create-meal-plan-calendar.js";
 import type { CalendarSubscriberContext } from "../../types.js";

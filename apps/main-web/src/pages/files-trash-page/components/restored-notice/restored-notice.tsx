@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, cssVar, MaterialIcon, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { noticeStyle } from "../../../files-page/components/move-result-notice/styles.js";
 import { restoredNoticeActionsStyle } from "./styles.js";

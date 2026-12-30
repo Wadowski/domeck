@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { withUserContext } from "@offgrid/db";
+import { withUserContext } from "@domeck/db";
 import {
   startIdentityTestDatabase,
   type IdentityTestDatabase,

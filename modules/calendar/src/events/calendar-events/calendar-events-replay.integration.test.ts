@@ -6,8 +6,8 @@ import {
   calendarEventCreatedV1,
   calendarEventRemovedV1,
   calendarEventUpdatedV1,
-} from "@offgrid/contracts";
-import { replayEvents } from "@offgrid/event-bus";
+} from "@domeck/contracts";
+import { replayEvents } from "@domeck/event-bus";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startCalendarTestDatabase } from "../../../test/start-calendar-test-database.js";
 import type { CalendarTestDatabase } from "../../../test/types.js";

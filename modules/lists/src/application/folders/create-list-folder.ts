@@ -6,8 +6,8 @@ import {
   isWithinFolderDepthLimit,
   newFolderDepth,
   toFolderIndex,
-} from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+} from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import { randomUUID } from "node:crypto";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
 import { insertFolderRow } from "../../infrastructure/folders/insert-folder-row.js";

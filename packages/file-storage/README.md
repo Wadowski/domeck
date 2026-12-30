@@ -1,7 +1,7 @@
-# @offgrid/file-storage
+# @domeck/file-storage
 
 Purpose: the common file-storage port and its adapters. Feature code writes, reads and deletes opaque objects through one interface, so a disk volume, an in-memory fake or a later S3-compatible client all run the same key rules, range rules and error types.
-Public API: `src/index.ts` (adapters, key and range primitives, errors, types) and `@offgrid/file-storage/testing` for the shared contract suite.
+Public API: `src/index.ts` (adapters, key and range primitives, errors, types) and `@domeck/file-storage/testing` for the shared contract suite.
 Owner: platform team
 
 ## Interface
@@ -33,7 +33,7 @@ Exported from the index so that any adapter reuses the same rules:
 
 ## Contract suite
 
-`describeFileStorageContract(name, createFixture)` from `@offgrid/file-storage/testing` registers the behaviour every adapter must have: the put result, exact bytes, first, middle, last and open-ended ranges, range rejection, missing-key errors, empty objects, `exists`, idempotent `delete`, key rejection before any operation, `listKeys` contents after deletes, failing sources and an already-aborted signal.
+`describeFileStorageContract(name, createFixture)` from `@domeck/file-storage/testing` registers the behaviour every adapter must have: the put result, exact bytes, first, middle, last and open-ended ranges, range rejection, missing-key errors, empty objects, `exists`, idempotent `delete`, key rejection before any operation, `listKeys` contents after deletes, failing sources and an already-aborted signal.
 
 `createFixture` returns `{ storage, cleanup }`. `createStorageRoot`, `createTemporaryDirectory` and `removeDirectory` in the same entry are helpers for disk-backed fixtures.
 
@@ -41,10 +41,10 @@ The package's own tests run the suite against the disk and in-memory adapters (`
 
 ## Adding an adapter (for example S3)
 
-1. Implement `FileStorage` for the backend in its own folder, for example `src/s3/create-s3-file-storage.ts`, or in a separate package that depends on `@offgrid/file-storage`.
+1. Implement `FileStorage` for the backend in its own folder, for example `src/s3/create-s3-file-storage.ts`, or in a separate package that depends on `@domeck/file-storage`.
 2. Validate every key with `assertValidStorageKey` before the backend call, and use `resolveRequestedRange` for `get` so ranges behave the same way.
 3. Throw the shared error classes. Do not add backend-specific error types to callers.
 4. Map the backend's "no such object" to `StorageObjectNotFoundError` and its "range not satisfiable" to `StorageRangeNotSatisfiableError`.
-5. Add a test file that calls `describeFileStorageContract("s3", createFixture)` from `@offgrid/file-storage/testing`. The fixture can use a test bucket or a fake server, and `cleanup` must remove what the test wrote.
+5. Add a test file that calls `describeFileStorageContract("s3", createFixture)` from `@domeck/file-storage/testing`. The fixture can use a test bucket or a fake server, and `cleanup` must remove what the test wrote.
 
-Nothing in this package imports from `modules/` or `apps/`. Feature modules import it through `@offgrid/file-storage` only.
+Nothing in this package imports from `modules/` or `apps/`. Feature modules import it through `@domeck/file-storage` only.

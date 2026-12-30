@@ -7,13 +7,13 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { createLogger } from "@offgrid/observability";
+import { createLogger } from "@domeck/observability";
 import { applyUpdate } from "../apply/apply-update.js";
 import { createFileStatusStore } from "../apply/create-file-status-store.js";
 import { createFakeClock } from "../../test/fake-clock.js";
 import { createFakeDockerRunner } from "../../test/fake-docker-runner.js";
 import { waitUntil } from "../../test/wait-until.js";
-import { UPDATE_OUTCOMES } from "@offgrid/contracts";
+import { UPDATE_OUTCOMES } from "@domeck/contracts";
 import type { ApplyDependencies, DockerRunner, HttpFetch, UpdaterServices } from "../types.js";
 import { createRunLock } from "../run/create-run-lock.js";
 import { buildUpdaterApp } from "./build-updater-app.js";
@@ -22,13 +22,13 @@ const TOKEN = "updater-test-token-value";
 const WRONG_TOKEN = "updater-wrong-token-value";
 const CURRENT_VERSION = "1.2.3";
 const TARGET_VERSION = "1.2.4";
-const OLD_SERVER = `ghcr.io/owner/offgrid-main-server@sha256:${"a".repeat(64)}`;
-const OLD_WEB = `ghcr.io/owner/offgrid-main-web@sha256:${"b".repeat(64)}`;
-const NEW_SERVER = `ghcr.io/owner/offgrid-main-server@sha256:${"c".repeat(64)}`;
-const NEW_WEB = `ghcr.io/owner/offgrid-main-web@sha256:${"d".repeat(64)}`;
-const LATEST_RELEASE = "https://api.github.com/repos/owner/offgrid/releases/latest";
-const TAGGED_RELEASE = `https://api.github.com/repos/owner/offgrid/releases/tags/v${TARGET_VERSION}`;
-const MANIFEST_ASSET = "https://api.github.com/repos/owner/offgrid/releases/assets/7";
+const OLD_SERVER = `ghcr.io/owner/domeck-main-server@sha256:${"a".repeat(64)}`;
+const OLD_WEB = `ghcr.io/owner/domeck-main-web@sha256:${"b".repeat(64)}`;
+const NEW_SERVER = `ghcr.io/owner/domeck-main-server@sha256:${"c".repeat(64)}`;
+const NEW_WEB = `ghcr.io/owner/domeck-main-web@sha256:${"d".repeat(64)}`;
+const LATEST_RELEASE = "https://api.github.com/repos/owner/domeck/releases/latest";
+const TAGGED_RELEASE = `https://api.github.com/repos/owner/domeck/releases/tags/v${TARGET_VERSION}`;
+const MANIFEST_ASSET = "https://api.github.com/repos/owner/domeck/releases/assets/7";
 const MANIFEST_DOWNLOAD = "https://release-assets.githubusercontent.com/asset/7";
 const AUTHORIZATION = `Bearer ${TOKEN}`;
 
@@ -104,7 +104,7 @@ describe("updater HTTP API", () => {
     const services: UpdaterServices = {
       apiToken: TOKEN,
       statusFile,
-      releaseRepository: "owner/offgrid",
+      releaseRepository: "owner/domeck",
       releaseApiBaseUrl: "https://api.github.com",
       runLock: releaseLockOwner,
       httpFetch: releaseSource(),
@@ -118,7 +118,7 @@ describe("updater HTTP API", () => {
   const authorized = (token = TOKEN) => ({ authorization: `Bearer ${token}` });
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "offgrid-updater-api-"));
+    directory = mkdtempSync(join(tmpdir(), "domeck-updater-api-"));
     logLines = [];
     gate = null;
     openGate = () => undefined;
@@ -351,7 +351,7 @@ describe("updater HTTP API", () => {
     buildUpdaterApp({
       apiToken: TOKEN,
       statusFile,
-      releaseRepository: "owner/offgrid",
+      releaseRepository: "owner/domeck",
       releaseApiBaseUrl: "https://api.github.com",
       runLock: releaseLockOwner,
       httpFetch,

@@ -1,4 +1,4 @@
-# @offgrid/access-control
+# @domeck/access-control
 
 Purpose: family and access-group checks.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.
@@ -26,18 +26,18 @@ The request context is supplied by the server middleware. This package never rea
 
 ## Test builders
 
-`@offgrid/access-control/testing` exports `buildUserGroup`, `buildFamilyGroup`, `buildSubject` and `buildResource` for table-driven tests. Production code never imports it.
+`@domeck/access-control/testing` exports `buildUserGroup`, `buildFamilyGroup`, `buildSubject` and `buildResource` for table-driven tests. Production code never imports it.
 
 ## Example
 
 ```ts
-import { can } from "@offgrid/access-control";
+import { can } from "@domeck/access-control";
 import {
   buildFamilyGroup,
   buildResource,
   buildSubject,
   buildUserGroup,
-} from "@offgrid/access-control/testing";
+} from "@domeck/access-control/testing";
 
 const family = buildFamilyGroup("family-1");
 const bob = buildSubject({ userId: "bob", groups: [buildUserGroup("bob"), family] });

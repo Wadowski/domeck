@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_PLAN_DEFAULT_START_TIMES } from "@offgrid/contracts";
-import { MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
+import { FOOD_PLAN_DEFAULT_START_TIMES } from "@domeck/contracts";
+import { MaterialIcon, Text, VisuallyHidden } from "@domeck/ui";
 import { flagNewVersionStyle, flagStatusStyle, flagTimeStyle, flagWarningStyle } from "./styles.js";
 import type { MealFlagsProps } from "./types.js";
 

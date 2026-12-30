@@ -11,7 +11,7 @@ import {
   SERVER_IMAGE_REFERENCE_PATTERN,
   WEB_IMAGE_REFERENCE_PATTERN,
   releaseManifestSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { createBdd } from "playwright-bdd";
 import { expect, test } from "../support/fixtures.js";
 
@@ -32,15 +32,15 @@ const readManifest = (outPath: string) => {
 Given("a release {string} has been built with its server and web images", ({ world }, version) => {
   world.releaseBuild = {
     version,
-    serverDigest: digestOf("offgrid-main-server"),
-    webDigest: digestOf("offgrid-main-web"),
+    serverDigest: digestOf("domeck-main-server"),
+    webDigest: digestOf("domeck-main-web"),
   };
 });
 
 Given(
   "a release {string} has been built with its server image but no web image digest",
   ({ world }, version) => {
-    world.releaseBuild = { version, serverDigest: digestOf("offgrid-main-server") };
+    world.releaseBuild = { version, serverDigest: digestOf("domeck-main-server") };
   },
 );
 
@@ -58,11 +58,11 @@ When("the release manifest is generated", ({ world }) => {
       encoding: "utf8",
       env: {
         PATH: process.env.PATH,
-        GITHUB_REPOSITORY_OWNER: "offgrid-release",
-        OFFGRID_RELEASE_VERSION: build?.version,
-        OFFGRID_RELEASE_COMMIT: "0".repeat(40),
-        OFFGRID_SERVER_DIGEST: build?.serverDigest,
-        OFFGRID_WEB_DIGEST: build?.webDigest,
+        GITHUB_REPOSITORY_OWNER: "domeck-release",
+        DOMECK_RELEASE_VERSION: build?.version,
+        DOMECK_RELEASE_COMMIT: "0".repeat(40),
+        DOMECK_SERVER_DIGEST: build?.serverDigest,
+        DOMECK_WEB_DIGEST: build?.webDigest,
       },
     },
   );

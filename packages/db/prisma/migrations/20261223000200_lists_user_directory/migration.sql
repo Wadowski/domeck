@@ -11,7 +11,7 @@ CREATE TABLE lists.user_directory (
   active         boolean NOT NULL DEFAULT true,
   source_version integer NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('lists', 'user_directory', 'user');
+SELECT public.domeck_declare_scope('lists', 'user_directory', 'user');
 
 DROP POLICY user_directory_scope ON lists.user_directory;
 

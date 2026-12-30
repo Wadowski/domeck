@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { collectFolderSubtree, isFolderVisible, toFolderIndex } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import { collectFolderSubtree, isFolderVisible, toFolderIndex } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import { findListsOfFolders } from "../../infrastructure/lists/find-lists-of-folders.js";
 import type { ListFolderRow } from "../../types.js";
 import { applyListFolderVisibility } from "./apply-list-folder-visibility.js";

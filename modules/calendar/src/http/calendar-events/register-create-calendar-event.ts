@@ -5,8 +5,8 @@ import {
   calendarEventSchema,
   calendarParamsSchema,
   createCalendarEventRequestSchema,
-} from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { createCalendarEvent } from "../../application/calendar-events/create-calendar-event.js";
 import { SystemCalendarEventError } from "../../application/errors/system-calendar-event-error.js";

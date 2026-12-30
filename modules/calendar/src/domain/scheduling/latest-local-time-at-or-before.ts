@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { zonedLocalToInstant } from "@offgrid/contracts";
+import { zonedLocalToInstant } from "@domeck/contracts";
 import { addDays, localDate } from "../all-day-bounds.js";
 import { localTimeOf } from "./local-time-of.js";
 

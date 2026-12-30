@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { Outlet, useLocation, useOutletContext } from "react-router-dom";
-import markUrl from "../../media/offgrid-mark-64.png";
+import markUrl from "../../media/domeck-mark-64.png";
 import { useIsNarrow } from "../../media/use-is-narrow.js";
 import { AuthCardSkeleton } from "./components/auth-card-skeleton/auth-card-skeleton.js";
 import { LanguageLabel } from "./components/language-label/language-label.js";

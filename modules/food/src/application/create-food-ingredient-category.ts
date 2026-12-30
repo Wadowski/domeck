@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { insertFoodIngredientCategory } from "../infrastructure/insert-food-ingredient-category.js";
 import type { CreateCodedNameOutcome } from "../types.js";
 import { createCodedName } from "./create-coded-name.js";

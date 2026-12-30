@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { linkableEntityTypeSchema } from "@offgrid/contracts";
+import { linkableEntityTypeSchema } from "@domeck/contracts";
 import type { CrossEntityLinkRecord, CrossEntityLinkRow } from "../../types.js";
 
 export const toCrossEntityLinkRecord = (row: CrossEntityLinkRow): CrossEntityLinkRecord => ({

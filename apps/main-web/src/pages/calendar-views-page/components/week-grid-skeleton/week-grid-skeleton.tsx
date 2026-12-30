@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SkeletonGroup } from "@offgrid/ui";
+import { SkeletonGroup } from "@domeck/ui";
 import { DESKTOP_WEEK_SIZE, PHONE_WEEK_SIZE } from "../week-grid/constants.js";
 import { weekDesktopFixedRowsStyle, weekDesktopPanelStyle } from "../week-grid/styles.js";
 import { WeekSkeletonBody } from "./components/week-skeleton-body/week-skeleton-body.js";

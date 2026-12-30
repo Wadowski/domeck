@@ -3,12 +3,12 @@
 
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { z } from "zod";
-import type { Migration, ModuleDatabase } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
-import type { ErrorSink, LogLevel, Logger } from "@offgrid/observability";
+import type { Migration, ModuleDatabase } from "@domeck/db";
+import type { EventBus } from "@domeck/event-bus";
+import type { ErrorSink, LogLevel, Logger } from "@domeck/observability";
 import type { Pool } from "pg";
-import type { SystemVersionOptions } from "@offgrid/system";
-import type { accessGroupIdSchema, familyIdSchema, userIdSchema } from "@offgrid/contracts";
+import type { SystemVersionOptions } from "@domeck/system";
+import type { accessGroupIdSchema, familyIdSchema, userIdSchema } from "@domeck/contracts";
 
 export interface DatabaseConnection {
   readonly host: string;

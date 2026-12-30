@@ -8,7 +8,7 @@ CREATE TABLE food.unit (
   code text PRIMARY KEY CHECK (code IN ('g', 'ml', 'piece')),
   kind text NOT NULL CHECK (kind IN ('mass', 'volume', 'count'))
 );
-SELECT public.offgrid_declare_scope('food', 'unit', 'shared');
+SELECT public.domeck_declare_scope('food', 'unit', 'shared');
 
 INSERT INTO food.unit (code, kind) VALUES
   ('g', 'mass'),

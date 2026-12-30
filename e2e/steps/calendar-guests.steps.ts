@@ -7,7 +7,7 @@ import {
   calendarEventSchema,
   errorResponseSchema,
   notificationListSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { createBdd } from "playwright-bdd";
 import { accountSessionOf } from "../support/family-sessions.js";
 import type { Session } from "../support/factories/instance-admin.js";

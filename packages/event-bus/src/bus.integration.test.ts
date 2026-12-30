@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { createMemoryErrorSink } from "@offgrid/observability";
+import { createMemoryErrorSink } from "@domeck/observability";
 import type { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -13,7 +13,7 @@ import {
   type EventBus,
   type HandlerContext,
 } from "./index.js";
-import { defineEvent } from "@offgrid/contracts";
+import { defineEvent } from "@domeck/contracts";
 import { z } from "zod";
 import { familyCreated } from "../test/family-created.js";
 import { startTestDatabase } from "../test/start-test-database.js";
@@ -246,7 +246,7 @@ describe("delivery", () => {
 
     await bus.deliverPending();
 
-    expect(roles).toEqual(["offgrid_app"]);
+    expect(roles).toEqual(["domeck_app"]);
   });
 
   it("does not let a handler read the event table or switch to the migrator role", async () => {
@@ -256,7 +256,7 @@ describe("delivery", () => {
       event: familyCreated,
       runAs: "family",
       handler: async (_event, { tx }) => {
-        for (const probe of ["SELECT * FROM outbox.event", "SET ROLE offgrid_migrator"]) {
+        for (const probe of ["SELECT * FROM outbox.event", "SET ROLE domeck_migrator"]) {
           await tx.query("SAVEPOINT probe");
           await tx.query(probe).catch(async (error: Error) => {
             refusals.push(error.message);

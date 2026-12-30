@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListPaneErrorLabels, ListPaneErrorTestIds } from "@offgrid/ui";
+import type { ListPaneErrorLabels, ListPaneErrorTestIds } from "@domeck/ui";
 
 export const NOTES_LIST_ERROR_LABELS: ListPaneErrorLabels = {
   message: "notes.list.loadFailed",

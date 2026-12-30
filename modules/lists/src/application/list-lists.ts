@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { encodeListCursor } from "../domain/encode-list-cursor.js";
 import { toListCursor } from "../domain/to-list-cursor.js";
 import { countListRows } from "../infrastructure/lists/count-list-rows.js";

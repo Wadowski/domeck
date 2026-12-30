@@ -23,6 +23,6 @@ We will delete records older than 30 days. Every instance runs the same delete, 
 - Recent errors survive restarts and are visible across instances through the database.
 - Error records add a write for each recorded error. Writes are bounded by a queue, so an error storm drops records rather than slowing requests.
 - The `observability` schema joins the list of database schemas in `infra/init` and in `packages/db`. ADR 0017 keeps the two runtime roles, so no new role is needed.
-- The init script runs only on an empty database, and the migration role cannot create a schema. An existing install must therefore create the schema once, as a superuser, before it runs the migration: `CREATE SCHEMA observability AUTHORIZATION offgrid_migrator; REVOKE ALL ON SCHEMA observability FROM PUBLIC; GRANT USAGE ON SCHEMA observability TO offgrid_app;`. The release notes must say so.
+- The init script runs only on an empty database, and the migration role cannot create a schema. An existing install must therefore create the schema once, as a superuser, before it runs the migration: `CREATE SCHEMA observability AUTHORIZATION domeck_migrator; REVOKE ALL ON SCHEMA observability FROM PUBLIC; GRANT USAGE ON SCHEMA observability TO domeck_app;`. The release notes must say so.
 - A reader (an admin screen or a query tool) is follow-up work and is not part of this record.
 - Retention is fixed at 30 days for now. Making it configurable is follow-up work.

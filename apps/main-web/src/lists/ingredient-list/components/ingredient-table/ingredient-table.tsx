@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, VisuallyHidden } from "@offgrid/ui";
+import { Text, VisuallyHidden } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { IngredientTableRow } from "./components/ingredient-table-row/ingredient-table-row.js";
 import { NUMERIC_COLUMN_TEXT_IDS, TEXT_COLUMN_TEXT_IDS } from "./constants.js";

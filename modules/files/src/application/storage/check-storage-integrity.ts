@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { STORAGE_SWEEP_BATCH_SIZE } from "../../constants.js";
-import type { FileStorage } from "@offgrid/file-storage";
+import type { FileStorage } from "@domeck/file-storage";
 import type { StorageIntegrityReport } from "../../types.js";
 import { findMissingKeys } from "./find-missing-keys.js";
 import { findOrphanKeys } from "./find-orphan-keys.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { matchesBearerToken } from "@offgrid/http";
+import { matchesBearerToken } from "@domeck/http";
 import type { FastifyReply, FastifyRequest } from "fastify";
 
 export const requireBearerToken = async (

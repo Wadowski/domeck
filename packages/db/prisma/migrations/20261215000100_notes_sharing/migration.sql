@@ -11,7 +11,7 @@ CREATE TABLE notes.note_share_counter (
   PRIMARY KEY (note_id, shared_with_user_id),
   FOREIGN KEY (note_id, owner_id) REFERENCES notes.note (note_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('notes', 'note_share_counter', 'family-or-user');
+SELECT public.domeck_declare_scope('notes', 'note_share_counter', 'family-or-user');
 
 CREATE POLICY note_share_counter_family_member_access ON notes.note_share_counter
   FOR ALL
@@ -32,7 +32,7 @@ CREATE TABLE notes.note_share (
   PRIMARY KEY (note_id, shared_with_user_id),
   FOREIGN KEY (note_id, owner_id) REFERENCES notes.note (note_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('notes', 'note_share', 'family-or-user');
+SELECT public.domeck_declare_scope('notes', 'note_share', 'family-or-user');
 CREATE INDEX note_share_shared_with_idx ON notes.note_share (shared_with_user_id);
 
 -- The version of a share comes from note_share_counter, which is kept when a share is
@@ -104,7 +104,7 @@ AS $fn$
 $fn$;
 
 REVOKE ALL ON FUNCTION notes.can_insert_note_share(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION notes.can_insert_note_share(uuid, uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION notes.can_insert_note_share(uuid, uuid) TO domeck_app;
 
 DROP POLICY note_share_scope ON notes.note_share;
 

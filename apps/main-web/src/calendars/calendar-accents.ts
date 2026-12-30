@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { CALENDAR_COLORS, type FamilyAccent } from "@offgrid/contracts";
+import { CALENDAR_COLORS, type FamilyAccent } from "@domeck/contracts";
 import { FAMILY_ACCENT_COLORS } from "../families/family-appearance.js";
 
 export type CalendarColor = (typeof CALENDAR_COLORS)[number];

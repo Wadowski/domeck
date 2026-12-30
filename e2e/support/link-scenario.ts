@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { APIResponse } from "@playwright/test";
-import { crossEntityLinkListSchema, crossEntityLinkSchema } from "@offgrid/contracts";
+import { crossEntityLinkListSchema, crossEntityLinkSchema } from "@domeck/contracts";
 import { eventually } from "./eventually.js";
 import { bearer } from "./family-sessions.js";
 import {
@@ -20,7 +20,7 @@ import type { LinkScenario, LinkEndpointRef } from "./types.js";
 import { MEMBER_READY_INTERVAL_MS, MEMBER_READY_TIMEOUT_MS } from "./timing.js";
 
 export const LINKS = "/api/links";
-const FAMILY_HEADER = "x-offgrid-family-id";
+const FAMILY_HEADER = "x-domeck-family-id";
 const DAYS_AHEAD = 30;
 const HOUR_MS = 3_600_000;
 

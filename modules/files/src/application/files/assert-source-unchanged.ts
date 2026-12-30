@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { subtreeFingerprint } from "../../domain/files/subtree-fingerprint.js";
 import { findLiveFile } from "../../infrastructure/files/find-file.js";
 import { findSubtree } from "../../infrastructure/files/find-subtree.js";

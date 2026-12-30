@@ -3,6 +3,6 @@
 
 DO $$
 BEGIN
-  EXECUTE format('ALTER DATABASE %I OWNER TO offgrid_migrator', current_database());
-  EXECUTE 'ALTER FUNCTION public.offgrid_declare_scope(text, text, text) OWNER TO offgrid_migrator';
+  EXECUTE format('ALTER DATABASE %I OWNER TO domeck_migrator', current_database());
+  EXECUTE 'ALTER FUNCTION public.domeck_declare_scope(text, text, text) OWNER TO domeck_migrator';
 END $$;

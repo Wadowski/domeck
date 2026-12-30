@@ -136,7 +136,7 @@ describe("ListsListPane", () => {
       target: { value: "title" },
     });
 
-    expect(window.localStorage.getItem("offgrid.lists.listSortPreference")).toBe(
+    expect(window.localStorage.getItem("domeck.lists.listSortPreference")).toBe(
       JSON.stringify({ sort: "title" }),
     );
     expect(vi.mocked(useListsList)).toHaveBeenLastCalledWith({

@@ -5,8 +5,8 @@ import {
   listFolderParamsSchema,
   listFolderSchema,
   renameListFolderRequestSchema,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { renameListFolder } from "../../application/folders/rename-list-folder.js";
 import type { ListsRouteContext } from "../../types.js";

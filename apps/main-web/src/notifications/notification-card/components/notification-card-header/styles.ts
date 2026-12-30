@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { CSSProperties } from "react";
-import { cssVar } from "@offgrid/ui";
-import type { NotificationCategory } from "@offgrid/contracts";
+import { cssVar } from "@domeck/ui";
+import type { NotificationCategory } from "@domeck/contracts";
 
 export const notificationCardHeaderStyle: CSSProperties = {
   display: "flex",

@@ -7,7 +7,7 @@ import type {
   CreateCalendarRequest,
   NewCalendarEventInput,
   UpdateCalendarRequest,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   calendarEventSchema,
   calendarEventSearchResultSchema,
@@ -17,7 +17,7 @@ import {
   calendarTimeZoneSchema,
   calendarViewSchema,
   eventGuestListSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { ApiClient, CalendarEventSearchOptions } from "./types.js";
 import { withEventSearchQuery } from "./with-event-search-query.js";
 

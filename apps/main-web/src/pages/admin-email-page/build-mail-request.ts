@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MailSettingsRequest } from "@offgrid/contracts";
+import type { MailSettingsRequest } from "@domeck/contracts";
 import type { MailFormState } from "./types.js";
 
 export const buildMailRequest = (form: MailFormState): MailSettingsRequest => {

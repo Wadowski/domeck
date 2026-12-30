@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { RailLink } from "@offgrid/ui";
+import { RailLink } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { toListsPath } from "../../../../../../lists/to-lists-path.js";
 import type { ListsRailLinkProps } from "./types.js";

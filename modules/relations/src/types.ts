@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { LinkableEntityType } from "@offgrid/contracts";
-import type { ModuleDatabase, ModuleTransaction } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
-import type { CurrentUserId } from "@offgrid/http";
+import type { LinkableEntityType } from "@domeck/contracts";
+import type { ModuleDatabase, ModuleTransaction } from "@domeck/db";
+import type { EventBus } from "@domeck/event-bus";
+import type { CurrentUserId } from "@domeck/http";
 import type { FastifyRequest } from "fastify";
 
 export type CurrentFamilyId = (request: FastifyRequest) => string | null;

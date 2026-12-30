@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createModuleDb, type ModuleDatabase } from "@offgrid/db";
+import { createModuleDb, type ModuleDatabase } from "@domeck/db";
 import type { ServerRuntime } from "../types.js";
 
 export const moduleDatabaseFor = (runtime: ServerRuntime, moduleName: string): ModuleDatabase => {

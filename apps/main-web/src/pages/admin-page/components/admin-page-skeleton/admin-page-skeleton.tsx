@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton, SkeletonGroup } from "@offgrid/ui";
+import { Skeleton, SkeletonGroup } from "@domeck/ui";
 import { settingsSubpageContentStyle } from "../../../../layouts/settings-subpage/styles.js";
 import { linkRowStyle } from "../../../settings-page/components/settings-link-row/styles.js";
 import {

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { NotificationType } from "@offgrid/contracts";
-import type { Logger } from "@offgrid/observability";
+import type { NotificationType } from "@domeck/contracts";
+import type { Logger } from "@domeck/observability";
 import { describe, expect, it, vi } from "vitest";
 import type {
   InboxNotice,

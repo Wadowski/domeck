@@ -17,7 +17,7 @@ CREATE TABLE lists.list_mention (
   CHECK ((family_id IS NULL) <> (user_id IS NULL)),
   FOREIGN KEY (list_id, owner_id) REFERENCES lists.list (list_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('lists', 'list_mention', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'list_mention', 'family-or-user');
 CREATE INDEX list_mention_user_idx ON lists.list_mention (mentioned_user_id);
 
 CREATE TABLE lists.item_mention (
@@ -31,7 +31,7 @@ CREATE TABLE lists.item_mention (
   CHECK ((family_id IS NULL) <> (user_id IS NULL)),
   FOREIGN KEY (item_id, owner_id) REFERENCES lists.item (item_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('lists', 'item_mention', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'item_mention', 'family-or-user');
 CREATE INDEX item_mention_user_idx ON lists.item_mention (mentioned_user_id);
 
 CREATE POLICY list_mention_family_member_access ON lists.list_mention

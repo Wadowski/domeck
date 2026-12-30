@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { JOIN_FAMILY_PATH } from "../../constants.js";
 import { CreateFamilyForm } from "../../forms/create-family-form/create-family-form.js";

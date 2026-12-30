@@ -14,8 +14,8 @@ const { Given, When, Then } = createBdd(test);
 const WRONG_PASSWORD = "not the right password";
 const THIRTY_DAYS_IN_SECONDS = 30 * 24 * 60 * 60;
 const SIGN_IN_FAILURE_ATTEMPTS = 5;
-const REFRESH_COOKIE_PATTERN = /offgrid_refresh=([^;]+)/;
-const CLIENT_REQUEST_HEADERS = { "x-offgrid-request": "1" };
+const REFRESH_COOKIE_PATTERN = /domeck_refresh=([^;]+)/;
+const CLIENT_REQUEST_HEADERS = { "x-domeck-request": "1" };
 const EXPIRES_PATTERN = /Expires=([^;]+)/;
 const REMEMBER_ME_TOLERANCE_MS = 5 * 60 * 1000;
 
@@ -45,7 +45,7 @@ const refreshSetCookieOf = (response: APIResponse): string | undefined =>
     .headersArray()
     .filter((header) => header.name.toLowerCase() === "set-cookie")
     .map((header) => header.value)
-    .find((cookie) => cookie.startsWith("offgrid_refresh="));
+    .find((cookie) => cookie.startsWith("domeck_refresh="));
 
 const annaEmail = (world: ScenarioWorld): string => {
   world.signInEmail ??= uniqueEmail("anna");
@@ -86,7 +86,7 @@ const waitPastRefreshReuseGrace = (): Promise<void> =>
 
 const refreshWith = (api: APIRequestContext, cookie: string): Promise<APIResponse> =>
   api.post("/api/auth/refresh", {
-    headers: { ...CLIENT_REQUEST_HEADERS, cookie: `offgrid_refresh=${cookie}` },
+    headers: { ...CLIENT_REQUEST_HEADERS, cookie: `domeck_refresh=${cookie}` },
     failOnStatusCode: false,
   });
 
@@ -219,7 +219,7 @@ When("Anna signs out", async ({ world }) => {
     headers: {
       ...CLIENT_REQUEST_HEADERS,
       authorization: `Bearer ${world.memberAccessToken}`,
-      cookie: `offgrid_refresh=${world.refreshCookie}`,
+      cookie: `domeck_refresh=${world.refreshCookie}`,
     },
     failOnStatusCode: false,
   });

@@ -141,7 +141,7 @@ Then("I can download the code as a text file", async ({ page }) => {
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download as text file", exact: true }).click(),
   ]);
-  expect(download.suggestedFilename()).toBe("offgrid-recovery-code.txt");
+  expect(download.suggestedFilename()).toBe("domeck-recovery-code.txt");
 });
 
 Then("I see that new accounts are not accepted and a link to sign in", async ({ page }) => {

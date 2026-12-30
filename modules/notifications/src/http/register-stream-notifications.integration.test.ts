@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import Fastify, { type FastifyInstance } from "fastify";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { startNotificationsTestDatabase } from "../../test/start-notifications-test-database.js";

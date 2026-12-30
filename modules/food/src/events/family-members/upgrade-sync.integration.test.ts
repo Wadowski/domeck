@@ -8,10 +8,10 @@ import {
   familyMemberUpdatedV1,
   userProfileUpdatedV1,
   userTimeZoneUpdatedV1,
-} from "@offgrid/contracts";
-import { loadMigrations, PRISMA_MIGRATIONS_DIRECTORY, withUserContext } from "@offgrid/db";
-import { createEventBus, publishOwnedEvent, withTransaction } from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
+} from "@domeck/contracts";
+import { loadMigrations, PRISMA_MIGRATIONS_DIRECTORY, withUserContext } from "@domeck/db";
+import { createEventBus, publishOwnedEvent, withTransaction } from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startFoodTestDatabase } from "../../../test/start-food-test-database.js";
 import type { FoodTestDatabase } from "../../../test/types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Tag, Text } from "@offgrid/ui";
+import { Tag, Text } from "@domeck/ui";
 import { IngredientFormCard } from "../../../../../../forms/ingredient-form/components/ingredient-form-card/ingredient-form-card.js";
 import { summaryTagsStyle } from "./styles.js";
 import type { SummaryTagsProps } from "./types.js";

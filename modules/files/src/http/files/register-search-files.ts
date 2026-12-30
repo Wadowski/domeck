@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { sendValidationFailed, withUser } from "@offgrid/http";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { searchFiles } from "../../application/files/search-files.js";
 import type { FilesRouteContext } from "../../types.js";

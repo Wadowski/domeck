@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NutrientTile, Text } from "@offgrid/ui";
+import { NutrientTile, Text } from "@domeck/ui";
 import { NutritionAmountText } from "../nutrition-amount/nutrition-amount.js";
 import { macroTilesStyle } from "./styles.js";
 import type { MacroTilesProps } from "./types.js";

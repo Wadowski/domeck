@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { roundForDisplay } from "@offgrid/units";
+import { roundForDisplay } from "@domeck/units";
 import { DISPLAY_UNIT_LABELS } from "../food/constants.js";
 import type { FoodNutrientUnit } from "../food/types.js";
 import { WHOLE_NUMBER_AMOUNT_THRESHOLD } from "./constants.js";

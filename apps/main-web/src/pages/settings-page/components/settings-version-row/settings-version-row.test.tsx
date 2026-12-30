@@ -35,9 +35,7 @@ describe("SettingsVersionRow", () => {
 
     render(<SettingsVersionRow />);
 
-    expect(await screen.findByTestId("settings-version")).toHaveTextContent(
-      "Offgrid version 1.2.3",
-    );
+    expect(await screen.findByTestId("settings-version")).toHaveTextContent("Domeck version 1.2.3");
     expect(screen.queryByTestId("settings-version-skeleton")).not.toBeInTheDocument();
   });
 

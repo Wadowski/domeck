@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createModuleDb, migrateDeploy, type ModuleDatabase } from "@offgrid/db";
-import { createLogger, type ErrorRecord, type Logger } from "@offgrid/observability";
+import { createModuleDb, migrateDeploy, type ModuleDatabase } from "@domeck/db";
+import { createLogger, type ErrorRecord, type Logger } from "@domeck/observability";
 import { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { startTestDatabase } from "../../test/start-test-database.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { components } from "@offgrid/api-client";
+import type { components } from "@domeck/api-client";
 
 export type SystemUpdate = components["schemas"]["SystemUpdate"];
 

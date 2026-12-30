@@ -2,17 +2,17 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { mealCreatedV1, mealVersionPublishedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import { mealCreatedV1, mealVersionPublishedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import {
   createEventBus,
   publishOwnedEvent,
   replayEvents,
   withTransaction,
-} from "@offgrid/event-bus";
-import { createInMemoryFileStorage } from "@offgrid/file-storage";
-import type { FileStorage } from "@offgrid/file-storage";
-import { createMemoryErrorSink } from "@offgrid/observability";
+} from "@domeck/event-bus";
+import { createInMemoryFileStorage } from "@domeck/file-storage";
+import type { FileStorage } from "@domeck/file-storage";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedDrive } from "../../../test/seed-drive.js";
 import { seedFolder } from "../../../test/seed-folder.js";

@@ -9,7 +9,7 @@ import { signedInPerson, type SignedInPerson } from "../support/factories/notifi
 
 const { Given, When, Then } = createBdd(test);
 
-const FAMILY_HEADER = "x-offgrid-family-id";
+const FAMILY_HEADER = "x-domeck-family-id";
 
 const bearer = (session: Session): Record<string, string> => ({
   authorization: `Bearer ${session.accessToken}`,

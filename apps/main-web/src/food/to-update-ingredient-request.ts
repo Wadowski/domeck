@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { UpdateFoodIngredientRequest } from "@offgrid/contracts";
+import type { UpdateFoodIngredientRequest } from "@domeck/contracts";
 import { toNutrientRequests } from "./to-nutrient-requests.js";
 import type { FoodIngredient, FoodNutrient, IngredientFormValues } from "./types.js";
 

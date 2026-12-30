@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { TreeNode } from "@offgrid/ui";
+import type { TreeNode } from "@domeck/ui";
 import type { MouseEvent } from "react";
 import { FolderActionsMenu } from "../../../folder-actions-menu/folder-actions-menu.js";
 import type { NoteFolder, NoteOwner } from "../../../../../../notes/types.js";

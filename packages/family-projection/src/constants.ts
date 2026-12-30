@@ -5,7 +5,7 @@ import {
   familyMemberAddedV1,
   familyMemberRemovedV1,
   familyMemberUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 
 export const FAMILY_MEMBERSHIP_EVENTS = [familyMemberAddedV1, familyMemberRemovedV1] as const;
 

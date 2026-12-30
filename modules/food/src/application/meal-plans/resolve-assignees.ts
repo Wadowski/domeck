@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { findFamilyMemberIds } from "../../infrastructure/meal-plans/find-family-member-ids.js";
 import type { MealPlanAssigneeInput, MealPlanOwner } from "../../types.js";
 import { MealPlanAssigneeUnknownError } from "../errors/meal-plan-assignee-unknown-error.js";

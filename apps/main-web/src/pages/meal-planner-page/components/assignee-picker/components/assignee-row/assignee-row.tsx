@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Avatar, Checkbox, initialsOf, Text, TextField } from "@offgrid/ui";
+import { Avatar, Checkbox, initialsOf, Text, TextField } from "@domeck/ui";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { toAssigneeRequests } from "../../../../../../food/to-assignee-requests.js";

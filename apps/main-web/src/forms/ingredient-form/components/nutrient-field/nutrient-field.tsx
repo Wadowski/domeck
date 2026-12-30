@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Select, Text, TextField } from "@offgrid/ui";
+import { Select, Text, TextField } from "@domeck/ui";
 import { DISPLAY_UNIT_LABELS } from "../../../../food/constants.js";
 import { nutrientDisplayUnitsFor } from "../../../../food/nutrient-display-units.js";
 import type { NutrientDisplayUnit } from "../../../../food/types.js";

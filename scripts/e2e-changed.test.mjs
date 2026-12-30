@@ -155,15 +155,15 @@ const uiFiles = {
     'export { Button, buttonSize } from "./button/button.js";\nexport { Dialog } from "./dialog/dialog.js";',
   "packages/ui/src/orphan/orphan.tsx": "export const Orphan = 1;",
   "packages/ui/src/star/star.tsx": 'export * from "./button/button.js";',
-  "apps/main-web/src/pages/a-page/a.tsx": 'import { Button } from "@offgrid/ui";',
-  "apps/main-web/src/pages/b-page/b.tsx": 'import { Dialog } from "@offgrid/ui";',
-  "apps/main-web/src/pages/c-page/c.tsx": 'import { Tabs } from "@offgrid/ui";',
+  "apps/main-web/src/pages/a-page/a.tsx": 'import { Button } from "@domeck/ui";',
+  "apps/main-web/src/pages/b-page/b.tsx": 'import { Dialog } from "@domeck/ui";',
+  "apps/main-web/src/pages/c-page/c.tsx": 'import { Tabs } from "@domeck/ui";',
 };
 const sharedRead = (path) => uiFiles[path] ?? "";
 const sharedCandidates = (base) =>
   Object.keys(uiFiles).filter(
     (path) =>
-      uiFiles[path].includes("@offgrid/ui") ||
+      uiFiles[path].includes("@domeck/ui") ||
       uiFiles[path].includes(base) ||
       path.includes(`/${base}`),
   );

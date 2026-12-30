@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FILE_CARD_MEDIA_MIN_HEIGHT, Skeleton } from "@offgrid/ui";
+import { FILE_CARD_MEDIA_MIN_HEIGHT, Skeleton } from "@domeck/ui";
 import { loadingGridCardBodyStyle, loadingGridCardStyle } from "./styles.js";
 
 export const LoadingGridCard = () => (

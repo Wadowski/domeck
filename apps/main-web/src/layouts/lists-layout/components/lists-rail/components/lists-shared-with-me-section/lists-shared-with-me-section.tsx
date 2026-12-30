@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SharedWithMeSection } from "@offgrid/ui";
+import { SharedWithMeSection } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { ListsSharedLink } from "../lists-shared-link/lists-shared-link.js";
 import { LIST_SHARED_WITH_ME_TEST_IDS } from "./constants.js";

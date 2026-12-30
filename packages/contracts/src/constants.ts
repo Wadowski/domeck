@@ -53,10 +53,10 @@ export const RELEASE_VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*
 export const GIT_COMMIT_PATTERN = /^[0-9a-f]{40}$/;
 
 export const SERVER_IMAGE_REFERENCE_PATTERN =
-  /^ghcr\.io\/[a-z0-9][a-z0-9-]*\/offgrid-main-server@sha256:[0-9a-f]{64}$/;
+  /^ghcr\.io\/[a-z0-9][a-z0-9-]*\/domeck-main-server@sha256:[0-9a-f]{64}$/;
 
 export const WEB_IMAGE_REFERENCE_PATTERN =
-  /^ghcr\.io\/[a-z0-9][a-z0-9-]*\/offgrid-main-web@sha256:[0-9a-f]{64}$/;
+  /^ghcr\.io\/[a-z0-9][a-z0-9-]*\/domeck-main-web@sha256:[0-9a-f]{64}$/;
 
 export const RELEASE_PLATFORMS = ["linux/amd64", "linux/arm64"] as const;
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import type { NewCalendarInput } from "../../types.js";
 import { isFamilyMember } from "../../infrastructure/family-membership/is-family-member.js";
 import { insertCalendar } from "../../infrastructure/calendars/insert-calendar.js";

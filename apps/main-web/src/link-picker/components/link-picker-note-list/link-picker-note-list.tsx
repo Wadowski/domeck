@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useEditableSharedNotes } from "../../../notes/links/use-editable-shared-notes.js";
 import { toEditableSharedNoteRows } from "../../../notes/links/to-editable-shared-note-rows.js";
 import { useLinkableNotes } from "../../../notes/links/use-linkable-notes.js";

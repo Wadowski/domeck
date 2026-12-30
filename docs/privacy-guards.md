@@ -1,6 +1,6 @@
 # Privacy guards
 
-Offgrid promises no telemetry, no data sent to third parties, and no open ports except the web app and the API. The guards in this document check that promise on every pull request, so it does not rest on trust alone.
+Domeck promises no telemetry, no data sent to third parties, and no open ports except the web app and the API. The guards in this document check that promise on every pull request, so it does not rest on trust alone.
 
 ## Telemetry denylist: `pnpm check:no-telemetry`
 
@@ -64,4 +64,4 @@ The end-to-end suite replaces these hosts with the fake release source described
 
 ## Fake release source in the e2e suite
 
-The e2e update and install scenarios never contact GitHub or `ghcr.io`. `e2e/support` starts a fake release source on the test host over https with a per-run certificate authority, and the e2e Compose override points the updater (`OFFGRID_UPDATER_RELEASE_API_BASE_URL`, `OFFGRID_UPDATER_IMAGE_REGISTRY`) and the install script (`OFFGRID_RELEASE_DOWNLOAD_BASE_URL`) at it and at a local registry. The fake source logs every request, and the steps assert that the logged hosts are only the fake one. See [ADR 0032](adr/0032-outbound-update-check-and-image-pull.md), amendment OG-175.
+The e2e update and install scenarios never contact GitHub or `ghcr.io`. `e2e/support` starts a fake release source on the test host over https with a per-run certificate authority, and the e2e Compose override points the updater (`DOMECK_UPDATER_RELEASE_API_BASE_URL`, `DOMECK_UPDATER_IMAGE_REGISTRY`) and the install script (`DOMECK_RELEASE_DOWNLOAD_BASE_URL`) at it and at a local registry. The fake source logs every request, and the steps assert that the logged hosts are only the fake one. See [ADR 0032](adr/0032-outbound-update-check-and-image-pull.md), amendment OG-175.

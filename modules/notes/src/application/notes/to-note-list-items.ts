@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { findShareRowsForNotes } from "../../infrastructure/notes/find-share-rows-for-notes.js";
 import { findTagRowsForNotes } from "../../infrastructure/notes/find-tag-rows-for-notes.js";
 import { toNoteListItemRecord } from "../../infrastructure/notes/to-note-list-item-record.js";

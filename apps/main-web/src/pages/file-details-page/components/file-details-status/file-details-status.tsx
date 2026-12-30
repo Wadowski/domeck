@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { FileDetailsSkeleton } from "../file-details-skeleton/file-details-skeleton.js";
 import { fileDetailsStatusLinkStyle, fileDetailsStatusStyle } from "./styles.js";

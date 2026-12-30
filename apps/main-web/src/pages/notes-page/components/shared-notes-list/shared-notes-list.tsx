@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { EmptyState, MobileListHeader, MobileListStatus, Text } from "@offgrid/ui";
+import { EmptyState, MobileListHeader, MobileListStatus, Text } from "@domeck/ui";
 import { useOutletContext } from "react-router-dom";
 import { NOTES_ROUTE_ROOT } from "../../../../notes/constants.js";
 import { findSharerGroup } from "../../../../notes/find-sharer-group.js";

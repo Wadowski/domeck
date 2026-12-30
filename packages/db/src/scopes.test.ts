@@ -8,7 +8,7 @@ const declared = (
   scope: string,
   columns: { family?: boolean; user?: boolean; rls?: boolean } = {},
 ) => ({
-  comment: `offgrid:scope=${scope}`,
+  comment: `domeck:scope=${scope}`,
   rls: columns.rls ?? true,
   has_family: columns.family ?? false,
   has_user: columns.user ?? false,

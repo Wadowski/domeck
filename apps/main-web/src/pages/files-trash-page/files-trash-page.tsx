@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { driveIdSchema } from "@offgrid/contracts";
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { driveIdSchema } from "@domeck/contracts";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { useEffect, useRef, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";

@@ -1,4 +1,4 @@
-# Offgrid
+# Domeck
 
 A privacy-first, family-oriented, self-hosted app suite. The current scope is the local server only: one server process and one database, running on your own machine. At runtime nothing is sent to a cloud service, and there is no telemetry.
 
@@ -8,7 +8,7 @@ Early development. The stack starts, the database and module schemas are set up,
 
 ## Install
 
-Offgrid runs as Docker containers on one host that you control. The production install runs the published release images. Choose one of the two options. Both need:
+Domeck runs as Docker containers on one host that you control. The production install runs the published release images. Choose one of the two options. Both need:
 
 - Docker Engine with the Compose v2 plugin, version 2.23 or newer (`docker compose version` must work). Option 1 installs it on supported Linux systems.
 - About 2 GB of free disk space for the images and the database.
@@ -18,16 +18,16 @@ Offgrid runs as Docker containers on one host that you control. The production i
 
 The install script installs Docker if it is missing, downloads the production Compose file and starts the stack. It supports RHEL, CentOS Stream, Fedora, Debian and Ubuntu on amd64 and arm64. Other systems: use option 2.
 
-The script runs as root, so read it before you run it. Replace `X.Y.Z` with the release you want, from the [releases page](https://github.com/Wadowski/off-grid/releases):
+The script runs as root, so read it before you run it. Replace `X.Y.Z` with the release you want, from the [releases page](https://github.com/Wadowski/domeck/releases):
 
 ```bash
 VERSION=X.Y.Z
-BASE_URL="https://github.com/Wadowski/off-grid/releases/download/v${VERSION}"
+BASE_URL="https://github.com/Wadowski/domeck/releases/download/v${VERSION}"
 curl -fsSLO --proto '=https' --tlsv1.2 "${BASE_URL}/install.sh"
 curl -fsSLO --proto '=https' --tlsv1.2 "${BASE_URL}/SHA256SUMS"
 sha256sum -c --ignore-missing SHA256SUMS
 less install.sh
-sudo env OFFGRID_VERSION="${VERSION}" sh install.sh
+sudo env DOMECK_VERSION="${VERSION}" sh install.sh
 ```
 
 The `sha256sum` line must print `install.sh: OK`. `SHA256SUMS` comes from the same release as the script, so the check catches a corrupted or swapped download. It does not protect against a compromised release, because the release manifest and checksums are not signed yet ([ADR 0032](docs/adr/0032-outbound-update-check-and-image-pull.md)). The URLs in this option work only for releases that attach `install.sh` (the next tag onward). For earlier releases, see [infra/README.md](infra/README.md).
@@ -39,11 +39,11 @@ The script:
 - downloads `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` from the release, checks the two files against `SHA256SUMS`, and stops before anything is installed on a mismatch;
 - creates `.env` from `production.env.example` only when `.env` does not exist, pinned to the release version. It never overwrites an existing `.env`;
 - pulls the images and starts the stack with `docker compose up -d --wait`, waiting up to 5 minutes;
-- never creates, reads or changes secrets. The stack generates them into the `offgrid-secrets` volume on first start.
+- never creates, reads or changes secrets. The stack generates them into the `domeck-secrets` volume on first start.
 
-The files go to `/opt/offgrid`. To use another folder, set `OFFGRID_INSTALL_DIR` to an absolute path, for example `sudo env OFFGRID_INSTALL_DIR=/srv/offgrid OFFGRID_VERSION="${VERSION}" sh install.sh`.
+The files go to `/opt/domeck`. To use another folder, set `DOMECK_INSTALL_DIR` to an absolute path, for example `sudo env DOMECK_INSTALL_DIR=/srv/domeck DOMECK_VERSION="${VERSION}" sh install.sh`.
 
-Running the script again is safe. With the same version it pulls and restarts nothing, and it keeps `.env` and the secrets. A newer version updates the pin, pulls the images and restarts the stack. An older version is refused, because a downgrade can break a migrated database. When the pin in `.env` is older than the installed version, for example after an update from the app, the script corrects only the `OFFGRID_VERSION` line.
+Running the script again is safe. With the same version it pulls and restarts nothing, and it keeps `.env` and the secrets. A newer version updates the pin, pulls the images and restarts the stack. An older version is refused, because a downgrade can break a migrated database. When the pin in `.env` is older than the installed version, for example after an update from the app, the script corrects only the `DOMECK_VERSION` line.
 
 If the user who ran `sudo` is not in the `docker` group, the script prints the `usermod` command to run. It does not change group membership itself.
 
@@ -56,36 +56,36 @@ When the script finishes, it prints the address to open. Continue with [First st
 Use this option on hosts the script does not support, such as Rocky Linux or AlmaLinux, or when you want to run the Compose file yourself. Install Docker Engine with Compose 2.23 or newer first. Then:
 
 ```bash
-sudo mkdir -p /opt/offgrid && sudo chown "$USER" /opt/offgrid && cd /opt/offgrid
+sudo mkdir -p /opt/domeck && sudo chown "$USER" /opt/domeck && cd /opt/domeck
 
 VERSION=X.Y.Z
-BASE_URL="https://github.com/Wadowski/off-grid/releases/download/v${VERSION}"
+BASE_URL="https://github.com/Wadowski/domeck/releases/download/v${VERSION}"
 curl -fsSLO --proto '=https' --tlsv1.2 "${BASE_URL}/docker-compose.production.yml"
 curl -fsSLO --proto '=https' --tlsv1.2 "${BASE_URL}/production.env.example"
 curl -fsSLO --proto '=https' --tlsv1.2 "${BASE_URL}/SHA256SUMS"
 sha256sum -c --ignore-missing SHA256SUMS
 
 install -m 600 production.env.example .env
-sed -i "s/^OFFGRID_VERSION=.*/OFFGRID_VERSION=${VERSION}/" .env
+sed -i "s/^DOMECK_VERSION=.*/DOMECK_VERSION=${VERSION}/" .env
 
 docker compose --env-file .env -f docker-compose.production.yml up -d --wait
 ```
 
-Every line that `sha256sum` prints must end in `OK`. Set `OFFGRID_VERSION` in `.env` to the version you installed. Compose refuses to start without it, and the `latest` tag is never used. Keep the file pinned to the installed version: after an update from the app the value goes stale, see [Updating](#updating). The URLs in this option work only for releases that attach `install.sh` (the next tag onward). For earlier releases, see [infra/README.md](infra/README.md).
+Every line that `sha256sum` prints must end in `OK`. Set `DOMECK_VERSION` in `.env` to the version you installed. Compose refuses to start without it, and the `latest` tag is never used. Keep the file pinned to the installed version: after an update from the app the value goes stale, see [Updating](#updating). The URLs in this option work only for releases that attach `install.sh` (the next tag onward). For earlier releases, see [infra/README.md](infra/README.md).
 
 Do not copy over an existing `.env`. Edit it instead.
 
-**Docker Desktop (macOS and Windows): not tested.** The Compose file works with Docker Desktop's Compose plugin, but the updater needs the Docker socket. Set `OFFGRID_DOCKER_SOCKET_PATH` in `.env` to the socket path on your machine, and `OFFGRID_DOCKER_GID` to the group id that can use it (`0` is the default). Check that the updater starts with `docker compose logs updater`. If it does not, in-app updates do not work on that host until the socket is set up correctly. The socket path and group id have not been verified on Docker Desktop.
+**Docker Desktop (macOS and Windows): not tested.** The Compose file works with Docker Desktop's Compose plugin, but the updater needs the Docker socket. Set `DOMECK_DOCKER_SOCKET_PATH` in `.env` to the socket path on your machine, and `DOMECK_DOCKER_GID` to the group id that can use it (`0` is the default). Check that the updater starts with `docker compose logs updater`. If it does not, in-app updates do not work on that host until the socket is set up correctly. The socket path and group id have not been verified on Docker Desktop.
 
 ### First start
 
-1. Open `http://<host>:<OFFGRID_WEB_PORT>` in a browser on the host (8080 by default). The web app reaches the API at `/api` on the same address, so no other port is needed.
+1. Open `http://<host>:<DOMECK_WEB_PORT>` in a browser on the host (8080 by default). The web app reaches the API at `/api` on the same address, so no other port is needed.
 2. Create the admin account. The first account becomes the admin.
-3. Other devices use the same address, `http://<host>:<OFFGRID_WEB_PORT>`. Set `OFFGRID_CORS_ORIGINS` only if another site needs to call the API from its own origin.
+3. Other devices use the same address, `http://<host>:<DOMECK_WEB_PORT>`. Set `DOMECK_CORS_ORIGINS` only if another site needs to call the API from its own origin.
 
-The settings in `.env` are `OFFGRID_VERSION`, `OFFGRID_IMAGE_OWNER`, `OFFGRID_RELEASE_REPOSITORY`, `OFFGRID_WEB_PORT`, `OFFGRID_CORS_ORIGINS`, `OFFGRID_DOCKER_GID`, `OFFGRID_DOCKER_SOCKET_PATH` and `TZ`. The defaults work unchanged on a Linux host.
+The settings in `.env` are `DOMECK_VERSION`, `DOMECK_IMAGE_OWNER`, `DOMECK_RELEASE_REPOSITORY`, `DOMECK_WEB_PORT`, `DOMECK_CORS_ORIGINS`, `DOMECK_DOCKER_GID`, `DOMECK_DOCKER_SOCKET_PATH` and `TZ`. The defaults work unchanged on a Linux host.
 
-`OFFGRID_WEB_PORT` is the only host port. The API is served under `/api` on that port, so a host reverse proxy only has to forward to it.
+`DOMECK_WEB_PORT` is the only host port. The API is served under `/api` on that port, so a host reverse proxy only has to forward to it.
 
 ## Updating
 
@@ -96,66 +96,66 @@ Updates run from the app. Only an admin can start one. Nothing contacts GitHub u
 3. If a newer version exists, choose **Update system**. A dialog asks **Update to X.Y.Z?**. It says that the database is backed up first and that the system goes back to the current version if the update fails. Confirm with **Update now**.
 4. The page shows the steps as they run: checking the version, backing up the database, downloading the new version, updating the database, starting the new version and checking that it works. The system restarts, so you may be signed out for a moment. When it is done, the page says **Updated to version X.Y.Z. Reload this page to use the new version.**
 
-What the updater does, in order: it checks that the new version is allowed, backs up the database and the secrets into the `offgrid-backups` volume (the newest 3 backups are kept), pulls the new images by their digest, runs the database migrations, replaces the server and web containers, and checks their health. If the migration, the replacement or the health check fails, it rolls back to the previous images and restores the database from that backup. The details are in [apps/updater/README.md](apps/updater/README.md).
+What the updater does, in order: it checks that the new version is allowed, backs up the database and the secrets into the `domeck-backups` volume (the newest 3 backups are kept), pulls the new images by their digest, runs the database migrations, replaces the server and web containers, and checks their health. If the migration, the replacement or the health check fails, it rolls back to the previous images and restores the database from that backup. The details are in [apps/updater/README.md](apps/updater/README.md).
 
 **Nightly update.** Under **Software update**, the option **Update automatically every night** checks once a day and updates when a newer version exists. It is off by default. The check runs at 03:30 in the time zone set by `TZ` in `.env`. When the option is off, the updater makes no call to GitHub.
 
-**Keep `OFFGRID_VERSION` in `.env` in step.** An update from the app changes the running images, but not the `OFFGRID_VERSION` line in `.env`. That line goes stale. Running `docker compose up` with an older value would downgrade the containers against a migrated database. After an update, either set `OFFGRID_VERSION` in `.env` to the installed version by hand, or re-run the install script without `OFFGRID_VERSION`: it reads the installed version, corrects the pin and does not pull or restart anything.
+**Keep `DOMECK_VERSION` in `.env` in step.** An update from the app changes the running images, but not the `DOMECK_VERSION` line in `.env`. That line goes stale. Running `docker compose up` with an older value would downgrade the containers against a migrated database. After an update, either set `DOMECK_VERSION` in `.env` to the installed version by hand, or re-run the install script without `DOMECK_VERSION`: it reads the installed version, corrects the pin and does not pull or restart anything.
 
 ## Backup and restore
 
-Update backups are made automatically before each update and stored in the `offgrid_offgrid-backups` volume. Each backup is a folder named `offgrid-<version>-<UTC time>` with `database.dump` and a `secrets/` folder. The updater creates the folders with mode `0700`, and the files in them are private to the updater.
+Update backups are made automatically before each update and stored in the `domeck_domeck-backups` volume. Each backup is a folder named `domeck-<version>-<UTC time>` with `database.dump` and a `secrets/` folder. The updater creates the folders with mode `0700`, and the files in them are private to the updater.
 
-Three things hold your data and must be backed up: the database, the uploaded files and the secrets. The uploaded files are in the `offgrid_offgrid-files` volume, which the update backups do not copy, so back them up with the commands below. Keep the backups off the host as well, because they hold secrets in plain text.
+Three things hold your data and must be backed up: the database, the uploaded files and the secrets. The uploaded files are in the `domeck_domeck-files` volume, which the update backups do not copy, so back them up with the commands below. Keep the backups off the host as well, because they hold secrets in plain text.
 
 Manual backup. The commands run in the install folder, where `docker-compose.production.yml` and `.env` are. The backup folder is named after the UTC time it was taken:
 
 ```bash
-cd /opt/offgrid
+cd /opt/domeck
 umask 077
-BACKUP_DIR="$HOME/offgrid-backup/$(date -u +%Y%m%dT%H%M%SZ)"
+BACKUP_DIR="$HOME/domeck-backup/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$BACKUP_DIR" && chmod 700 "$BACKUP_DIR"
 
 docker compose -f docker-compose.production.yml stop server web
-docker compose -f docker-compose.production.yml exec -T db pg_dump -U postgres --format=custom offgrid > "$BACKUP_DIR/database.dump"
-docker run --rm -v offgrid_offgrid-secrets:/src:ro -v "$BACKUP_DIR":/dst:Z alpine sh -c "mkdir /dst/secrets && cp -R /src/. /dst/secrets/ && chown -R $(id -u):$(id -g) /dst/secrets"
-docker run --rm -v offgrid_offgrid-files:/src:ro -v "$BACKUP_DIR":/dst:Z alpine sh -c "mkdir /dst/files && cp -R /src/. /dst/files/ && chown -R $(id -u):$(id -g) /dst/files"
+docker compose -f docker-compose.production.yml exec -T db pg_dump -U postgres --format=custom domeck > "$BACKUP_DIR/database.dump"
+docker run --rm -v domeck_domeck-secrets:/src:ro -v "$BACKUP_DIR":/dst:Z alpine sh -c "mkdir /dst/secrets && cp -R /src/. /dst/secrets/ && chown -R $(id -u):$(id -g) /dst/secrets"
+docker run --rm -v domeck_domeck-files:/src:ro -v "$BACKUP_DIR":/dst:Z alpine sh -c "mkdir /dst/files && cp -R /src/. /dst/files/ && chown -R $(id -u):$(id -g) /dst/files"
 docker compose -f docker-compose.production.yml start server web
 ```
 
-The server and web are stopped only while the dump and the copies are taken, so the file names in the database match the files on disk. If a command fails, run `docker compose -f docker-compose.production.yml start server web` before you look at the error. The volume names have the prefix `offgrid_`, the Compose project name. Check them with `docker volume ls`.
+The server and web are stopped only while the dump and the copies are taken, so the file names in the database match the files on disk. If a command fails, run `docker compose -f docker-compose.production.yml start server web` before you look at the error. The volume names have the prefix `domeck_`, the Compose project name. Check them with `docker volume ls`.
 
 Restore the database. The server must be stopped, so that no connection holds the database. Restore into the database the stack already has, from a folder that holds `database.dump`:
 
 ```bash
-cd /opt/offgrid
-BACKUP_DIR="$HOME/offgrid-backup/<folder>"
+cd /opt/domeck
+BACKUP_DIR="$HOME/domeck-backup/<folder>"
 
 docker compose -f docker-compose.production.yml stop server web
-docker compose -f docker-compose.production.yml exec -T db sh -c 'export PGPASSWORD="$(cat /run/secrets/migrator-password)"; exec pg_restore --clean --if-exists --single-transaction --exit-on-error --host 127.0.0.1 --username offgrid_migrator --dbname offgrid' < "$BACKUP_DIR/database.dump"
+docker compose -f docker-compose.production.yml exec -T db sh -c 'export PGPASSWORD="$(cat /run/secrets/migrator-password)"; exec pg_restore --clean --if-exists --single-transaction --exit-on-error --host 127.0.0.1 --username domeck_migrator --dbname domeck' < "$BACKUP_DIR/database.dump"
 docker compose -f docker-compose.production.yml start server web
 ```
 
 The restore runs as the migrator role, not as a superuser, so the restored tables keep their owner. It runs in one transaction: if it fails, the database stays as it was. The password is read inside the container and never printed. Check that the server is healthy with `docker compose -f docker-compose.production.yml ps`.
 
-Restore the files. This replaces every file in the `offgrid_offgrid-files` volume with the copy in the backup folder, so files added after that backup are lost. Restore the files from the same folder as the database, so that the file names in the database match the bytes on disk. The server and web must be stopped, as for the database. The restored files are owned by UID and GID 1000, the `node` user that the server image runs as. `secrets-init` in `docker-compose.production.yml` sets the same owner on the files folder. The commands stop before they wipe the volume, and they wipe nothing when the `files` folder is missing from the backup folder:
+Restore the files. This replaces every file in the `domeck_domeck-files` volume with the copy in the backup folder, so files added after that backup are lost. Restore the files from the same folder as the database, so that the file names in the database match the bytes on disk. The server and web must be stopped, as for the database. The restored files are owned by UID and GID 1000, the `node` user that the server image runs as. `secrets-init` in `docker-compose.production.yml` sets the same owner on the files folder. The commands stop before they wipe the volume, and they wipe nothing when the `files` folder is missing from the backup folder:
 
 ```bash
-cd /opt/offgrid
-BACKUP_DIR="$HOME/offgrid-backup/<folder>"
+cd /opt/domeck
+BACKUP_DIR="$HOME/domeck-backup/<folder>"
 
-test -d "$BACKUP_DIR/files" && docker compose -f docker-compose.production.yml stop server web && docker run --rm -v offgrid_offgrid-files:/dst alpine sh -c 'find /dst -mindepth 1 -delete' && docker run --rm -v offgrid_offgrid-files:/dst -v "$BACKUP_DIR/files":/src:ro,Z alpine sh -c 'cp -R /src/. /dst/ && chown -R 1000:1000 /dst && chmod 0700 /dst' && docker compose -f docker-compose.production.yml start server web
+test -d "$BACKUP_DIR/files" && docker compose -f docker-compose.production.yml stop server web && docker run --rm -v domeck_domeck-files:/dst alpine sh -c 'find /dst -mindepth 1 -delete' && docker run --rm -v domeck_domeck-files:/dst -v "$BACKUP_DIR/files":/src:ro,Z alpine sh -c 'cp -R /src/. /dst/ && chown -R 1000:1000 /dst && chmod 0700 /dst' && docker compose -f docker-compose.production.yml start server web
 ```
 
 Check that the server is healthy with `docker compose -f docker-compose.production.yml ps`, and that a file opens in the app.
 
-Update backups in the `offgrid_offgrid-backups` volume have no `files` folder: each holds only `database.dump` and `secrets/`. Restoring one of them restores the database and secrets, but not the uploaded files, so use a manual backup that has a `files` folder for the files.
+Update backups in the `domeck_domeck-backups` volume have no `files` folder: each holds only `database.dump` and `secrets/`. Restoring one of them restores the database and secrets, but not the uploaded files, so use a manual backup that has a `files` folder for the files.
 
-To restore a backup from the `offgrid_offgrid-backups` volume, first copy its folder to the host, then use the commands above with that folder:
+To restore a backup from the `domeck_domeck-backups` volume, first copy its folder to the host, then use the commands above with that folder:
 
 ```bash
-mkdir -p "$HOME/offgrid-backup"
-docker run --rm -v offgrid_offgrid-backups:/src:ro -v "$HOME/offgrid-backup":/dst:Z alpine sh -c "cp -R /src/<folder> /dst/"
+mkdir -p "$HOME/domeck-backup"
+docker run --rm -v domeck_domeck-backups:/src:ro -v "$HOME/domeck-backup":/dst:Z alpine sh -c "cp -R /src/<folder> /dst/"
 ```
 
 Secrets are never restored by these commands. Restoring a secret by hand is only safe together with the database from the same backup, because the secrets must match the data they encrypt or sign. See [apps/updater/README.md](apps/updater/README.md#restore).
@@ -169,16 +169,16 @@ Secrets are never restored by these commands. Restoring a secret by hand is only
 **The update failed and the system needs your help.** The rollback failed at one step, so the database and the containers may not match the previous version. Stop the stack, restore the database from the backup named in the status file, and start the previous version.
 
 ```bash
-cd /opt/offgrid
-docker run --rm -v offgrid_offgrid-updater-state:/state:ro alpine cat /state/status.json
+cd /opt/domeck
+docker run --rm -v domeck_domeck-updater-state:/state:ro alpine cat /state/status.json
 ```
 
-The status file holds the `currentVersion` (the previous version), `backupName` (the backup folder), `failedStep` and `previousImages`. Copy the `backupName` folder from `offgrid_offgrid-backups` to the host as shown in [Backup and restore](#backup-and-restore), then:
+The status file holds the `currentVersion` (the previous version), `backupName` (the backup folder), `failedStep` and `previousImages`. Copy the `backupName` folder from `domeck_domeck-backups` to the host as shown in [Backup and restore](#backup-and-restore), then:
 
 ```bash
 docker compose -f docker-compose.production.yml stop server web updater
 # restore the database from that folder, as shown in Backup and restore
-# then set OFFGRID_VERSION in .env to currentVersion, and start the stack:
+# then set DOMECK_VERSION in .env to currentVersion, and start the stack:
 docker compose -f docker-compose.production.yml up -d --wait
 ```
 
@@ -187,7 +187,7 @@ The status file lists the exact image references in `previousImages`. If the rel
 **Recover the admin.** If the admin cannot sign in, run this on the server host. It creates a one-time reset code for the admin account. Give the code to the admin in person; it is shown once and expires after 24 hours:
 
 ```bash
-cd /opt/offgrid
+cd /opt/domeck
 docker compose -f docker-compose.production.yml exec server node --import tsx src/recover-admin.ts reset-password --email <admin-email>
 ```
 
@@ -200,7 +200,7 @@ docker compose -f docker-compose.production.yml exec server node --import tsx sr
 **Stop the stack.** This stops the containers and keeps the volumes:
 
 ```bash
-cd /opt/offgrid
+cd /opt/domeck
 docker compose -f docker-compose.production.yml down
 ```
 
@@ -208,15 +208,15 @@ Add `-v` only if you want to delete the database and all volumes. That deletes y
 
 ### Outgoing email
 
-Email is optional. Offgrid uses it for emailed recovery codes and for notices about account changes. Until you set it up, the app works without email.
+Email is optional. Domeck uses it for emailed recovery codes and for notices about account changes. Until you set it up, the app works without email.
 
-You need an email address that sends mail through Gmail, iCloud or Fastmail, and an app password for it. An app password is a separate password that a provider issues for one application, so Offgrid never sees your real password.
+You need an email address that sends mail through Gmail, iCloud or Fastmail, and an app password for it. An app password is a separate password that a provider issues for one application, so Domeck never sees your real password.
 
-- **Gmail:** turn on 2-Step Verification in your Google Account under Security. Then open Security, App passwords, create one named Offgrid, and copy the 16-character password.
-- **iCloud:** sign in at appleid.apple.com, open Sign-In and Security, choose App-Specific Passwords, and create one named Offgrid.
+- **Gmail:** turn on 2-Step Verification in your Google Account under Security. Then open Security, App passwords, create one named Domeck, and copy the 16-character password.
+- **iCloud:** sign in at appleid.apple.com, open Sign-In and Security, choose App-Specific Passwords, and create one named Domeck.
 - **Fastmail:** open Settings, Privacy & Security, Integrations, and create a new app password with Mail (SMTP) access.
 
-Outlook.com is not supported yet, because Microsoft is moving SMTP to a sign-in method that Offgrid does not have yet.
+Outlook.com is not supported yet, because Microsoft is moving SMTP to a sign-in method that Domeck does not have yet.
 
 For any other mail server, enter its host, port and security (STARTTLS, TLS or none) and the username it expects.
 
@@ -240,7 +240,7 @@ To run the full set of checks that CI runs, see [CONTRIBUTING.md](CONTRIBUTING.m
 
 ### Build the stack from source (developer use)
 
-This section is for developers. It builds the images from this repository and keeps its data in the repository's `data/` folder. It is not the install path for a host that runs Offgrid. For that, see [Install](#install).
+This section is for developers. It builds the images from this repository and keeps its data in the repository's `data/` folder. It is not the install path for a host that runs Domeck. For that, see [Install](#install).
 
 Run these commands from the repository root:
 
@@ -256,16 +256,16 @@ Data and secrets in this mode:
 
 - `data/secrets/` (in the repository root, git-ignored): the database passwords and the instance id. Files are created once and never regenerated. Keep this folder safe: losing it means losing access to the database. The files are readable by any user on this machine, so keep the host account itself locked down.
 - `data/files/` (in the repository root, git-ignored): the bytes of files you upload. The names you give files are in the database, not here.
-- The `offgrid-db` Docker volume: the PostgreSQL data.
+- The `domeck-db` Docker volume: the PostgreSQL data.
 
 If you ran an earlier stack that used Caddy, its `caddy-data` and `caddy-config` volumes are no longer used. Remove them with `docker volume rm` once the new stack runs.
 
-Optional settings (`OFFGRID_WEB_PORT`, `OFFGRID_SERVER_PORT`, `OFFGRID_CORS_ORIGINS`, `OFFGRID_API_ORIGIN`, `TZ`, `OFFGRID_VERSION`) can be set in `infra/compose/.env`. The defaults work unchanged. To start from the placeholders, copy the repository-root `.env.example` to `infra/compose/.env`.
+Optional settings (`DOMECK_WEB_PORT`, `DOMECK_SERVER_PORT`, `DOMECK_CORS_ORIGINS`, `DOMECK_API_ORIGIN`, `TZ`, `DOMECK_VERSION`) can be set in `infra/compose/.env`. The defaults work unchanged. To start from the placeholders, copy the repository-root `.env.example` to `infra/compose/.env`.
 
-Back up (developer use). Write the backups outside the repository, so that they are never committed. Replace `<backup-dir>` with a folder such as `$HOME/offgrid-backup`:
+Back up (developer use). Write the backups outside the repository, so that they are never committed. Replace `<backup-dir>` with a folder such as `$HOME/domeck-backup`:
 
 ```bash
-docker compose -f infra/compose/docker-compose.yml exec -T db pg_dump -U postgres offgrid > <backup-dir>/offgrid.sql
+docker compose -f infra/compose/docker-compose.yml exec -T db pg_dump -U postgres domeck > <backup-dir>/domeck.sql
 cp -a data <backup-dir>/data
 ```
 

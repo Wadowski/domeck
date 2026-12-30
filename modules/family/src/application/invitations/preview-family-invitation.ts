@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withInvitationCodeHashContext, withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withInvitationCodeHashContext, withUserContext, type ModuleDatabase } from "@domeck/db";
 import { hashInvitationCode } from "../../infrastructure/invitations/hash-invitation-code.js";
 import { findInvitationPreview } from "../../infrastructure/invitations/find-invitation-preview.js";
 import { findMembership } from "../../infrastructure/find-membership.js";

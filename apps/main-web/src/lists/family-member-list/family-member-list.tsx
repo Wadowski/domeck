@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListItem, useEnteringIds, useExitingItems } from "@offgrid/ui";
+import { ListItem, useEnteringIds, useExitingItems } from "@domeck/ui";
 import { useMemo } from "react";
 import { FamilyMemberRow } from "./components/family-member-row/family-member-row.js";
 import { familyMemberRowStyle } from "./components/family-member-row/styles.js";

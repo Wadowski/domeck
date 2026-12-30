@@ -1,5 +1,5 @@
 {
-  "name": "@offgrid/http",
+  "name": "@domeck/http",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@offgrid/access-control": "workspace:*",
+    "@domeck/access-control": "workspace:*",
     "fastify": "5.12.7",
     "zod": "^4.6.7"
   },

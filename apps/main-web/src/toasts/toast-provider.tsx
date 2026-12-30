@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ToastRegion } from "@offgrid/ui";
+import { ToastRegion } from "@domeck/ui";
 import { useCallback, useMemo, useReducer } from "react";
 import { ToastContext } from "./toast-context.js";
 import { createRandomHexId } from "../ids/create-random-hex-id.js";

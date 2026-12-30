@@ -2,7 +2,7 @@ import type { KeyboardEvent } from "react";
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarEventUpdateInput, NewCalendarEventInput } from "@offgrid/contracts";
+import type { CalendarEventUpdateInput, NewCalendarEventInput } from "@domeck/contracts";
 import type { REMINDER_UNITS } from "./constants.js";
 
 export type EventFormValues = {

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { changeFamilyMemberRoleRequestSchema, familyMemberParamsSchema } from "@offgrid/contracts";
-import { sendReadOutcome, sendValidationFailed, withUser } from "@offgrid/http";
+import { changeFamilyMemberRoleRequestSchema, familyMemberParamsSchema } from "@domeck/contracts";
+import { sendReadOutcome, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { changeFamilyMemberRole } from "../application/change-family-member-role.js";
 import type { FamilyRouteContext } from "../types.js";

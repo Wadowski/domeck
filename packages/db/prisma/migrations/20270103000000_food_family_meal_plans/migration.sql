@@ -8,7 +8,7 @@ CREATE TABLE food.family_membership (
   is_member      boolean NOT NULL,
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('food', 'family_membership', 'family');
+SELECT public.domeck_declare_scope('food', 'family_membership', 'family');
 
 CREATE POLICY family_membership_own_rows ON food.family_membership
   FOR SELECT
@@ -25,7 +25,7 @@ CREATE FUNCTION food.is_family_member(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION food.is_family_member(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION food.is_family_member(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION food.is_family_member(uuid) TO domeck_app;
 
 CREATE TABLE food.family_member_role (
   family_id      uuid    NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE food.family_member_role (
   source_version integer NOT NULL CHECK (source_version >= 1),
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('food', 'family_member_role', 'family');
+SELECT public.domeck_declare_scope('food', 'family_member_role', 'family');
 
 CREATE POLICY family_member_role_own_rows ON food.family_member_role
   FOR SELECT
@@ -51,7 +51,7 @@ CREATE FUNCTION food.is_family_admin(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION food.is_family_admin(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION food.is_family_admin(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION food.is_family_admin(uuid) TO domeck_app;
 
 CREATE TABLE food.user_directory (
   user_id        uuid    PRIMARY KEY,
@@ -59,7 +59,7 @@ CREATE TABLE food.user_directory (
   avatar_file_id uuid,
   source_version integer NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('food', 'user_directory', 'user');
+SELECT public.domeck_declare_scope('food', 'user_directory', 'user');
 
 CREATE POLICY user_directory_co_member_read ON food.user_directory
   FOR SELECT
@@ -78,7 +78,7 @@ CREATE TABLE food.user_time_zone (
   time_zone      text    NOT NULL CHECK (char_length(time_zone) BETWEEN 1 AND 64),
   source_version integer NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('food', 'user_time_zone', 'user');
+SELECT public.domeck_declare_scope('food', 'user_time_zone', 'user');
 
 CREATE POLICY user_time_zone_co_member_read ON food.user_time_zone
   FOR SELECT
@@ -100,7 +100,7 @@ CREATE TABLE food.meal_plan_access (
   updated_at     timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (family_id, member_user_id)
 );
-SELECT public.offgrid_declare_scope('food', 'meal_plan_access', 'family');
+SELECT public.domeck_declare_scope('food', 'meal_plan_access', 'family');
 DROP POLICY meal_plan_access_scope ON food.meal_plan_access;
 
 CREATE POLICY meal_plan_access_member_read ON food.meal_plan_access
@@ -125,7 +125,7 @@ CREATE FUNCTION food.can_edit_family_plan(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION food.can_edit_family_plan(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION food.can_edit_family_plan(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION food.can_edit_family_plan(uuid) TO domeck_app;
 
 CREATE POLICY meal_plan_family_read ON food.meal_plan
   FOR SELECT
@@ -166,7 +166,7 @@ CREATE TABLE food.meal_plan_item_assignee (
   FOREIGN KEY (meal_plan_item_id, family_id)
     REFERENCES food.meal_plan_item (id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('food', 'meal_plan_item_assignee', 'family');
+SELECT public.domeck_declare_scope('food', 'meal_plan_item_assignee', 'family');
 DROP POLICY meal_plan_item_assignee_scope ON food.meal_plan_item_assignee;
 
 CREATE POLICY meal_plan_item_assignee_member_read ON food.meal_plan_item_assignee

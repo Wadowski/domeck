@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarSchema } from "@offgrid/contracts";
+import { calendarSchema } from "@domeck/contracts";
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { useCollapsibleCalendarSections } from "./use-collapsible-calendar-sections.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MoveDialogSection } from "@offgrid/ui";
+import type { MoveDialogSection } from "@domeck/ui";
 import { disableTreeFolder } from "../../../../notes/disable-tree-folder.js";
 import { toFolderTreeNodes } from "../../../../notes/to-folder-tree-nodes.js";
 import type { ListFolder } from "../../../../lists/types.js";

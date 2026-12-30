@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useEventOpenProps } from "../../../../../../calendar-events/use-event-open-props.js";
 import { formatClockTime } from "../../../../../../calendar-views/time-format.js";
 import { calendarAccentColor } from "../../../../../../calendars/calendar-accents.js";

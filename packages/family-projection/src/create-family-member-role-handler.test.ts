@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyMemberAddedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import { familyMemberAddedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import { describe, expect, it } from "vitest";
 import { fakeTransaction } from "../test/fake-transaction.js";
 import { createFamilyMemberRoleHandler } from "./create-family-member-role-handler.js";

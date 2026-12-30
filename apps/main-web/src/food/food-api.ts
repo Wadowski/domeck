@@ -7,7 +7,7 @@ import type {
   UpdateFoodIngredientRequest,
   CreateFoodIngredientRequest,
   FoodMealSearchQuery,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { webFoodClient } from "../api/web-api-client.js";
 import type {
   AddMealPlanItemInput,

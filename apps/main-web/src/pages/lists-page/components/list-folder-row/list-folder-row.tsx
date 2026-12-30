@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FolderRow, Text } from "@offgrid/ui";
+import { FolderRow, Text } from "@domeck/ui";
 import { renderMobileListLink } from "../../../notes-page/render-mobile-list-link.js";
 import { LISTS_FOLDER_VIEW_PREFIX } from "../../../../lists/constants.js";
 import { ListFolderActionsMenu } from "../../../../lists/folders/components/list-folder-actions-menu/list-folder-actions-menu.js";

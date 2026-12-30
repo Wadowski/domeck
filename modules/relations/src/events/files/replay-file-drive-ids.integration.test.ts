@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { fileCreatedV1 } from "@offgrid/contracts";
-import { publishOwnedEvent, withTransaction } from "@offgrid/event-bus";
+import { fileCreatedV1 } from "@domeck/contracts";
+import { publishOwnedEvent, withTransaction } from "@domeck/event-bus";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startRelationsTestDatabase } from "../../../test/start-relations-test-database.js";
 import type { RelationsTestDatabase } from "../../../test/types.js";

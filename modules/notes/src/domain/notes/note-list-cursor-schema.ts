@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NOTE_TITLE_MAX_LENGTH, noteListQuerySchema } from "@offgrid/contracts";
+import { NOTE_TITLE_MAX_LENGTH, noteListQuerySchema } from "@domeck/contracts";
 import { z } from "zod";
 
 const cursorBase = {

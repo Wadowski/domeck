@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cssVar, IconTile, MaterialIcon } from "@offgrid/ui";
+import { cssVar, IconTile, MaterialIcon } from "@domeck/ui";
 import { newEventIconTileBackground } from "../../styles.js";
 import {
   newEventHeaderActionsStyle,

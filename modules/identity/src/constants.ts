@@ -39,8 +39,8 @@ export const MAIL_FAILURE_MESSAGES = {
 } as const;
 
 export const MAIL_TEST_MESSAGE = {
-  subject: "Offgrid test email",
-  text: "This is a test email from your Offgrid server. Email is working.",
+  subject: "Domeck test email",
+  text: "This is a test email from your Domeck server. Email is working.",
 } as const;
 
 export const PASSWORD_HASH_PATTERN = /^\$argon2id\$v=19\$m=\d+,t=\d+,p=\d+\$/;
@@ -88,7 +88,7 @@ export const REFRESH_TOKEN_BYTES = 32;
 
 export const SESSION_LIFETIME_MS = 12 * 60 * 60 * 1000;
 
-export const REFRESH_COOKIE_NAME = "offgrid_refresh";
+export const REFRESH_COOKIE_NAME = "domeck_refresh";
 
 export const REFRESH_COOKIE_PATH = "/api/auth";
 
@@ -122,11 +122,11 @@ export const SIGN_OUT_RATE_LIMIT_PER_MINUTE = 30;
 
 export const RATE_WINDOW_MS = 60_000;
 
-export const CLIENT_REQUEST_HEADER = "x-offgrid-request";
+export const CLIENT_REQUEST_HEADER = "x-domeck-request";
 
 export const CLIENT_REQUEST_HEADER_VALUE = "1";
 
-export const DUMMY_PASSWORD = "offgrid-timing-placeholder-not-a-password";
+export const DUMMY_PASSWORD = "domeck-timing-placeholder-not-a-password";
 
 export const RESET_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 

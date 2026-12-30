@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FilterChip, Text, TextField, VisuallyHidden } from "@offgrid/ui";
+import { FilterChip, Text, TextField, VisuallyHidden } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../../../constants.js";
 import { ALL_CATEGORIES_VALUE } from "../../../../food/constants.js";

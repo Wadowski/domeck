@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ClientBase } from "pg";
-import { parseEvent, type AnyEventDefinition } from "@offgrid/contracts";
+import { parseEvent, type AnyEventDefinition } from "@domeck/contracts";
 import type { Delivery, StoredEvent, DeliverySettings, EventOf } from "./types.js";
 import { toEnvelope } from "./to-envelope.js";
 import { deadLetter } from "./dead-letter.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Radio, Skeleton, SkeletonGroup, Text, TextField } from "@offgrid/ui";
+import { Button, MaterialIcon, Radio, Skeleton, SkeletonGroup, Text, TextField } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { AsyncResourceView } from "../../../../async-resource/async-resource-view/async-resource-view.js";
 import { toAsyncResource } from "../../../../async-resource/to-async-resource.js";

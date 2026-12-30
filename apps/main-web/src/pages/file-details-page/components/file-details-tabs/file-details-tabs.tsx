@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl, Text } from "@offgrid/ui";
+import { SegmentedControl, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { TabLabel } from "./components/tab-label/tab-label.js";
 import type { FileDetailsTab, FileDetailsTabsProps } from "./types.js";

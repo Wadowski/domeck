@@ -23,7 +23,7 @@ export const writeReleaseFiles = async (
   const compose = (
     await readFile(join(COMPOSE_FOLDER, "docker-compose.production.yml"), "utf8")
   ).replaceAll(
-    `${MANIFEST_IMAGE_HOST}/\${OFFGRID_IMAGE_OWNER:-wadowski}`,
+    `${MANIFEST_IMAGE_HOST}/\${DOMECK_IMAGE_OWNER:-wadowski}`,
     `127.0.0.1:${registryPort}/${FAKE_IMAGE_OWNER}`,
   );
   const environmentExample = customizeEnvironmentExample(

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, FilePickerButton, MaterialIcon } from "@offgrid/ui";
+import { Button, FilePickerButton, MaterialIcon } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { topBarActionsStyle } from "./styles.js";

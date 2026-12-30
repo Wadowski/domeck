@@ -12,7 +12,7 @@ import type {
   SetNoteTodoRequest,
   UpdateNoteRequest,
   UpdateNoteShareRequest,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   moveNoteFolderResultSchema,
   moveNoteResultSchema,
@@ -27,7 +27,7 @@ import {
   noteTagCountListSchema,
   notesRoutes,
   sharedNotesGroupListSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { FAMILY_HEADER } from "./constants.js";
 import { fillRoute } from "./fill-route.js";
 import { withNoteListQuery } from "./with-note-list-query.js";

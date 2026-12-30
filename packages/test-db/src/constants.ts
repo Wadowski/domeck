@@ -11,11 +11,11 @@ export const CONTAINER_IMAGE = "postgres:17-alpine";
 
 export const POOL_MAX = 4;
 
-export const MIGRATOR_ROLE_NAME = "offgrid_migrator";
+export const MIGRATOR_ROLE_NAME = "domeck_migrator";
 
-export const APP_ROLE_NAME = "offgrid_app";
+export const APP_ROLE_NAME = "domeck_app";
 
-export const SHARED_DATABASE_FILE_ENV = "OFFGRID_TEST_DATABASE_FILE";
+export const SHARED_DATABASE_FILE_ENV = "DOMECK_TEST_DATABASE_FILE";
 
 export const SHARED_CLUSTER_SERVER_SETTINGS = [
   "max_connections=300",
@@ -24,13 +24,13 @@ export const SHARED_CLUSTER_SERVER_SETTINGS = [
   "full_page_writes=off",
 ] as const;
 
-export const TEST_DATABASE_LABEL = "org.offgrid.test-db";
+export const TEST_DATABASE_LABEL = "org.domeck.test-db";
 
 export const SHARED_CLUSTER_LABEL_VALUE = "shared-cluster";
 
-export const ISOLATED_DATABASE_PREFIX = "offgrid_test_";
+export const ISOLATED_DATABASE_PREFIX = "domeck_test_";
 
-export const ISOLATED_DATABASE_NAME_PATTERN = /^offgrid_test_[0-9a-f]{24}$/;
+export const ISOLATED_DATABASE_NAME_PATTERN = /^domeck_test_[0-9a-f]{24}$/;
 
 export const CONNECTION_FILE_NAME = "connection.json";
 

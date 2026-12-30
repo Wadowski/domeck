@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { SharedWithMeTestIds } from "@offgrid/ui";
+import type { SharedWithMeTestIds } from "@domeck/ui";
 
 export const NOTE_SHARED_WITH_ME_TEST_IDS: SharedWithMeTestIds = {
   section: "rail-shared-with-me",

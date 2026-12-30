@@ -5,7 +5,7 @@ import {
   accountRoutes,
   notificationListSchema,
   notificationMarkAllReadSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { fillRoute } from "./fill-route.js";
 import { withNotificationQuery } from "./with-notification-query.js";
 import type { ApiClient, NotificationListOptions } from "./types.js";

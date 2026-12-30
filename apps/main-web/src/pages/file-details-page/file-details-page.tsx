@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { driveIdSchema, fileIdSchema } from "@offgrid/contracts";
+import { driveIdSchema, fileIdSchema } from "@domeck/contracts";
 import { useParams } from "react-router-dom";
 import { ItemNotFound } from "../../errors/item-not-found/item-not-found.js";
 import { useFileDetailsScreen } from "../../files/use-file-details-screen.js";

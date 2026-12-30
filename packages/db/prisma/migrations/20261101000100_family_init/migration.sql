@@ -7,7 +7,7 @@ CREATE TABLE family.family (
   name       text        NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100),
   created_at timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('family', 'family', 'family');
+SELECT public.domeck_declare_scope('family', 'family', 'family');
 
 CREATE TABLE family.family_member (
   family_id uuid        NOT NULL REFERENCES family.family (family_id),
@@ -15,7 +15,7 @@ CREATE TABLE family.family_member (
   joined_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('family', 'family_member', 'family');
+SELECT public.domeck_declare_scope('family', 'family_member', 'family');
 
 CREATE POLICY family_member_own_rows ON family.family_member
   FOR SELECT

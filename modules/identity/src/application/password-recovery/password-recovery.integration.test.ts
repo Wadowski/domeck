@@ -73,11 +73,11 @@ describe("password recovery", { timeout: 60_000 }, () => {
         tx,
         {
           provider: "other",
-          fromAddress: "offgrid@example.com",
+          fromAddress: "domeck@example.com",
           smtpHost: "smtp.example.com",
           smtpPort: 587,
           smtpSecurity: "starttls",
-          username: "offgrid@example.com",
+          username: "domeck@example.com",
           passwordSealed: sealMailPassword(MAIL_KEY, "app-password"),
         },
         new Date(),

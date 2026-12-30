@@ -3,8 +3,8 @@
 
 import { randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
-import { allocateStorageKey, createInMemoryFileStorage } from "@offgrid/file-storage";
-import type { FileStorage } from "@offgrid/file-storage";
+import { allocateStorageKey, createInMemoryFileStorage } from "@domeck/file-storage";
+import type { FileStorage } from "@domeck/file-storage";
 import type { FastifyInstance } from "fastify";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createFilesTestApp } from "../../../test/create-files-test-app.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NOTIFICATION_TYPES } from "@offgrid/contracts";
+import { NOTIFICATION_TYPES } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { en } from "../../i18n/catalogs/en.js";
 import { noticeCopy } from "./notice-copy.js";

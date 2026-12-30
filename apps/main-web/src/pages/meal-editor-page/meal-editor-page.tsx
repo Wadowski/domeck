@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Card, Skeleton, Text } from "@offgrid/ui";
+import { Button, Card, Skeleton, Text } from "@domeck/ui";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { AsyncResourceFailed } from "../../async-resource/async-resource-failed/async-resource-failed.js";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../constants.js";

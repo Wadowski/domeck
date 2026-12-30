@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { LinkableEntityType } from "@offgrid/contracts";
-import type { LinkedItem } from "@offgrid/ui";
+import type { LinkableEntityType } from "@domeck/contracts";
+import type { LinkedItem } from "@domeck/ui";
 import type { webRelationsClient } from "../api/web-api-client.js";
 import type { AsyncStatus } from "../async-resource/types.js";
 import type { Drive, RemoveLinkTarget } from "../files/types.js";

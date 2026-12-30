@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { initialsOf } from "@offgrid/ui";
+import { initialsOf } from "@domeck/ui";
 import type { NutritionMember } from "./types.js";
 
 export const toNutritionMember = (userId: string, displayName: string | null): NutritionMember => ({

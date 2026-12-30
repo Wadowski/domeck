@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarRoutes } from "@offgrid/contracts";
-import type { RemoveEventPortOutcome } from "@offgrid/lists";
+import { calendarRoutes } from "@domeck/contracts";
+import type { RemoveEventPortOutcome } from "@domeck/lists";
 import type { FastifyRequest } from "fastify";
 import { callApiInProcess } from "./call-api-in-process.js";
 import { toRoutePath } from "./to-route-path.js";

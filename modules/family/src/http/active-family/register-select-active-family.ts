@@ -1,13 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { selectActiveFamilyRequestSchema } from "@offgrid/contracts";
-import {
-  sendReadOutcome,
-  sendUnauthenticated,
-  sendValidationFailed,
-  withUser,
-} from "@offgrid/http";
+import { selectActiveFamilyRequestSchema } from "@domeck/contracts";
+import { sendReadOutcome, sendUnauthenticated, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { selectActiveFamily } from "../../application/active-family/select-active-family.js";
 import type { FamilyRouteContext } from "../../types.js";

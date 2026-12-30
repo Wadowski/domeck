@@ -44,7 +44,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION calendar.caller_can_write_event(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION calendar.caller_can_write_event(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.caller_can_write_event(uuid) TO domeck_app;
 
 CREATE POLICY event_reminder_event_writer_delete ON calendar.event_reminder
   FOR DELETE
@@ -99,4 +99,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION calendar.claim_due_reminders(timestamptz, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION calendar.claim_due_reminders(timestamptz, integer) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.claim_due_reminders(timestamptz, integer) TO domeck_app;

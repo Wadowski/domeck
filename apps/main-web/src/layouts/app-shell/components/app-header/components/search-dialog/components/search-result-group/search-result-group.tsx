@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { SearchCountLabelText } from "../../../../../../../../global-search/search-count-label.js";
 import { countLabel } from "../../../../../../../../global-search/count-label.js";
 import { itemsForTab } from "../../../../../../../../global-search/items-for-tab.js";

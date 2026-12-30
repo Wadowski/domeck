@@ -88,7 +88,7 @@ describe("agent hooks", () => {
       encoding: "utf8",
       env: {
         ...process.env,
-        OFFGRID_ALLOW_PROTECTED_EDITS: "",
+        DOMECK_ALLOW_PROTECTED_EDITS: "",
         CLAUDE_PROJECT_DIR: project,
         ...env,
       },
@@ -147,7 +147,7 @@ describe("agent hooks", () => {
 
     it("lets an explicitly requested change through with the override", () => {
       const result = runHook("protect-files.mjs", edit(join(project, "LICENSE")), {
-        OFFGRID_ALLOW_PROTECTED_EDITS: "1",
+        DOMECK_ALLOW_PROTECTED_EDITS: "1",
       });
       assert.equal(result.status, 0);
     });
@@ -182,7 +182,7 @@ describe("agent hooks", () => {
       const result = runHook(
         "stop-checks.mjs",
         { stop_hook_active: false },
-        { OFFGRID_STOP_CHECKS: JSON.stringify([["node", ["-e", "process.exit(0)"]]]) },
+        { DOMECK_STOP_CHECKS: JSON.stringify([["node", ["-e", "process.exit(0)"]]]) },
       );
       assert.equal(result.status, 0);
     });
@@ -192,7 +192,7 @@ describe("agent hooks", () => {
       const result = runHook(
         "stop-checks.mjs",
         { stop_hook_active: false },
-        { OFFGRID_STOP_CHECKS: JSON.stringify(checks) },
+        { DOMECK_STOP_CHECKS: JSON.stringify(checks) },
       );
       assert.equal(result.status, 2);
       assert.match(result.stderr, /boundary violation/);
@@ -203,7 +203,7 @@ describe("agent hooks", () => {
       const result = runHook(
         "stop-checks.mjs",
         { stop_hook_active: true },
-        { OFFGRID_STOP_CHECKS: JSON.stringify(checks) },
+        { DOMECK_STOP_CHECKS: JSON.stringify(checks) },
       );
       assert.equal(result.status, 0);
     });

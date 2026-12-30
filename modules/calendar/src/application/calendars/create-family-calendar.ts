@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withFamilyContext, type ModuleTransaction } from "@offgrid/db";
+import { withFamilyContext, type ModuleTransaction } from "@domeck/db";
 import { insertFamilyDefaultCalendar } from "../../infrastructure/calendars/insert-family-default-calendar.js";
 
 export const createFamilyCalendar = async (

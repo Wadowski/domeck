@@ -33,7 +33,7 @@ describe("createListsClient listItemSuggestions", () => {
     const [url, init] = transport.mock.calls[0];
     expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/item-suggestions?q=mi&limit=5`);
     expect(init?.method).toBe("GET");
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("sends no family header when none is given and encodes the query text", async () => {
@@ -43,7 +43,7 @@ describe("createListsClient listItemSuggestions", () => {
 
     const [url, init] = transport.mock.calls[0];
     expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/item-suggestions?q=100%25+juice`);
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBeNull();
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBeNull();
   });
 
   it("refuses a response that does not match the schema", async () => {
@@ -97,7 +97,7 @@ describe("createListsClient createListCalendarEvent", () => {
     expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/calendar-event`);
     expect(init?.method).toBe("POST");
     expect(JSON.parse(String(init?.body))).toEqual(body);
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("refuses a response without the link", async () => {
@@ -135,7 +135,7 @@ describe("createListsClient listLists", () => {
     expect(page.items[0]).toMatchObject({ itemCount: 5, checkedCount: 2, sharedWithCount: 1 });
     const [url, init] = transport.mock.calls[0];
     expect(String(url)).toBe(`${BASE_URL}/lists?q=boo&sort=title&trashed=false`);
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("rejects a page that has no counts", async () => {
@@ -203,7 +203,7 @@ describe("createListsClient list items", () => {
     const [url, init] = transport.mock.calls[0];
     expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/items`);
     expect(init?.method).toBe("GET");
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("adds an item with a POST to the list items route", async () => {
@@ -308,7 +308,7 @@ describe("createListsClient getList", () => {
     const [url, init] = transport.mock.calls[0];
     expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}`);
     expect(init?.method).toBe("GET");
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 });
 
@@ -348,7 +348,7 @@ describe("createListsClient createList", () => {
       title: "Groceries",
       listType: "shopping",
     });
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("sends no family header for a personal list", async () => {
@@ -357,7 +357,7 @@ describe("createListsClient createList", () => {
     await lists.createList({ scope: "personal", title: "Groceries" }, FAMILY_ID);
 
     const [, init] = transport.mock.calls[0];
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBeNull();
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBeNull();
   });
 });
 
@@ -462,7 +462,7 @@ describe("createListsClient list folders", () => {
       parentId: PARENT_ID,
       name: "Groceries",
     });
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("creates a personal folder without the family header", async () => {
@@ -471,7 +471,7 @@ describe("createListsClient list folders", () => {
     await lists.createListFolder({ scope: "personal", name: "Groceries" }, FAMILY_ID);
 
     const [, init] = transport.mock.calls[0];
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBeNull();
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBeNull();
   });
 
   it("renames a folder with PATCH on its path", async () => {
@@ -515,6 +515,6 @@ describe("createListsClient list folders", () => {
     expect(String(url)).toBe(`${BASE_URL}/lists/${LIST_ID}/folder`);
     expect(init?.method).toBe("PUT");
     expect(JSON.parse(String(init?.body))).toEqual({ folderId: null });
-    expect(new Headers(init?.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init?.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 });

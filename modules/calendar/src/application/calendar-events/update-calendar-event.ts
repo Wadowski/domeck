@@ -5,8 +5,8 @@ import {
   isValidDayWindow,
   isValidEventWindow,
   type CalendarEventUpdateInput,
-} from "@offgrid/contracts";
-import { withUserContext, type ModuleDatabase, type ModuleTransaction } from "@offgrid/db";
+} from "@domeck/contracts";
+import { withUserContext, type ModuleDatabase, type ModuleTransaction } from "@domeck/db";
 import { assertNotGuestWrite } from "../event-guests/assert-not-guest-write.js";
 import { EventMoveOwnerMismatchError } from "../errors/event-move-owner-mismatch-error.js";
 import { allDayBounds, lastDayOf, localDate } from "../../domain/all-day-bounds.js";

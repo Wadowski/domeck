@@ -12,18 +12,18 @@ const SCRIPT = resolve(dirname(fileURLToPath(import.meta.url)), "stack-memory.mj
 function runReport(input, budget = "") {
   return spawnSync(process.execPath, [SCRIPT], {
     input,
-    env: { ...process.env, OFFGRID_MEMORY_BUDGET_MB: budget },
+    env: { ...process.env, DOMECK_MEMORY_BUDGET_MB: budget },
     encoding: "utf8",
   });
 }
 
-const STATS = "offgrid-e2e-local-server-1|120MiB / 7.7GiB\noffgrid-e2e-local-db-1|80MiB / 7.7GiB\n";
+const STATS = "domeck-e2e-local-server-1|120MiB / 7.7GiB\ndomeck-e2e-local-db-1|80MiB / 7.7GiB\n";
 
 describe("stack-memory", () => {
   it("lists each service and the total, and passes with no budget", () => {
     const result = runReport(STATS);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /\| offgrid-e2e-local-server-1 \| 120\.0 \|/);
+    assert.match(result.stdout, /\| domeck-e2e-local-server-1 \| 120\.0 \|/);
     assert.match(result.stdout, /\| \*\*total\*\* \| \*\*200\.0\*\* \|/);
     assert.match(result.stdout, /Budget: not set \(report only\)\./);
   });

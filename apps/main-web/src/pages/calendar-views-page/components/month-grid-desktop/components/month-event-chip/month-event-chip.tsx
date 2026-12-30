@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useEventOpenProps } from "../../../../../../calendar-events/use-event-open-props.js";
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { calendarAccentColor } from "../../../../../../calendars/calendar-accents.js";
 import { formatClockTime } from "../../../../../../calendar-views/time-format.js";

@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import markUrl from "../../../../media/offgrid-mark-64.png";
+import markUrl from "../../../../media/domeck-mark-64.png";
 import { useIsNarrow } from "../../../../media/use-is-narrow.js";
 import { HeaderSearch } from "./components/header-search/header-search.js";
 import { HeaderSearchIcon } from "./components/header-search-icon/header-search-icon.js";

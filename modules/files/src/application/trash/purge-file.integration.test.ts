@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { createInMemoryFileStorage, type FileStorage } from "@offgrid/file-storage";
+import { createInMemoryFileStorage, type FileStorage } from "@domeck/file-storage";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedDrive } from "../../../test/seed-drive.js";
 import { seedFolder } from "../../../test/seed-folder.js";

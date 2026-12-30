@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, cssVar, MaterialIcon, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { DriveSwitcherSkeleton } from "./components/drive-switcher-skeleton/drive-switcher-skeleton.js";
 import { DriveSwitcherGroup } from "./components/drive-switcher-group/drive-switcher-group.js";

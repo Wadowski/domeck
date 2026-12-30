@@ -3,7 +3,7 @@
 
 import { eventNoticeTitle } from "./event-notice-title.js";
 import { genericNoticeCardText } from "./generic-notice-card-text.js";
-import type { Notice } from "@offgrid/contracts";
+import type { Notice } from "@domeck/contracts";
 import type { NoticeCardText, NoticeCopy, NoticeEventState } from "./types.js";
 
 export const noticeCardText = (

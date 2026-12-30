@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ProgressBar, Text } from "@offgrid/ui";
+import { ProgressBar, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { listDetailProgressStyle } from "./styles.js";
 import type { ListDetailProgressProps } from "./types.js";

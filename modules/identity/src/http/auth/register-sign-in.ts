@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { authRoutes, signInRequestSchema } from "@offgrid/contracts";
-import { sendValidationFailed } from "@offgrid/http";
+import { authRoutes, signInRequestSchema } from "@domeck/contracts";
+import { sendValidationFailed } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { signIn } from "../../application/sessions/sign-in.js";
 import { RATE_WINDOW_MS } from "../../constants.js";

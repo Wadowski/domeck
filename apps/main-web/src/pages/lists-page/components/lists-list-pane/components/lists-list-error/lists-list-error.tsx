@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListPaneError } from "@offgrid/ui";
+import { ListPaneError } from "@domeck/ui";
 import { LISTS_LIST_ERROR_LABELS, LISTS_LIST_ERROR_TEST_IDS } from "./constants.js";
 import type { ListsListErrorProps } from "./types.js";
 

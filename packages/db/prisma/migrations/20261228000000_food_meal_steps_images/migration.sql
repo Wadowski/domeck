@@ -11,8 +11,8 @@ CREATE TABLE food.meal_version_step (
   PRIMARY KEY (meal_version_id, sort_order),
   CHECK ((prep_lead_time_minutes IS NULL) = (prep_label IS NULL))
 );
-SELECT public.offgrid_declare_scope('food', 'meal_version_step', 'shared');
-GRANT INSERT ON food.meal_version_step TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal_version_step', 'shared');
+GRANT INSERT ON food.meal_version_step TO domeck_app;
 
 CREATE TABLE food.meal_version_image (
   meal_version_id uuid    NOT NULL REFERENCES food.meal_version (id),
@@ -21,5 +21,5 @@ CREATE TABLE food.meal_version_image (
   caption         text    CHECK (char_length(caption) BETWEEN 1 AND 200),
   PRIMARY KEY (meal_version_id, sort_order)
 );
-SELECT public.offgrid_declare_scope('food', 'meal_version_image', 'shared');
-GRANT INSERT ON food.meal_version_image TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal_version_image', 'shared');
+GRANT INSERT ON food.meal_version_image TO domeck_app;

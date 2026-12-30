@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createLogger } from "@offgrid/observability";
+import { createLogger } from "@domeck/observability";
 import { createUpdaterServices } from "./create-updater-services.js";
 import { failStartup } from "./fail-startup.js";
 import { loadUpdaterConfig } from "./config/load-updater-config.js";

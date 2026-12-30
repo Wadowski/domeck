@@ -5,8 +5,8 @@ import {
   calendarEventParamsSchema,
   calendarEventSchema,
   updateCalendarEventRequestSchema,
-} from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { updateCalendarEvent } from "../../application/calendar-events/update-calendar-event.js";
 import { EventGuestWriteDeniedError } from "../../application/errors/event-guest-write-denied-error.js";

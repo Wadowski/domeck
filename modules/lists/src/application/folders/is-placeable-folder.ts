@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
 import { isSameOwner } from "../../domain/folders/is-same-owner.js";
 import type { ListOwner } from "../../types.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
-import { isFolderVisible } from "@offgrid/contracts";
+import { isFolderVisible } from "@domeck/contracts";
 
 export const isPlaceableFolder = async (
   tx: ModuleTransaction,

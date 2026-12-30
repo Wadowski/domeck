@@ -5,4 +5,4 @@ import { statSync } from "node:fs";
 import { DOCKER_SOCKET_PATH } from "./constants.js";
 
 export const dockerGroupId = (): string =>
-  process.env.OFFGRID_DOCKER_GID ?? String(statSync(DOCKER_SOCKET_PATH).gid);
+  process.env.DOMECK_DOCKER_GID ?? String(statSync(DOCKER_SOCKET_PATH).gid);

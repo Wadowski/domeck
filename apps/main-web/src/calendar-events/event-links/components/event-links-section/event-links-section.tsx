@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { LinkedItems } from "@offgrid/ui";
+import { LinkedItems } from "@domeck/ui";
 import { RemoveLinkConfirmation } from "../../../../files/components/remove-link-confirmation/remove-link-confirmation.js";
 import { LinkAction } from "../../../../link-picker/components/link-action/link-action.js";
 import { toLinkTargetTypes } from "../../../../link-picker/to-link-target-types.js";

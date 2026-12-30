@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { SignInInput } from "@offgrid/api-client";
+import type { SignInInput } from "@domeck/api-client";
 import { announceSessionMessage } from "./announce-session-message.js";
 import { clearAccessToken } from "./clear-access-token.js";
 import { endSessionIfRefused } from "./end-session-if-refused.js";

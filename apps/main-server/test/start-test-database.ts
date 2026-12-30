@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { startTestDatabase as startSharedTestDatabase } from "@offgrid/test-db";
+import { startTestDatabase as startSharedTestDatabase } from "@domeck/test-db";
 import type { TestDatabase } from "./types.js";
 
 export const startTestDatabase = async (): Promise<TestDatabase> => {

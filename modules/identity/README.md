@@ -1,4 +1,4 @@
-# @offgrid/identity
+# @domeck/identity
 
 Purpose: user accounts, credentials, sessions, recovery codes and instance settings. This record is the foundation; sign-in, registration and account HTTP endpoints come in later issues of the user and auth milestone.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.
@@ -6,7 +6,7 @@ Owner: module team (identity)
 
 ## Schema and role
 
-- Schema `identity`, owned by the migration role `offgrid_migrator`. The runtime role `offgrid_app` has DML on its tables ([ADR 0017](../../docs/adr/0017-shared-database-roles-and-prisma-migrate.md)).
+- Schema `identity`, owned by the migration role `domeck_migrator`. The runtime role `domeck_app` has DML on its tables ([ADR 0017](../../docs/adr/0017-shared-database-roles-and-prisma-migrate.md)).
 - Data access uses the shared Prisma client, created by `createModuleDb`. Each write runs in a transaction that sets the request context with `withUserContext` first. The outbox write uses `rawSqlExecutor` in the same transaction.
 - Migration: `packages/db/prisma/migrations/*_identity_init`.
 
@@ -97,7 +97,7 @@ Pure code in `src/domain/`, with no I/O:
 `POST /api/auth/register` creates an account (OG-47). It runs the password rules, hashes the password with Argon2id (`@node-rs/argon2`, OWASP minimum parameters), creates the user through `createUser` and then issues a session:
 
 - The recovery code is 128 random bits, returned once in the `201` body. Only its SHA-256 digest is stored.
-- The refresh token is 256 random bits, sent in the `offgrid_refresh` cookie (`HttpOnly`, `SameSite=Strict`, path `/api/auth`, `Secure` over HTTPS). Only its digest is stored. The session lasts 12 hours.
+- The refresh token is 256 random bits, sent in the `domeck_refresh` cookie (`HttpOnly`, `SameSite=Strict`, path `/api/auth`, `Secure` over HTTPS). Only its digest is stored. The session lasts 12 hours.
 - Sign-up is limited to 5 requests per minute per client address on the route.
 - Errors: `VALIDATION_FAILED` (400), the first failing `PASSWORD_*` code (400), `EMAIL_TAKEN` (409, email unique ignoring case), `REGISTRATION_CONFLICT` (409, two first sign-ups raced), `REGISTRATION_CLOSED` (403).
 

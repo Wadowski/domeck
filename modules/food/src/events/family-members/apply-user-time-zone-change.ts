@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
-import { classifySourceVersion } from "@offgrid/event-bus";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
+import { classifySourceVersion } from "@domeck/event-bus";
 import type { UserTimeZoneChange } from "../../types.js";
 import { findUserTimeZoneSourceVersion } from "./find-user-time-zone-source-version.js";
 import { writeUserTimeZone } from "./write-user-time-zone.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Menu } from "@offgrid/ui";
+import { Menu } from "@domeck/ui";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { toFileActions } from "./to-file-actions.js";

@@ -14,7 +14,7 @@ CREATE TABLE calendar.source_audience (
 
 CREATE INDEX source_audience_family_idx ON calendar.source_audience (family_id);
 
-SELECT public.offgrid_declare_scope('calendar', 'source_audience', 'family');
+SELECT public.domeck_declare_scope('calendar', 'source_audience', 'family');
 
 CREATE TABLE calendar.source_departure (
   family_id      uuid        NOT NULL,
@@ -25,4 +25,4 @@ CREATE TABLE calendar.source_departure (
   PRIMARY KEY (family_id, user_id)
 );
 
-SELECT public.offgrid_declare_scope('calendar', 'source_departure', 'family');
+SELECT public.domeck_declare_scope('calendar', 'source_departure', 'family');

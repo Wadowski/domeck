@@ -10,7 +10,7 @@ import { changedFiles, repoRoot, resolveBase } from "./changed-lines.mjs";
 import { CONSUMERS } from "./e2e-affected.mjs";
 import { buildManifest } from "./ui-screens.mjs";
 
-const PNPM_E2E = ["--filter", "@offgrid/e2e", "exec"];
+const PNPM_E2E = ["--filter", "@domeck/e2e", "exec"];
 
 const FEATURE_PATH = /^e2e\/features\/.+\.feature$/;
 const STEP_PATH = /^e2e\/steps\/(.+)\.steps\.ts$/;
@@ -81,7 +81,7 @@ export const sharedUsersOf = (file, { read, candidates }) => {
       const web = candidate.startsWith("apps/main-web/");
       for (const [, kind, body, specifier] of read(candidate).matchAll(IMPORT_CLAUSE)) {
         const isModule = web
-          ? specifier === "@offgrid/ui"
+          ? specifier === "@domeck/ui"
           : candidate.startsWith("packages/ui/") &&
             specifier.startsWith(".") &&
             stemOf(specifier) === base;
@@ -310,7 +310,7 @@ const realContext = (root, base) => {
           "-F",
           "-l",
           "-e",
-          "@offgrid/ui",
+          "@domeck/ui",
           "-e",
           base,
           "--",

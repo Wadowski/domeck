@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
+import { Button, cssVar, MaterialIcon, Text, VisuallyHidden } from "@domeck/ui";
 import { EventDetailsBody } from "../event-details-body/event-details-body.js";
 import { EventDetailsState } from "../event-details-state/event-details-state.js";
 import {

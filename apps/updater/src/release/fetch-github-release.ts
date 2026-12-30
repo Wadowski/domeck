@@ -16,7 +16,7 @@ export const fetchGithubRelease = async (
   const response = await fetchAllowingHosts(
     httpFetch,
     releaseApiUrl(apiBaseUrl, repository, version),
-    { accept: "application/vnd.github+json", "user-agent": "offgrid-updater" },
+    { accept: "application/vnd.github+json", "user-agent": "domeck-updater" },
     [new URL(apiBaseUrl).hostname],
   );
   if (!response.ok) {

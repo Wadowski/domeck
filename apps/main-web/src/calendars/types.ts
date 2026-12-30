@@ -5,7 +5,7 @@ import type {
   calendarSchema,
   createCalendarRequestSchema,
   updateCalendarRequestSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 
 export type Calendar = ReturnType<typeof calendarSchema.parse>;
 export type CreateCalendarInput = ReturnType<typeof createCalendarRequestSchema.parse>;

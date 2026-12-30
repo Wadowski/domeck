@@ -3,8 +3,8 @@
 
 import { randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
-import { migrateDeploy } from "@offgrid/db";
-import { familyListSchema, familySchema } from "@offgrid/contracts";
+import { migrateDeploy } from "@domeck/db";
+import { familyListSchema, familySchema } from "@domeck/contracts";
 import type { LightMyRequestResponse } from "fastify";
 import { z } from "zod";
 import { Pool } from "pg";

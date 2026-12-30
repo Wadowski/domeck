@@ -11,7 +11,7 @@ CREATE TABLE food.nutrient (
   unit           text    NOT NULL CHECK (unit IN ('kcal', 'g', 'mg', 'ug')),
   sort_order     integer NOT NULL
 );
-SELECT public.offgrid_declare_scope('food', 'nutrient', 'shared');
+SELECT public.domeck_declare_scope('food', 'nutrient', 'shared');
 
 CREATE TABLE food.nutrient_translation (
   nutrient_code text NOT NULL REFERENCES food.nutrient (code),
@@ -19,13 +19,13 @@ CREATE TABLE food.nutrient_translation (
   name          text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100),
   PRIMARY KEY (nutrient_code, locale)
 );
-SELECT public.offgrid_declare_scope('food', 'nutrient_translation', 'shared');
+SELECT public.domeck_declare_scope('food', 'nutrient_translation', 'shared');
 
 CREATE TABLE food.allergen (
   code       text    PRIMARY KEY CHECK (code ~ '^[a-z][a-z0-9_]{0,63}$'),
   sort_order integer NOT NULL
 );
-SELECT public.offgrid_declare_scope('food', 'allergen', 'shared');
+SELECT public.domeck_declare_scope('food', 'allergen', 'shared');
 
 CREATE TABLE food.allergen_translation (
   allergen_code text NOT NULL REFERENCES food.allergen (code),
@@ -33,13 +33,13 @@ CREATE TABLE food.allergen_translation (
   name          text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100),
   PRIMARY KEY (allergen_code, locale)
 );
-SELECT public.offgrid_declare_scope('food', 'allergen_translation', 'shared');
+SELECT public.domeck_declare_scope('food', 'allergen_translation', 'shared');
 
 CREATE TABLE food.diet_type (
   code       text    PRIMARY KEY CHECK (code ~ '^[a-z][a-z0-9_]{0,63}$'),
   sort_order integer NOT NULL
 );
-SELECT public.offgrid_declare_scope('food', 'diet_type', 'shared');
+SELECT public.domeck_declare_scope('food', 'diet_type', 'shared');
 
 CREATE TABLE food.diet_type_translation (
   diet_type_code text NOT NULL REFERENCES food.diet_type (code),
@@ -47,15 +47,15 @@ CREATE TABLE food.diet_type_translation (
   name           text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100),
   PRIMARY KEY (diet_type_code, locale)
 );
-SELECT public.offgrid_declare_scope('food', 'diet_type_translation', 'shared');
+SELECT public.domeck_declare_scope('food', 'diet_type_translation', 'shared');
 
 CREATE TABLE food.ingredient_category (
   code       text        PRIMARY KEY CHECK (code ~ '^[a-z][a-z0-9_]{0,63}$'),
   created_by uuid,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('food', 'ingredient_category', 'shared');
-GRANT INSERT ON food.ingredient_category TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'ingredient_category', 'shared');
+GRANT INSERT ON food.ingredient_category TO domeck_app;
 
 CREATE TABLE food.ingredient_category_translation (
   ingredient_category_code text NOT NULL REFERENCES food.ingredient_category (code),
@@ -63,8 +63,8 @@ CREATE TABLE food.ingredient_category_translation (
   name                     text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 60),
   PRIMARY KEY (ingredient_category_code, locale)
 );
-SELECT public.offgrid_declare_scope('food', 'ingredient_category_translation', 'shared');
-GRANT INSERT ON food.ingredient_category_translation TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'ingredient_category_translation', 'shared');
+GRANT INSERT ON food.ingredient_category_translation TO domeck_app;
 
 -- Nutrients. Energy is kcal, the rest are grams, milligrams or micrograms per 100 g.
 INSERT INTO food.nutrient (code, nutrient_group, unit, sort_order) VALUES

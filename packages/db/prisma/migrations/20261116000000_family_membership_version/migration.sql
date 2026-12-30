@@ -7,7 +7,7 @@ CREATE TABLE family.membership_version (
   source_version integer NOT NULL CHECK (source_version >= 1),
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('family', 'membership_version', 'family');
+SELECT public.domeck_declare_scope('family', 'membership_version', 'family');
 
 INSERT INTO family.membership_version (family_id, user_id, source_version)
 SELECT family_id, user_id, 1

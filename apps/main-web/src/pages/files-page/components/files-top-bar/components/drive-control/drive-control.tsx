@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, MaterialIcon, Skeleton, Text, VisuallyHidden } from "@offgrid/ui";
+import { Button, cssVar, MaterialIcon, Skeleton, Text, VisuallyHidden } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { toDriveControlText } from "./to-drive-control-text.js";
 import { driveControlNameStyle, driveControlTextStyle } from "./styles.js";

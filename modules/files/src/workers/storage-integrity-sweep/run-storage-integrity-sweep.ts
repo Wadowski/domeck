@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import { checkStorageIntegrity } from "../../application/storage/check-storage-integrity.js";
-import type { FileStorage } from "@offgrid/file-storage";
+import type { FileStorage } from "@domeck/file-storage";
 
 export const runStorageIntegritySweep = async (
   db: ModuleDatabase,

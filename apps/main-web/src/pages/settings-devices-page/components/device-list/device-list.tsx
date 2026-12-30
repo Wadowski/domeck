@@ -9,7 +9,7 @@ import {
   Text,
   useEnteringIds,
   useExitingItems,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useMemo } from "react";
 import { settingsIconColors } from "../../../settings-page/components/settings-link-row/styles.js";
 import {

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { mealVersionPublishedV1 } from "@offgrid/contracts";
+import { mealVersionPublishedV1 } from "@domeck/contracts";
 import { refreshPlannedMealsIncluding } from "../../application/meal-plans/refresh-planned-meals-including.js";
 import type { FoodSubscriberContext } from "../../types.js";
 

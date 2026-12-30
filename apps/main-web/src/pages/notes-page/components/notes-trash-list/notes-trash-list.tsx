@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, TrashListBody } from "@offgrid/ui";
+import { Text, TrashListBody } from "@domeck/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMediaQuery } from "../../../../media/use-media-query.js";

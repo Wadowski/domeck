@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { deleteListShareRow } from "../../infrastructure/shares/delete-list-share-row.js";
 import { findFamilySharesMadeBy } from "../../infrastructure/shares/find-family-shares-made-by.js";
 import { publishListShareRemoved } from "../shares/publish-list-share-removed.js";

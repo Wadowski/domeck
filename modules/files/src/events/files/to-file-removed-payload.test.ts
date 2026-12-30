@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { describe, expect, it } from "vitest";
-import { fileRemovedPayloadSchema } from "@offgrid/contracts";
+import { fileRemovedPayloadSchema } from "@domeck/contracts";
 import type { FileRecord } from "../../types.js";
 import { toFileRemovedPayload } from "./to-file-removed-payload.js";
 

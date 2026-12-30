@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { isActiveAdmin } from "../../domain/accounts/is-active-admin.js";
 import { findAccount } from "../../infrastructure/accounts/find-account.js";
 import { AdminRequiredError } from "../errors/admin-required-error.js";

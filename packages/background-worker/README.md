@@ -1,4 +1,4 @@
-# @offgrid/background-worker
+# @domeck/background-worker
 
 Purpose: the periodic background worker that the modules use for their daily jobs (trash purge and similar).
 Public API: only what `src/index.ts` exports; never import from `src/` internals.

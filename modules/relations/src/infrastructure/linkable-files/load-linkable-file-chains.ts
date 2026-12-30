@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { nextAncestorIds } from "../../domain/next-ancestor-ids.js";
 import { MAX_ANCESTOR_DEPTH } from "../../constants.js";
 import type { LinkableFileRow } from "../../types.js";

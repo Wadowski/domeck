@@ -3,7 +3,7 @@
 
 import { createHash, randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
-import { createInMemoryFileStorage, type FileStorage } from "@offgrid/file-storage";
+import { createInMemoryFileStorage, type FileStorage } from "@domeck/file-storage";
 import type { FastifyInstance } from "fastify";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createFilesTestApp } from "../../../test/create-files-test-app.js";
@@ -81,7 +81,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     const content = "Holiday notes";
 
     const response = await upload(driveId, content, {
-      "x-offgrid-file-name": encodeURIComponent("Holiday notes.txt"),
+      "x-domeck-file-name": encodeURIComponent("Holiday notes.txt"),
     });
 
     expect(response.statusCode).toBe(201);
@@ -115,8 +115,8 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     });
 
     const response = await upload(driveId, "pixels", {
-      "x-offgrid-file-name": "Beach.jpg",
-      "x-offgrid-parent-id": folderId,
+      "x-domeck-file-name": "Beach.jpg",
+      "x-domeck-parent-id": folderId,
       "content-type": "image/jpeg; charset=binary",
     });
 
@@ -132,7 +132,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     const request = app.inject({
       method: "POST",
       url: `/drives/${driveId}/files`,
-      headers: { ...annaHeaders, "x-offgrid-file-name": "Report.PDF" },
+      headers: { ...annaHeaders, "x-domeck-file-name": "Report.PDF" },
       payload: Buffer.from("%PDF"),
     });
 
@@ -149,7 +149,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     });
 
     const response = await upload(driveId, "x", {
-      "x-offgrid-file-name": "A.txt",
+      "x-domeck-file-name": "A.txt",
       "content-type": "not a media type",
     });
 
@@ -163,7 +163,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
       name: "Personal",
     });
 
-    const response = await upload(driveId, "", { "x-offgrid-file-name": "Empty.txt" });
+    const response = await upload(driveId, "", { "x-domeck-file-name": "Empty.txt" });
 
     expect(response.statusCode).toBe(201);
     expect(response.json()).toMatchObject({ size: 0 });
@@ -178,7 +178,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     const response = await upload(
       driveId,
       "secret",
-      { "x-offgrid-file-name": "Secret.txt" },
+      { "x-domeck-file-name": "Secret.txt" },
       { "x-user-id": ben },
     );
 
@@ -193,7 +193,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
       name: "Personal",
     });
 
-    const response = await upload(driveId, "x", { "x-offgrid-file-name": "A.txt" }, {});
+    const response = await upload(driveId, "x", { "x-domeck-file-name": "A.txt" }, {});
 
     expect(response.statusCode).toBe(401);
   });
@@ -205,8 +205,8 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     });
 
     const missing = await upload(driveId, "x", {});
-    const badEncoding = await upload(driveId, "x", { "x-offgrid-file-name": "%E0%A4%A" });
-    const slashInName = await upload(driveId, "x", { "x-offgrid-file-name": "a%2Fb.txt" });
+    const badEncoding = await upload(driveId, "x", { "x-domeck-file-name": "%E0%A4%A" });
+    const slashInName = await upload(driveId, "x", { "x-domeck-file-name": "a%2Fb.txt" });
 
     expect(missing.statusCode).toBe(400);
     expect(badEncoding.statusCode).toBe(400);
@@ -221,8 +221,8 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     });
 
     const response = await upload(driveId, "x", {
-      "x-offgrid-file-name": "A.txt",
-      "x-offgrid-parent-id": "not-a-uuid",
+      "x-domeck-file-name": "A.txt",
+      "x-domeck-parent-id": "not-a-uuid",
     });
 
     expect(response.statusCode).toBe(400);
@@ -237,7 +237,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     const oversized = "x".repeat(DEFAULT_TEST_MAX_UPLOAD_BYTES + 1);
 
     const response = await upload(driveId, oversized, {
-      "x-offgrid-file-name": "Big.txt",
+      "x-domeck-file-name": "Big.txt",
       "content-length": String(oversized.length),
     });
 
@@ -254,7 +254,7 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
     });
     const oversized = Readable.from([Buffer.alloc(DEFAULT_TEST_MAX_UPLOAD_BYTES), Buffer.alloc(1)]);
 
-    const response = await upload(driveId, oversized, { "x-offgrid-file-name": "Big.txt" });
+    const response = await upload(driveId, oversized, { "x-domeck-file-name": "Big.txt" });
 
     expect(response.statusCode).toBe(413);
     expect(response.json()).toMatchObject({ code: "PAYLOAD_TOO_LARGE" });
@@ -267,9 +267,9 @@ describe("POST /drives/:id/files", { timeout: 60_000 }, () => {
       owner: { userId: anna, familyId: null },
       name: "Personal",
     });
-    await upload(driveId, "first", { "x-offgrid-file-name": "Holiday.txt" });
+    await upload(driveId, "first", { "x-domeck-file-name": "Holiday.txt" });
 
-    const response = await upload(driveId, "second", { "x-offgrid-file-name": "holiday.txt" });
+    const response = await upload(driveId, "second", { "x-domeck-file-name": "holiday.txt" });
 
     expect(response.statusCode).toBe(409);
     expect(response.json()).toMatchObject({ code: "NAME_TAKEN" });

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListItem, Text, useEnteringIds, useExitingItems } from "@offgrid/ui";
+import { ListItem, Text, useEnteringIds, useExitingItems } from "@domeck/ui";
 import { useMemo } from "react";
 import { NotificationCard } from "../../../../notifications/index.js";
 import { NotificationsDayGroupTitle } from "./components/notifications-day-group-title/notifications-day-group-title.js";

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyInstance } from "fastify";
-import type { Migration } from "@offgrid/db";
+import type { Migration } from "@domeck/db";
 import type { ServerRuntime } from "../types.js";
 import { readinessChecks } from "../readiness/readiness-checks.js";
 

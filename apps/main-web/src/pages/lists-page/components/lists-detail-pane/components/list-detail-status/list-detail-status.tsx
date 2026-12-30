@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { EmptyState, ListPaneError, ListPaneSkeleton } from "@offgrid/ui";
+import { EmptyState, ListPaneError, ListPaneSkeleton } from "@domeck/ui";
 import type { ListDetailStatusProps } from "./types.js";
 
 const ITEMS_ERROR_LABELS = {

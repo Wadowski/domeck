@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, IconTile, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, cssVar, IconTile, MaterialIcon, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { AssigneeAvatars } from "../assignee-avatars/assignee-avatars.js";
 import { EnergyText } from "../energy-text/energy-text.js";

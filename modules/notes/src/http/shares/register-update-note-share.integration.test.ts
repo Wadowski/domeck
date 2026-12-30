@@ -10,7 +10,7 @@ import { seedUserDirectory } from "../../../test/seed-user-directory.js";
 import { startNotesTestDatabase } from "../../../test/start-notes-test-database.js";
 import type { NotesTestDatabase } from "../../../test/types.js";
 import { shareNote } from "../../application/shares/share-note.js";
-import { noteShareSchema } from "@offgrid/contracts";
+import { noteShareSchema } from "@domeck/contracts";
 
 describe("PATCH /notes/:id/shares/:sharedWithUserId", { timeout: 60_000 }, () => {
   let db: NotesTestDatabase;

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useOutletContext } from "react-router-dom";
 import { LISTS_FAMILY_VIEW_PREFIX } from "../../../../lists/constants.js";
 import { toListsView } from "../../../../lists/to-lists-view.js";

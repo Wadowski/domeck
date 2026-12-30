@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { publishNoteUpdated } from "../../events/notes/publish-note-updated.js";
 import { toNoteRecord } from "../../infrastructure/notes/to-note-record.js";
 import { updateNoteFolder } from "../../infrastructure/notes/update-note-folder.js";

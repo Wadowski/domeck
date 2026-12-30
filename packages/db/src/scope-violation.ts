@@ -7,7 +7,7 @@ import { OWNERSHIP_SCOPES, SCOPE_COMMENT } from "./constants.js";
 export const scopeViolation = (row: Omit<TableRow, "schema">): string | null => {
   const match = row.comment?.match(SCOPE_COMMENT);
   if (!match) {
-    return "no ownership scope declared (call public.offgrid_declare_scope)";
+    return "no ownership scope declared (call public.domeck_declare_scope)";
   }
   const scope = match[1] ?? "";
   if (!OWNERSHIP_SCOPES.some((known) => known === scope)) {

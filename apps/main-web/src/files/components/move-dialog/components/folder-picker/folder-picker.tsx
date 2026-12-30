@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Tree } from "@offgrid/ui";
+import { Tree } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { FolderPickerFooter } from "./folder-picker-footer.js";
 import { folderPickerStyle } from "./styles.js";

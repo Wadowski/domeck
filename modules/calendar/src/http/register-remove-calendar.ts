@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarParamsSchema } from "@offgrid/contracts";
-import { sendError, sendReadOutcome, sendValidationFailed, withUser } from "@offgrid/http";
+import { calendarParamsSchema } from "@domeck/contracts";
+import { sendError, sendReadOutcome, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { removeCalendar } from "../application/calendars/remove-calendar.js";
 import type { CalendarRouteContext } from "../types.js";

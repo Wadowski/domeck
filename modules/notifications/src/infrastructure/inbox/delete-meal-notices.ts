@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { MEAL_NOTICE_TYPE_BY_KIND } from "../../constants.js";
 import type { MealNoticeKey } from "../../types.js";
 

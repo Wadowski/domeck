@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { countChecklistItems } from "../../domain/notes/count-checklist-items.js";
 import { deriveTags } from "../../domain/notes/derive-tags.js";
 import { resolveNoteAccess } from "../../domain/notes/resolve-note-access.js";

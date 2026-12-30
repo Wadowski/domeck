@@ -10,6 +10,6 @@ export const buildRecoveryCodeMessage = (
 ): MailMessage => ({
   to: recipient,
   from: fromAddress,
-  subject: "Your Offgrid password reset code",
+  subject: "Your Domeck password reset code",
   text: `Your password reset code is ${code}.\n\nIt works once and expires in 10 minutes. If you did not ask for it, you can ignore this email.`,
 });

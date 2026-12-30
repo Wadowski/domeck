@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { FileStorage } from "@offgrid/file-storage";
+import type { ModuleDatabase } from "@domeck/db";
+import type { FileStorage } from "@domeck/file-storage";
 import { findAncestors } from "../../infrastructure/files/find-ancestors.js";
 import { findFileAnyState } from "../../infrastructure/trash/find-file-any-state.js";
 import type { FileRecord, FilesOutcome } from "../../types.js";

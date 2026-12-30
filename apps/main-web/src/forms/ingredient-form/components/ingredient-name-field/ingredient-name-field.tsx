@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, TextField } from "@offgrid/ui";
+import { Text, TextField } from "@domeck/ui";
 import { INGREDIENT_NAME_INPUT_ID, INGREDIENT_NAME_MAX_LENGTH } from "../../constants.js";
 import type { IngredientNameFieldProps } from "./types.js";
 

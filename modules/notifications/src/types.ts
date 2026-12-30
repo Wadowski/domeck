@@ -6,11 +6,11 @@ import type {
   NotificationCategory,
   NotificationType,
   StreamSignal,
-} from "@offgrid/contracts";
-import type { CurrentUserId } from "@offgrid/http";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventBus, EventOf } from "@offgrid/event-bus";
-import type { Logger } from "@offgrid/observability";
+} from "@domeck/contracts";
+import type { CurrentUserId } from "@domeck/http";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventBus, EventOf } from "@domeck/event-bus";
+import type { Logger } from "@domeck/observability";
 import type { FastifyRequest } from "fastify";
 
 export interface NotificationsModuleContext {

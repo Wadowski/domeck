@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarListSchema } from "@offgrid/contracts";
-import { withUser } from "@offgrid/http";
+import { calendarListSchema } from "@domeck/contracts";
+import { withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listCalendarsFor } from "../application/calendars/list-calendars.js";
 import type { CalendarRouteContext } from "../types.js";

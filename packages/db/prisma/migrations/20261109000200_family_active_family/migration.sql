@@ -8,7 +8,7 @@ CREATE TABLE family.active_family (
   selected_at timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY (family_id, user_id) REFERENCES family.family_member (family_id, user_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('family', 'active_family', 'user');
+SELECT public.domeck_declare_scope('family', 'active_family', 'user');
 
 CREATE POLICY active_family_own_rows ON family.active_family
   FOR ALL

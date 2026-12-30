@@ -12,7 +12,7 @@ CREATE TABLE files.drive (
   CHECK ((kind = 'personal') = (user_id IS NOT NULL)),
   UNIQUE (drive_id, owner_id)
 );
-SELECT public.offgrid_declare_scope('files', 'drive', 'family-or-user');
+SELECT public.domeck_declare_scope('files', 'drive', 'family-or-user');
 CREATE UNIQUE INDEX drive_one_per_user_idx ON files.drive (user_id) WHERE user_id IS NOT NULL;
 CREATE UNIQUE INDEX drive_one_per_family_idx ON files.drive (family_id) WHERE family_id IS NOT NULL;
 
@@ -44,7 +44,7 @@ CREATE TABLE files.file (
   FOREIGN KEY (drive_id, owner_id) REFERENCES files.drive (drive_id, owner_id),
   FOREIGN KEY (parent_id, drive_id) REFERENCES files.file (file_id, drive_id)
 );
-SELECT public.offgrid_declare_scope('files', 'file', 'family-or-user');
+SELECT public.domeck_declare_scope('files', 'file', 'family-or-user');
 CREATE INDEX file_children_idx ON files.file (drive_id, parent_id, name);
 CREATE UNIQUE INDEX file_name_per_parent_idx
   ON files.file (drive_id, COALESCE(parent_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(name))
@@ -68,9 +68,9 @@ CREATE TABLE files.file_version (
   UNIQUE (version_id, file_id),
   FOREIGN KEY (file_id, owner_id) REFERENCES files.file (file_id, owner_id)
 );
-SELECT public.offgrid_declare_scope('files', 'file_version', 'family-or-user');
+SELECT public.domeck_declare_scope('files', 'file_version', 'family-or-user');
 CREATE INDEX file_version_storage_key_idx ON files.file_version (storage_key);
-REVOKE UPDATE ON files.file_version FROM offgrid_app;
+REVOKE UPDATE ON files.file_version FROM domeck_app;
 
 ALTER TABLE files.file
   ADD CONSTRAINT file_current_version_fk

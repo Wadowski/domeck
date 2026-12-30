@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { createUserInputSchema } from "../../domain/accounts/create-user-input-schema.js";
 import { initialInstanceRole } from "../../domain/accounts/initial-instance-role.js";
 import { publishUserCreated } from "../../events/publish-user-created.js";

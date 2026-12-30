@@ -15,7 +15,7 @@ let destination: string;
 const modeOf = async (path: string): Promise<number> => (await stat(path)).mode & 0o777;
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "offgrid-copy-secrets-"));
+  root = await mkdtemp(join(tmpdir(), "domeck-copy-secrets-"));
   secretsDirectory = join(root, "secrets");
   destination = join(root, "backup", "secrets");
   await mkdir(join(root, "backup"));

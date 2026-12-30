@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { loadSharedNote } from "./load-shared-note.js";
 import { useSharedNote } from "./use-shared-note.js";

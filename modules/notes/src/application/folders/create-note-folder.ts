@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { publishNoteFolderCreated } from "../../events/folders/publish-note-folder-created.js";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
 import { insertFolderRow } from "../../infrastructure/folders/insert-folder-row.js";
@@ -21,7 +21,7 @@ import {
   isFolderVisible,
   isWithinFolderDepthLimit,
   toFolderIndex,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 
 export const createNoteFolder = (
   db: ModuleDatabase,

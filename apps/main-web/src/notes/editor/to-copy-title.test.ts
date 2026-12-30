@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { describe, expect, it } from "vitest";
-import { NOTE_TITLE_MAX_LENGTH } from "@offgrid/contracts";
+import { NOTE_TITLE_MAX_LENGTH } from "@domeck/contracts";
 import { toCopyTitle } from "./to-copy-title.js";
 
 const formatCopy = (title: string) => `Copy of ${title}`;

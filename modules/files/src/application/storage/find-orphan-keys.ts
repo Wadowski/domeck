@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { STORAGE_SWEEP_GRACE_MS } from "../../constants.js";
 import { hasGracePeriodElapsed } from "../../domain/storage/has-grace-period-elapsed.js";
-import type { FileStorage } from "@offgrid/file-storage";
+import type { FileStorage } from "@domeck/file-storage";
 import { findUnreferencedKeys } from "./find-unreferenced-keys.js";
 
 export const findOrphanKeys = async (

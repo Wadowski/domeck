@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { compareReleaseVersions } from "@offgrid/contracts";
+import { compareReleaseVersions } from "@domeck/contracts";
 import type { ParsedApplyRequest } from "../types.js";
 import { UpdateRefusedError } from "./errors/update-refused-error.js";
 

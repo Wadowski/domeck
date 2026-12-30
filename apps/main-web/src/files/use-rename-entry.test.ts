@@ -3,7 +3,7 @@
 
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { webFilesClient } from "../api/web-api-client.js";
 import { useRenameEntry } from "./use-rename-entry.js";
 import type { FileEntry } from "./types.js";

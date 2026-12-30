@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarViewKind } from "@offgrid/contracts";
+import type { CalendarViewKind } from "@domeck/contracts";
 import { LISTS_ROUTE_ROOT } from "../lists/constants.js";
 import { DEFAULT_CALENDAR_VIEW, isCalendarViewKind } from "../calendar-views/view-navigation.js";
 import { CALENDAR_PATH_PREFIX, FILES_PATH_PREFIX, NEW_EVENT_PATH } from "./constants.js";

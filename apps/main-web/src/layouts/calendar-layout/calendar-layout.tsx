@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { useCallback, useState } from "react";
 import { Outlet, useOutletContext, useSearchParams } from "react-router-dom";
 import { useOpenNewEvent } from "../../calendar-events/use-open-new-event.js";

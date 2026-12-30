@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { IngredientFormCard } from "../ingredient-form-card/ingredient-form-card.js";
 import { MicronutrientSection } from "../micronutrient-section/micronutrient-section.js";
 import { NutrientField } from "../nutrient-field/nutrient-field.js";

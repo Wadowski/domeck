@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { StorageObjectNotFoundError, type FileStorage } from "@offgrid/file-storage";
+import { StorageObjectNotFoundError, type FileStorage } from "@domeck/file-storage";
 import type { Readable } from "node:stream";
 import type { ByteSpan } from "../../types.js";
 

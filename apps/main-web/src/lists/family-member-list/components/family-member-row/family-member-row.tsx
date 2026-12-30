@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Avatar, Button, Select, Tag, Text } from "@offgrid/ui";
+import { Avatar, Button, Select, Tag, Text } from "@domeck/ui";
 import type { ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { initialsOf } from "../../../../session/initials-of.js";

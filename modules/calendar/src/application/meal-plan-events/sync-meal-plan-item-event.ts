@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { zonedLocalToInstant } from "@offgrid/contracts";
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { zonedLocalToInstant } from "@domeck/contracts";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
 import { slotStartingAt } from "../../domain/scheduling/slot-starting-at.js";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";
 import { MEAL_PLAN_MEAL_SUB_KEY, MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";

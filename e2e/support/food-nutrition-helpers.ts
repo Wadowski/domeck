@@ -36,7 +36,7 @@ export const askForNutritionFromOwnFamily = async (
     await world.api.get(nutritionUrl(world, member, from, to), {
       headers: {
         ...bearer(personOf(world, viewer)),
-        "x-offgrid-family-id": world.families[1]?.id ?? "",
+        "x-domeck-family-id": world.families[1]?.id ?? "",
       },
       failOnStatusCode: false,
     }),

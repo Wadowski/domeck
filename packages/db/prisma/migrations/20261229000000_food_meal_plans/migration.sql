@@ -16,7 +16,7 @@ CREATE TABLE food.meal_plan (
   UNIQUE (id, owner_id),
   UNIQUE (owner_id, plan_date)
 );
-SELECT public.offgrid_declare_scope('food', 'meal_plan', 'family-or-user');
+SELECT public.domeck_declare_scope('food', 'meal_plan', 'family-or-user');
 DROP POLICY meal_plan_scope ON food.meal_plan;
 CREATE POLICY meal_plan_owner_access ON food.meal_plan
   FOR ALL
@@ -42,7 +42,7 @@ CREATE TABLE food.meal_plan_item (
   updated_at       timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY (meal_plan_id, owner_id) REFERENCES food.meal_plan (id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('food', 'meal_plan_item', 'family-or-user');
+SELECT public.domeck_declare_scope('food', 'meal_plan_item', 'family-or-user');
 DROP POLICY meal_plan_item_scope ON food.meal_plan_item;
 CREATE POLICY meal_plan_item_owner_access ON food.meal_plan_item
   FOR ALL

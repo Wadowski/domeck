@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listShareAddedPayloadSchema, listShareRemovedPayloadSchema } from "@offgrid/contracts";
+import { listShareAddedPayloadSchema, listShareRemovedPayloadSchema } from "@domeck/contracts";
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { toListShareAddedPayload } from "./to-list-share-added-payload.js";

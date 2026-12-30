@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { baseMimeType } from "@offgrid/ui";
+import { baseMimeType } from "@domeck/ui";
 import { PREVIEW_KIND_BY_MEDIA_TYPE } from "./constants.js";
 import type { PreviewKind } from "./types.js";
 

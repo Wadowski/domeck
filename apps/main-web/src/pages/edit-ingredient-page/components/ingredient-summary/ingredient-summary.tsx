@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../../../constants.js";
 import { toIngredientRowValues } from "../../../../food/to-ingredient-row-values.js";
 import { UNIT_CHOICE_TEXT_IDS } from "../../../../food/unit-choice-text-ids.js";

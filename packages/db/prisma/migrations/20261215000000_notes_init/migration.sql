@@ -8,7 +8,7 @@ CREATE TABLE notes.family_membership (
   is_member      boolean NOT NULL,
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('notes', 'family_membership', 'family');
+SELECT public.domeck_declare_scope('notes', 'family_membership', 'family');
 
 CREATE POLICY family_membership_own_rows ON notes.family_membership
   FOR SELECT
@@ -25,7 +25,7 @@ CREATE FUNCTION notes.is_family_member(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION notes.is_family_member(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION notes.is_family_member(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION notes.is_family_member(uuid) TO domeck_app;
 
 CREATE TABLE notes.folder (
   folder_id  uuid        PRIMARY KEY,
@@ -46,7 +46,7 @@ CREATE TABLE notes.folder (
   UNIQUE (folder_id, owner_id),
   FOREIGN KEY (parent_id, owner_id) REFERENCES notes.folder (folder_id, owner_id)
 );
-SELECT public.offgrid_declare_scope('notes', 'folder', 'family-or-user');
+SELECT public.domeck_declare_scope('notes', 'folder', 'family-or-user');
 CREATE UNIQUE INDEX folder_name_per_parent_idx
   ON notes.folder (owner_id, COALESCE(parent_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(name))
   WHERE deleted_at IS NULL;
@@ -71,7 +71,7 @@ CREATE TABLE notes.note (
   UNIQUE (note_id, owner_id),
   FOREIGN KEY (folder_id, owner_id) REFERENCES notes.folder (folder_id, owner_id)
 );
-SELECT public.offgrid_declare_scope('notes', 'note', 'family-or-user');
+SELECT public.domeck_declare_scope('notes', 'note', 'family-or-user');
 CREATE INDEX note_list_idx ON notes.note (owner_id, archived, pinned DESC, updated_at DESC)
   WHERE deleted_at IS NULL;
 CREATE INDEX note_folder_idx ON notes.note (folder_id) WHERE folder_id IS NOT NULL;
@@ -86,7 +86,7 @@ CREATE TABLE notes.note_tag (
   PRIMARY KEY (note_id, tag),
   FOREIGN KEY (note_id, owner_id) REFERENCES notes.note (note_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('notes', 'note_tag', 'family-or-user');
+SELECT public.domeck_declare_scope('notes', 'note_tag', 'family-or-user');
 CREATE INDEX note_tag_owner_tag_idx ON notes.note_tag (owner_id, tag);
 
 CREATE TABLE notes.note_mention (
@@ -99,7 +99,7 @@ CREATE TABLE notes.note_mention (
   PRIMARY KEY (note_id, mentioned_user_id),
   FOREIGN KEY (note_id, owner_id) REFERENCES notes.note (note_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('notes', 'note_mention', 'family-or-user');
+SELECT public.domeck_declare_scope('notes', 'note_mention', 'family-or-user');
 CREATE INDEX note_mention_user_idx ON notes.note_mention (mentioned_user_id);
 
 CREATE POLICY folder_family_member_access ON notes.folder

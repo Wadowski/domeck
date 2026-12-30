@@ -68,7 +68,7 @@ describe("identity registration routes", { timeout: 60_000 }, () => {
     expect(body.user).toMatchObject({ instanceRole: "admin", email: "anna@example.com" });
     expect(body.recoveryCode).toMatch(/^[A-Za-z0-9_-]{22}$/);
     expect(response.headers["set-cookie"]).toMatch(
-      /^offgrid_refresh=[A-Za-z0-9_-]+; Path=\/api\/auth; Expires=.+; HttpOnly; SameSite=Strict$/,
+      /^domeck_refresh=[A-Za-z0-9_-]+; Path=\/api\/auth; Expires=.+; HttpOnly; SameSite=Strict$/,
     );
   });
 
@@ -161,7 +161,7 @@ describe("identity registration routes", { timeout: 60_000 }, () => {
     await db.admin.query(
       `INSERT INTO identity.mail_settings
         (setting_key, provider, from_address, smtp_host, smtp_port, smtp_security, username, password_sealed)
-       VALUES ('instance', 'other', 'offgrid@example.com', 'smtp.example.com', 587, 'starttls', 'offgrid', 'sealed')`,
+       VALUES ('instance', 'other', 'domeck@example.com', 'smtp.example.com', 587, 'starttls', 'domeck', 'sealed')`,
     );
 
     const response = await app.inject({

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { z } from "zod";
-import { RELEASE_VERSION_PATTERN, releaseManifestSchema } from "@offgrid/contracts";
+import { RELEASE_VERSION_PATTERN, releaseManifestSchema } from "@domeck/contracts";
 import type { ApplyRequest, ParsedApplyRequest } from "../types.js";
 import { UpdateRefusedError } from "./errors/update-refused-error.js";
 

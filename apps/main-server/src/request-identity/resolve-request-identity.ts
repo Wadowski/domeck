@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyRequest } from "fastify";
-import { familyIdSchema, userIdSchema } from "@offgrid/contracts";
-import { findActiveFamilyForSession, listMyFamilies } from "@offgrid/family";
+import { familyIdSchema, userIdSchema } from "@domeck/contracts";
+import { findActiveFamilyForSession, listMyFamilies } from "@domeck/family";
 import { moduleDatabaseFor } from "../module-wiring/module-database-for.js";
 import { requestIdentityFromBearer } from "./request-identity-from-bearer.js";
 import { requireFamilyMembership } from "./require-family-membership.js";

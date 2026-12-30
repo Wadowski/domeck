@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { monthCells } from "../../../../calendar-views/month-cells.js";
 import { MonthDayCellDesktop } from "./components/month-day-cell-desktop/month-day-cell-desktop.js";

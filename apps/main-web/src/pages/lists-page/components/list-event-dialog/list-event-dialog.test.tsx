@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { render } from "@testing-library/react";
-import { calendarSchema, type NewCalendarEventInput } from "@offgrid/contracts";
+import { calendarSchema, type NewCalendarEventInput } from "@domeck/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NewEventModal } from "../../../../calendar-events/new-event-modal/new-event-modal.js";
 import { useCalendarTimeZone } from "../../../../calendar-views/use-calendar-time-zone.js";

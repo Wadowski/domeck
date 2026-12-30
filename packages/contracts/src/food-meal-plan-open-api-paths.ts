@@ -40,7 +40,7 @@ const adminOnly = errorResponse(
 );
 
 const familyRequired = errorResponse(
-  "VALIDATION_FAILED: the request needs an active family, named with the x-offgrid-family-id header.",
+  "VALIDATION_FAILED: the request needs an active family, named with the x-domeck-family-id header.",
 );
 
 const dateParameter = {

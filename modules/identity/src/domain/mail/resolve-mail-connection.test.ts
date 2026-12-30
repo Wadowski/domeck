@@ -58,11 +58,11 @@ describe("resolveMailConnection", () => {
     const request: MailSettingsRequest = {
       provider: "fastmail",
       email: "anna@fastmail.com",
-      fromAddress: "offgrid@example.com",
+      fromAddress: "domeck@example.com",
       password: "app-pass",
     };
 
-    expect(resolveMailConnection(request).fromAddress).toBe("offgrid@example.com");
+    expect(resolveMailConnection(request).fromAddress).toBe("domeck@example.com");
   });
 
   it("uses the entered server details for a custom provider", () => {

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FoodMealPlanScopeFilter } from "@offgrid/contracts";
+import type { FoodMealPlanScopeFilter } from "@domeck/contracts";
 import { toPlanScopeFilter } from "./to-plan-scope-filter.js";
 import type { PlannerItem } from "./types.js";
 

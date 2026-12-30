@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { userProfileUpdatedV1 } from "@offgrid/contracts";
-import { publish } from "@offgrid/event-bus";
-import { rawSqlExecutor, type ModuleTransaction } from "@offgrid/db";
-import { currentTraceId, resolveTraceId } from "@offgrid/observability";
+import { userProfileUpdatedV1 } from "@domeck/contracts";
+import { publish } from "@domeck/event-bus";
+import { rawSqlExecutor, type ModuleTransaction } from "@domeck/db";
+import { currentTraceId, resolveTraceId } from "@domeck/observability";
 import type { UserProfileUpdatedInput } from "../types.js";
 
 export const publishUserProfileUpdated = async (

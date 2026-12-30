@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FloatingPanel, useExitingItems } from "@offgrid/ui";
+import { FloatingPanel, useExitingItems } from "@domeck/ui";
 import { useRef, useState } from "react";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../../../constants.js";
 import { useMediaQuery } from "../../../../media/use-media-query.js";

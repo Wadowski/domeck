@@ -23,6 +23,6 @@ describe("useEventLinks", () => {
     await waitFor(() => expect(result.current.status).toBe("ready"));
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain(`entityType=calendar-event&entityId=${EVENT_ID}`);
-    expect(new Headers(init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 });

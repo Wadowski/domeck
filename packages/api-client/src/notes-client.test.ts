@@ -88,7 +88,7 @@ describe("createNotesClient", () => {
     const { url, init } = requestOf(transport);
     expect(url).toBe(`${BASE_URL}/notes`);
     expect(init.method).toBe("POST");
-    expect(new Headers(init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("reads a note by its id without a family header when none is given", async () => {
@@ -99,7 +99,7 @@ describe("createNotesClient", () => {
     const { url, init } = requestOf(transport);
     expect(url).toBe(`${BASE_URL}/notes/${NOTE_ID}`);
     expect(init.method).toBe("GET");
-    expect(new Headers(init.headers).has("x-offgrid-family-id")).toBe(false);
+    expect(new Headers(init.headers).has("x-domeck-family-id")).toBe(false);
   });
 
   it("lists the people who can be mentioned in a note with a GET to its mentionables path", async () => {
@@ -166,7 +166,7 @@ describe("createNotesClient", () => {
     expect(parsed.searchParams.get("sort")).toBe("created");
     expect(parsed.searchParams.get("direction")).toBe("asc");
     expect(parsed.searchParams.get("limit")).toBe("20");
-    expect(new Headers(init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("sends the search text as the q query parameter", async () => {
@@ -241,7 +241,7 @@ describe("createNotesClient", () => {
       url: `${BASE_URL}/notes/${NOTE_ID}/todo`,
       init: { method: "PUT" },
     });
-    expect(new Headers(set.init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(set.init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
     expect(JSON.parse(String(set.init.body))).toEqual({ dueOn: "2026-12-20" });
     expect(requestOf(transport, 1)).toMatchObject({
       url: `${BASE_URL}/notes/${NOTE_ID}/todo`,
@@ -282,7 +282,7 @@ describe("createNotesClient", () => {
     const { url, init } = requestOf(transport);
     expect(url).toBe(`${BASE_URL}/notes/${NOTE_ID}/move`);
     expect(init.method).toBe("POST");
-    expect(new Headers(init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("lists note folders with the scope and trashed query", async () => {
@@ -305,7 +305,7 @@ describe("createNotesClient", () => {
     const { url, init } = requestOf(transport);
     expect(url).toBe(`${BASE_URL}/notes/tags?scope=family&folderId=${FOLDER_ID}`);
     expect(init.method).toBe("GET");
-    expect(new Headers(init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("creates, renames, restores and moves folders on the folder paths", async () => {

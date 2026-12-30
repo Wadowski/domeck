@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MoveDialog } from "@offgrid/ui";
+import { MoveDialog } from "@domeck/ui";
 import { useState } from "react";
 import { useNoteAction } from "../../../../notes/use-note-action.js";
 import { moveNote } from "../../../../notes/move-note.js";

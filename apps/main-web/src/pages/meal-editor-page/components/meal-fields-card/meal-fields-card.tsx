@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Card, Text, Textarea, TextField } from "@offgrid/ui";
+import { Card, Text, Textarea, TextField } from "@domeck/ui";
 import { MealCardHeading } from "../../../../layouts/meal-card-heading/meal-card-heading.js";
 import type { MealFieldsCardProps } from "../../types.js";
 import { MealCoverField } from "../meal-cover-field/meal-cover-field.js";

@@ -7,8 +7,8 @@ import { updateStatusSchema } from "./system-update-status-schema.js";
 
 const RUN_ID = "0b6f5a3e-2d4c-4f1a-9a8b-7c6d5e4f3a21";
 const STARTED_AT = "2026-11-17T19:45:00.000Z";
-const SERVER_DIGEST_REFERENCE = `ghcr.io/offgrid/offgrid-main-server@sha256:${"a".repeat(64)}`;
-const WEB_DIGEST_REFERENCE = `ghcr.io/offgrid/offgrid-main-web@sha256:${"b".repeat(64)}`;
+const SERVER_DIGEST_REFERENCE = `ghcr.io/domeck/domeck-main-server@sha256:${"a".repeat(64)}`;
+const WEB_DIGEST_REFERENCE = `ghcr.io/domeck/domeck-main-web@sha256:${"b".repeat(64)}`;
 
 const buildStatus = () => ({
   runId: RUN_ID,
@@ -59,7 +59,7 @@ describe("updateStatusSchema", () => {
     const status = {
       ...buildStatus(),
       previousImages: {
-        server: "ghcr.io/offgrid/offgrid-main-server:latest",
+        server: "ghcr.io/domeck/domeck-main-server:latest",
         web: WEB_DIGEST_REFERENCE,
       },
     };

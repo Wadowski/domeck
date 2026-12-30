@@ -5,7 +5,7 @@ import type { HttpFetch, ReleaseManifest } from "../src/types.js";
 
 export const RELEASE_TARGET_VERSION = "1.2.4";
 export const RELEASE_MINIMUM_PREVIOUS_VERSION = "1.0.0";
-export const RELEASE_REPOSITORY = "owner/offgrid";
+export const RELEASE_REPOSITORY = "owner/domeck";
 
 const RELEASES_URL = `https://api.github.com/repos/${RELEASE_REPOSITORY}/releases/`;
 const MANIFEST_ASSET_URL = `https://api.github.com/repos/${RELEASE_REPOSITORY}/releases/assets/7`;
@@ -17,11 +17,11 @@ export const releaseManifestFixture = (version = RELEASE_TARGET_VERSION): Releas
   commit: "b".repeat(40),
   images: {
     server: {
-      reference: `ghcr.io/owner/offgrid-main-server@sha256:${"c".repeat(64)}`,
+      reference: `ghcr.io/owner/domeck-main-server@sha256:${"c".repeat(64)}`,
       platforms: ["linux/amd64"],
     },
     web: {
-      reference: `ghcr.io/owner/offgrid-main-web@sha256:${"d".repeat(64)}`,
+      reference: `ghcr.io/owner/domeck-main-web@sha256:${"d".repeat(64)}`,
       platforms: ["linux/amd64"],
     },
   },

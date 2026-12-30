@@ -13,7 +13,7 @@ CREATE TABLE relations.linkable_file (
   CHECK ((family_id IS NULL) <> (user_id IS NULL)),
   CHECK (parent_id IS NULL OR parent_id <> file_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_file', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_file', 'family-or-user');
 
 CREATE INDEX linkable_file_parent_idx ON relations.linkable_file (parent_id);
 CREATE INDEX linkable_file_family_idx ON relations.linkable_file (family_id);

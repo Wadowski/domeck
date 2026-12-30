@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListCardTestIds } from "@offgrid/ui";
+import type { ListCardTestIds } from "@domeck/ui";
 
 export const toNoteRowTestIds = (noteId: string): ListCardTestIds => ({
   card: `note-row-${noteId}`,

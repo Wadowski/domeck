@@ -11,7 +11,7 @@
 // installed. Otherwise a shell default such as Node 20 would be used, and pnpm
 // 12 cannot start there.
 //
-// OFFGRID_STOP_CHECKS overrides the command list (a JSON array of
+// DOMECK_STOP_CHECKS overrides the command list (a JSON array of
 // [command, args] pairs). Tests use it; normal sessions do not set it.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -63,7 +63,7 @@ async function main() {
   if (input.stop_hook_active) return 0;
 
   const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
-  const checks = checksFromEnv(process.env.OFFGRID_STOP_CHECKS);
+  const checks = checksFromEnv(process.env.DOMECK_STOP_CHECKS);
   const env = checksEnv(projectDir);
   const failures = [];
 

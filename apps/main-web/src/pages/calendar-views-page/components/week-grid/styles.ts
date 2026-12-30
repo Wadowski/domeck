@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cssVar, tokens } from "@offgrid/ui";
+import { cssVar, tokens } from "@domeck/ui";
 import type { CSSProperties } from "react";
 import type { WeekAccent } from "./components/week-event-block/types.js";
 import { DESKTOP_WEEK_MIN_BODY_HEIGHT } from "./constants.js";

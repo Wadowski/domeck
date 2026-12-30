@@ -23,7 +23,7 @@ export const buildOpenApiDocument = () => {
   }
   return {
     openapi: "3.1.0",
-    info: { title: "Offgrid API", version: "0.0.0" },
+    info: { title: "Domeck API", version: "0.0.0" },
     paths: {
       ...calendarOpenApiPaths,
       ...filesOpenApiPaths,

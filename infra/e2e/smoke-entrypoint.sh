@@ -7,22 +7,22 @@ set -eu
 REPO=/repo
 PG_BIN=/usr/lib/postgresql/17/bin
 PGDATA=/var/lib/pgdata
-LOG_DIR=/var/log/offgrid
+LOG_DIR=/var/log/domeck
 ARTIFACTS_OUT=$REPO/e2e/artifacts/container-logs
 SERVER_PORT=3000
 WEB_PORT=5173
 
-export OFFGRID_HTTP_HOST=127.0.0.1
-export OFFGRID_HTTP_PORT=$SERVER_PORT
-export OFFGRID_DATABASE_HOST=127.0.0.1
-export OFFGRID_DATABASE_NAME=offgrid
-export OFFGRID_DATABASE_USER=offgrid_app
-export OFFGRID_DATABASE_PASSWORD_FILE=/run/secrets/app-password
-export OFFGRID_MAIL_ENCRYPTION_KEY_FILE=/run/secrets/mail-encryption-key
-export OFFGRID_CORS_ORIGINS=http://127.0.0.1:$WEB_PORT
-export OFFGRID_TRUSTED_PROXIES=127.0.0.0/8,172.16.0.0/12
-export OFFGRID_FILES_DIRECTORY=/data/files
-export OFFGRID_FILES_MAX_UPLOAD_BYTES=1048576
+export DOMECK_HTTP_HOST=127.0.0.1
+export DOMECK_HTTP_PORT=$SERVER_PORT
+export DOMECK_DATABASE_HOST=127.0.0.1
+export DOMECK_DATABASE_NAME=domeck
+export DOMECK_DATABASE_USER=domeck_app
+export DOMECK_DATABASE_PASSWORD_FILE=/run/secrets/app-password
+export DOMECK_MAIL_ENCRYPTION_KEY_FILE=/run/secrets/mail-encryption-key
+export DOMECK_CORS_ORIGINS=http://127.0.0.1:$WEB_PORT
+export DOMECK_TRUSTED_PROXIES=127.0.0.0/8,172.16.0.0/12
+export DOMECK_FILES_DIRECTORY=/data/files
+export DOMECK_FILES_MAX_UPLOAD_BYTES=1048576
 
 mkdir -p "$LOG_DIR" /run/secrets /data
 chmod 0777 "$LOG_DIR"
@@ -66,18 +66,18 @@ su postgres -c "$PG_BIN/initdb -D $PGDATA -U postgres --auth=trust -E UTF8 >/dev
 su postgres -c "$PG_BIN/pg_ctl -D $PGDATA -l $LOG_DIR/postgres.log -o '-c listen_addresses=127.0.0.1' -w start" >/dev/null
 
 export PGHOST=127.0.0.1 PGUSER=postgres
-psql -v ON_ERROR_STOP=1 -d postgres -qc 'CREATE DATABASE offgrid'
+psql -v ON_ERROR_STOP=1 -d postgres -qc 'CREATE DATABASE domeck'
 
-export POSTGRES_USER=postgres POSTGRES_DB=offgrid
+export POSTGRES_USER=postgres POSTGRES_DB=domeck
 sh "$REPO/infra/init/sql/00-login-roles.sh"
-psql -v ON_ERROR_STOP=1 -d offgrid -q -f "$REPO/infra/init/sql/01-roles-and-schemas.sql"
-psql -v ON_ERROR_STOP=1 -d offgrid -q -f "$REPO/infra/init/sql/02-scope-helpers.sql"
-psql -v ON_ERROR_STOP=1 -d offgrid -q -f "$REPO/infra/init/sql/03-migrator-ownership.sql"
+psql -v ON_ERROR_STOP=1 -d domeck -q -f "$REPO/infra/init/sql/01-roles-and-schemas.sql"
+psql -v ON_ERROR_STOP=1 -d domeck -q -f "$REPO/infra/init/sql/02-scope-helpers.sql"
+psql -v ON_ERROR_STOP=1 -d domeck -q -f "$REPO/infra/init/sql/03-migrator-ownership.sql"
 
 install -d -m 0777 /data/files
 cd "$REPO/apps/main-server"
-OFFGRID_DATABASE_USER=offgrid_migrator \
-OFFGRID_DATABASE_PASSWORD_FILE=/run/secrets/migrator-password \
+DOMECK_DATABASE_USER=domeck_migrator \
+DOMECK_DATABASE_PASSWORD_FILE=/run/secrets/migrator-password \
   node --import tsx src/migrate.ts >"$LOG_DIR/migrate.log" 2>&1
 
 node --import tsx src/main.ts >"$LOG_DIR/server.log" 2>&1 &

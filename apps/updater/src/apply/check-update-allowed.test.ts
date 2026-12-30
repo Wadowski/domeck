@@ -17,11 +17,11 @@ const buildRequest = (
     commit: "a".repeat(40),
     images: {
       server: {
-        reference: `ghcr.io/offgrid/offgrid-main-server@sha256:${"a".repeat(64)}`,
+        reference: `ghcr.io/domeck/domeck-main-server@sha256:${"a".repeat(64)}`,
         platforms: ["linux/amd64"],
       },
       web: {
-        reference: `ghcr.io/offgrid/offgrid-main-web@sha256:${"b".repeat(64)}`,
+        reference: `ghcr.io/domeck/domeck-main-web@sha256:${"b".repeat(64)}`,
         platforms: ["linux/amd64"],
       },
     },

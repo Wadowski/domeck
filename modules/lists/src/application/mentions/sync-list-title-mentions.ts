@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { publishListMentionAdded } from "../../events/mentions/publish-list-mention-added.js";
 import { resolveMentionChanges } from "../../domain/mentions/resolve-mention-changes.js";
 import { deleteListMentions } from "../../infrastructure/mentions/delete-list-mentions.js";

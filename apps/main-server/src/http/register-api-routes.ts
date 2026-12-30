@@ -3,7 +3,7 @@
 
 import type { FastifyInstance } from "fastify";
 import type { ServerRuntime, ModuleDescriptor } from "../types.js";
-import type { Migration } from "@offgrid/db";
+import type { Migration } from "@domeck/db";
 import { moduleContextFor } from "../module-wiring/module-context-for.js";
 import { registerGetHealth } from "./register-get-health.js";
 import { registerGetHealthReady } from "./register-get-health-ready.js";

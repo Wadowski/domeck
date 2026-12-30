@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteShareAddedV1 } from "@offgrid/contracts";
+import { noteShareAddedV1 } from "@domeck/contracts";
 import { INBOX_SUBSCRIBER_PREFIX, NOTIFICATIONS_MODULE_NAME } from "../../constants.js";
 import type { NotificationChannel, NotificationsModuleContext } from "../../types.js";
 import { handleFactNotice } from "../handle-fact-notice.js";

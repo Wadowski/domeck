@@ -15,13 +15,13 @@ import type {
   setListItemCheckedRequestSchema,
   updateListItemRequestSchema,
   updateListRequestSchema,
-} from "@offgrid/contracts";
-import type { GrantableAccess } from "@offgrid/access-control";
-import type { BackgroundWorker } from "@offgrid/background-worker";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { MentionCandidate } from "@offgrid/mentions";
-import type { Logger } from "@offgrid/observability";
-import type { EventBus } from "@offgrid/event-bus";
+} from "@domeck/contracts";
+import type { GrantableAccess } from "@domeck/access-control";
+import type { BackgroundWorker } from "@domeck/background-worker";
+import type { ModuleDatabase } from "@domeck/db";
+import type { MentionCandidate } from "@domeck/mentions";
+import type { Logger } from "@domeck/observability";
+import type { EventBus } from "@domeck/event-bus";
 import type { FastifyRequest } from "fastify";
 import type { z } from "zod";
 

@@ -29,35 +29,35 @@ describe("newComposeProjectName", () => {
   it("gives each run its own project name", () => {
     const first = newComposeProjectName();
     const second = newComposeProjectName();
-    expect(first).toMatch(/^offgrid-e2e-[0-9a-f]{8}$/);
+    expect(first).toMatch(/^domeck-e2e-[0-9a-f]{8}$/);
     expect(first).not.toBe(second);
   });
 });
 
 describe("isRunProject", () => {
   it("accepts only the random names that test runs create", () => {
-    expect(isRunProject("offgrid-e2e-1a2b3c4d")).toBe(true);
-    expect(isRunProject("offgrid-e2e-local")).toBe(false);
-    expect(isRunProject("offgrid-e2e-1a2b3c4d-extra")).toBe(false);
+    expect(isRunProject("domeck-e2e-1a2b3c4d")).toBe(true);
+    expect(isRunProject("domeck-e2e-local")).toBe(false);
+    expect(isRunProject("domeck-e2e-1a2b3c4d-extra")).toBe(false);
   });
 });
 
 describe("parseContainerProjects", () => {
   it("returns each project once with its working directory", () => {
     const output = [
-      "offgrid-e2e-1a2b3c4d\t/repo/infra/compose",
-      "offgrid-e2e-1a2b3c4d\t/repo/infra/compose",
-      "offgrid-e2e-9f8e7d6c\t/other/infra/compose",
+      "domeck-e2e-1a2b3c4d\t/repo/infra/compose",
+      "domeck-e2e-1a2b3c4d\t/repo/infra/compose",
+      "domeck-e2e-9f8e7d6c\t/other/infra/compose",
       "",
     ].join("\n");
     expect(parseContainerProjects(output)).toEqual([
-      { project: "offgrid-e2e-1a2b3c4d", workingDir: "/repo/infra/compose" },
-      { project: "offgrid-e2e-9f8e7d6c", workingDir: "/other/infra/compose" },
+      { project: "domeck-e2e-1a2b3c4d", workingDir: "/repo/infra/compose" },
+      { project: "domeck-e2e-9f8e7d6c", workingDir: "/other/infra/compose" },
     ]);
   });
 
   it("skips lines without a working directory label", () => {
-    expect(parseContainerProjects("offgrid-e2e-1a2b3c4d\t\n")).toEqual([]);
+    expect(parseContainerProjects("domeck-e2e-1a2b3c4d\t\n")).toEqual([]);
   });
 });
 

@@ -3,7 +3,7 @@
 
 import { formatPlanDate } from "../../../../food/format-plan-date.js";
 import { addPlanDays } from "../../../../food/meal-plan-week.js";
-import type { ChoiceChip } from "@offgrid/ui";
+import type { ChoiceChip } from "@domeck/ui";
 
 export const toDateChoices = (from: string, count: number): readonly ChoiceChip[] =>
   Array.from({ length: count }, (_, offset) => {

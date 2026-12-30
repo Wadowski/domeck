@@ -12,7 +12,7 @@ import {
 import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { calendarEventSchema, calendarSchema } from "@offgrid/contracts";
+import { calendarEventSchema, calendarSchema } from "@domeck/contracts";
 import { webCalendarClient, webNotesClient, webRelationsClient } from "../../api/web-api-client.js";
 import { FamilyListContext } from "../../families/family-list-context.js";
 import * as filesApi from "../../files/files-api.js";

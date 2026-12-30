@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Skeleton, Text } from "@offgrid/ui";
+import { Button, Skeleton, Text } from "@domeck/ui";
 import { useOutletContext } from "react-router-dom";
 import { findSharerGroup } from "../../../../notes/find-sharer-group.js";
 import { useSharedNote } from "../../../../notes/use-shared-note.js";

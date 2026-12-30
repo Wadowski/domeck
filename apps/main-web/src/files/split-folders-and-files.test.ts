@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileListItemSchema } from "@offgrid/contracts";
+import { fileListItemSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { splitFoldersAndFiles } from "./split-folders-and-files.js";
 import type { FileListItem } from "./types.js";

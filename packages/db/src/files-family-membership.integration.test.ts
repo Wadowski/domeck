@@ -191,7 +191,7 @@ describe("files family membership migration", { timeout: 120_000 }, () => {
     expect(await check(stranger)).toBe(false);
   });
 
-  it("does not let offgrid_app update a file version", async () => {
+  it("does not let domeck_app update a file version", async () => {
     const familyId = randomUUID();
     const member = randomUUID();
     await seedMembership(db, familyId, member, true);

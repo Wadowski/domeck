@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { EventBus } from "@offgrid/event-bus";
-import type { Logger } from "@offgrid/observability";
+import type { EventBus } from "@domeck/event-bus";
+import type { Logger } from "@domeck/observability";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OUTBOX_PRUNE_INTERVAL_MS, SECONDS_PER_DAY } from "../constants.js";
 import { startOutboxPruning } from "./start-outbox-pruning.js";

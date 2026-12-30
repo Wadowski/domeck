@@ -9,7 +9,7 @@ describe("buildBackupName", () => {
   it("names a backup by version and UTC timestamp", () => {
     const name = buildBackupName("1.4.0", new Date("2026-11-17T19:45:00.000Z"));
 
-    expect(name).toBe("offgrid-1.4.0-20261117T194500Z");
+    expect(name).toBe("domeck-1.4.0-20261117T194500Z");
   });
 
   it("round-trips through parseBackupName", () => {

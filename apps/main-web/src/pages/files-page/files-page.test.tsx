@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -554,7 +554,7 @@ describe("FilesPage view and sort controls", () => {
     const restore = withPhoneWidth(true);
     try {
       window.localStorage.setItem(
-        "offgrid.files.viewPreference",
+        "domeck.files.viewPreference",
         JSON.stringify({ view: "grid", sort: "size", direction: "desc" }),
       );
       renderAt(FOLDER_PATH);
@@ -581,7 +581,7 @@ describe("FilesPage view and sort controls", () => {
           direction: "asc",
         }),
       );
-      expect(window.localStorage.getItem("offgrid.files.viewPreference")).toContain('"size"');
+      expect(window.localStorage.getItem("domeck.files.viewPreference")).toContain('"size"');
     } finally {
       restore();
     }

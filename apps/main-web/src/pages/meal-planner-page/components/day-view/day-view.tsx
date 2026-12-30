@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { formatPlanDate } from "../../../../food/format-plan-date.js";
 import { toDayEnergy } from "../../../../food/to-day-energy.js";
 import { PLANNER_FOOD_TYPES } from "../../../../food/constants.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withListsMentionsContext, type ModuleTransaction } from "@offgrid/db";
+import { withListsMentionsContext, type ModuleTransaction } from "@domeck/db";
 import { readListAudienceUserIds } from "./mentions/read-list-audience-user-ids.js";
 import type { ListRow } from "../types.js";
 

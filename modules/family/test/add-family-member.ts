@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FamilyRole } from "@offgrid/access-control";
-import { withFamilyContext, type ModuleDatabase } from "@offgrid/db";
+import type { FamilyRole } from "@domeck/access-control";
+import { withFamilyContext, type ModuleDatabase } from "@domeck/db";
 
 export const addFamilyMember = (
   db: ModuleDatabase,

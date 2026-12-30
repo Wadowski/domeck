@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withNotesTrashPurgeContext, type ModuleDatabase } from "@offgrid/db";
+import { withNotesTrashPurgeContext, type ModuleDatabase } from "@domeck/db";
 import { findRemainingFamilyMember } from "../../infrastructure/shares/find-remaining-family-member.js";
 import type { NotesActor } from "../../types.js";
 

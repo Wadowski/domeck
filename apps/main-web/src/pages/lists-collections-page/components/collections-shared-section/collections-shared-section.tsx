@@ -8,7 +8,7 @@ import {
   FoldersError,
   FoldersSkeleton,
   Text,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { renderMobileListLink } from "../../../notes-page/render-mobile-list-link.js";
 import { toListsPath } from "../../../../lists/to-lists-path.js";
 import type { CollectionsSharedSectionProps } from "./types.js";

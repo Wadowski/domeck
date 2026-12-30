@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { Client } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { startTestDatabase, type DatabaseTarget, type TestDatabase } from "@offgrid/test-db";
+import { startTestDatabase, type DatabaseTarget, type TestDatabase } from "@domeck/test-db";
 import { DUMP_FILE_NAME, SECRETS_FOLDER_NAME } from "../constants.js";
 import { createBackup } from "./create-backup.js";
 import { postgresTools } from "./postgres-tools.js";
@@ -119,30 +119,30 @@ const modeOf = async (path: string): Promise<number> => (await stat(path)).mode 
 
 const NON_MIGRATOR_OWNED_OBJECTS_QUERY = `
   select 'database' as kind, current_database() as name
-   where pg_get_userbyid((select datdba from pg_database where datname = current_database())) <> 'offgrid_migrator'
+   where pg_get_userbyid((select datdba from pg_database where datname = current_database())) <> 'domeck_migrator'
   union all
   select 'schema', n.nspname
     from pg_namespace n
-   where n.nspname in (${MODULE_SCHEMAS}) and pg_get_userbyid(n.nspowner) <> 'offgrid_migrator'
+   where n.nspname in (${MODULE_SCHEMAS}) and pg_get_userbyid(n.nspowner) <> 'domeck_migrator'
   union all
   select 'relation', c.relname
     from pg_class c
     join pg_namespace n on n.oid = c.relnamespace
    where (n.nspname = 'public' or n.nspname in (${MODULE_SCHEMAS}))
-     and pg_get_userbyid(c.relowner) <> 'offgrid_migrator'
+     and pg_get_userbyid(c.relowner) <> 'domeck_migrator'
   union all
   select 'function', p.proname
     from pg_proc p
     join pg_namespace n on n.oid = p.pronamespace
    where (n.nspname = 'public' or n.nspname in (${MODULE_SCHEMAS}))
-     and pg_get_userbyid(p.proowner) <> 'offgrid_migrator'
+     and pg_get_userbyid(p.proowner) <> 'domeck_migrator'
   union all
   select 'type', t.typname
     from pg_type t
     join pg_namespace n on n.oid = t.typnamespace
    where (n.nspname = 'public' or n.nspname in (${MODULE_SCHEMAS}))
      and t.typtype <> 'c'
-     and pg_get_userbyid(t.typowner) <> 'offgrid_migrator'
+     and pg_get_userbyid(t.typowner) <> 'domeck_migrator'
 `;
 
 const findObjectsNotOwnedByMigrator = async (): Promise<string[]> => {
@@ -153,7 +153,7 @@ const findObjectsNotOwnedByMigrator = async (): Promise<string[]> => {
 };
 
 beforeAll(async () => {
-  root = await mkdtemp(join(tmpdir(), "offgrid-backup-it-"));
+  root = await mkdtemp(join(tmpdir(), "domeck-backup-it-"));
   await requireClientTools();
   database = await startTestDatabase();
   migrator = await connectAsMigrator(requireDatabase().migratorTarget);
@@ -254,7 +254,7 @@ describe("backup and restore against Postgres 17", () => {
     expect(remaining).not.toContain(first.name);
   }, 60_000);
 
-  it("leaves only offgrid_migrator-owned objects in public and the module schemas after a restore", async () => {
+  it("leaves only domeck_migrator-owned objects in public and the module schemas after a restore", async () => {
     const backup = await createBackup(
       postgresTools,
       settings(requireDatabase().migratorTarget, 3),
@@ -278,7 +278,7 @@ describe("backup and restore against Postgres 17", () => {
       restoreBackup(
         postgresTools,
         restoreSettings(requireDatabase().migratorTarget),
-        "offgrid-1.4.0-20200101T000000Z",
+        "domeck-1.4.0-20200101T000000Z",
       ),
     ).rejects.toMatchObject({ name: "RestoreFailedError", step: "lookup" });
     expect(await readProbeValue()).toBe(SEEDED_BEFORE);

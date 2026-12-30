@@ -50,7 +50,7 @@ describe("notifications user names migration", { timeout: 120_000 }, () => {
       `SELECT obj_description('notifications.user_name'::regclass, 'pg_class') AS comment`,
     );
 
-    expect(rows).toEqual([{ comment: "offgrid:scope=user" }]);
+    expect(rows).toEqual([{ comment: "domeck:scope=user" }]);
     await expect(assertOwnershipScopes(db.migrator, DATABASE_SCHEMAS)).resolves.toBeUndefined();
   });
 

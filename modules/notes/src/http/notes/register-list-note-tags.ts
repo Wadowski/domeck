@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteTagCountListSchema, noteTagListQuerySchema } from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { noteTagCountListSchema, noteTagListQuerySchema } from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listNoteTags } from "../../application/notes/list-note-tags.js";
 import { NO_FAMILY_MESSAGE } from "../../constants.js";

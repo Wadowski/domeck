@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";
 import { findCalendar } from "../../infrastructure/calendars/find-calendar.js";
 import { listEventsOfCalendar } from "../../infrastructure/calendar-events/list-events-of-calendar.js";

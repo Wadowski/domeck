@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withListsTrashPurgeContext } from "@offgrid/db";
-import type { ModuleDatabase, ModuleTransaction } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import { withListsTrashPurgeContext } from "@domeck/db";
+import type { ModuleDatabase, ModuleTransaction } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import { LISTS_TRASH_PURGE_PAGE_SIZE } from "../constants.js";
 import { publishListRemoved } from "../events/publish-list-removed.js";
 import { deleteTrashedListRow } from "../infrastructure/lists/delete-trashed-list-row.js";

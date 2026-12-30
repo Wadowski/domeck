@@ -3,9 +3,9 @@
 
 import type { FastifyInstance } from "fastify";
 import type { Pool } from "pg";
-import { loadMigrations, PRISMA_MIGRATIONS_DIRECTORY } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
-import { createLogger, createMemoryErrorSink, currentTraceId } from "@offgrid/observability";
+import { loadMigrations, PRISMA_MIGRATIONS_DIRECTORY } from "@domeck/db";
+import type { EventBus } from "@domeck/event-bus";
+import { createLogger, createMemoryErrorSink, currentTraceId } from "@domeck/observability";
 import { afterEach, describe, expect, it } from "vitest";
 import type { StubOptions } from "../../test/types.js";
 import { buildApp } from "./build-app.js";
@@ -16,7 +16,7 @@ import {
   DEFAULT_NOTES_TRASH_RETENTION_DAYS,
 } from "../constants.js";
 import type { IdentityResolver, ModuleDescriptor, ServerConfig, ServerRuntime } from "../types.js";
-import { userIdSchema } from "@offgrid/contracts";
+import { userIdSchema } from "@domeck/contracts";
 
 const baseConfig: ServerConfig = {
   http: { host: "127.0.0.1", port: 0 },
@@ -24,7 +24,7 @@ const baseConfig: ServerConfig = {
     host: "unused",
     port: 5432,
     name: "unused",
-    user: "offgrid_app",
+    user: "domeck_app",
     password: "unused",
     poolMax: 1,
   },
@@ -99,7 +99,7 @@ const probeModule: ModuleDescriptor = {
 const apps: FastifyInstance[] = [];
 
 const testIdentity: IdentityResolver = async (request) => {
-  const userId = request.headers["x-offgrid-user-id"];
+  const userId = request.headers["x-domeck-user-id"];
   return {
     userId: typeof userId === "string" ? userIdSchema.parse(userId) : null,
     sessionId: null,
@@ -163,12 +163,12 @@ describe("CORS", () => {
       headers: {
         origin: WEB_ORIGIN,
         "access-control-request-method": "POST",
-        "access-control-request-headers": "content-type,x-offgrid-dev-user-id",
+        "access-control-request-headers": "content-type,x-domeck-dev-user-id",
       },
     });
 
     expect(response.headers["access-control-allow-origin"]).toBe(WEB_ORIGIN);
-    expect(response.headers["access-control-allow-headers"]).toContain("x-offgrid-dev-user-id");
+    expect(response.headers["access-control-allow-headers"]).toContain("x-domeck-dev-user-id");
   });
 
   it("lets an allowed origin send credentials, the bearer token and the client request header", async () => {
@@ -181,13 +181,13 @@ describe("CORS", () => {
       headers: {
         origin: WEB_ORIGIN,
         "access-control-request-method": "POST",
-        "access-control-request-headers": "authorization,x-offgrid-request",
+        "access-control-request-headers": "authorization,x-domeck-request",
       },
     });
 
     expect(response.headers["access-control-allow-credentials"]).toBe("true");
     expect(response.headers["access-control-allow-headers"]).toContain("authorization");
-    expect(response.headers["access-control-allow-headers"]).toContain("x-offgrid-request");
+    expect(response.headers["access-control-allow-headers"]).toContain("x-domeck-request");
   });
 
   it("lets an allowed origin send the file name and parent headers of an upload", async () => {
@@ -200,12 +200,12 @@ describe("CORS", () => {
       headers: {
         origin: WEB_ORIGIN,
         "access-control-request-method": "POST",
-        "access-control-request-headers": "content-type,x-offgrid-file-name,x-offgrid-parent-id",
+        "access-control-request-headers": "content-type,x-domeck-file-name,x-domeck-parent-id",
       },
     });
 
-    expect(response.headers["access-control-allow-headers"]).toContain("x-offgrid-file-name");
-    expect(response.headers["access-control-allow-headers"]).toContain("x-offgrid-parent-id");
+    expect(response.headers["access-control-allow-headers"]).toContain("x-domeck-file-name");
+    expect(response.headers["access-control-allow-headers"]).toContain("x-domeck-parent-id");
   });
 
   it("lets an allowed origin send the Last-Event-ID header for a stream reconnect", async () => {
@@ -396,7 +396,7 @@ describe("request pipeline", () => {
     const response = await app.inject({
       method: "GET",
       url: "/api/probe/identity",
-      headers: { "x-offgrid-user-id": USER_ID },
+      headers: { "x-domeck-user-id": USER_ID },
     });
 
     expect(response.json()).toEqual({
@@ -414,7 +414,7 @@ describe("request pipeline", () => {
     const response = await app.inject({
       method: "GET",
       url: "/api/probe/identity",
-      headers: { "x-offgrid-user-id": USER_ID },
+      headers: { "x-domeck-user-id": USER_ID },
     });
 
     expect(response.json()).toEqual({

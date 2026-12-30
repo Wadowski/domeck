@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CoverMediaType } from "@offgrid/contracts";
-import { DAY_MS } from "@offgrid/background-worker";
+import type { CoverMediaType } from "@domeck/contracts";
+import { DAY_MS } from "@domeck/background-worker";
 
 export const STORAGE_SWEEP_GRACE_MS = 60 * 60 * 1000;
 export const STORAGE_SWEEP_BATCH_SIZE = 1000;

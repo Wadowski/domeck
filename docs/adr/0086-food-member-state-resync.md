@@ -16,7 +16,7 @@ The user decided to remove that limit for the existing data. The sync must reach
   - identity: `user-profile-synced-v1` for each row of `identity.user_account`, with `display_name_version`;
   - calendar: the existing `user-time-zone-updated-v1` for each row of `calendar.user_time_zone`, with the row `version`. No new event and no released version changes.
 - We will add two new event types, `family-member-synced-v1` and `user-profile-synced-v1`, each consumed by one new food subscriber (`food-family-member-sync`, `food-user-profile-sync`). The time zone subscriber `food-user-time-zone` already exists and accepts gaps.
-- The migrations insert the events directly, because `outbox.append_event` refuses any role but `offgrid_app` and migrations run as `offgrid_migrator`, which owns the outbox table. Fresh events are never pruned before delivery.
+- The migrations insert the events directly, because `outbox.append_event` refuses any role but `domeck_app` and migrations run as `domeck_migrator`, which owns the outbox table. Fresh events are never pruned before delivery.
 - Food applies a membership snapshot with version rules: membership is written as `true` when nothing is stored or the stored version is at most the incoming one, so a removal, which always has a higher version, is never brought back. The role is written when nothing is stored or the stored version is lower, and skipped when equal, because role updates carry no version.
 - The name handler reuses the existing `userNameChangeOf` and `applyFoodUserNameChange`, which accept gaps and skip duplicate and stale versions. So `packages/user-projection` does not change.
 - Both new subscriptions keep the default dead-letter behaviour, so no subscriber halts.

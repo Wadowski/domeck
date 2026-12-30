@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MAX_INGREDIENT_QUANTITY } from "@offgrid/contracts";
+import { MAX_INGREDIENT_QUANTITY } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import type { MealGraphEntry, MealGraphRow } from "../../types.js";
 import { toMealComposition } from "./to-meal-composition.js";

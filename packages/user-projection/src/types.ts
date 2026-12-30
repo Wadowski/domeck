@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FailurePolicy, HandlerContext } from "@offgrid/event-bus";
+import type { FailurePolicy, HandlerContext } from "@domeck/event-bus";
 
 export interface UserNameChange {
   readonly userId: string;

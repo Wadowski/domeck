@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CreateCrossEntityLinkRequest, LinkableEntityType } from "@offgrid/contracts";
+import type { CreateCrossEntityLinkRequest, LinkableEntityType } from "@domeck/contracts";
 import {
   crossEntityLinkListSchema,
   crossEntityLinkSchema,
   relationsRoutes,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { FAMILY_HEADER } from "./constants.js";
 import type { ApiClient } from "./types.js";
 

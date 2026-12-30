@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { AccessLabel, Text } from "@offgrid/ui";
+import { AccessLabel, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { toListsPath } from "../../../../../../lists/to-lists-path.js";
 import { LISTS_SHARED_VIEW_PREFIX } from "../../../../../../lists/constants.js";

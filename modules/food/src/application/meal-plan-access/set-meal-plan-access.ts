@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { runAsActorContext } from "@offgrid/db";
-import type { ModuleDatabase } from "@offgrid/db";
+import { runAsActorContext } from "@domeck/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { findDisplayNames } from "../../infrastructure/meal-plans/find-display-names.js";
 import { findFamilyMemberIds } from "../../infrastructure/meal-plans/find-family-member-ids.js";
 import { findPlanAccess } from "../../infrastructure/meal-plans/find-plan-access.js";

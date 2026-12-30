@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MAX_STEPS_PER_VERSION, type MealPlanItemPrepStep } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import { MAX_STEPS_PER_VERSION, type MealPlanItemPrepStep } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import { toMealPlanPrepSteps } from "../../infrastructure/meal-plans/to-meal-plan-prep-steps.js";
 import { loadMealGraph } from "../../infrastructure/meals/load-meal-graph.js";
 

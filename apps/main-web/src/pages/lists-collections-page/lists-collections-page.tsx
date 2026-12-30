@@ -9,7 +9,7 @@ import {
   Text,
   foldersHeaderCountStyle,
   foldersHeaderTitleStyle,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useOutletContext } from "react-router-dom";
 import type { ListsOutletContext } from "../../lists/types.js";
 import { CollectionsRows } from "./components/collections-rows/collections-rows.js";

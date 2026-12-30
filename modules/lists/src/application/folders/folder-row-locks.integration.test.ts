@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { runAsActorContext } from "@offgrid/db";
-import type { ModuleTransaction } from "@offgrid/db";
+import { runAsActorContext } from "@domeck/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedFamilyMember } from "../../../test/seed-family-member.js";
 import { startListsTestDatabase } from "../../../test/start-lists-test-database.js";

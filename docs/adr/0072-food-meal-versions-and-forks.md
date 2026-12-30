@@ -13,7 +13,7 @@
 - We will let every signed-in person read any meal and any version, archived meals included.
 - We will give a published version only what the owner sends. Nothing is copied from older versions.
 - We will require `basedOnVersion` when publishing. A value that is not the current version gives `409 VERSION_CONFLICT` with `currentVersion`. Publishing on an archived meal gives `409 CONFLICT`.
-- We will enforce immutability in the database: the application role `offgrid_app` has no `UPDATE` and no `DELETE` on `meal_version`, `meal_version_ingredient` and `meal_translation`, and no `DELETE` on `meal`. The meal row can be updated, for its current version, its title key, its archive time and its row version.
+- We will enforce immutability in the database: the application role `domeck_app` has no `UPDATE` and no `DELETE` on `meal_version`, `meal_version_ingredient` and `meal_translation`, and no `DELETE` on `meal`. The meal row can be updated, for its current version, its title key, its archive time and its row version.
 - We will keep the current version as `meal.current_version_id`, a deferred foreign key to `meal_version`, so a meal never has no current version and the meal and its first version can be inserted in one transaction.
 - We will let any signed-in person, the owner included, fork any version of any meal, archived or not. A fork is a new meal owned by the forker, with version 1 holding a copy of the source version's content and `forked_from_version_id` pointing at the source version. The fork copies ingredients that have been archived since, because the content was accepted when it was written.
 - We will reject archived or unknown ingredients when a meal or a version is written, with `400 VALIDATION_FAILED`.

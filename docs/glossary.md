@@ -10,7 +10,7 @@ Terms as they are used in the code and in these docs. Where a term is planned bu
 - **Assignee**: A family member a family meal is planned for, optionally with their own servings. A family meal with no one chosen is for everyone in the family.
 - **Family**: A group of users who share data. A user can belong to several families. A family is one kind of access group.
 - **Family plan**: The meal plan a family shares, next to each member's own plan. A member who is set to view only can read it and cannot change it.
-- **Instance**: One installed copy of Offgrid on one machine, with its own database and secrets. The instance id is created once by the first-run setup and stored in `data/secrets/`.
+- **Instance**: One installed copy of Domeck on one machine, with its own database and secrets. The instance id is created once by the first-run setup and stored in `data/secrets/`.
 - **Meal part**: A link from one meal version to another meal, with a whole number of servings of that meal per batch of the parent. A part refers to the meal, so the parent uses the meal's current version. A meal may have only parts. Parts can nest, but a meal can never include itself, directly or through other meals. See [ADR 0091](adr/0091-meals-inside-meals.md).
 - **Mini app**: A planned, separately installable feature that runs inside the suite. The term is in the project scope, but no mini app exists in the code yet.
 - **Module**: One feature area of the server, in `modules/<name>/`, for example `family`. A module owns one Postgres schema and talks to other modules only through events and its public `index.ts`. See [modules/README.md](../modules/README.md).

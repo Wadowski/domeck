@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { createEventBus } from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
+import { createEventBus } from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { buildMealContent } from "../../../test/build-meal-content.js";
 import { createTestIngredient } from "../../../test/create-test-ingredient.js";

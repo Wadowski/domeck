@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { findDisplayUnit, roundForDisplay, toStoredQuantity } from "@offgrid/units";
-import type { DisplayUnitCode } from "@offgrid/units";
+import { findDisplayUnit, roundForDisplay, toStoredQuantity } from "@domeck/units";
+import type { DisplayUnitCode } from "@domeck/units";
 import { MAX_STORED_INGREDIENT_QUANTITY, STORED_QUANTITY_DECIMALS } from "./constants.js";
 
 export const toStoredIngredientQuantity = (

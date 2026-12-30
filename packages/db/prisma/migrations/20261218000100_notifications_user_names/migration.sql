@@ -12,7 +12,7 @@ CREATE TABLE notifications.user_name (
   display_name   text    NOT NULL CHECK (char_length(display_name) BETWEEN 1 AND 100),
   source_version integer NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('notifications', 'user_name', 'user');
+SELECT public.domeck_declare_scope('notifications', 'user_name', 'user');
 
 DROP POLICY user_name_scope ON notifications.user_name;
 

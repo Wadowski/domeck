@@ -29,7 +29,7 @@ describe("callApiInProcess", () => {
   it("forwards the caller's bearer token, family and trace id", async () => {
     const { request, inject } = fakeRequest({
       authorization: "Bearer token-value",
-      "x-offgrid-family-id": "family-1",
+      "x-domeck-family-id": "family-1",
       "x-trace-id": "trace-1",
       cookie: "session=secret",
     });
@@ -40,7 +40,7 @@ describe("callApiInProcess", () => {
       expect.objectContaining({
         headers: {
           authorization: "Bearer token-value",
-          "x-offgrid-family-id": "family-1",
+          "x-domeck-family-id": "family-1",
           "x-trace-id": "trace-1",
         },
       }),

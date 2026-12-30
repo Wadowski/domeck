@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createInMemoryFileStorage } from "@offgrid/file-storage";
+import { createInMemoryFileStorage } from "@domeck/file-storage";
 import Fastify, { type FastifyInstance } from "fastify";
 import { registerFilesRoutes } from "../src/http/files/register-files-routes.js";
 import { DEFAULT_TEST_MAX_UPLOAD_BYTES } from "./constants.js";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { authRoutes, passwordResetRequestSchema } from "@offgrid/contracts";
-import { sendValidationFailed } from "@offgrid/http";
+import { authRoutes, passwordResetRequestSchema } from "@domeck/contracts";
+import { sendValidationFailed } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { completePasswordReset } from "../../application/password-reset/complete-password-reset.js";
 import { PASSWORD_RESET_RATE_LIMIT_PER_MINUTE, RATE_WINDOW_MS } from "../../constants.js";

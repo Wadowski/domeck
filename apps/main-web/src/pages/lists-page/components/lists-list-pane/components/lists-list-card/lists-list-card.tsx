@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListSummaryCard, Text, type ListCardProgress } from "@offgrid/ui";
+import { ListSummaryCard, Text, type ListCardProgress } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { formatNoteTimestamp } from "../../../../../../notes/format-note-timestamp.js";

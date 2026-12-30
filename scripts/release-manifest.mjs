@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { RELEASE_PLATFORMS, releaseManifestSchema } from "@offgrid/contracts";
+import { RELEASE_PLATFORMS, releaseManifestSchema } from "@domeck/contracts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_MINIMUM_FILE = join(ROOT, "MINIMUM_UPDATE_FROM");
@@ -34,19 +34,15 @@ const buildManifest = (minimumPreviousVersion) => {
   const owner = requiredEnv("GITHUB_REPOSITORY_OWNER");
   return {
     schemaVersion: 1,
-    version: requiredEnv("OFFGRID_RELEASE_VERSION"),
-    commit: requiredEnv("OFFGRID_RELEASE_COMMIT"),
+    version: requiredEnv("DOMECK_RELEASE_VERSION"),
+    commit: requiredEnv("DOMECK_RELEASE_COMMIT"),
     images: {
       server: {
-        reference: imageReference(
-          owner,
-          "offgrid-main-server",
-          requiredEnv("OFFGRID_SERVER_DIGEST"),
-        ),
+        reference: imageReference(owner, "domeck-main-server", requiredEnv("DOMECK_SERVER_DIGEST")),
         platforms: [...RELEASE_PLATFORMS],
       },
       web: {
-        reference: imageReference(owner, "offgrid-main-web", requiredEnv("OFFGRID_WEB_DIGEST")),
+        reference: imageReference(owner, "domeck-main-web", requiredEnv("DOMECK_WEB_DIGEST")),
         platforms: [...RELEASE_PLATFORMS],
       },
     },

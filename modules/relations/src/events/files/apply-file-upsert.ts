@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
-import { classifySourceVersion } from "@offgrid/event-bus";
+import type { ModuleTransaction } from "@domeck/db";
+import { classifySourceVersion } from "@domeck/event-bus";
 import { LinkableFileOutOfOrderError } from "../../application/errors/linkable-file-out-of-order-error.js";
 import { fillLinkableFileDriveId } from "../../infrastructure/linkable-files/fill-linkable-file-drive-id.js";
 import { findStoredLinkableFile } from "../../infrastructure/linkable-files/find-stored-linkable-file.js";

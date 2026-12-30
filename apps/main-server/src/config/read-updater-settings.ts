@@ -14,13 +14,13 @@ export const readUpdaterSettings = (
     return null;
   }
   if (url === undefined) {
-    throw new ConfigError("OFFGRID_UPDATER_URL is required when OFFGRID_UPDATER_TOKEN_FILE is set");
+    throw new ConfigError("DOMECK_UPDATER_URL is required when DOMECK_UPDATER_TOKEN_FILE is set");
   }
   if (tokenFile === undefined) {
-    throw new ConfigError("OFFGRID_UPDATER_TOKEN_FILE is required when OFFGRID_UPDATER_URL is set");
+    throw new ConfigError("DOMECK_UPDATER_TOKEN_FILE is required when DOMECK_UPDATER_URL is set");
   }
   return {
     url,
-    token: readRequiredSecret("OFFGRID_UPDATER_TOKEN_FILE", tokenFile, readSecretFile),
+    token: readRequiredSecret("DOMECK_UPDATER_TOKEN_FILE", tokenFile, readSecretFile),
   };
 };

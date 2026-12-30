@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "pg";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { startTestDatabase, type DatabaseTarget, type TestDatabase } from "@offgrid/test-db";
+import { startTestDatabase, type DatabaseTarget, type TestDatabase } from "@domeck/test-db";
 import { createFakeDockerRunner } from "../../test/fake-docker-runner.js";
 import { DUMP_FILE_NAME } from "../constants.js";
 import { createBackupService } from "./create-backup-service.js";
@@ -21,13 +21,13 @@ const SEEDED_BEFORE = "row-before-backup";
 const SEEDED_AFTER = "row-written-by-new-release";
 
 const RUNNING_IMAGES: ImageReferences = {
-  server: `ghcr.io/offgrid/offgrid-main-server@sha256:${"c".repeat(64)}`,
-  web: `ghcr.io/offgrid/offgrid-main-web@sha256:${"d".repeat(64)}`,
+  server: `ghcr.io/domeck/domeck-main-server@sha256:${"c".repeat(64)}`,
+  web: `ghcr.io/domeck/domeck-main-web@sha256:${"d".repeat(64)}`,
 };
 
 const NEW_IMAGES: ImageReferences = {
-  server: `ghcr.io/offgrid/offgrid-main-server@sha256:${"a".repeat(64)}`,
-  web: `ghcr.io/offgrid/offgrid-main-web@sha256:${"b".repeat(64)}`,
+  server: `ghcr.io/domeck/domeck-main-server@sha256:${"a".repeat(64)}`,
+  web: `ghcr.io/domeck/domeck-main-web@sha256:${"b".repeat(64)}`,
 };
 
 const REQUEST = {
@@ -126,7 +126,7 @@ const realBackup = (): BackupService =>
   );
 
 beforeAll(async () => {
-  root = await mkdtemp(join(tmpdir(), "offgrid-apply-it-"));
+  root = await mkdtemp(join(tmpdir(), "domeck-apply-it-"));
   database = await startTestDatabase();
   migrator = await connectAsMigrator(requireDatabase().migratorTarget);
   backupRoot = join(root, "backups");

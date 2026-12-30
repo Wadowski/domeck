@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Avatar, MaterialIcon, Text, VisuallyHidden, cssVar, initialsOf } from "@offgrid/ui";
+import { Avatar, MaterialIcon, Text, VisuallyHidden, cssVar, initialsOf } from "@domeck/ui";
 import {
   assigneeStatusNameStyle,
   assigneeStatusVisibleStyle,

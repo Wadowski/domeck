@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { notificationCategorySchema } from "@offgrid/contracts";
-import { CountPill, Select } from "@offgrid/ui";
+import { notificationCategorySchema } from "@domeck/contracts";
+import { CountPill, Select } from "@domeck/ui";
 import { useId } from "react";
 import { CATEGORY_SELECT_OPTIONS } from "../../../constants.js";
 import { toFilterOption } from "../../../to-filter-option.js";

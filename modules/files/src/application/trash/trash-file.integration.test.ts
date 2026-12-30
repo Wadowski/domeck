@@ -8,7 +8,7 @@ import { seedFolder } from "../../../test/seed-folder.js";
 import { seedRegularFile } from "../../../test/seed-regular-file.js";
 import { startFilesTestDatabase } from "../../../test/start-files-test-database.js";
 import type { FilesTestDatabase, SeedOwner } from "../../../test/types.js";
-import { createInMemoryFileStorage } from "@offgrid/file-storage";
+import { createInMemoryFileStorage } from "@domeck/file-storage";
 import { bodyOf } from "../../../test/version-fixtures.js";
 import { trashFile } from "./trash-file.js";
 import { listDriveChildren } from "../files/list-drive-children.js";
