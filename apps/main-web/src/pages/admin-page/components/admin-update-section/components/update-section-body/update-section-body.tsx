@@ -8,14 +8,16 @@ import { webSystemClient } from "../../../../../../api/web-api-client.js";
 import { adminNoticeStyle } from "../../../../styles.js";
 import { UpdateActionsRow } from "../../components/update-actions-row/update-actions-row.js";
 import { UpdateAvailabilityNote } from "../../components/update-availability-note/update-availability-note.js";
+import { UpdateChannelToggle } from "../../components/update-channel-toggle/update-channel-toggle.js";
 import { UpdateConfirmDialog } from "../../components/update-confirm-dialog/update-confirm-dialog.js";
 import { UpdateNightlyToggle } from "../../components/update-nightly-toggle/update-nightly-toggle.js";
 import { UpdateProgress } from "../../components/update-progress/update-progress.js";
 import { UpdateResult } from "../../components/update-result/update-result.js";
 import { UpdateVersionsRow } from "../../components/update-versions-row/update-versions-row.js";
+import { describeCheckError } from "../../describe-check-error.js";
 import { describeUpdateError } from "../../describe-update-error.js";
 import { findRunningStep } from "../../find-running-step.js";
-import type { UpdateErrorTextId } from "../../types.js";
+import type { CheckErrorTextId, UpdateErrorTextId } from "../../types.js";
 import type { UpdateSectionBodyProps } from "./types.js";
 
 export const UpdateSectionBody = ({
@@ -25,7 +27,7 @@ export const UpdateSectionBody = ({
   markRunning,
 }: UpdateSectionBodyProps) => {
   const [checking, setChecking] = useState(false);
-  const [checkFailed, setCheckFailed] = useState(false);
+  const [checkErrorTextId, setCheckErrorTextId] = useState<CheckErrorTextId>();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [applying, setApplying] = useState(false);
   const [applyErrorTextId, setApplyErrorTextId] = useState<UpdateErrorTextId>();
@@ -40,13 +42,13 @@ export const UpdateSectionBody = ({
     targetVersion !== null;
 
   const handleCheck = async () => {
-    setCheckFailed(false);
+    setCheckErrorTextId(undefined);
     setChecking(true);
     try {
       await webSystemClient.checkForUpdate();
       await reload();
-    } catch {
-      setCheckFailed(true);
+    } catch (error) {
+      setCheckErrorTextId(describeCheckError(error));
     } finally {
       setChecking(false);
     }
@@ -94,9 +96,9 @@ export const UpdateSectionBody = ({
         />
       )}
       {!running && <UpdateResult update={update} />}
-      {checkFailed && (
+      {checkErrorTextId !== undefined && (
         <div style={adminNoticeStyle}>
-          <Text variant="error" textId="admin.update.checkFailed" />
+          <Text variant="error" textId={checkErrorTextId} />
         </div>
       )}
       {applyErrorTextId !== undefined && (
@@ -105,6 +107,15 @@ export const UpdateSectionBody = ({
         </div>
       )}
       <UpdateNightlyToggle nightlyEnabled={update.nightlyEnabled} />
+      <UpdateChannelToggle
+        channel={update.channel}
+        disabled={running || checking || applying}
+        onSaved={async () => {
+          setCheckErrorTextId(undefined);
+          setApplyErrorTextId(undefined);
+          await reload();
+        }}
+      />
       {confirmOpen && targetVersion !== null && (
         <UpdateConfirmDialog
           version={targetVersion}

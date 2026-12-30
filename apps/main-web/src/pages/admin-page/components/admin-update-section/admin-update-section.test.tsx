@@ -14,6 +14,7 @@ vi.mock("../../../../api/web-api-client.js", () => ({
     checkForUpdate: vi.fn(),
     applyUpdate: vi.fn(),
     setNightlyUpdate: vi.fn(),
+    setReleaseChannel: vi.fn(),
   },
 }));
 
@@ -21,6 +22,7 @@ const updateMock = vi.mocked(webSystemClient.update);
 const checkMock = vi.mocked(webSystemClient.checkForUpdate);
 const applyMock = vi.mocked(webSystemClient.applyUpdate);
 const nightlyMock = vi.mocked(webSystemClient.setNightlyUpdate);
+const channelMock = vi.mocked(webSystemClient.setReleaseChannel);
 const deferred = <T,>() => {
   let resolve!: (value: T) => void;
   const promise = new Promise<T>((settle) => {
@@ -39,6 +41,7 @@ const systemUpdateWith = (overrides: Partial<SystemUpdate>): SystemUpdate => ({
   lastRun: null,
   running: false,
   nightlyEnabled: false,
+  channel: "stable",
   ...overrides,
 });
 
@@ -66,6 +69,7 @@ describe("AdminUpdateSection", () => {
     checkMock.mockReset();
     applyMock.mockReset();
     nightlyMock.mockReset();
+    channelMock.mockReset();
   });
 
   afterEach(() => {
@@ -111,6 +115,30 @@ describe("AdminUpdateSection", () => {
     await renderLoaded(availableUpdate);
 
     expect(updateButton()).toBeEnabled();
+  });
+
+  it("saves the release candidate choice and reloads the status", async () => {
+    await renderLoaded(systemUpdateWith({}));
+    channelMock.mockResolvedValue({ channel: "candidate" });
+    updateMock.mockResolvedValue(systemUpdateWith({ channel: "candidate" }));
+
+    fireEvent.click(screen.getByLabelText("Get release candidates", { exact: true }));
+
+    await waitFor(() =>
+      expect(screen.getByLabelText("Get release candidates", { exact: true })).toBeChecked(),
+    );
+    expect(channelMock).toHaveBeenCalledWith("candidate");
+  });
+
+  it("says the updater is too old when it cannot offer release candidates", async () => {
+    await renderLoaded(systemUpdateWith({ channel: "candidate" }));
+    checkMock.mockRejectedValue(new ApiError(409, "UPDATER_OUTDATED", "too old"));
+
+    fireEvent.click(checkButton());
+
+    expect(
+      await screen.findByText("The updater is too old for release candidates.", { exact: false }),
+    ).toBeInTheDocument();
   });
 
   it("explains that a too old version cannot update directly", async () => {

@@ -7,6 +7,7 @@ import { registerGetSystemUpdate } from "./register-get-system-update.js";
 import { registerGetUpdaterNightly } from "./register-get-updater-nightly.js";
 import { registerPostSystemUpdateApply } from "./register-post-system-update-apply.js";
 import { registerPostSystemUpdateCheck } from "./register-post-system-update-check.js";
+import { registerPutSystemUpdateChannel } from "./register-put-system-update-channel.js";
 import { registerPutSystemUpdateNightly } from "./register-put-system-update-nightly.js";
 
 export const registerSystemUpdateRoutes = (
@@ -17,5 +18,6 @@ export const registerSystemUpdateRoutes = (
   registerPostSystemUpdateCheck(api, context);
   registerPostSystemUpdateApply(api, context);
   registerPutSystemUpdateNightly(api, context);
+  registerPutSystemUpdateChannel(api, context);
   registerGetUpdaterNightly(api, context);
 };

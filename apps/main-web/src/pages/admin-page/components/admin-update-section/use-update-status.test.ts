@@ -26,6 +26,7 @@ const systemUpdateWith = (overrides: Partial<SystemUpdate>): SystemUpdate => ({
   lastRun: null,
   running: false,
   nightlyEnabled: false,
+  channel: "stable",
   ...overrides,
 });
 

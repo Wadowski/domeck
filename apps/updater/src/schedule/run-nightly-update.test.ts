@@ -10,7 +10,13 @@ import {
 import { createSilentLogger } from "../../test/silent-logger.js";
 import type { NightlyTickHarness } from "../../test/types.js";
 import { createRunLock } from "../run/create-run-lock.js";
-import type { ApplyRequest, HttpFetch, UpdateStatus, UpdaterServices } from "../types.js";
+import type {
+  ApplyRequest,
+  HttpFetch,
+  NightlySetting,
+  UpdateStatus,
+  UpdaterServices,
+} from "../types.js";
 import { runNightlyUpdate } from "./run-nightly-update.js";
 
 const RUNNING_VERSION = "1.2.3";
@@ -64,12 +70,12 @@ const buildHarness = (
 
 const settingReturning =
   (enabled: boolean, reads: number[] = []) =>
-  async (): Promise<boolean> => {
+  async (): Promise<NightlySetting> => {
     reads.push(1);
-    return enabled;
+    return { enabled, channel: "stable" };
   };
 
-const failingSetting = async (): Promise<boolean> => {
+const failingSetting = async (): Promise<NightlySetting> => {
   throw new Error("nightly setting could not be read");
 };
 

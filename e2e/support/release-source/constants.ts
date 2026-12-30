@@ -36,6 +36,8 @@ export const GOOD_RELEASE_VERSIONS = ["1.1.0", "1.2.0", "1.3.0"] as const;
 
 export const FAILING_RELEASE_VERSION = "1.9.0";
 
+export const CANDIDATE_RELEASE_VERSION = "2.0.0-rc.1";
+
 export const FAKE_IMAGE_OWNER = "offgrid-e2e";
 
 export const MANIFEST_IMAGE_HOST = "ghcr.io";

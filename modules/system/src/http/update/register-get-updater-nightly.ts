@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { systemRoutes } from "@offgrid/contracts";
-import { matchesBearerToken, sendError } from "@offgrid/http";
+import { systemRoutes, updaterNightlyQuerySchema } from "@offgrid/contracts";
+import { matchesBearerToken, sendError, sendValidationFailed } from "@offgrid/http";
 import type { FastifyInstance } from "fastify";
 import { readNightlyForUpdater } from "../../application/update/read-nightly-for-updater.js";
 import { UPDATE_ERROR_RESPONSES } from "../../constants.js";
@@ -24,6 +24,11 @@ export const registerGetUpdaterNightly = (
         .header("www-authenticate", "Bearer")
         .send({ code: "UNAUTHENTICATED", message: "The updater token is missing or wrong" });
     }
-    return reply.code(200).send(await readNightlyForUpdater(db));
+    const query = updaterNightlyQuerySchema.safeParse(request.query);
+    if (!query.success) {
+      return sendValidationFailed(reply, query.error);
+    }
+    const acceptsCandidate = query.data.accepts === "candidate";
+    return reply.code(200).send(await readNightlyForUpdater(db, acceptsCandidate));
   });
 };

@@ -23,5 +23,6 @@ export const readUpdateOverview = async (
     lastRun: update,
     running,
     nightlyEnabled: settings.nightlyEnabled,
+    channel: settings.releaseChannel,
   };
 };

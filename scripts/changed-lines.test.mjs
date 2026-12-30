@@ -45,3 +45,26 @@ test("changedLineMap reports the lines a commit adds to a tracked file", () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("changedLineMap compares a branch off next with next, not with main", () => {
+  const root = mkdtempSync(join(tmpdir(), "changed-lines-"));
+  try {
+    const run = (args) => execFileSync("git", args, { cwd: root, stdio: "pipe" });
+    const commit = (name) => {
+      writeFileSync(join(root, name), "one\n");
+      run(["add", name]);
+      run(["commit", "-qm", name]);
+    };
+    run(["init", "-q", "-b", "main"]);
+    run(["config", "user.email", "test@example.invalid"]);
+    run(["config", "user.name", "test"]);
+    commit("base.ts");
+    run(["update-ref", "refs/remotes/origin/main", "HEAD"]);
+    commit("on-next.ts");
+    run(["update-ref", "refs/remotes/origin/next", "HEAD"]);
+    commit("feature.ts");
+    assert.deepEqual([...changedLineMap(root).keys()], ["feature.ts"]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

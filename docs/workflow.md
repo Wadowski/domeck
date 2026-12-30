@@ -4,10 +4,10 @@ This page describes how work moves from a Linear issue to a merged pull request.
 
 ## Branches and commits
 
-- Branch names are the Linear `gitBranchName`, for example `dwadoch/og-24-add-pr-template-issue-conventions-and-agent-workflow-doc`. Create the branch from an up-to-date `main`.
+- Branch names are the Linear `gitBranchName`, for example `dwadoch/og-24-add-pr-template-issue-conventions-and-agent-workflow-doc`. Create the branch for a feature from an up-to-date `next`, and for a production fix from an up-to-date `main` (see [Branches](../CONTRIBUTING.md#branches)).
 - Commit messages are an imperative summary with the issue key at the end, for example `Add PR template and workflow guide (OG-24)`. Use `git log` to match the style of recent commits.
 - Every commit is signed off with `git commit -s` ([CONTRIBUTING.md](../CONTRIBUTING.md)). Check the range with `pnpm dco:check`.
-- Agents never push to `main` and never force-push. Changes reach `main` through a pull request.
+- Agents never push to `main` or `next` and never force-push. Changes reach both through a pull request.
 
 ## Writing a Linear issue
 
@@ -88,17 +88,17 @@ The [linear-issue](../.claude/skills/linear-issue/SKILL.md) skill runs the whole
 3. The main session runs `pnpm verify` and the reviewers once in parallel, has all Blocking findings fixed in one pass, and opens the pull request.
 4. The session watches the pull request and has CI failures fixed. CI posts one contact sheet per screen to the issue for the feature files the pull request changes, and those are checked against the design. You reply "merge"; `pnpm wt:cleanup <branch>` removes the worktree and branch, and the issues this one blocked move to Todo once nothing else blocks them.
 
-Rules marked `[lint]` in [.claude/rules](../.claude/rules/) are enforced by `pnpm check:rules`, which compares the lines your branch adds with `origin/main`. The other rules are checked by the reviewers.
+Rules marked `[lint]` in [.claude/rules](../.claude/rules/) are enforced by `pnpm check:rules`, which compares the lines your branch adds with whichever of `origin/main` and `origin/next` it started from. The other rules are checked by the reviewers.
 
 ## Owner steps
 
 These steps happen in the web interfaces and cannot be set from code. The owner does them once:
 
 - Link the Linear and GitHub integration in Linear's settings, so pull requests attach to issues and merged pull requests move issues to Done.
-- Mark the required CI checks in **Settings → Branches** for `main`, as listed in [docs/ci.md](ci.md).
+- Mark the required CI checks in **Settings → Branches** for `main` and `next`, as listed in [docs/ci.md](ci.md).
 
 ## Rules for agents
 
-- Do not push to `main` and do not force-push.
+- Do not push to `main` or `next` and do not force-push.
 - Do not change CI, branch protection or agent settings to make a change pass. Fix the cause ([CLAUDE.md](../CLAUDE.md)).
 - Do not skip or weaken tests, lint rules or hooks, and do not use `--no-verify`.

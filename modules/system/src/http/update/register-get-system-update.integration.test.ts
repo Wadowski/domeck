@@ -70,6 +70,7 @@ describe("GET /api/system/update", () => {
       lastRun: null,
       running: false,
       nightlyEnabled: false,
+      channel: "stable",
     });
   });
 

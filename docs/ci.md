@@ -1,6 +1,6 @@
 # Continuous integration
 
-`.github/workflows/ci.yml` runs on every pull request, on every push to `main`,
+`.github/workflows/ci.yml` runs on every pull request, on every push to `main` or `next`,
 every night and on manual dispatch. The pull request jobs run on each change;
 the end-to-end full suite runs on `main` and at night. Each job runs one command from the repository root, and you can run
 the same command locally to reproduce a failure. A superseded run for the same
@@ -87,7 +87,7 @@ pnpm store is cached by `actions/setup-node`. Remote caching is not enabled.
 
 ## Required checks
 
-Mark these checks as required in branch protection for `main`. This is a
+Mark these checks as required in branch protection for `main` and `next`. This is a
 repository setting the owner applies by hand in **Settings → Branches**. Use the
 job names above exactly as they appear in the check list:
 
@@ -115,4 +115,4 @@ the required checks list. Keep the local command here in step with the job.
 
 ## Release workflow
 
-`.github/workflows/release.yml` runs when a `vX.Y.Z` tag is pushed, or when someone runs it by hand on `main` with a version. A run by hand requires a successful CI run on that commit and creates the tag itself. It publishes the server and web images to GitHub Container Registry and creates the GitHub Release with the release manifest and the install script's files (`docker-compose.production.yml`, `production.env.example` and `SHA256SUMS`). It is not part of the pull request checks. See [Cutting a release](../CONTRIBUTING.md#cutting-a-release).
+`.github/workflows/release.yml` runs when a `vX.Y.Z`, `vX.Y.Z-rc.N` or `vX.Y.Z-beta.N` tag is pushed, or when someone runs it by hand with a version, on `main` for a stable release and on `next` for a pre-release. A run by hand requires a successful CI run on that commit and creates the tag itself. It publishes the server and web images to GitHub Container Registry and creates the GitHub Release with the release manifest and the install script's files (`docker-compose.production.yml`, `production.env.example` and `SHA256SUMS`). It is not part of the pull request checks. See [Cutting a release](../CONTRIBUTING.md#cutting-a-release).

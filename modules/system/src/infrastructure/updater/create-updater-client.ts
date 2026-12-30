@@ -11,6 +11,6 @@ export const createUpdaterClient = (
   fetcher: Fetcher = fetch,
 ): UpdaterClient => ({
   readStatus: () => readUpdaterStatus(settings, fetcher),
-  checkForUpdate: () => requestUpdaterCheck(settings, fetcher),
+  checkForUpdate: (channel) => requestUpdaterCheck(settings, fetcher, channel),
   applyUpdate: (version) => requestUpdaterApply(settings, fetcher, version),
 });

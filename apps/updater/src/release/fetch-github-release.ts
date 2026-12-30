@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { GITHUB_API_HEADERS } from "../constants.js";
 import type { HttpFetch } from "../types.js";
 import { ReleaseSourceError } from "./errors/release-source-error.js";
 import { fetchAllowingHosts } from "./fetch-allowing-hosts.js";
@@ -16,7 +17,7 @@ export const fetchGithubRelease = async (
   const response = await fetchAllowingHosts(
     httpFetch,
     releaseApiUrl(apiBaseUrl, repository, version),
-    { accept: "application/vnd.github+json", "user-agent": "offgrid-updater" },
+    GITHUB_API_HEADERS,
     [new URL(apiBaseUrl).hostname],
   );
   if (!response.ok) {

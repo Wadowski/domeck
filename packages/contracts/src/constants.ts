@@ -48,7 +48,12 @@ export const MAIL_PROVIDER_BY_DOMAIN: ReadonlyMap<string, (typeof MAIL_PROVIDERS
     ["fastmail.fm", "fastmail"],
   ]);
 
-export const RELEASE_VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+export const RELEASE_VERSION_PATTERN =
+  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(beta|rc)\.[1-9]\d*)?$/;
+
+export const PRERELEASE_STAGE_ORDER = ["beta", "rc"] as const;
+
+export const RELEASE_CHANNELS = ["stable", "candidate"] as const;
 
 export const GIT_COMMIT_PATTERN = /^[0-9a-f]{40}$/;
 
@@ -108,6 +113,7 @@ export const UPDATE_ERROR_CODES = [
   "UPDATE_ALREADY_RUNNING",
   "NO_UPDATE_AVAILABLE",
   "UPDATE_NOT_ALLOWED",
+  "UPDATER_OUTDATED",
 ] as const;
 
 export const NOTE_TITLE_MAX_LENGTH = 200;

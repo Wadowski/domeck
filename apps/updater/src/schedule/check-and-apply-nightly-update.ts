@@ -10,16 +10,16 @@ export const checkAndApplyNightlyUpdate = async (
   services: UpdaterServices,
   readNightlySetting: ReadNightlySetting,
 ): Promise<NightlyRunResult> => {
-  const enabled = await readNightlySetting().catch(() => null);
-  if (enabled === null) {
+  const setting = await readNightlySetting().catch(() => null);
+  if (setting === null) {
     services.logger.warn("nightly setting could not be read, nightly update skipped");
     return "setting_unreadable";
   }
-  if (!enabled) {
+  if (!setting.enabled) {
     services.logger.debug("nightly update is off");
     return "disabled";
   }
-  const context = await loadReleaseContext(services, null);
+  const context = await loadReleaseContext(services, null, setting.channel);
   if (!context.ok) {
     return "release_unavailable";
   }

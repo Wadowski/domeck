@@ -5,13 +5,17 @@ import { systemUpdateSchema } from "@offgrid/contracts";
 import { createBdd } from "playwright-bdd";
 import { ensureRunAdmin, signInWith } from "../support/factories/instance-admin.js";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";
-import { FAILING_RELEASE_VERSION } from "../support/release-source/constants.js";
+import {
+  CANDIDATE_RELEASE_VERSION,
+  FAILING_RELEASE_VERSION,
+} from "../support/release-source/constants.js";
 import { ensureReleaseSource } from "../support/release-source/ensure-release-source.js";
 import { readLatestVersion } from "../support/release-source/read-latest-version.js";
 import { releaseSourceDirectory } from "../support/release-source/release-source-directory.js";
 import { breakBackups } from "../support/system-update/break-backups.js";
 import { checkForUpdatesOnScreen } from "../support/system-update/check-for-updates-on-screen.js";
 import {
+  CHANNEL_TOGGLE_ID,
   CHECK_BUTTON_ID,
   NIGHTLY_TOGGLE_ID,
   PROGRESS_ID,
@@ -28,6 +32,7 @@ import { openSystemUpdateScreen } from "../support/system-update/open-system-upd
 import { readRunningVersion } from "../support/system-update/read-running-version.js";
 import { requestedReleaseHosts } from "../support/system-update/requested-release-hosts.js";
 import { requestNightlyUpdate } from "../support/system-update/request-nightly-update.js";
+import { requestReleaseChannel } from "../support/system-update/request-release-channel.js";
 import { requestUpdateApply } from "../support/system-update/request-update-apply.js";
 import { requestUpdateCheck } from "../support/system-update/request-update-check.js";
 import { requestUpdateOverview } from "../support/system-update/request-update-overview.js";
@@ -60,6 +65,9 @@ After(async ({ world }) => {
   }
   if (update?.nightlyTouched === true) {
     await requestNightlyUpdate(world.api, await ensureRunAdmin(world.api), false);
+  }
+  if (update?.channelTouched === true) {
+    await requestReleaseChannel(world.api, await ensureRunAdmin(world.api), "stable");
   }
   const hosts = await requestedReleaseHosts();
   expect(hosts.filter((host) => host !== expectedReleaseHost())).toEqual([]);
@@ -191,4 +199,43 @@ Then("the nightly automatic update is turned off", async ({ page }) => {
 Then("the nightly automatic update is turned on", async ({ page }) => {
   await page.reload();
   await expect(page.getByTestId(NIGHTLY_TOGGLE_ID)).toBeChecked();
+});
+
+Given("a release candidate is available", async () => {
+  await ensureReleaseSource();
+});
+
+When("I turn on release candidates", async ({ page, world }) => {
+  await openSystemUpdateScreen(page, await runAdminAccount(world.api));
+  updateWorldOf(world).channelTouched = true;
+  await page.getByTestId(CHANNEL_TOGGLE_ID).check();
+  await expect(page.getByTestId(CHANNEL_TOGGLE_ID)).toBeEnabled();
+  await page.reload();
+  await expect(page.getByTestId(CHANNEL_TOGGLE_ID)).toBeChecked();
+});
+
+When("I try to turn on release candidates", async ({ world }) => {
+  const { session } = await memberSession(world);
+  const response = await requestReleaseChannel(world.api, session, "candidate");
+  world.response = { status: response.status(), body: await response.json() };
+});
+
+Then("the choice of release candidates is refused", async ({ world }) => {
+  expect(world.response?.status).toBe(403);
+});
+
+When("I check for updates", async ({ page }) => {
+  await page.getByTestId(CHECK_BUTTON_ID).click();
+});
+
+Then("release candidates are turned off", async ({ page }) => {
+  await expect(page.getByTestId(CHANNEL_TOGGLE_ID)).not.toBeChecked();
+});
+
+Then("the release candidate is not offered", async ({ page }) => {
+  await expect(updateSection(page)).not.toContainText(CANDIDATE_RELEASE_VERSION);
+});
+
+Then("the release candidate is offered", async ({ page }) => {
+  await expect(updateSection(page)).toContainText(`Latest version${CANDIDATE_RELEASE_VERSION}`);
 });

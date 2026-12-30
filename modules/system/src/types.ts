@@ -1,8 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import type { ReleaseChannel } from "@offgrid/contracts";
 import type { ModuleDatabase } from "@offgrid/db";
 import type {
+  systemUpdateChannelSchema,
+  updaterNightlySchema,
   systemUpdateApplyResultSchema,
   systemUpdateCheckSchema,
   systemUpdateErrorCodeSchema,
@@ -52,7 +55,7 @@ export interface UpdaterStatusReply {
 
 export interface UpdaterClient {
   readStatus(): Promise<UpdaterStatusReply>;
-  checkForUpdate(): Promise<UpdaterCheck>;
+  checkForUpdate(channel: ReleaseChannel): Promise<UpdaterCheck>;
   applyUpdate(version: string): Promise<UpdateApplyResult>;
 }
 
@@ -70,6 +73,7 @@ export interface UpdateSettingsRow {
   readonly updateAvailable: boolean | null;
   readonly updateAllowed: boolean | null;
   readonly checkedAt: Date | null;
+  readonly releaseChannel: ReleaseChannel;
 }
 
 export interface UpdateCheckRecord {
@@ -102,3 +106,7 @@ export type SystemUpdateOverview = z.infer<typeof systemUpdateSchema>;
 export type SystemUpdateCheck = z.infer<typeof systemUpdateCheckSchema>;
 
 export type SystemNightlySetting = z.infer<typeof systemUpdateNightlySchema>;
+
+export type SystemChannelSetting = z.infer<typeof systemUpdateChannelSchema>;
+
+export type UpdaterNightlySetting = z.infer<typeof updaterNightlySchema>;

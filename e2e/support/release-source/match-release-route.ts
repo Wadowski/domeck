@@ -9,11 +9,15 @@ const ROUTES: readonly {
   build: (match: RegExpMatchArray) => ReleaseRoute;
 }[] = [
   {
+    pattern: new RegExp(`^/repos/${RELEASE_REPOSITORY_PATH}/releases$`),
+    build: () => ({ kind: "release-list" }),
+  },
+  {
     pattern: new RegExp(`^/repos/${RELEASE_REPOSITORY_PATH}/releases/latest$`),
     build: () => ({ kind: "latest-release" }),
   },
   {
-    pattern: new RegExp(`^/repos/${RELEASE_REPOSITORY_PATH}/releases/tags/v([0-9.]+)$`),
+    pattern: new RegExp(`^/repos/${RELEASE_REPOSITORY_PATH}/releases/tags/v([0-9A-Za-z.-]+)$`),
     build: (match) => ({ kind: "tagged-release", version: match[1] ?? "" }),
   },
   {
@@ -26,7 +30,7 @@ const ROUTES: readonly {
   },
   {
     pattern: new RegExp(
-      `^/${RELEASE_REPOSITORY_PATH}/releases/download/v([0-9.]+)/([A-Za-z0-9._-]+)$`,
+      `^/${RELEASE_REPOSITORY_PATH}/releases/download/v([0-9A-Za-z.-]+)/([A-Za-z0-9._-]+)$`,
     ),
     build: (match) => ({
       kind: "versioned-download",

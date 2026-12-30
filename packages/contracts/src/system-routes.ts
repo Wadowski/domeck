@@ -7,5 +7,6 @@ export const systemRoutes = {
   updateCheck: "/system/update/check",
   updateApply: "/system/update/apply",
   updateNightly: "/system/update/nightly",
+  updateChannel: "/system/update/channel",
   updaterNightly: "/system/updater/nightly",
 } as const;

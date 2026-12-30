@@ -4,13 +4,17 @@
 import { z } from "zod";
 import { RELEASE_VERSION_PATTERN } from "./constants.js";
 
-export const updaterCheckSchema = z.strictObject({
+const updateCheckResultSchema = z.strictObject({
   currentVersion: z.string().regex(RELEASE_VERSION_PATTERN),
   latestVersion: z.string().regex(RELEASE_VERSION_PATTERN),
   updateAvailable: z.boolean(),
   updateAllowed: z.boolean(),
 });
 
-export const systemUpdateCheckSchema = updaterCheckSchema.extend({
+export const updaterCheckSchema = updateCheckResultSchema.extend({
+  channel: z.literal("candidate").optional(),
+});
+
+export const systemUpdateCheckSchema = updateCheckResultSchema.extend({
   checkedAt: z.iso.datetime(),
 });

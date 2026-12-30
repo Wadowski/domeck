@@ -7,10 +7,12 @@ on:
   push:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]+"
   workflow_dispatch:
     inputs:
       version:
-        description: Version to release from main, as X.Y.Z
+        description: X.Y.Z to release from main, or X.Y.Z-rc.N or X.Y.Z-beta.N to release from next
         required: true
         type: string
 
@@ -32,6 +34,8 @@ jobs:
       version: ${{ steps.parse.outputs.version }}
       tag: ${{ steps.parse.outputs.tag }}
       owner: ${{ steps.parse.outputs.owner }}
+      branch: ${{ steps.parse.outputs.branch }}
+      prerelease: ${{ steps.parse.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v4.2.2
         with:
@@ -43,43 +47,77 @@ jobs:
           REPOSITORY_OWNER: ${{ github.repository_owner }}
         run: |
           version="${TAG#v}"
-          if ! printf '%s' "$version" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
-            echo "tag $TAG is not vX.Y.Z" >&2
+          if ! printf '%s' "$version" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(beta|rc)\.[1-9][0-9]*)?$'; then
+            echo "tag $TAG is not vX.Y.Z, vX.Y.Z-rc.N or vX.Y.Z-beta.N" >&2
             exit 1
           fi
+          case "$version" in
+            *-*) branch=next prerelease=true ;;
+            *) branch=main prerelease=false ;;
+          esac
           owner=$(printf '%s' "$REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
           {
             echo "version=$version"
             echo "tag=v$version"
             echo "owner=$owner"
+            echo "branch=$branch"
+            echo "prerelease=$prerelease"
           } >> "$GITHUB_OUTPUT"
-      - name: check that a manual release starts from main
+      - name: check that a manual release starts from the release branch
         if: github.event_name == 'workflow_dispatch'
+        env:
+          BRANCH: ${{ steps.parse.outputs.branch }}
         run: |
-          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
-            echo "run this workflow from main, not $GITHUB_REF" >&2
+          if [ "$GITHUB_REF" != "refs/heads/$BRANCH" ]; then
+            echo "run this workflow from $BRANCH, not $GITHUB_REF" >&2
             exit 1
           fi
       - name: check that CI passed on the commit
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.parse.outputs.branch }}
         run: |
-          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&event=push&status=success" --jq .total_count)
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=$BRANCH&event=push&status=success" --jq .total_count)
           if [ "$passed" -eq 0 ]; then
             echo "CI has not passed on $GITHUB_SHA" >&2
             exit 1
           fi
-      - name: check that the tagged commit is on main
-        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: check that the tagged commit is on the release branch
+        env:
+          BRANCH: ${{ steps.parse.outputs.branch }}
+        run: git merge-base --is-ancestor "$GITHUB_SHA" "origin/$BRANCH"
       - name: check that the version is not below the minimum update version
         env:
           VERSION: ${{ steps.parse.outputs.version }}
         run: |
           minimum=$(tr -d '[:space:]' < MINIMUM_UPDATE_FROM)
-          highest=$(printf '%s\n%s\n' "$minimum" "$VERSION" | sort -V | tail -n 1)
-          if [ "$highest" != "$VERSION" ]; then
+          core="${VERSION%%-*}"
+          highest=$(printf '%s\n%s\n' "$minimum" "$core" | sort -V | tail -n 1)
+          if [ "$highest" != "$core" ]; then
             echo "version $VERSION is below the minimum update version $minimum" >&2
+            exit 1
+          fi
+      - name: check that a pre-release is ahead of the stable line
+        if: steps.parse.outputs.prerelease == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.parse.outputs.version }}
+        run: |
+          core="${VERSION%%-*}"
+          if [ "$core" = "$(tr -d '[:space:]' < MINIMUM_UPDATE_FROM)" ]; then
+            echo "version $VERSION is below the minimum update version $core" >&2
+            exit 1
+          fi
+          stable=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.prerelease or .draft | not) | .tag_name')
+          highest=$(printf '%s\n' "$stable" | sed 's/^v//' | sort -V | tail -n 1)
+          if [ -z "$highest" ]; then
+            exit 0
+          fi
+          line="${core%.*}"
+          stable_line="${highest%.*}"
+          if [ "$line" = "$stable_line" ] || [ "$(printf '%s\n%s\n' "$line" "$stable_line" | sort -V | tail -n 1)" != "$line" ]; then
+            echo "pre-release $VERSION must be at least one minor ahead of the stable release $highest" >&2
             exit 1
           fi
       - name: check that no release exists for the tag
@@ -138,7 +176,7 @@ jobs:
             latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ needs.verify-tag.outputs.tag }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ needs.verify-tag.outputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.verify-tag.outputs.tag }},enable=${{ needs.verify-tag.outputs.prerelease != 'true' }}
       - id: build
         name: build and push server image for amd64 and arm64
         uses: docker/build-push-action@v6.18.0
@@ -180,7 +218,7 @@ jobs:
             latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ needs.verify-tag.outputs.tag }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ needs.verify-tag.outputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.verify-tag.outputs.tag }},enable=${{ needs.verify-tag.outputs.prerelease != 'true' }}
       - id: build
         name: build and push web image for amd64 and arm64
         uses: docker/build-push-action@v6.18.0
@@ -220,7 +258,7 @@ jobs:
             latest=false
           tags: |
             type=semver,pattern={{version}},value=${{ needs.verify-tag.outputs.tag }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ needs.verify-tag.outputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.verify-tag.outputs.tag }},enable=${{ needs.verify-tag.outputs.prerelease != 'true' }}
       - id: build
         name: build and push updater image for amd64 and arm64
         uses: docker/build-push-action@v6.18.0
@@ -267,4 +305,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.verify-tag.outputs.tag }}
-        run: gh release create "$TAG" release-manifest.json docker-compose.production.yml production.env.example install.sh SHA256SUMS --verify-tag --title "OffGrid $TAG" --generate-notes
+          PRERELEASE: ${{ needs.verify-tag.outputs.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then
+            set -- --prerelease --latest=false
+          else
+            previous=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null) || previous=""
+            set --
+            if [ -n "$previous" ]; then
+              set -- --notes-start-tag "$previous"
+            fi
+          fi
+          gh release create "$TAG" release-manifest.json docker-compose.production.yml production.env.example install.sh SHA256SUMS --verify-tag --title "OffGrid $TAG" --generate-notes "$@"

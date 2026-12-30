@@ -111,9 +111,23 @@ Use `pnpm format` to fix formatting. Use `pnpm changeset` when a published packa
 - Describe what changed, why, and how you tested it.
 - The owner reviews every change, as set out in [.github/CODEOWNERS](.github/CODEOWNERS).
 
+## Branches
+
+| Branch | Holds                                     | Takes pull requests for                             | Releases cut from it                            |
+| ------ | ----------------------------------------- | --------------------------------------------------- | ----------------------------------------------- |
+| `main` | What production runs                      | Fixes for production, and documentation and tooling | Stable, `vX.Y.Z`                                |
+| `next` | `main` plus the features not released yet | New features                                        | Pre-releases, `vX.Y.Z-rc.N` and `vX.Y.Z-beta.N` |
+
+- Start a feature from `next` and a production fix from `main`. Open the pull request against the branch you started from, and squash-merge it.
+- After a fix lands on `main`, merge `main` into `next` through a pull request and use **Create a merge commit**. Installations on a release candidate get the fix only with the next candidate.
+- To release the features, open a pull request from `next` into `main` and use **Create a merge commit**. A squash would make the same changes conflict the next time.
+- A migration or event version that is part of a published pre-release is released. Never edit it; add a new one.
+- A pre-release is at least one minor version ahead of the newest stable release, for example `1.3.0-rc.1` while `1.2.x` is stable, so that a fix on `main` never overtakes it. The release workflow checks this.
+- Turn on **Settings → General → Require contributors to sign off on web-based commits**, so that the merge commits made on GitHub pass the DCO check.
+
 ## Cutting a release
 
-A release is a `vX.Y.Z` tag on a commit of `main`. The release workflow in `.github/workflows/release.yml` does the rest.
+A stable release is a `vX.Y.Z` tag on a commit of `main`. A release candidate or beta is a `vX.Y.Z-rc.N` or `vX.Y.Z-beta.N` tag on a commit of `next`. The release workflow in `.github/workflows/release.yml` does the rest. The steps below use a stable release; for a pre-release, use `next` in place of `main` and the pre-release version.
 
 1. Make sure `main` is green and contains the change to release.
 2. Change `MINIMUM_UPDATE_FROM` only when installations older than the new version cannot update through it, for example after a migration that cannot be skipped. The file holds one semver line and starts at `0.0.0`.
@@ -131,13 +145,23 @@ A release is a `vX.Y.Z` tag on a commit of `main`. The release workflow in `.git
    git push origin v1.2.3
    ```
 
-4. The workflow refuses the tag if it is not on `main`, if the version is below `MINIMUM_UPDATE_FROM`, or if a release for the tag already exists. Otherwise it builds `offgrid-main-server`, `offgrid-main-web` and `offgrid-updater` for `linux/amd64` and `linux/arm64`, pushes them to `ghcr.io/<owner>/offgrid-main-server`, `ghcr.io/<owner>/offgrid-main-web` and `ghcr.io/<owner>/offgrid-updater` with the tags `1.2.3` and `1.2`, and creates a GitHub Release with `release-manifest.json`, `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` attached. The last three are the install script's files; `SHA256SUMS` holds their SHA-256 checksums, which the install script checks before it uses them.
+4. The workflow refuses a stable tag that is not on `main` and a pre-release tag that is not on `next`. It also refuses it if the version is below `MINIMUM_UPDATE_FROM`, or if a release for the tag already exists. Otherwise it builds `offgrid-main-server`, `offgrid-main-web` and `offgrid-updater` for `linux/amd64` and `linux/arm64`, pushes them to `ghcr.io/<owner>/offgrid-main-server`, `ghcr.io/<owner>/offgrid-main-web` and `ghcr.io/<owner>/offgrid-updater` with the tags `1.2.3` and `1.2` (a pre-release gets only its full version, and its GitHub Release is marked as a pre-release), and creates a GitHub Release with `release-manifest.json`, `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` attached. The last three are the install script's files; `SHA256SUMS` holds their SHA-256 checksums, which the install script checks before it uses them.
 5. On the first push GitHub creates the three packages as private. Set each package to public in the repository's package settings, or the updater cannot pull the images without credentials.
+
+### Who gets a pre-release
+
+Only an installation whose admin turned on **Get release candidates** under **Settings, Software update**, or whose owner installed it by name:
+
+```bash
+sudo OFFGRID_VERSION=1.3.0-rc.1 sh install.sh
+```
+
+Use the `install.sh` attached to the release you install. An installation set up before release candidates existed has an updater that does not know the channel: run the new `install.sh` once with `OFFGRID_VERSION` set to the version it runs. Its nightly update keeps installing stable releases until then.
 
 The workflow never pushes a `latest` tag. Images are referenced by digest in the manifest, and the manifest is not signed yet; see [ADR 0032](docs/adr/0032-outbound-update-check-and-image-pull.md).
 
 ### Release from GitHub Actions
 
-Instead of step 3, open the **Release** workflow in the Actions tab, choose **Run workflow** on `main` and enter the version, for example `1.2.3`. The run stops unless the CI workflow passed on that commit of `main`. It then creates an annotated `v1.2.3` tag and continues as in step 4. This tag is not signed, so use step 3 when you need a signed tag.
+Instead of step 3, open the **Release** workflow in the Actions tab, choose **Run workflow** on `main` and enter the version, for example `1.2.3`, or on `next` with a version such as `1.3.0-rc.1`. The run stops unless the CI workflow passed on that commit of the branch. It then creates an annotated `v1.2.3` tag and continues as in step 4. This tag is not signed, so use step 3 when you need a signed tag.
 
 To rehearse the release on a fork, enable Actions on the fork and push a `vX.Y.Z` tag to its `main`. Delete the fork's release and package versions afterwards. A bad release is never fixed by re-pushing its tag: delete the GitHub Release and the package version, then cut the next patch version.

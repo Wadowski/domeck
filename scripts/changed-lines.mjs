@@ -14,6 +14,8 @@ const CHANGED_LINES_DIFF_ARGS = [
   "--diff-algorithm=patience",
 ];
 
+const INTEGRATION_BRANCHES = ["origin/main", "origin/next"];
+
 const HUNK_HEADER = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/;
 
 const git = (root, args) =>
@@ -35,7 +37,12 @@ export const commonDir = (root) =>
 
 export const resolveBase = (root) => {
   if (process.env.BASE_REF) return process.env.BASE_REF;
-  return tryGit(root, ["rev-parse", "--verify", "origin/main"]) ? "origin/main" : "main";
+  const [closest] = INTEGRATION_BRANCHES.filter((ref) =>
+    tryGit(root, ["rev-parse", "--verify", "--quiet", ref]),
+  )
+    .map((ref) => ({ ref, ahead: Number(tryGit(root, ["rev-list", "--count", `${ref}..HEAD`])) }))
+    .sort((left, right) => left.ahead - right.ahead);
+  return closest?.ref ?? "main";
 };
 
 export const parseChangedLines = (diffText) => {

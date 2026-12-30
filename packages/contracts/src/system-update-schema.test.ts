@@ -14,6 +14,7 @@ const buildUpdate = () => ({
   lastRun: null,
   running: false,
   nightlyEnabled: false,
+  channel: "stable",
 });
 
 describe("systemUpdateSchema", () => {
