@@ -4,7 +4,7 @@
 
 ## Context
 
-[OG-234](https://linear.app/offgridos/issue/OG-234) lets a person mention another person in a note, and that person gets an inbox notice. [ADR 0053](0053-notes-module.md) stores mentions in `notes.note_mention`, and [ADR 0054](0054-note-sharing.md) lets sharees edit notes. Two questions were open: how a mention is written, and who may be mentioned. [ADR 0023](0023-display-names-visible-to-family-members.md) and [ADR 0054](0054-note-sharing.md) limit whose display name a person may see.
+[OG-234](https://linear.app/domeck/issue/OG-234) lets a person mention another person in a note, and that person gets an inbox notice. [ADR 0053](0053-notes-module.md) stores mentions in `notes.note_mention`, and [ADR 0054](0054-note-sharing.md) lets sharees edit notes. Two questions were open: how a mention is written, and who may be mentioned. [ADR 0023](0023-display-names-visible-to-family-members.md) and [ADR 0054](0054-note-sharing.md) limit whose display name a person may see.
 
 ## Decision
 
@@ -14,7 +14,7 @@ A mention is plain text `@Display Name`. The name is matched case-insensitively 
 
 If two members of the audience share a display name, the mention is ambiguous and is ignored. No guess is made and no notice is sent.
 
-A plain-text syntax needs no token format, so the web mention picker ([OG-247](https://linear.app/offgridos/issue/OG-247)) can insert the same text later without a contract change. Rejected: a `@[Name](user:uuid)` token, which leaks ids into the text and fixes a format before the picker design; resolving names across all accounts, which would tell any signed-in user who exists.
+A plain-text syntax needs no token format, so the web mention picker ([OG-247](https://linear.app/domeck/issue/OG-247)) can insert the same text later without a contract change. Rejected: a `@[Name](user:uuid)` token, which leaks ids into the text and fixes a format before the picker design; resolving names across all accounts, which would tell any signed-in user who exists.
 
 ### 2. Audience
 
@@ -56,5 +56,5 @@ A mention never grants access. The sync writes no share row and no membership ro
 - The notice reveals a display name, which is an exception to [ADR 0023](0023-display-names-visible-to-family-members.md) for the people who share a note, as [ADR 0054](0054-note-sharing.md) allows for the share picker.
 - A name typed as plain text may match a mention that the author did not intend. The longest-name and ambiguity rules limit this. A mention is only ever a notice; it grants nothing.
 - Name snapshots can go stale after a rename. This is accepted.
-- The web picker ([OG-247](https://linear.app/offgridos/issue/OG-247)) inserts the plain text of section 1 and needed no contract change. Its matching rules are a copy in `apps/main-web/src/notes/editor/`, because the web may not import `modules/`. A change to section 1 must change both copies.
+- The web picker ([OG-247](https://linear.app/domeck/issue/OG-247)) inserts the plain text of section 1 and needed no contract change. Its matching rules are a copy in `apps/main-web/src/notes/editor/`, because the web may not import `modules/`. A change to section 1 must change both copies.
 - Mention removal notices, `@all`, group mentions and backfill of existing notes are not part of this decision.

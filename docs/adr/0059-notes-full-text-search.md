@@ -4,7 +4,7 @@
 
 ## Context
 
-A person needs to find a note by a word in its title or text ([OG-226](https://linear.app/offgridos/issue/OG-226)). The notes list is filtered on every keystroke in a later issue, so a match must work while a word is still being typed. Notes are written in any language, so stemming and stop words would break non-English text. The search must see only the notes the caller can see ([ADR 0053](0053-notes-module.md) section 1 and section 4), and it must combine with the list filters of [ADR 0053](0053-notes-module.md).
+A person needs to find a note by a word in its title or text ([OG-226](https://linear.app/domeck/issue/OG-226)). The notes list is filtered on every keystroke in a later issue, so a match must work while a word is still being typed. Notes are written in any language, so stemming and stop words would break non-English text. The search must see only the notes the caller can see ([ADR 0053](0053-notes-module.md) section 1 and section 4), and it must combine with the list filters of [ADR 0053](0053-notes-module.md).
 
 Prisma cannot express a `to_tsvector('simple', ...)` filter. Its `search` preview feature builds a tsvector without a config, which does not use an expression index in the `simple` config and gives no ranking. A generated `tsvector` column would duplicate up to 200 KB per note and needs a table rewrite. A SQL function would hide the query, as [modules.md](../../.claude/rules/modules.md) already forbids.
 

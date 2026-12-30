@@ -15,9 +15,9 @@ The lists module keeps lists of items for one person or one family. A list has a
 - Deletion is soft, with the same retention as notes trash.
 - Lists can link to notes, files and calendar events.
 
-The schema, contracts, API, access and UI issues depend on one set of rules, so this ADR fixes them first: [OG-267](https://linear.app/offgridos/issue/OG-267) (Gherkin scenarios), [OG-268](https://linear.app/offgridos/issue/OG-268) (lists API), [OG-269](https://linear.app/offgridos/issue/OG-269) (items API), [OG-270](https://linear.app/offgridos/issue/OG-270) (access), [OG-272](https://linear.app/offgridos/issue/OG-272) (suggestions API), [OG-283](https://linear.app/offgridos/issue/OG-283) (mentions), [OG-285](https://linear.app/offgridos/issue/OG-285) (links) and the web issues, including the designs in [OG-271](https://linear.app/offgridos/issue/OG-271).
+The schema, contracts, API, access and UI issues depend on one set of rules, so this ADR fixes them first: [OG-267](https://linear.app/domeck/issue/OG-267) (Gherkin scenarios), [OG-268](https://linear.app/domeck/issue/OG-268) (lists API), [OG-269](https://linear.app/domeck/issue/OG-269) (items API), [OG-270](https://linear.app/domeck/issue/OG-270) (access), [OG-272](https://linear.app/domeck/issue/OG-272) (suggestions API), [OG-283](https://linear.app/domeck/issue/OG-283) (mentions), [OG-285](https://linear.app/domeck/issue/OG-285) (links) and the web issues, including the designs in [OG-271](https://linear.app/domeck/issue/OG-271).
 
-This ADR does not decide the Stitch designs, the global search source ([OG-273](https://linear.app/offgridos/issue/OG-273)) or the shopping calendar event ([OG-274](https://linear.app/offgridos/issue/OG-274)).
+This ADR does not decide the Stitch designs, the global search source ([OG-273](https://linear.app/domeck/issue/OG-273)) or the shopping calendar event ([OG-274](https://linear.app/domeck/issue/OG-274)).
 
 ## Decision
 

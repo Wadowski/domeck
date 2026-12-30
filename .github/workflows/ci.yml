@@ -418,7 +418,7 @@ jobs:
       - name: Find the Linear issue named in the branch or title
         id: issue
         run: |
-          key=$(printf '%s\n%s\n' "$HEAD_REF" "$PR_TITLE" | grep -oiE '\bOG-[0-9]+\b' | head -n 1 | tr '[:lower:]' '[:upper:]')
+          key=$(printf '%s\n%s\n' "$HEAD_REF" "$PR_TITLE" | grep -oiE '\bD-[0-9]+\b' | head -n 1 | tr '[:lower:]' '[:upper:]')
           echo "key=$key" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         if: steps.issue.outputs.key != ''

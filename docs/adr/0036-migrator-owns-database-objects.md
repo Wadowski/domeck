@@ -6,7 +6,7 @@
 
 [0017](0017-shared-database-roles-and-prisma-migrate.md) makes `domeck_migrator` the owner of every module schema and table. The database itself, and the `public.domeck_declare_scope` helper, were created by the image's superuser and by the init scripts in `infra/init/sql/`. They are owned by the superuser.
 
-The updater's backup and restore ([OG-166](https://linear.app/offgridos/issue/OG-166)) runs `pg_restore --clean --if-exists` as `domeck_migrator`, with no superuser login. Restoring a dump drops and recreates the helper and alters the database, so the restore failed with ownership errors. Three options were considered:
+The updater's backup and restore ([OG-166](https://linear.app/domeck/issue/OG-166)) runs `pg_restore --clean --if-exists` as `domeck_migrator`, with no superuser login. Restoring a dump drops and recreates the helper and alters the database, so the restore failed with ownership errors. Three options were considered:
 
 - Restore as a superuser, or with `--no-owner` and a superuser login in the updater. This widens the credential the updater holds, and the owner decision is made by the user.
 - Reassign everything owned by the superuser with `REASSIGN OWNED BY`. This also touches system objects, so it is unsafe.
@@ -26,7 +26,7 @@ Applied init scripts (`00`, `01`, `02`) and applied Prisma migrations cannot be 
 
 - Easier: the updater restores with the one credential it already holds, and the database owner matches the role that migrates the data.
 - Harder: `domeck_migrator` now holds database-level privileges, such as `ALTER DATABASE`, on the database it already owned schemas and tables in. The migration credential stays off the server, as [0017](0017-shared-database-roles-and-prisma-migrate.md) requires.
-- The ownership change reaches existing installs only when the stack starts through `db-ownership`. An install that restores a backup taken before the change must run that service first. Any update path, including the updater, must apply it before it relies on a restore. The preflight that checks the database owner before an update is follow-up work for [OG-167](https://linear.app/offgridos/issue/OG-167).
+- The ownership change reaches existing installs only when the stack starts through `db-ownership`. An install that restores a backup taken before the change must run that service first. Any update path, including the updater, must apply it before it relies on a restore. The preflight that checks the database owner before an update is follow-up work for [OG-167](https://linear.app/domeck/issue/OG-167).
 - Rolling back means removing `03` and the `db-ownership` service. The ownership that has already moved stays. Restoring superuser ownership is a manual `ALTER ... OWNER TO` by an operator.
 - Each later init or migration that creates a superuser-owned object must be added to `03`, or the restore of a backup taken after it will fail. The integration test catches this.
 - [0017](0017-shared-database-roles-and-prisma-migrate.md) is amended by this record: the migration role owns the database and the init-created helper, not only the module schemas and tables.

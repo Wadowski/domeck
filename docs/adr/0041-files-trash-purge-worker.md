@@ -4,7 +4,7 @@
 
 ## Context
 
-[OG-117](https://linear.app/offgridos/issue/OG-117) adds the trash routes, restore, permanent delete and the worker that removes trash older than the retention period. [0034](0034-files-access-model-trash-and-versions.md) sets the model: trash is `deleted_at` on a row, and a trashed folder hides its children. [0039](0039-delete-non-current-version-and-restore-copies-bytes.md) makes every version key unique, so a purged key is never shared.
+[OG-117](https://linear.app/domeck/issue/OG-117) adds the trash routes, restore, permanent delete and the worker that removes trash older than the retention period. [0034](0034-files-access-model-trash-and-versions.md) sets the model: trash is `deleted_at` on a row, and a trashed folder hides its children. [0039](0039-delete-non-current-version-and-restore-copies-bytes.md) makes every version key unique, so a purged key is never shared.
 
 ## Decision
 

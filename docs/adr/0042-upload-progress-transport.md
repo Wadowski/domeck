@@ -4,7 +4,7 @@
 
 ## Context
 
-[ADR 0038](0038-streamed-upload-request-shape.md) sends each file as one raw request. The Files page must show the progress of each upload, so the web app needs to know how many bytes have left the browser. `fetch` cannot report upload progress, and a streamed request body needs HTTP/2, which the local HTTP stack does not provide. [OG-125](https://linear.app/offgridos/issue/OG-125) adds the Upload button and the queue.
+[ADR 0038](0038-streamed-upload-request-shape.md) sends each file as one raw request. The Files page must show the progress of each upload, so the web app needs to know how many bytes have left the browser. `fetch` cannot report upload progress, and a streamed request body needs HTTP/2, which the local HTTP stack does not provide. [OG-125](https://linear.app/domeck/issue/OG-125) adds the Upload button and the queue.
 
 The API client in `packages/api-client` must stay free of session code, and the web app must not write request code outside the typed client.
 

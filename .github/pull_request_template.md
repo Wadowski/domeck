@@ -1,6 +1,6 @@
 ## Linked issue
 
-Closes OG-NN
+Closes D-NN
 
 ## Summary
 

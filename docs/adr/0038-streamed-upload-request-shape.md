@@ -4,7 +4,7 @@
 
 ## Context
 
-[OG-114](https://linear.app/offgridos/issue/OG-114) adds the first way to put a file into a drive. The request has to carry the bytes, a file name, a parent folder and a declared media type. The bytes can be large, so the server must store them while they arrive, without holding the whole file in memory, and it must stop reading once a configured size limit is passed ([0033](0033-file-bytes-on-a-disk-volume.md)).
+[OG-114](https://linear.app/domeck/issue/OG-114) adds the first way to put a file into a drive. The request has to carry the bytes, a file name, a parent folder and a declared media type. The bytes can be large, so the server must store them while they arrive, without holding the whole file in memory, and it must stop reading once a configured size limit is passed ([0033](0033-file-bytes-on-a-disk-volume.md)).
 
 A multipart body would need a parser dependency and buffers each part for the form fields. A name in the query string would put a personal name into URLs, which logs and proxies record.
 
@@ -19,5 +19,5 @@ A multipart body would need a parser dependency and buffers each part for the fo
 ## Consequences
 
 - Easier: the server streams each byte to storage once, with no buffering, and the limit is checked as the bytes arrive. Clients send one request with the bytes and their metadata.
-- Harder: a client must percent-encode non-ASCII names and set the headers itself. Browser uploads use `XMLHttpRequest` or `fetch` with the file as the body, which is also what progress reporting needs ([OG-125](https://linear.app/offgridos/issue/OG-125)).
+- Harder: a client must percent-encode non-ASCII names and set the headers itself. Browser uploads use `XMLHttpRequest` or `fetch` with the file as the body, which is also what progress reporting needs ([OG-125](https://linear.app/domeck/issue/OG-125)).
 - Chunked and resumable uploads stay a separate design under the `/uploads` routes, which remain unimplemented.

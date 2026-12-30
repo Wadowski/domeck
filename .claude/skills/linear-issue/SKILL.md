@@ -1,6 +1,6 @@
 ---
 name: linear-issue
-description: Take a Linear issue end to end - move it to In Progress, analyze the description and comments, plan the change for review, implement the approved plan, verify and review it, then open a PR linked to the issue, watch CI, and on "merge" merge the PR and move the issue to Done. Use when the user pastes a linear.app issue URL or an issue ID like OG-16 and asks to work on it, OR says things like "do next issue", "take the next task", "pick up the next ticket", "what's next on the board" without naming an issue (then the first issue on the Linear board is picked automatically).
+description: Take a Linear issue end to end - move it to In Progress, analyze the description and comments, plan the change for review, implement the approved plan, verify and review it, then open a PR linked to the issue, watch CI, and on "merge" merge the PR and move the issue to Done. Use when the user pastes a linear.app issue URL or an issue ID like D-16 and asks to work on it, OR says things like "do next issue", "take the next task", "pick up the next ticket", "what's next on the board" without naming an issue (then the first issue on the Linear board is picked automatically).
 argument-hint: [linear issue URL or ID | "next"]
 ---
 
@@ -48,7 +48,7 @@ Pass `model` on every `general-purpose` Agent call. The review agents set their 
 
 ## Input
 
-A Linear issue URL or a bare ID (`OG-16`): extract the identifier. No issue given (`/linear-issue` alone, "do next issue", "next task"): pass `next`.
+A Linear issue URL or a bare ID (`D-16`): extract the identifier. No issue given (`/linear-issue` alone, "do next issue", "next task"): pass `next`.
 
 Resolve the repo root once (`git rev-parse --show-toplevel`) and give subagents absolute brief paths: `<repo>/.claude/skills/linear-issue/phases/<name>.md`.
 

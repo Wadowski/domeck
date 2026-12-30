@@ -6,7 +6,7 @@
 
 The web client receives live updates through one server-sent events stream, `GET /me/notifications/stream`. The stream carries notices: each notice is stored in the inbox, has an `id`, and can be replayed with `Last-Event-ID` ([ADR 0026](0026-notifications-map-domain-facts.md)).
 
-The notes module tells the sharee of a new share with a "note shared with you" notice ([ADR 0054](0054-note-sharing.md) section 6). A removed share makes no notice, so an open page keeps listing a note the person no longer may read. [OG-251](https://linear.app/offgridos/issue/OG-251) puts the "Shared with me" list on desktop and phone. It must drop a removed share without a reload. ADR 0054 section 6 says removal makes no notice, and that stays true: a removal notice would appear in the inbox, which the person did not ask for.
+The notes module tells the sharee of a new share with a "note shared with you" notice ([ADR 0054](0054-note-sharing.md) section 6). A removed share makes no notice, so an open page keeps listing a note the person no longer may read. [OG-251](https://linear.app/domeck/issue/OG-251) puts the "Shared with me" list on desktop and phone. It must drop a removed share without a reload. ADR 0054 section 6 says removal makes no notice, and that stays true: a removal notice would appear in the inbox, which the person did not ask for.
 
 The page needs a signal that carries no data and is not stored. Three ways were considered:
 

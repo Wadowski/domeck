@@ -4,7 +4,7 @@
 
 ## Context
 
-[OG-89](https://linear.app/offgridos/issue/OG-89/generic-notification-core-with-pluggable-channels) adds a browser channel to the notifications core. The architecture handoff names two options: web push and the Notification API.
+[OG-89](https://linear.app/domeck/issue/OG-89/generic-notification-core-with-pluggable-channels) adds a browser channel to the notifications core. The architecture handoff names two options: web push and the Notification API.
 
 Web push delivers a message through the push service of the browser vendor (Google, Mozilla, Apple) even when no tab is open. The server makes an outbound call to that service for each message, which the no-outbound-calls rule in CLAUDE.md forbids in local mode. The Notification API needs no outbound call, but it only shows a notification from an open tab, so a person who is away from the page never sees it.
 
@@ -32,4 +32,4 @@ Web push has these constraints:
 - Harder: the browser vendor learns when a person's device gets a notification, and how big it is. The privacy statement says so.
 - Harder: web push needs HTTPS and a service worker, so the local HTTP-only access that [ADR 0015](0015-no-reverse-proxy-cors-on-the-server.md) describes does not work for this channel.
 - Harder: the VAPID key is a new secret that `init` must create and back up, and losing it means every subscription must be made again.
-- Follow-up: [OG-90](https://linear.app/offgridos/issue/OG-90) (event reminders) uses this channel. Mobile push needs its own decision record.
+- Follow-up: [OG-90](https://linear.app/domeck/issue/OG-90) (event reminders) uses this channel. Mobile push needs its own decision record.

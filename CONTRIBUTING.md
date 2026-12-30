@@ -15,7 +15,7 @@ Every commit must be signed off. The sign-off certifies that you wrote the chang
 Add the sign-off with the `-s` flag:
 
 ```bash
-git commit -s -m "Describe the change (OG-18)"
+git commit -s -m "Describe the change (D-18)"
 ```
 
 This adds a trailer that names you as the author:
@@ -107,7 +107,7 @@ Use `pnpm format` to fix formatting. Use `pnpm changeset` when a published packa
 ## Pull requests
 
 - Keep each pull request focused on one issue.
-- Reference the Linear issue in the commit subject, for example `(OG-18)`.
+- Reference the Linear issue in the commit subject, for example `(D-18)`.
 - Describe what changed, why, and how you tested it.
 - The owner reviews every change, as set out in [.github/CODEOWNERS](.github/CODEOWNERS).
 

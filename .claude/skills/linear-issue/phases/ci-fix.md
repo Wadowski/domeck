@@ -10,7 +10,7 @@ Work only inside the worktree path. Do not poll CI, do not use loops, cron or wa
 
 1. Read the report file the `ci-log-report` names. Open a raw log only if the report is not enough (`gh api repos/{owner}/{repo}/actions/jobs/<job-id>/logs`, search it, do not print it whole).
 2. Find the root cause. For lint, typecheck, format, test and build, reproduce locally with the same command, scoped to the failing package. **Never run e2e or Docker locally**, and do not debug either. For an `e2e (n/total)` failure, reason from the report and the artifact to the cause.
-3. Fix the root cause on the branch. Never disable a test or lint rule, never use `--no-verify`, never weaken a check. Commit with a message like `Fix <check> failure (OG-21)` using `git commit -s`, then `git push`.
+3. Fix the root cause on the branch. Never disable a test or lint rule, never use `--no-verify`, never weaken a check. Commit with a message like `Fix <check> failure (D-21)` using `git commit -s`, then `git push`.
 4. Merge conflicts with `main` count too: fetch `origin/main`, merge it into the branch (never rebase, which would need a force push), resolve, re-run the checks, then push.
 5. Stop and report instead of fixing when: the failure is clearly unrelated to the change (flaky or infra, such as a runner outage; say so and offer a re-run), the fix needs a product decision or a change to CI or branch protection, or the logs do not show a cause you can reproduce.
 

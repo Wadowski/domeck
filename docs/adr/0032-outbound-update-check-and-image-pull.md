@@ -4,7 +4,7 @@
 
 ## Context
 
-Domeck runs as Docker containers on the owner's host. Updating means pulling new images and restarting services. Today the system has no way to learn that a release exists, and no way to fetch one. [OG-162](https://linear.app/offgridos/issue/OG-162/adr-outbound-update-check-image-pull-updater-trust-and-owning-module) asks for the decisions that the system update work needs before code is written.
+Domeck runs as Docker containers on the owner's host. Updating means pulling new images and restarting services. Today the system has no way to learn that a release exists, and no way to fetch one. [OG-162](https://linear.app/domeck/issue/OG-162/adr-outbound-update-check-image-pull-updater-trust-and-owning-module) asks for the decisions that the system update work needs before code is written.
 
 This is the first outbound exception that is neither mail ([ADR 0018](0018-outgoing-mail-to-a-chosen-provider.md)) nor web push ([ADR 0024](0024-browser-notifications-web-push.md)). The no-outbound-calls rule in CLAUDE.md, [ADR 0003](0003-built-in-tunnel-deferred.md) and the privacy statement all forbid it today, so the exception must be recorded here first.
 

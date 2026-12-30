@@ -5,9 +5,9 @@
 
 ## Context
 
-[OG-226](https://linear.app/offgridos/issue/OG-226) and the first to-do view derived a to-do from the checklist: a note with an open `- [ ]` item was in the to-do view, and ticking items in the Preview changed the list. That model answers "what is unfinished in this text", not "what do I have to do". A person cannot put a plain note on the list, cannot give a to-do a date, and a note with a checklist of shopping items would sit in the same list as a tax return.
+[OG-226](https://linear.app/domeck/issue/OG-226) and the first to-do view derived a to-do from the checklist: a note with an open `- [ ]` item was in the to-do view, and ticking items in the Preview changed the list. That model answers "what is unfinished in this text", not "what do I have to do". A person cannot put a plain note on the list, cannot give a to-do a date, and a note with a checklist of shopping items would sit in the same list as a tax return.
 
-[OG-248](https://linear.app/offgridos/issue/OG-248) asks for a to-do the person marks on any note, with an optional end date, shown in one list with the notes of the person's family. ADR 0053 already makes pinned and archived boolean flags on the note, each with its own route and version bump. A to-do fits that pattern.
+[OG-248](https://linear.app/domeck/issue/OG-248) asks for a to-do the person marks on any note, with an optional end date, shown in one list with the notes of the person's family. ADR 0053 already makes pinned and archived boolean flags on the note, each with its own route and version bump. A to-do fits that pattern.
 
 ## Decision
 

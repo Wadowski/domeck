@@ -4,8 +4,8 @@ This page describes how work moves from a Linear issue to a merged pull request.
 
 ## Branches and commits
 
-- Branch names are the Linear `gitBranchName`, for example `dwadoch/og-24-add-pr-template-issue-conventions-and-agent-workflow-doc`. Create the branch from an up-to-date `main`.
-- Commit messages are an imperative summary with the issue key at the end, for example `Add PR template and workflow guide (OG-24)`. Use `git log` to match the style of recent commits.
+- Branch names are the Linear `gitBranchName`, for example `dwadoch/d-24-add-pr-template-issue-conventions-and-agent-workflow-doc`. Create the branch from an up-to-date `main`.
+- Commit messages are an imperative summary with the issue key at the end, for example `Add PR template and workflow guide (D-24)`. Use `git log` to match the style of recent commits.
 - Every commit is signed off with `git commit -s` ([CONTRIBUTING.md](../CONTRIBUTING.md)). Check the range with `pnpm dco:check`.
 - Agents never push to `main` and never force-push. Changes reach `main` through a pull request.
 
@@ -32,8 +32,8 @@ Changes with no user-visible behaviour, such as documentation or tooling, may sk
 
 ## Pull requests
 
-- The title is the issue title followed by the Linear key, for example `Add PR template, issue conventions and agent workflow doc (OG-24)`.
-- The body follows [`.github/pull_request_template.md`](../.github/pull_request_template.md). It links the issue with `Closes OG-NN`, which the Linear GitHub integration uses to attach the pull request.
+- The title is the issue title followed by the Linear key, for example `Add PR template, issue conventions and agent workflow doc (D-24)`.
+- The body follows [`.github/pull_request_template.md`](../.github/pull_request_template.md). It links the issue with `Closes D-NN`, which the Linear GitHub integration uses to attach the pull request.
 - Run every gate in [pre-pr-verify](../.claude/skills/pre-pr-verify/SKILL.md) before creating the pull request, not after. The gates are `pnpm verify` (all local checks, in parallel, cached per tree), and the review agents in [.claude/agents](../.claude/agents/): `quality-reviewer` (code quality and reuse, plus basic architecture and privacy), `design-reviewer` (architecture, privacy and security) for migrations, events, access and other risky changes, and `gherkin-reviewer` when the diff has feature files. Each Blocking finding is fixed before the pull request is opened. CI runs the smoke and affected end-to-end scenarios in concurrent shards (no local e2e run); the session watches CI and fixes failures on the branch. The required checks are listed in [docs/ci.md](ci.md).
 - The owner reviews every change ([CODEOWNERS](../.github/CODEOWNERS)).
 
@@ -42,7 +42,7 @@ Changes with no user-visible behaviour, such as documentation or tooling, may sk
 ```markdown
 ## Linked issue
 
-Closes OG-24
+Closes D-24
 
 ## Summary
 
