@@ -294,6 +294,7 @@ const updateStatusFor = (
   lastRun: null,
   running: false,
   nightlyEnabled: false,
+  channel: "stable",
   ...overrides,
 });
 
