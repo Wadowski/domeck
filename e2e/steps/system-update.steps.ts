@@ -206,6 +206,7 @@ Given("a release candidate is available", async () => {
 });
 
 When("I turn on release candidates", async ({ page, world }) => {
+  await openSystemUpdateScreen(page, await runAdminAccount(world.api));
   updateWorldOf(world).channelTouched = true;
   await page.getByTestId(CHANNEL_TOGGLE_ID).check();
   await expect(page.getByTestId(CHANNEL_TOGGLE_ID)).toBeEnabled();
