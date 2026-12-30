@@ -643,7 +643,10 @@ test("rejects an DOMECK_VERSION that is not X.Y.Z", () => {
     });
 
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /^FAIL release: DOMECK_VERSION must be X\.Y\.Z, got 1\.2$/m);
+    assert.match(
+      result.stderr,
+      /^FAIL release: DOMECK_VERSION must be X\.Y\.Z, X\.Y\.Z-rc\.N or X\.Y\.Z-beta\.N, got 1\.2$/m,
+    );
     assert.equal(requestedUrls(root), "");
   });
 });
@@ -947,7 +950,8 @@ test("keeps .env at mode 600 when a re-run changes the pin", () => {
 const DOCKER_STUB = [
   'echo "$*" >> "$DOMECK_TEST_DOCKER_LOG"',
   'case "$1" in',
-  '  inspect) echo "$DOMECK_TEST_RUNNING_IMAGE" ;;',
+  "  inspect) echo sha256:running-image ;;",
+  '  image) echo "${DOMECK_TEST_RUNNING_VERSION:-${DOMECK_TEST_RUNNING_IMAGE##*:}}" ;;',
   "esac",
   'case "$*" in',
   '  *" ps -a -q server"*) [ -z "${DOMECK_TEST_RUNNING_IMAGE:-}" ] || echo server-container ;;',
@@ -1247,5 +1251,56 @@ test("a fresh install prints the address, the admin step and the backup pointer"
     assert.match(result.stdout, /^Open Domeck: http:\/\/\S+:8080$/m);
     assert.match(result.stdout, /create the admin account \(the first account becomes the admin\)/);
     assert.match(result.stdout, /^Back up: see infra\/README\.md, Backups$/m);
+  });
+});
+
+test("orders pre-releases before the release they lead to", () => {
+  const order = (left, right) =>
+    callFunction("version_order", { args: [left, right] }).stdout.trim();
+
+  assert.equal(order("1.3.0-rc.1", "1.3.0"), "lt");
+  assert.equal(order("1.3.0-beta.2", "1.3.0-rc.1"), "lt");
+  assert.equal(order("1.3.0-rc.10", "1.3.0-rc.9"), "gt");
+  assert.equal(order("1.3.0-rc.1", "1.2.9"), "gt");
+  assert.equal(order("1.3.0-rc.1", "1.3.0-rc.1"), "eq");
+});
+
+test("installs a release candidate that is named in DOMECK_VERSION", () => {
+  withWorkspace((root) => {
+    const result = installCall(root, { env: { DOMECK_VERSION: "1.3.0-rc.1" } });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^ok {2}stack: Domeck 1\.3\.0-rc\.1 is running$/m);
+  });
+});
+
+test("reads the installed version from the image label after an update from the app", () => {
+  withWorkspace((root) => {
+    const result = installCall(root, {
+      env: {
+        DOMECK_VERSION: "1.2.3",
+        DOMECK_TEST_RUNNING_IMAGE: `ghcr.io/wadowski/domeck-main-server@sha256:${"a".repeat(64)}`,
+        DOMECK_TEST_RUNNING_VERSION: "1.2.3",
+      },
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^ok {2}stack: Domeck 1\.2\.3 is running$/m);
+  });
+});
+
+test("does not install a pre-release that nobody named", () => {
+  withWorkspace((root) => {
+    const releaseDir = join(root, "prerelease");
+    mkdirSync(releaseDir, { recursive: true });
+    writeFileSync(join(releaseDir, "release-manifest.json"), '{\n  "version": "1.3.0-rc.1"\n}\n');
+
+    const result = installCall(root, { releaseDir });
+
+    assert.notEqual(result.status, 0);
+    assert.match(
+      result.stderr,
+      /^FAIL release: the latest release 1\.3\.0-rc\.1 is a pre-release/m,
+    );
   });
 });

@@ -3,12 +3,14 @@
 
 import {
   systemRoutes,
+  systemUpdateChannelSchema,
   systemUpdateApplyResultSchema,
   systemUpdateCheckSchema,
   systemUpdateNightlySchema,
   systemUpdateSchema,
   systemVersionSchema,
 } from "@domeck/contracts";
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { ApiClient } from "./types.js";
 
 export const createSystemClient = (client: ApiClient) => ({
@@ -28,6 +30,15 @@ export const createSystemClient = (client: ApiClient) => ({
         "PUT",
         systemRoutes.updateNightly,
         systemUpdateNightlySchema.parse({ enabled }),
+      ),
+    ),
+
+  setReleaseChannel: async (channel: ReleaseChannel) =>
+    systemUpdateChannelSchema.parse(
+      await client.request(
+        "PUT",
+        systemRoutes.updateChannel,
+        systemUpdateChannelSchema.parse({ channel }),
       ),
     ),
 });

@@ -11,6 +11,8 @@ export const UPDATE_APPLY_PATH = "/api/system/update/apply";
 
 export const NIGHTLY_PATH = "/api/system/update/nightly";
 
+export const CHANNEL_PATH = "/api/system/update/channel";
+
 export const ADMIN_PATH = "/admin";
 
 export const SECTION_HEADING = "Software update";
@@ -24,6 +26,8 @@ export const PROGRESS_ID = "admin-update-progress";
 export const RESULT_ID = "admin-update-result";
 
 export const NIGHTLY_TOGGLE_ID = "admin-update-nightly-toggle";
+
+export const CHANNEL_TOGGLE_ID = "admin-update-channel-toggle";
 
 export const CONFIRM_ID = "admin-update-confirm";
 

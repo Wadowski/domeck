@@ -12,6 +12,7 @@ Feature: Installation
     Given a fresh Linux host with Docker installed
     When the owner runs the install script
     Then the owner can open Domeck in a browser
+    And the newest stable release is running
 
   Scenario: Missing Docker is installed on Linux
     Given a fresh Linux host without Docker
@@ -31,3 +32,10 @@ Feature: Installation
     Then the owner can open Domeck in a browser
     And the Kowalski family and its shopping list are still there
     And the secrets are unchanged
+
+  Scenario: Owner installs a release candidate by name
+    Given a fresh Linux host with Docker installed
+    And the owner names a release candidate to install
+    When the owner runs the install script
+    Then the owner can open Domeck in a browser
+    And the release candidate is running

@@ -62,6 +62,8 @@ Starting the Docker Compose stack: `pnpm e2e:stack:up` and `pnpm e2e:stack:down`
 2. Implement the change.
 3. Run the verification commands above.
 
+Features branch from and merge into `next`; production fixes branch from and merge into `main` (see [CONTRIBUTING.md](CONTRIBUTING.md#branches)).
+
 Commits must be signed off with `git commit -s` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Definition of Done

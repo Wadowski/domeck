@@ -9,10 +9,10 @@ The Definition of Done is in [CLAUDE.md](../../../CLAUDE.md). Run this from the 
 
 ## Steps
 
-1. **Clean tree.** `git status --short` prints nothing and `git log --oneline origin/main..HEAD` lists only this branch's commits. Commit first if not: the next step fingerprints the tree.
+1. **Clean tree.** `git status --short` prints nothing and `git log --oneline <base>..HEAD` (`<base>` is `origin/next` for a feature, `origin/main` for a production fix) lists only this branch's commits. Commit first if not: the next step fingerprints the tree.
 
 2. **Start the reviewers first, in the background.** They read only the committed diff, so they do not wait for the checks. Get the inputs once:
-   - `BASE=origin/main` (run `git fetch origin main` first) and `git diff --stat $BASE...HEAD`
+   - `BASE=<base>` (fetch that branch first) and `git diff --stat $BASE...HEAD`
    - `pnpm rules:for --review-only` for the changed files
 
    Launch these in one message with `run_in_background`, passing the base and the changed-file list:

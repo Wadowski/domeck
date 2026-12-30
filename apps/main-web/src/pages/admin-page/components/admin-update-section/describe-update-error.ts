@@ -21,6 +21,8 @@ export const describeUpdateError = (error: unknown): UpdateErrorTextId => {
       return "admin.update.errors.releaseSourceUnreachable";
     case "CURRENT_VERSION_UNKNOWN":
       return "admin.update.errors.currentVersionUnknown";
+    case "UPDATER_OUTDATED":
+      return "admin.update.errors.updaterOutdated";
     default:
       return "admin.update.errors.generic";
   }

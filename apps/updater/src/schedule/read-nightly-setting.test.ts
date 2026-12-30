@@ -8,7 +8,7 @@ import { readNightlySetting } from "./read-nightly-setting.js";
 
 const SERVER_URL = "http://server.internal:3000";
 const API_TOKEN = "updater-test-token-value";
-const NIGHTLY_URL = "http://server.internal:3000/api/system/updater/nightly";
+const NIGHTLY_URL = "http://server.internal:3000/api/system/updater/nightly?accepts=candidate";
 
 const jsonResponse = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -46,7 +46,19 @@ describe("readNightlySetting", () => {
   });
 
   it.each([true, false])("returns the stored setting %s", async (enabled) => {
-    await expect(readWith(fetchReplying(() => jsonResponse({ enabled })))).resolves.toBe(enabled);
+    await expect(readWith(fetchReplying(() => jsonResponse({ enabled })))).resolves.toEqual({
+      enabled,
+      channel: "stable",
+    });
+  });
+
+  it("returns the release candidate channel when the server sends it", async () => {
+    const reply = () => jsonResponse({ enabled: true, channel: "candidate" });
+
+    await expect(readWith(fetchReplying(reply))).resolves.toEqual({
+      enabled: true,
+      channel: "candidate",
+    });
   });
 
   it.each([

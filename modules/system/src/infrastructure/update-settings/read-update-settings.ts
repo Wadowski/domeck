@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { releaseChannelSchema } from "@domeck/contracts";
 import type { ModuleDatabase } from "@domeck/db";
 import { UPDATE_SETTINGS_KEY } from "../../constants.js";
 import type { UpdateSettingsRow } from "../../types.js";
@@ -15,5 +16,6 @@ export const readUpdateSettings = async (db: ModuleDatabase): Promise<UpdateSett
     updateAvailable: row.updateAvailable,
     updateAllowed: row.updateAllowed,
     checkedAt: row.checkedAt,
+    releaseChannel: releaseChannelSchema.parse(row.releaseChannel),
   };
 };

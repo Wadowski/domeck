@@ -88,3 +88,41 @@ describe("loadReleaseContext", () => {
     });
   });
 });
+
+describe("loadReleaseContext channels", () => {
+  const listed = (version: string): UpdaterServices["httpFetch"] => {
+    const source = fakeReleaseSource();
+    return async (url, init) =>
+      url.includes("/releases?")
+        ? new Response(JSON.stringify([{ tag_name: `v${version}`, draft: false }]))
+        : source(url, init);
+  };
+
+  it("takes the version from the release list on the candidate channel", async () => {
+    const services = buildServices({ httpFetch: listed(manifest.version) });
+
+    const context = await loadReleaseContext(services, null, "candidate");
+
+    expect(context).toEqual({ ok: true, currentVersion: "1.2.3", manifest });
+  });
+
+  it("fails when the listed candidate cannot be read", async () => {
+    const services = buildServices({ httpFetch: listed("9.0.0-rc.1") });
+
+    const context = await loadReleaseContext(services, null, "candidate");
+
+    expect(context).toMatchObject({ ok: false, error: "release_source_unreachable" });
+  });
+});
+
+describe("loadReleaseContext stable channel", () => {
+  it("refuses a pre-release published as the latest release", async () => {
+    const services = buildServices({
+      httpFetch: fakeReleaseSource(releaseManifestFixture("1.3.0-rc.1")),
+    });
+
+    const context = await loadReleaseContext(services, null);
+
+    expect(context).toMatchObject({ ok: false, error: "release_source_unreachable" });
+  });
+});

@@ -4,7 +4,7 @@
 import { tokens } from "@domeck/ui";
 import type { CSSProperties } from "react";
 
-export const nightlyTextStyle: CSSProperties = {
+export const toggleTextStyle: CSSProperties = {
   display: "grid",
   gap: tokens.space[1],
   minWidth: 0,

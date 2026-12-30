@@ -20,6 +20,7 @@ export type ReleaseResponse = {
 };
 
 export type ReleaseRoute =
+  | { kind: "release-list" }
   | { kind: "latest-release" }
   | { kind: "tagged-release"; version: string }
   | { kind: "asset"; assetId: number }

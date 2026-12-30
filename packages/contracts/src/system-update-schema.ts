@@ -3,6 +3,7 @@
 
 import { z } from "zod";
 import { RELEASE_VERSION_PATTERN, UPDATE_RUN_STATES } from "./constants.js";
+import { releaseChannelSchema } from "./release-channel-schema.js";
 import { updateStatusSchema } from "./system-update-status-schema.js";
 
 export const systemUpdateSchema = z.strictObject({
@@ -15,4 +16,5 @@ export const systemUpdateSchema = z.strictObject({
   lastRun: updateStatusSchema.nullable(),
   running: z.boolean(),
   nightlyEnabled: z.boolean(),
+  channel: releaseChannelSchema,
 });

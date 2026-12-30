@@ -3,9 +3,15 @@
 
 import type { ModuleDatabase } from "@domeck/db";
 import { readUpdateSettings } from "../../infrastructure/update-settings/read-update-settings.js";
-import type { SystemNightlySetting } from "../../types.js";
+import type { UpdaterNightlySetting } from "../../types.js";
 
-export const readNightlyForUpdater = async (db: ModuleDatabase): Promise<SystemNightlySetting> => {
+export const readNightlyForUpdater = async (
+  db: ModuleDatabase,
+  acceptsCandidate: boolean,
+): Promise<UpdaterNightlySetting> => {
   const settings = await readUpdateSettings(db);
-  return { enabled: settings.nightlyEnabled };
+  const enabled = settings.nightlyEnabled;
+  return acceptsCandidate && settings.releaseChannel === "candidate"
+    ? { enabled, channel: settings.releaseChannel }
+    : { enabled };
 };

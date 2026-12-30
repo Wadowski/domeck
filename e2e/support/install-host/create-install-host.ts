@@ -8,10 +8,13 @@ import { ensureInstallHostImage } from "./ensure-install-host-image.js";
 import { installHostArguments } from "./install-host-arguments.js";
 import type { InstallHostKind, InstallWorld } from "./types.js";
 
-export const createInstallHost = async (kind: InstallHostKind): Promise<InstallWorld> => {
+export const createInstallHost = async (
+  kind: InstallHostKind,
+  version?: string,
+): Promise<InstallWorld> => {
   await ensureInstallHostImage();
   const project = `${INSTALL_PROJECT_PREFIX}-${randomBytes(4).toString("hex")}`;
   const containerName = `${project}-host`;
-  await runDocker(installHostArguments(kind, containerName, project));
-  return { project, containerName };
+  await runDocker(installHostArguments(kind, containerName, project, version));
+  return { project, containerName, kind };
 };

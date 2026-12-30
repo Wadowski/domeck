@@ -15,8 +15,12 @@ import { runInstallHost } from "../support/install-host/run-install-host.js";
 import { secretsFingerprint } from "../support/install-host/secrets-fingerprint.js";
 import type { InstallHostKind, InstallWorld } from "../support/install-host/types.js";
 import { waitForInstalledStack } from "../support/install-host/wait-for-installed-stack.js";
-import { GOOD_RELEASE_VERSIONS } from "../support/release-source/constants.js";
+import {
+  CANDIDATE_RELEASE_VERSION,
+  GOOD_RELEASE_VERSIONS,
+} from "../support/release-source/constants.js";
 import { ensureReleaseSource } from "../support/release-source/ensure-release-source.js";
+import { readRunningVersion } from "../support/system-update/read-running-version.js";
 import { setLatestVersion } from "../support/system-update/set-latest-version.js";
 
 const { Given, When, Then, After } = createBdd(test);
@@ -128,4 +132,28 @@ Then("the Kowalski family and its shopping list are still there", async ({ world
 Then("the secrets are unchanged", async ({ world }) => {
   const install = installOf(world);
   expect(await secretsFingerprint(install.project)).toBe(install.secretsBefore);
+});
+
+Given("the owner names a release candidate to install", async ({ world }) => {
+  const { kind } = installOf(world);
+  await removeInstallHost(installOf(world));
+  world.install = await createInstallHost(kind, CANDIDATE_RELEASE_VERSION);
+});
+
+Then("the release candidate is running", async ({ playwright }) => {
+  const api = await installedStackClient(playwright);
+  try {
+    expect(await readRunningVersion(api)).toBe(CANDIDATE_RELEASE_VERSION);
+  } finally {
+    await api.dispose();
+  }
+});
+
+Then("the newest stable release is running", async ({ playwright }) => {
+  const api = await installedStackClient(playwright);
+  try {
+    expect(await readRunningVersion(api)).toBe(GOOD_RELEASE_VERSIONS.at(-1));
+  } finally {
+    await api.dispose();
+  }
 });

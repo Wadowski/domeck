@@ -110,3 +110,4 @@ Statuses: `Proposed`, `Accepted`, `Superseded`.
 | [0093](0093-meals-as-linkable-entities.md)                          | Meals are linkable, and every kind links with every kind, its own included                           | Accepted                  |
 | [0094](0094-skeleton-sweep.md)                                      | Skeletons sweep a highlight every 1.6s instead of pulsing                                            | Accepted                  |
 | [0095](0095-settings-side-menu.md)                                  | Settings has a side menu on wide screens                                                             | Accepted                  |
+| [0096](0096-release-candidate-branch-and-channel.md)                | A next branch, pre-releases and an opt-in release candidate channel                                  | Proposed                  |

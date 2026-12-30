@@ -6,6 +6,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveBase } from "./changed-lines.mjs";
 
 export const CONSUMERS = {
   family: ["calendar"],
@@ -162,7 +163,7 @@ const writeOutputs = (outputs) => {
 };
 
 const main = () => {
-  const base = process.env.BASE_REF ?? "origin/main";
+  const base = resolveBase(process.cwd());
   const run = process.argv.includes("--run");
   const matrix = process.argv.includes("--matrix");
   const withSmoke = process.argv.includes("--with-smoke");

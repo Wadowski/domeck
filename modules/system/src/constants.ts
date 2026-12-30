@@ -23,4 +23,8 @@ export const UPDATE_ERROR_RESPONSES: Record<
   UPDATE_ALREADY_RUNNING: { status: 409, message: "An update is already running" },
   NO_UPDATE_AVAILABLE: { status: 409, message: "No newer release is available" },
   UPDATE_NOT_ALLOWED: { status: 409, message: "This version cannot update to the latest release" },
+  UPDATER_OUTDATED: {
+    status: 409,
+    message: "The update service is too old for release candidates",
+  },
 };

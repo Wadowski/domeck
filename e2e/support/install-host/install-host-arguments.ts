@@ -19,6 +19,7 @@ export const installHostArguments = (
   kind: InstallHostKind,
   containerName: string,
   project: string,
+  version?: string,
 ): string[] => [
   "create",
   "--name",
@@ -43,6 +44,7 @@ export const installHostArguments = (
   `DOMECK_INSTALL_DIR=${INSTALL_DIRECTORY}`,
   "--env",
   `E2E_INSTALL_PROJECT=${project}`,
+  ...(version === undefined ? [] : ["--env", `DOMECK_VERSION=${version}`]),
   ...(kind === "not-linux" ? ["--env", `DOMECK_OS_RELEASE_FILE=${FREEBSD_OS_RELEASE}`] : []),
   INSTALL_HOST_IMAGE,
   "sh",

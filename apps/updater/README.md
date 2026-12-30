@@ -47,11 +47,11 @@ A missing, unreadable or empty token file, or a missing release repository, stop
 
 The API listens on `DOMECK_UPDATER_HTTP_PORT`. Every route needs `Authorization: Bearer <token>`. A missing, malformed or wrong token gets `401` with the body `{ "error": "unauthorized" }` and `www-authenticate: Bearer`. The token is compared in constant time on SHA-256 digests. Any other route gets `404 { "error": "not_found" }`, also with a token.
 
-| Method and path | Success                                                                                                  | Errors                                                            |
-| --------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `GET /status`   | `200 { "update": UpdateStatus \| null, "running": boolean }`, read from the status file and the run lock | `500 status_unreadable` when the file does not match the schema   |
-| `POST /check`   | `200 { currentVersion, latestVersion, updateAvailable, updateAllowed }`, changes nothing                 | `502 release_source_unreachable`, `503 current_version_unknown`   |
-| `POST /apply`   | `202 { started: true, targetVersion }`, body `{ "version": "X.Y.Z" }` only                               | `400 invalid_request`, `409 update_already_running`, `502`, `503` |
+| Method and path | Success                                                                                                                                               | Errors                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `GET /status`   | `200 { "update": UpdateStatus \| null, "running": boolean }`, read from the status file and the run lock                                              | `500 status_unreadable` when the file does not match the schema   |
+| `POST /check`   | Optional body `{ channel }`. `200 { currentVersion, latestVersion, updateAvailable, updateAllowed }`, plus `channel` for `candidate`, changes nothing | `502 release_source_unreachable`, `503 current_version_unknown`   |
+| `POST /apply`   | `202 { started: true, targetVersion }`, body `{ "version": "X.Y.Z" }` only                                                                            | `400 invalid_request`, `409 update_already_running`, `502`, `503` |
 
 `POST /apply` takes the lock, reads the running version and the release manifest for the requested version, then returns `202` and runs `applyUpdate` in the background. The lock is released when the run ends in any outcome, including a thrown error. A release lookup that fails before the run starts gives `502` and leaves no status. `POST /check` works while a run is active. Error bodies are fixed and carry no error text.
 
@@ -65,7 +65,7 @@ One tick does this, in order:
 
 1. Takes the run lock. A manual update that holds it makes the tick skip, so nightly and manual runs never overlap.
 2. Reads the nightly setting from the server: `GET /api/system/updater/nightly` on `DOMECK_UPDATER_SERVER_URL`, with the updater token. The updater keeps no copy of the setting. When the setting is off, or the reply is not readable, the tick stops here and makes no call to GitHub.
-3. Loads the release manifest for the latest release, the same call as `POST /check`.
+3. Loads the release manifest for the latest release, the same call as `POST /check`. When the setting carries the `candidate` channel, the latest release is the highest version in the release list, pre-releases included ([ADR 0096](../../docs/adr/0096-release-candidate-branch-and-channel.md)).
 4. If a newer release exists and the running version may update to it, runs `applyUpdate` once. The backup, pull, replace, health and rollback steps are the ones described above, and the outcome is written to the status file.
 
 A failed night is not retried that night. The scheduler computes the next slot from the slot that just ran, not from the time the run ended, so a long run that passes 03:30 does not start a second run that night. The next night tries again only if a newer release is still pending, because the check decides that by itself. Apply failures show in `lastRun` through `GET /status`. A failure before a run starts (setting unreadable, release source unreachable, no newer release, not allowed) is logged only and writes no status. The logs never carry the token or the server's reply text.

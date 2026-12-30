@@ -93,7 +93,7 @@ Run [pre-pr-verify](../pre-pr-verify/SKILL.md) on the worktree branch. It needs 
 No subagent: the work is a few commands.
 
 1. In the worktree: `git push -u origin <branch>` (retry network errors up to 4 times with backoff).
-2. Create the PR against `main` with `gh pr create`, or `gh api repos/{owner}/{repo}/pulls` where `gh pr` is refused. Title: `<issue title> (<ID>)`. Body: the repo template, filled from the plan, the slice reports and the review-summary, with `Closes <ID>`. Skip template sections that ask for secrets or anything outside the diff. No attribution lines.
+2. Create the PR against the base branch from the pickup report (`next` for a feature, `main` for a production fix) with `gh pr create`, or `gh api repos/{owner}/{repo}/pulls` where `gh pr` is refused. Title: `<issue title> (<ID>)`. Body: the repo template, filled from the plan, the slice reports and the review-summary, with `Closes <ID>`. Skip template sections that ask for secrets or anything outside the diff. No attribution lines.
 3. Attach the PR URL to the Linear issue, unless the GitHub integration already did.
 4. Watch the PR from its first run. **Every PR is watched, no exceptions**, including one you pick up that is already open.
    - Desktop app: bind the PR to the session (`mcp__ccd_pr__bind_pr` if `get_status` does not report it), then `mcp__ccd_pr__set_monitor` with `auto_fix: true` and `address_comments: true`. Tell the user why the app asks to approve this, and check that auto-fix is on.

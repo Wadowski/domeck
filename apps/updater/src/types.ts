@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { z } from "zod";
 import type { Logger } from "@domeck/observability";
 import type {
@@ -227,7 +228,12 @@ export interface ReleaseContextFailure {
   readonly error: "current_version_unknown" | "release_source_unreachable";
 }
 
-export type ReadNightlySetting = () => Promise<boolean>;
+export interface NightlySetting {
+  readonly enabled: boolean;
+  readonly channel: ReleaseChannel;
+}
+
+export type ReadNightlySetting = () => Promise<NightlySetting>;
 
 export type NightlyRunResult =
   | "disabled"
