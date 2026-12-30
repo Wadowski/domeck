@@ -7468,7 +7468,9 @@ export interface operations {
     };
     getSystemUpdaterNightly: {
         parameters: {
-            query?: never;
+            query?: {
+                accepts?: "candidate";
+            };
             header?: never;
             path?: never;
             cookie?: never;

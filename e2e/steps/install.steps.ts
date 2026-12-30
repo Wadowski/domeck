@@ -148,3 +148,12 @@ Then("the release candidate is running", async ({ playwright }) => {
     await api.dispose();
   }
 });
+
+Then("the newest stable release is running", async ({ playwright }) => {
+  const api = await installedStackClient(playwright);
+  try {
+    expect(await readRunningVersion(api)).toBe(GOOD_RELEASE_VERSIONS.at(-1));
+  } finally {
+    await api.dispose();
+  }
+});

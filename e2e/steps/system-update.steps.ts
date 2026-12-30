@@ -201,7 +201,7 @@ Then("the nightly automatic update is turned on", async ({ page }) => {
   await expect(page.getByTestId(NIGHTLY_TOGGLE_ID)).toBeChecked();
 });
 
-Given("a release candidate has been published", async () => {
+Given("a release candidate is available", async () => {
   await ensureReleaseSource();
 });
 
@@ -219,7 +219,7 @@ When("I try to turn on release candidates", async ({ world }) => {
   world.response = { status: response.status(), body: await response.json() };
 });
 
-Then("I see that only an admin can choose release candidates", async ({ world }) => {
+Then("the choice of release candidates is refused", async ({ world }) => {
   expect(world.response?.status).toBe(403);
 });
 

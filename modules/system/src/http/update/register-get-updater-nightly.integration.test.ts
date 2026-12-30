@@ -79,6 +79,42 @@ describe("GET /api/system/updater/nightly", () => {
     expect(response.json()).toStrictEqual({ enabled: true });
   });
 
+  const chooseCandidate = (app: FastifyInstance) =>
+    app.inject({
+      method: "PUT",
+      url: "/api/system/update/channel",
+      headers: { "x-user-id": ADMIN_USER_ID },
+      payload: { channel: "candidate" },
+    });
+
+  it.each([
+    ["an updater that accepts candidates", "?accepts=candidate", { channel: "candidate" }],
+    ["an older updater", "", {}],
+  ])("answers the candidate channel only to %s", async (_label, query, channel) => {
+    const app = await openApp();
+    await chooseCandidate(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: `/api/system/updater/nightly${query}`,
+      headers: { authorization: `Bearer ${TEST_UPDATER_TOKEN}` },
+    });
+
+    expect(response.json()).toStrictEqual({ enabled: false, ...channel });
+  });
+
+  it("answers 400 to an unknown value of accepts", async () => {
+    const app = await openApp();
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/system/updater/nightly?accepts=anything",
+      headers: { authorization: `Bearer ${TEST_UPDATER_TOKEN}` },
+    });
+
+    expect(response.statusCode).toBe(400);
+  });
+
   it.each([
     ["a wrong token", { authorization: "Bearer wrong-updater-token" }],
     ["a token of another length", { authorization: `Bearer ${TEST_UPDATER_TOKEN}-longer` }],

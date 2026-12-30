@@ -114,3 +114,15 @@ describe("loadReleaseContext channels", () => {
     expect(context).toMatchObject({ ok: false, error: "release_source_unreachable" });
   });
 });
+
+describe("loadReleaseContext stable channel", () => {
+  it("refuses a pre-release published as the latest release", async () => {
+    const services = buildServices({
+      httpFetch: fakeReleaseSource(releaseManifestFixture("1.3.0-rc.1")),
+    });
+
+    const context = await loadReleaseContext(services, null);
+
+    expect(context).toMatchObject({ ok: false, error: "release_source_unreachable" });
+  });
+});

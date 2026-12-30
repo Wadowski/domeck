@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
+import { z } from "zod";
+import { updaterNightlyQuerySchema } from "./updater-nightly-query-schema.js";
+
 const jsonContent = (schemaName: string) => ({
   "application/json": { schema: { $ref: `#/components/schemas/${schemaName}` } },
 });
@@ -122,6 +125,16 @@ export const systemOpenApiPaths = {
       operationId: "getSystemUpdaterNightly",
       description:
         "Read by the updater with the shared updater bearer token, never by a browser or a signed-in person. The token is compared in constant time.",
+      parameters: [
+        {
+          name: "accepts",
+          in: "query",
+          required: false,
+          description:
+            "Sent by an updater that can install release candidates. Without it the channel is left out.",
+          schema: z.toJSONSchema(updaterNightlyQuerySchema.shape.accepts.unwrap()),
+        },
+      ],
       responses: {
         "200": {
           description: "The stored nightly setting, with the channel when it is not stable.",

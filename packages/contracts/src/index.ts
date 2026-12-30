@@ -147,6 +147,7 @@ export * from "./system-update-schema.js";
 export * from "./system-update-check-schema.js";
 export * from "./system-update-apply-result-schema.js";
 export * from "./system-update-nightly-schema.js";
+export * from "./updater-nightly-query-schema.js";
 export * from "./updater-nightly-schema.js";
 export * from "./release-channel-schema.js";
 export * from "./system-update-channel-schema.js";

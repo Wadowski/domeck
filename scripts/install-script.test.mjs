@@ -1288,3 +1288,19 @@ test("reads the installed version from the image label after an update from the 
     assert.match(result.stdout, /^ok {2}stack: Offgrid 1\.2\.3 is running$/m);
   });
 });
+
+test("does not install a pre-release that nobody named", () => {
+  withWorkspace((root) => {
+    const releaseDir = join(root, "prerelease");
+    mkdirSync(releaseDir, { recursive: true });
+    writeFileSync(join(releaseDir, "release-manifest.json"), '{\n  "version": "1.3.0-rc.1"\n}\n');
+
+    const result = installCall(root, { releaseDir });
+
+    assert.notEqual(result.status, 0);
+    assert.match(
+      result.stderr,
+      /^FAIL release: the latest release 1\.3\.0-rc\.1 is a pre-release/m,
+    );
+  });
+});
