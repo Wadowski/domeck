@@ -122,6 +122,8 @@ Use `pnpm format` to fix formatting. Use `pnpm changeset` when a published packa
 - After a fix lands on `main`, merge `main` into `next` through a pull request and use **Create a merge commit**. Installations on a release candidate get the fix only with the next candidate.
 - To release the features, open a pull request from `next` into `main` and use **Create a merge commit**. A squash would make the same changes conflict the next time.
 - A migration or event version that is part of a published pre-release is released. Never edit it; add a new one.
+- A pre-release is at least one minor version ahead of the newest stable release, for example `1.3.0-rc.1` while `1.2.x` is stable, so that a fix on `main` never overtakes it. The release workflow checks this.
+- Turn on **Settings → General → Require contributors to sign off on web-based commits**, so that the merge commits made on GitHub pass the DCO check.
 
 ## Cutting a release
 
@@ -154,7 +156,7 @@ Only an installation whose admin turned on **Get release candidates** under **Se
 sudo OFFGRID_VERSION=1.3.0-rc.1 sh install.sh
 ```
 
-Use the `install.sh` attached to the release you install. An installation set up before release candidates existed has an updater that does not know the channel: run the new `install.sh` once with `OFFGRID_VERSION` set to the version it runs.
+Use the `install.sh` attached to the release you install. An installation set up before release candidates existed has an updater that does not know the channel: run the new `install.sh` once with `OFFGRID_VERSION` set to the version it runs. Its nightly update keeps installing stable releases until then.
 
 The workflow never pushes a `latest` tag. Images are referenced by digest in the manifest, and the manifest is not signed yet; see [ADR 0032](docs/adr/0032-outbound-update-check-and-image-pull.md).
 

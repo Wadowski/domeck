@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { compareReleaseVersions, RELEASE_VERSION_PATTERN } from "@offgrid/contracts";
-import { RELEASE_LIST_PAGE_SIZE } from "../constants.js";
+import { GITHUB_API_HEADERS, RELEASE_LIST_PAGE_SIZE } from "../constants.js";
 import type { HttpFetch } from "../types.js";
 import { ReleaseSourceError } from "./errors/release-source-error.js";
 import { fetchAllowingHosts } from "./fetch-allowing-hosts.js";
@@ -16,7 +16,7 @@ export const fetchNewestReleaseVersion = async (
   const response = await fetchAllowingHosts(
     httpFetch,
     `${apiBaseUrl}/repos/${repository}/releases?per_page=${RELEASE_LIST_PAGE_SIZE}`,
-    { accept: "application/vnd.github+json", "user-agent": "offgrid-updater" },
+    GITHUB_API_HEADERS,
     [new URL(apiBaseUrl).hostname],
   );
   if (!response.ok) {

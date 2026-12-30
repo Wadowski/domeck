@@ -10,7 +10,7 @@ export const updateWorldOf = (world: ScenarioWorld): SystemUpdateWorld => {
     targetVersion: "",
     backupsBroken: false,
     nightlyTouched: false,
-    candidatePublished: false,
+    channelTouched: false,
   };
   return world.systemUpdate;
 };

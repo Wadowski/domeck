@@ -29,7 +29,6 @@ import { isRegularUserScenario } from "../support/system-update/is-regular-user-
 import { memberWebAccount } from "../support/system-update/member-web-account.js";
 import { openAdminPage } from "../support/system-update/open-admin-page.js";
 import { openSystemUpdateScreen } from "../support/system-update/open-system-update-screen.js";
-import { publishReleaseCandidate } from "../support/system-update/publish-release-candidate.js";
 import { readRunningVersion } from "../support/system-update/read-running-version.js";
 import { requestedReleaseHosts } from "../support/system-update/requested-release-hosts.js";
 import { requestNightlyUpdate } from "../support/system-update/request-nightly-update.js";
@@ -43,7 +42,6 @@ import { startUpdateOnScreen } from "../support/system-update/start-update-on-sc
 import { updateSection } from "../support/system-update/update-section.js";
 import { updateWorldOf } from "../support/system-update/update-world-of.js";
 import { waitForRunningVersion } from "../support/system-update/wait-for-running-version.js";
-import { withdrawReleaseCandidate } from "../support/system-update/withdraw-release-candidate.js";
 import { runAdminAccount } from "../support/web-session.js";
 
 const { Given, When, Then, After } = createBdd(test);
@@ -68,9 +66,8 @@ After(async ({ world }) => {
   if (update?.nightlyTouched === true) {
     await requestNightlyUpdate(world.api, await ensureRunAdmin(world.api), false);
   }
-  if (update?.candidatePublished === true) {
+  if (update?.channelTouched === true) {
     await requestReleaseChannel(world.api, await ensureRunAdmin(world.api), "stable");
-    await withdrawReleaseCandidate();
   }
   const hosts = await requestedReleaseHosts();
   expect(hosts.filter((host) => host !== expectedReleaseHost())).toEqual([]);
@@ -204,15 +201,26 @@ Then("the nightly automatic update is turned on", async ({ page }) => {
   await expect(page.getByTestId(NIGHTLY_TOGGLE_ID)).toBeChecked();
 });
 
-Given("a release candidate has been published", async ({ world }) => {
+Given("a release candidate has been published", async () => {
   await ensureReleaseSource();
-  updateWorldOf(world).candidatePublished = true;
-  await publishReleaseCandidate();
 });
 
-When("I turn on release candidates", async ({ page }) => {
+When("I turn on release candidates", async ({ page, world }) => {
+  updateWorldOf(world).channelTouched = true;
   await page.getByTestId(CHANNEL_TOGGLE_ID).check();
   await expect(page.getByTestId(CHANNEL_TOGGLE_ID)).toBeEnabled();
+  await page.reload();
+  await expect(page.getByTestId(CHANNEL_TOGGLE_ID)).toBeChecked();
+});
+
+When("I try to turn on release candidates", async ({ world }) => {
+  const { session } = await memberSession(world);
+  const response = await requestReleaseChannel(world.api, session, "candidate");
+  world.response = { status: response.status(), body: await response.json() };
+});
+
+Then("I see that only an admin can choose release candidates", async ({ world }) => {
+  expect(world.response?.status).toBe(403);
 });
 
 When("I check for updates", async ({ page }) => {

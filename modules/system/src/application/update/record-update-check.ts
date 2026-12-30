@@ -15,6 +15,6 @@ export const recordUpdateCheck = async (
     throw new UpdaterOutdatedError();
   }
   const checkedAt = new Date();
-  await writeUpdateCheck(deps.db, { ...check, checkedAt });
+  await writeUpdateCheck(deps.db, releaseChannel, { ...check, checkedAt });
   return { ...check, checkedAt };
 };

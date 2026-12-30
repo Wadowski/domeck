@@ -115,6 +115,14 @@ describe("release workflow", () => {
     }
   });
 
+  it("refuses a pre-release that a stable fix could overtake", () => {
+    assert.match(WORKFLOW, /must be at least one minor ahead of the stable release/);
+    assert.ok(
+      WORKFLOW.indexOf("ahead of the stable line") <
+        WORKFLOW.indexOf('git push origin "refs/tags/$TAG"'),
+    );
+  });
+
   it("never pushes a latest tag", () => {
     const tagLines = WORKFLOW.split("\n").filter((line) => /tags:|type=/.test(line));
     for (const line of tagLines) {

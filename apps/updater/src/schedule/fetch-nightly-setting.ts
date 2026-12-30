@@ -12,7 +12,7 @@ export const fetchNightlySetting = async (
 ): Promise<NightlySetting | undefined> => {
   try {
     const response = await httpFetch(
-      new URL(`/api${systemRoutes.updaterNightly}`, serverUrl).toString(),
+      new URL(`/api${systemRoutes.updaterNightly}?accepts=candidate`, serverUrl).toString(),
       {
         method: "GET",
         headers: { authorization: `Bearer ${apiToken}` },

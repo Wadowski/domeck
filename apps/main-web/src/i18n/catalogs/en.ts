@@ -729,7 +729,7 @@ export const en = {
           "The release source could not be reached. Check the network and try again.",
         currentVersionUnknown: "The running version is unknown, so the update cannot start.",
         updaterOutdated:
-          "The updater is too old for release candidates. Run the install script again to update it.",
+          "The updater is too old for release candidates. Run the install script again with OFFGRID_VERSION set to the running version.",
         generic: "The update could not start. Try again.",
       },
     },

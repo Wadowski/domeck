@@ -950,7 +950,8 @@ test("keeps .env at mode 600 when a re-run changes the pin", () => {
 const DOCKER_STUB = [
   'echo "$*" >> "$OFFGRID_TEST_DOCKER_LOG"',
   'case "$1" in',
-  '  inspect) echo "$OFFGRID_TEST_RUNNING_IMAGE" ;;',
+  "  inspect) echo sha256:running-image ;;",
+  '  image) echo "${OFFGRID_TEST_RUNNING_VERSION:-${OFFGRID_TEST_RUNNING_IMAGE##*:}}" ;;',
   "esac",
   'case "$*" in',
   '  *" ps -a -q server"*) [ -z "${OFFGRID_TEST_RUNNING_IMAGE:-}" ] || echo server-container ;;',
@@ -1270,5 +1271,20 @@ test("installs a release candidate that is named in OFFGRID_VERSION", () => {
 
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /^ok {2}stack: Offgrid 1\.3\.0-rc\.1 is running$/m);
+  });
+});
+
+test("reads the installed version from the image label after an update from the app", () => {
+  withWorkspace((root) => {
+    const result = installCall(root, {
+      env: {
+        OFFGRID_VERSION: "1.2.3",
+        OFFGRID_TEST_RUNNING_IMAGE: `ghcr.io/wadowski/offgrid-main-server@sha256:${"a".repeat(64)}`,
+        OFFGRID_TEST_RUNNING_VERSION: "1.2.3",
+      },
+    });
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^ok {2}stack: Offgrid 1\.2\.3 is running$/m);
   });
 });

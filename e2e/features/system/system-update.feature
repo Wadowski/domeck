@@ -60,6 +60,7 @@ Feature: System update
     When I turn on the nightly automatic update
     Then the nightly automatic update is turned on
 
+  @ui
   Scenario: Release candidates are not offered by default
     Given I am the admin
     And a release candidate has been published
@@ -73,3 +74,8 @@ Feature: System update
     When I turn on release candidates
     And I check for updates
     Then the release candidate is offered
+
+  Scenario: Regular user cannot turn on release candidates
+    Given I am a regular user
+    When I try to turn on release candidates
+    Then I see that only an admin can choose release candidates

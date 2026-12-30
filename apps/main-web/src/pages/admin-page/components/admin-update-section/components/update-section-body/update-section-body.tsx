@@ -110,7 +110,11 @@ export const UpdateSectionBody = ({
       <UpdateChannelToggle
         channel={update.channel}
         disabled={running || checking || applying}
-        onSaved={reload}
+        onSaved={async () => {
+          setCheckErrorTextId(undefined);
+          setApplyErrorTextId(undefined);
+          await reload();
+        }}
       />
       {confirmOpen && targetVersion !== null && (
         <UpdateConfirmDialog

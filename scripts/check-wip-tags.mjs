@@ -5,6 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
+import { resolveBase } from "./changed-lines.mjs";
 
 const OPEN_WIP_HEADING = /^## Open `@wip` scenarios\s*$/m;
 const NEXT_HEADING = /^## /m;
@@ -37,7 +38,7 @@ function changedFeatureFiles(base) {
 }
 
 function main() {
-  const base = process.env.BASE_REF ?? "origin/main";
+  const base = resolveBase(process.cwd());
   const listed = openWipNames(process.env.PR_BODY ?? "");
   const files = changedFeatureFiles(base);
   const offenders = files

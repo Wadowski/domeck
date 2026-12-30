@@ -11,6 +11,7 @@ export type InstallRunResult = {
 export type InstallWorld = {
   project: string;
   containerName: string;
+  kind: InstallHostKind;
   lastRun?: InstallRunResult;
   secretsBefore?: string;
   owner?: InstallOwner;

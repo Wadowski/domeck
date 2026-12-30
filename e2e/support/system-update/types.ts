@@ -6,5 +6,5 @@ export type SystemUpdateWorld = {
   targetVersion: string;
   backupsBroken: boolean;
   nightlyTouched: boolean;
-  candidatePublished: boolean;
+  channelTouched: boolean;
 };

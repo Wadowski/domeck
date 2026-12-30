@@ -98,6 +98,28 @@ jobs:
             echo "version $VERSION is below the minimum update version $minimum" >&2
             exit 1
           fi
+      - name: check that a pre-release is ahead of the stable line
+        if: steps.parse.outputs.prerelease == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.parse.outputs.version }}
+        run: |
+          core="${VERSION%%-*}"
+          if [ "$core" = "$(tr -d '[:space:]' < MINIMUM_UPDATE_FROM)" ]; then
+            echo "version $VERSION is below the minimum update version $core" >&2
+            exit 1
+          fi
+          stable=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.prerelease or .draft | not) | .tag_name')
+          highest=$(printf '%s\n' "$stable" | sed 's/^v//' | sort -V | tail -n 1)
+          if [ -z "$highest" ]; then
+            exit 0
+          fi
+          line="${core%.*}"
+          stable_line="${highest%.*}"
+          if [ "$line" = "$stable_line" ] || [ "$(printf '%s\n%s\n' "$line" "$stable_line" | sort -V | tail -n 1)" != "$line" ]; then
+            echo "pre-release $VERSION must be at least one minor ahead of the stable release $highest" >&2
+            exit 1
+          fi
       - name: check that no release exists for the tag
         env:
           GH_TOKEN: ${{ github.token }}

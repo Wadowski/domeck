@@ -317,7 +317,11 @@ resolve_release_version() {
     return 0
   fi
   download_release_file "$(release_download_url "")" release-manifest.json "$staging_dir"
-  manifest_version "$staging_dir/release-manifest.json"
+  latest=$(manifest_version "$staging_dir/release-manifest.json")
+  case "$latest" in
+    *-*) fail "release: the latest release $latest is a pre-release. Set OFFGRID_VERSION to install it by name, nothing was installed" ;;
+  esac
+  printf '%s\n' "$latest"
 }
 
 download_release_files() {
@@ -418,8 +422,9 @@ version_order() {
 installed_version() {
   container=$(compose_command "$1" ps -a -q server)
   [ -n "$container" ] || return 0
-  image=$(docker inspect --format '{{.Config.Image}}' "$container")
-  check_release_version "${image##*:}" "the installed server image tag"
+  image=$(docker inspect --format '{{.Image}}' "$container")
+  version=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$image")
+  check_release_version "$version" "the installed server image version"
 }
 
 adopt_release_files() {

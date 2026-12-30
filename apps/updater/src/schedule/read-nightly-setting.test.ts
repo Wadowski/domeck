@@ -8,7 +8,7 @@ import { readNightlySetting } from "./read-nightly-setting.js";
 
 const SERVER_URL = "http://server.internal:3000";
 const API_TOKEN = "updater-test-token-value";
-const NIGHTLY_URL = "http://server.internal:3000/api/system/updater/nightly";
+const NIGHTLY_URL = "http://server.internal:3000/api/system/updater/nightly?accepts=candidate";
 
 const jsonResponse = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });

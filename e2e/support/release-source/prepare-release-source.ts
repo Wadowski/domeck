@@ -4,6 +4,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
+  CANDIDATE_RELEASE_VERSION,
   FAILING_RELEASE_VERSION,
   GOOD_RELEASE_VERSIONS,
   LATEST_VERSION_FILE,
@@ -16,6 +17,7 @@ const releasePlans = (): ReleaseVersionPlan[] => [
   { version: STACK_VERSION, failsHealthCheck: false },
   ...GOOD_RELEASE_VERSIONS.map((version) => ({ version, failsHealthCheck: false })),
   { version: FAILING_RELEASE_VERSION, failsHealthCheck: true },
+  { version: CANDIDATE_RELEASE_VERSION, failsHealthCheck: false },
 ];
 
 export const prepareReleaseSource = async (
