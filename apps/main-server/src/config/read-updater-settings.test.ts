@@ -30,25 +30,25 @@ describe("readUpdaterSettings", () => {
 
   it("refuses a URL without a token file, naming the missing variable", () => {
     expect(() => readUpdaterSettings(UPDATER_URL, undefined, readToken)).toThrow(
-      new ConfigError("OFFGRID_UPDATER_TOKEN_FILE is required when OFFGRID_UPDATER_URL is set"),
+      new ConfigError("DOMECK_UPDATER_TOKEN_FILE is required when DOMECK_UPDATER_URL is set"),
     );
   });
 
   it("refuses a token file without a URL, naming the missing variable", () => {
     expect(() => readUpdaterSettings(undefined, TOKEN_PATH, readToken)).toThrow(
-      new ConfigError("OFFGRID_UPDATER_URL is required when OFFGRID_UPDATER_TOKEN_FILE is set"),
+      new ConfigError("DOMECK_UPDATER_URL is required when DOMECK_UPDATER_TOKEN_FILE is set"),
     );
   });
 
   it("refuses an empty token file without echoing its content", () => {
     expect(() => readUpdaterSettings(UPDATER_URL, TOKEN_PATH, () => "  \n")).toThrow(
-      new ConfigError("secret file named by OFFGRID_UPDATER_TOKEN_FILE is empty"),
+      new ConfigError("secret file named by DOMECK_UPDATER_TOKEN_FILE is empty"),
     );
   });
 
   it("refuses an unreadable token file by variable name only", () => {
     expect(() => readUpdaterSettings(UPDATER_URL, "/nope", readToken)).toThrow(
-      new ConfigError("secret file named by OFFGRID_UPDATER_TOKEN_FILE cannot be read"),
+      new ConfigError("secret file named by DOMECK_UPDATER_TOKEN_FILE cannot be read"),
     );
   });
 });

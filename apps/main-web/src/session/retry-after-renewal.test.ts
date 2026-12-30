@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { clearAccessToken } from "./clear-access-token.js";
 import { getAccessToken } from "./get-access-token.js";
 import { getSessionState } from "./get-session-state.js";

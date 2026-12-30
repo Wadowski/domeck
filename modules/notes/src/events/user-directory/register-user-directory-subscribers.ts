@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { moduleUserNameSubscriptionsOf } from "@offgrid/user-projection";
+import { moduleUserNameSubscriptionsOf } from "@domeck/user-projection";
 import type { NotesSubscriberContext } from "../../types.js";
 import { findUserDirectorySourceVersion } from "./find-user-directory-source-version.js";
 import { writeUserDirectoryEntry } from "./write-user-directory-entry.js";

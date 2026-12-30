@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventOf } from "@offgrid/event-bus";
-import type { calendarEventGuestInvitedV1 } from "@offgrid/contracts";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventOf } from "@domeck/event-bus";
+import type { calendarEventGuestInvitedV1 } from "@domeck/contracts";
 import { EventWithoutOwnerError } from "../../application/errors/event-without-owner-error.js";
 import { insertLinkableGuest } from "../../infrastructure/event-guests/insert-linkable-guest.js";
 import { setOwnerContext } from "../../infrastructure/linkable-entities/set-owner-context.js";

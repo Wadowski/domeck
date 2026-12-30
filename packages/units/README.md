@@ -1,4 +1,4 @@
-# @offgrid/units
+# @domeck/units
 
 Purpose: unit rules shared by the server and the UI. Stored units (g, ml, piece) are the only units the database keeps. Display units (kg, mg, l, cup, tablespoon, teaspoon, oz, lb, fluid oz) and their factors live only here, so every quantity is converted with one copy of each factor.
 Public API: only what `src/index.ts` exports.

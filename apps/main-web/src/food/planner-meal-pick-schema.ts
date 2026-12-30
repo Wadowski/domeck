@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { foodMealPlanScopeSchema } from "@offgrid/contracts";
+import { foodMealPlanScopeSchema } from "@domeck/contracts";
 import { z } from "zod";
 import { PLANNER_FOOD_TYPES } from "./constants.js";
 import type { PlannerMealPick } from "./types.js";

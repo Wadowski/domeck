@@ -15,10 +15,10 @@ const MAIL_KEY_PATH = "/run/secrets/mail_encryption_key";
 const MAIL_KEY = Buffer.alloc(32, 7);
 
 const requiredEnv: NodeJS.ProcessEnv = {
-  OFFGRID_DATABASE_HOST: "db.internal",
-  OFFGRID_DATABASE_NAME: "offgrid",
-  OFFGRID_DATABASE_PASSWORD_FILE: DATABASE_SECRET_PATH,
-  OFFGRID_MAIL_ENCRYPTION_KEY_FILE: MAIL_KEY_PATH,
+  DOMECK_DATABASE_HOST: "db.internal",
+  DOMECK_DATABASE_NAME: "domeck",
+  DOMECK_DATABASE_PASSWORD_FILE: DATABASE_SECRET_PATH,
+  DOMECK_MAIL_ENCRYPTION_KEY_FILE: MAIL_KEY_PATH,
 };
 
 const secretFiles =
@@ -31,8 +31,8 @@ describe("loadConfig", () => {
     const config = loadConfig(
       {
         ...requiredEnv,
-        OFFGRID_SIGN_IN_RATE_LIMIT_PER_MINUTE: "6000",
-        OFFGRID_SIGN_UP_RATE_LIMIT_PER_MINUTE: "600",
+        DOMECK_SIGN_IN_RATE_LIMIT_PER_MINUTE: "6000",
+        DOMECK_SIGN_UP_RATE_LIMIT_PER_MINUTE: "600",
       },
       secretFiles("s3cret"),
     );
@@ -48,8 +48,8 @@ describe("loadConfig", () => {
       database: {
         host: "db.internal",
         port: 5432,
-        name: "offgrid",
-        user: "offgrid_app",
+        name: "domeck",
+        user: "domeck_app",
         password: "s3cret",
         poolMax: 10,
       },
@@ -75,21 +75,21 @@ describe("loadConfig", () => {
   it.each([
     ["unset", undefined],
     ["empty", ""],
-  ])("reports the version as dev when OFFGRID_VERSION is %s", (_label, value) => {
-    const config = loadConfig({ ...requiredEnv, OFFGRID_VERSION: value }, secretFiles("x"));
+  ])("reports the version as dev when DOMECK_VERSION is %s", (_label, value) => {
+    const config = loadConfig({ ...requiredEnv, DOMECK_VERSION: value }, secretFiles("x"));
 
     expect(config.version).toStrictEqual({ version: "dev" });
   });
 
   it("keeps a release version as given", () => {
-    const config = loadConfig({ ...requiredEnv, OFFGRID_VERSION: "1.2.3" }, secretFiles("x"));
+    const config = loadConfig({ ...requiredEnv, DOMECK_VERSION: "1.2.3" }, secretFiles("x"));
 
     expect(config.version).toEqual({ version: "1.2.3" });
   });
 
-  it("reads the commit when OFFGRID_COMMIT is set", () => {
+  it("reads the commit when DOMECK_COMMIT is set", () => {
     const config = loadConfig(
-      { ...requiredEnv, OFFGRID_VERSION: "1.2.3", OFFGRID_COMMIT: "abc1234" },
+      { ...requiredEnv, DOMECK_VERSION: "1.2.3", DOMECK_COMMIT: "abc1234" },
       secretFiles("x"),
     );
 
@@ -98,7 +98,7 @@ describe("loadConfig", () => {
 
   it("reads the outbox retention period in days", () => {
     const config = loadConfig(
-      { ...requiredEnv, OFFGRID_OUTBOX_RETENTION_DAYS: "30" },
+      { ...requiredEnv, DOMECK_OUTBOX_RETENTION_DAYS: "30" },
       secretFiles("x"),
     );
 
@@ -109,15 +109,15 @@ describe("loadConfig", () => {
     const config = loadConfig(
       {
         ...requiredEnv,
-        OFFGRID_FILES_DIRECTORY: "/srv/offgrid/files",
-        OFFGRID_FILES_MAX_UPLOAD_BYTES: "1048576",
-        OFFGRID_FILES_TRASH_RETENTION_DAYS: "7",
+        DOMECK_FILES_DIRECTORY: "/srv/domeck/files",
+        DOMECK_FILES_MAX_UPLOAD_BYTES: "1048576",
+        DOMECK_FILES_TRASH_RETENTION_DAYS: "7",
       },
       secretFiles("x"),
     );
 
     expect(config.files).toEqual({
-      directory: "/srv/offgrid/files",
+      directory: "/srv/domeck/files",
       maxUploadBytes: 1048576,
       trashRetentionDays: 7,
     });
@@ -125,7 +125,7 @@ describe("loadConfig", () => {
 
   it("reads the notes trash retention days", () => {
     const config = loadConfig(
-      { ...requiredEnv, OFFGRID_NOTES_TRASH_RETENTION_DAYS: "14" },
+      { ...requiredEnv, DOMECK_NOTES_TRASH_RETENTION_DAYS: "14" },
       secretFiles("x"),
     );
 
@@ -136,7 +136,7 @@ describe("loadConfig", () => {
     const config = loadConfig(
       {
         ...requiredEnv,
-        OFFGRID_CORS_ORIGINS: " http://localhost:8080 , http://192.168.1.20:8080 ",
+        DOMECK_CORS_ORIGINS: " http://localhost:8080 , http://192.168.1.20:8080 ",
       },
       secretFiles("x"),
     );
@@ -147,22 +147,22 @@ describe("loadConfig", () => {
   it("names the missing secret variable", () => {
     const withoutSecret: NodeJS.ProcessEnv = {
       ...requiredEnv,
-      OFFGRID_DATABASE_PASSWORD_FILE: undefined,
+      DOMECK_DATABASE_PASSWORD_FILE: undefined,
     };
 
     expect(() => loadConfig(withoutSecret, secretFiles("x"))).toThrow(
-      /OFFGRID_DATABASE_PASSWORD_FILE/,
+      /DOMECK_DATABASE_PASSWORD_FILE/,
     );
   });
 
   it("names the missing mail encryption key variable", () => {
     const withoutMailKey: NodeJS.ProcessEnv = {
       ...requiredEnv,
-      OFFGRID_MAIL_ENCRYPTION_KEY_FILE: undefined,
+      DOMECK_MAIL_ENCRYPTION_KEY_FILE: undefined,
     };
 
     expect(() => loadConfig(withoutMailKey, secretFiles("x"))).toThrow(
-      /OFFGRID_MAIL_ENCRYPTION_KEY_FILE/,
+      /DOMECK_MAIL_ENCRYPTION_KEY_FILE/,
     );
   });
 
@@ -170,13 +170,13 @@ describe("loadConfig", () => {
     const shortKey = Buffer.alloc(16, 1).toString("base64");
 
     expect(() => loadConfig(requiredEnv, secretFiles("x", shortKey))).toThrow(
-      "secret file named by OFFGRID_MAIL_ENCRYPTION_KEY_FILE must hold a base64-encoded 32-byte key",
+      "secret file named by DOMECK_MAIL_ENCRYPTION_KEY_FILE must hold a base64-encoded 32-byte key",
     );
   });
 
   it("rejects an empty secret file without echoing any content", () => {
     expect(() => loadConfig(requiredEnv, () => "  \n")).toThrow(
-      "secret file named by OFFGRID_DATABASE_PASSWORD_FILE is empty",
+      "secret file named by DOMECK_DATABASE_PASSWORD_FILE is empty",
     );
   });
 
@@ -186,7 +186,7 @@ describe("loadConfig", () => {
     };
 
     expect(() => loadConfig(requiredEnv, failingRead)).toThrow(
-      "secret file named by OFFGRID_DATABASE_PASSWORD_FILE cannot be read",
+      "secret file named by DOMECK_DATABASE_PASSWORD_FILE cannot be read",
     );
   });
 
@@ -194,8 +194,8 @@ describe("loadConfig", () => {
     const config = loadConfig(
       {
         ...requiredEnv,
-        OFFGRID_UPDATER_URL: "http://updater:3100",
-        OFFGRID_UPDATER_TOKEN_FILE: "/run/secrets/updater_token",
+        DOMECK_UPDATER_URL: "http://updater:3100",
+        DOMECK_UPDATER_TOKEN_FILE: "/run/secrets/updater_token",
       },
       secretFiles("updater-token"),
     );
@@ -208,52 +208,52 @@ describe("loadConfig", () => {
       loadConfig(
         {
           ...requiredEnv,
-          OFFGRID_UPDATER_URL: "ftp://updater:3100",
-          OFFGRID_UPDATER_TOKEN_FILE: "/run/secrets/updater_token",
+          DOMECK_UPDATER_URL: "ftp://updater:3100",
+          DOMECK_UPDATER_TOKEN_FILE: "/run/secrets/updater_token",
         },
         secretFiles("updater-token"),
       ),
-    ).toThrow(/OFFGRID_UPDATER_URL/);
+    ).toThrow(/DOMECK_UPDATER_URL/);
   });
 
   it.each([
-    ["OFFGRID_HTTP_PORT", "70000"],
-    ["OFFGRID_DATABASE_PORT", "0"],
-    ["OFFGRID_DATABASE_POOL_MAX", "0"],
-    ["OFFGRID_DATABASE_POOL_MAX", "101"],
-    ["OFFGRID_DATABASE_USER", "Outbox-App"],
-    ["OFFGRID_RATE_LIMIT_PER_MINUTE", "0"],
-    ["OFFGRID_OUTBOX_RETENTION_DAYS", "0"],
-    ["OFFGRID_OUTBOX_RETENTION_DAYS", "3651"],
-    ["OFFGRID_LOG_LEVEL", "trace"],
-    ["OFFGRID_VERSION", "1.2.3 <script>"],
-    ["OFFGRID_VERSION", "x".repeat(65)],
-    ["OFFGRID_COMMIT", "not-a-commit"],
-    ["OFFGRID_COMMIT", "ABC1234"],
-    ["OFFGRID_CORS_ORIGINS", "not a url"],
-    ["OFFGRID_CORS_ORIGINS", "*"],
-    ["OFFGRID_CORS_ORIGINS", "http://localhost:8080/app"],
-    ["OFFGRID_CORS_ORIGINS", "http://localhost:8080/"],
-    ["OFFGRID_CORS_ORIGINS", "javascript:alert(1)"],
-    ["OFFGRID_FILES_DIRECTORY", "data/files"],
-    ["OFFGRID_FILES_DIRECTORY", ""],
-    ["OFFGRID_FILES_MAX_UPLOAD_BYTES", "0"],
-    ["OFFGRID_FILES_MAX_UPLOAD_BYTES", "-1"],
-    ["OFFGRID_FILES_MAX_UPLOAD_BYTES", "1.5"],
-    ["OFFGRID_FILES_MAX_UPLOAD_BYTES", "abc"],
-    ["OFFGRID_FILES_MAX_UPLOAD_BYTES", ""],
-    ["OFFGRID_FILES_MAX_UPLOAD_BYTES", String(Number.MAX_SAFE_INTEGER + 1)],
-    ["OFFGRID_FILES_TRASH_RETENTION_DAYS", "0"],
-    ["OFFGRID_FILES_TRASH_RETENTION_DAYS", "3651"],
-    ["OFFGRID_FILES_TRASH_RETENTION_DAYS", "1.5"],
-    ["OFFGRID_FILES_TRASH_RETENTION_DAYS", "abc"],
-    ["OFFGRID_NOTES_TRASH_RETENTION_DAYS", "0"],
-    ["OFFGRID_NOTES_TRASH_RETENTION_DAYS", "3651"],
-    ["OFFGRID_NOTES_TRASH_RETENTION_DAYS", "1.5"],
-    ["OFFGRID_LISTS_TRASH_RETENTION_DAYS", "0"],
-    ["OFFGRID_LISTS_TRASH_RETENTION_DAYS", "3651"],
-    ["OFFGRID_LISTS_TRASH_RETENTION_DAYS", "1.5"],
-    ["OFFGRID_NOTES_TRASH_RETENTION_DAYS", "abc"],
+    ["DOMECK_HTTP_PORT", "70000"],
+    ["DOMECK_DATABASE_PORT", "0"],
+    ["DOMECK_DATABASE_POOL_MAX", "0"],
+    ["DOMECK_DATABASE_POOL_MAX", "101"],
+    ["DOMECK_DATABASE_USER", "Outbox-App"],
+    ["DOMECK_RATE_LIMIT_PER_MINUTE", "0"],
+    ["DOMECK_OUTBOX_RETENTION_DAYS", "0"],
+    ["DOMECK_OUTBOX_RETENTION_DAYS", "3651"],
+    ["DOMECK_LOG_LEVEL", "trace"],
+    ["DOMECK_VERSION", "1.2.3 <script>"],
+    ["DOMECK_VERSION", "x".repeat(65)],
+    ["DOMECK_COMMIT", "not-a-commit"],
+    ["DOMECK_COMMIT", "ABC1234"],
+    ["DOMECK_CORS_ORIGINS", "not a url"],
+    ["DOMECK_CORS_ORIGINS", "*"],
+    ["DOMECK_CORS_ORIGINS", "http://localhost:8080/app"],
+    ["DOMECK_CORS_ORIGINS", "http://localhost:8080/"],
+    ["DOMECK_CORS_ORIGINS", "javascript:alert(1)"],
+    ["DOMECK_FILES_DIRECTORY", "data/files"],
+    ["DOMECK_FILES_DIRECTORY", ""],
+    ["DOMECK_FILES_MAX_UPLOAD_BYTES", "0"],
+    ["DOMECK_FILES_MAX_UPLOAD_BYTES", "-1"],
+    ["DOMECK_FILES_MAX_UPLOAD_BYTES", "1.5"],
+    ["DOMECK_FILES_MAX_UPLOAD_BYTES", "abc"],
+    ["DOMECK_FILES_MAX_UPLOAD_BYTES", ""],
+    ["DOMECK_FILES_MAX_UPLOAD_BYTES", String(Number.MAX_SAFE_INTEGER + 1)],
+    ["DOMECK_FILES_TRASH_RETENTION_DAYS", "0"],
+    ["DOMECK_FILES_TRASH_RETENTION_DAYS", "3651"],
+    ["DOMECK_FILES_TRASH_RETENTION_DAYS", "1.5"],
+    ["DOMECK_FILES_TRASH_RETENTION_DAYS", "abc"],
+    ["DOMECK_NOTES_TRASH_RETENTION_DAYS", "0"],
+    ["DOMECK_NOTES_TRASH_RETENTION_DAYS", "3651"],
+    ["DOMECK_NOTES_TRASH_RETENTION_DAYS", "1.5"],
+    ["DOMECK_LISTS_TRASH_RETENTION_DAYS", "0"],
+    ["DOMECK_LISTS_TRASH_RETENTION_DAYS", "3651"],
+    ["DOMECK_LISTS_TRASH_RETENTION_DAYS", "1.5"],
+    ["DOMECK_NOTES_TRASH_RETENTION_DAYS", "abc"],
   ])("rejects an invalid %s value and names the variable", (variable, value) => {
     expect(() => loadConfig({ ...requiredEnv, [variable]: value }, secretFiles("x"))).toThrow(
       new RegExp(variable),

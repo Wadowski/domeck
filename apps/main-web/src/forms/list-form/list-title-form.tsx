@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { useState, type FormEvent } from "react";
 import { ListTitleField } from "./components/list-title-field/list-title-field.js";
 import { LIST_TITLE_ERROR_TEXT_IDS } from "./constants.js";

@@ -3,7 +3,7 @@
 
 import type { ParseKeys } from "i18next";
 import type { ReactNode } from "react";
-import type { ToastAction, ToastRegionEntry, ToastRegionPlacement, ToastTone } from "@offgrid/ui";
+import type { ToastAction, ToastRegionEntry, ToastRegionPlacement, ToastTone } from "@domeck/ui";
 
 export type ShowToastInput = {
   readonly tone: ToastTone;

@@ -18,7 +18,7 @@ The plan's "Rules that apply" section is a checklist, and every line binds you. 
 - Add nothing the plan does not list. Report unrelated findings instead.
 - UI must match the plan's UI design for the scope it names. A screen with no design: stop and report it.
 - This is a pnpm + turbo monorepo: use `pnpm`. Follow surrounding conventions. Add a changeset (`pnpm changeset`) if a published package changed.
-- Commit with `git commit -s`, imperative messages in `git log` style ending with the issue key, for example `Add desktop day view (OG-96)`. No attribution or co-author lines. Never `--no-verify`.
+- Commit with `git commit -s`, imperative messages in `git log` style ending with the issue key, for example `Add desktop day view (D-96)`. No attribution or co-author lines. Never `--no-verify`.
 
 ## Report
 

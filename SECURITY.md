@@ -14,4 +14,4 @@ You will get an acknowledgement, and the report will be triaged and discussed in
 
 ## Scope
 
-Offgrid is self-hosted. Reports about the code in this repository are in scope. Misconfiguration of your own deployment is out of scope, although hardening suggestions are welcome.
+Domeck is self-hosted. Reports about the code in this repository are in scope. Misconfiguration of your own deployment is out of scope, although hardening suggestions are welcome.

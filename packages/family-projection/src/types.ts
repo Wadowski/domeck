@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase, ModuleTransaction } from "@offgrid/db";
+import type { ModuleDatabase, ModuleTransaction } from "@domeck/db";
 import type {
   familyMemberAddedV1,
   familyMemberRemovedV1,
   familyMemberUpdatedV1,
-} from "@offgrid/contracts";
-import type { EventOf } from "@offgrid/event-bus";
+} from "@domeck/contracts";
+import type { EventOf } from "@domeck/event-bus";
 
 export interface MembershipChange {
   readonly familyId: string;

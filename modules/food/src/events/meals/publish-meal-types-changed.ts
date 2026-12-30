@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { mealTypesChangedV1 } from "@offgrid/contracts";
-import { rawSqlExecutor, type ModuleTransaction } from "@offgrid/db";
-import { publishOwnedEvent } from "@offgrid/event-bus";
+import { mealTypesChangedV1 } from "@domeck/contracts";
+import { rawSqlExecutor, type ModuleTransaction } from "@domeck/db";
+import { publishOwnedEvent } from "@domeck/event-bus";
 import type { MealRecord } from "../../types.js";
 import { toMealTypesChangedPayload } from "./to-meal-types-changed-payload.js";
 

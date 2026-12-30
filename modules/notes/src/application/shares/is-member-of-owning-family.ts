@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFamilyContext, type ModuleTransaction } from "@offgrid/db";
+import { withFamilyContext, type ModuleTransaction } from "@domeck/db";
 import { hasFamilyMembership } from "../../infrastructure/notes/has-family-membership.js";
 import type { NoteRecord } from "../../types.js";
 

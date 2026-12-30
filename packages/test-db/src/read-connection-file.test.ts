@@ -23,7 +23,7 @@ describe("readConnectionFile", () => {
   let previous: string | undefined;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "offgrid-test-db-read-"));
+    directory = await mkdtemp(join(tmpdir(), "domeck-test-db-read-"));
     previous = process.env[SHARED_DATABASE_FILE_ENV];
   });
 

@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
-import { createLogger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventBus } from "@domeck/event-bus";
+import { createLogger } from "@domeck/observability";
 import { describe, expect, it, vi } from "vitest";
 import { createFilesModule } from "./create-files-module.js";
 

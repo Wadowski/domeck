@@ -1,9 +1,9 @@
 -- SPDX-FileCopyrightText: 2026 Dominik Wadowski
 -- SPDX-License-Identifier: FSL-1.1-ALv2
 
-CREATE SCHEMA IF NOT EXISTS system AUTHORIZATION offgrid_migrator;
+CREATE SCHEMA IF NOT EXISTS system AUTHORIZATION domeck_migrator;
 REVOKE ALL ON SCHEMA system FROM PUBLIC;
-GRANT USAGE ON SCHEMA system TO offgrid_app;
+GRANT USAGE ON SCHEMA system TO domeck_app;
 
 CREATE TABLE system.update_settings (
   setting_key     text        PRIMARY KEY CHECK (setting_key = 'instance'),
@@ -13,6 +13,6 @@ CREATE TABLE system.update_settings (
   update_allowed  boolean,
   checked_at      timestamptz
 );
-SELECT public.offgrid_declare_scope('system', 'update_settings', 'instance');
+SELECT public.domeck_declare_scope('system', 'update_settings', 'instance');
 
 INSERT INTO system.update_settings (setting_key) VALUES ('instance');

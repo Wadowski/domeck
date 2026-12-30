@@ -1,4 +1,4 @@
-# @offgrid/mentions
+# @domeck/mentions
 
 Purpose: parse plain `@Display Name` mentions in note and list text (ADR 0057, ADR 0066), skipping code, and select the people who are newly mentioned.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.

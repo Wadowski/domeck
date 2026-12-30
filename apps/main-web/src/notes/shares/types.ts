@@ -1,12 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { noteShareSchema, noteShareTargetSchema } from "@offgrid/contracts";
-import type {
-  ShareLevel,
-  SharesState,
-  ShareTargetsState as UiShareTargetsState,
-} from "@offgrid/ui";
+import type { noteShareSchema, noteShareTargetSchema } from "@domeck/contracts";
+import type { ShareLevel, SharesState, ShareTargetsState as UiShareTargetsState } from "@domeck/ui";
 
 export type NoteShare = ReturnType<typeof noteShareSchema.parse>;
 

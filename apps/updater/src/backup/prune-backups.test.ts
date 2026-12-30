@@ -17,7 +17,7 @@ const makeBackup = async (name: string): Promise<void> => {
 const remaining = async (): Promise<string[]> => (await readdir(root)).sort();
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "offgrid-prune-"));
+  root = await mkdtemp(join(tmpdir(), "domeck-prune-"));
 });
 
 afterEach(async () => {
@@ -26,22 +26,22 @@ afterEach(async () => {
 
 describe("pruneBackups", () => {
   it("removes the oldest backups by name timestamp and keeps foreign folders", async () => {
-    await makeBackup("offgrid-1.3.0-20261101T000000Z");
-    await makeBackup("offgrid-1.3.1-20261110T000000Z");
-    await makeBackup("offgrid-1.4.0-20261117T194500Z");
+    await makeBackup("domeck-1.3.0-20261101T000000Z");
+    await makeBackup("domeck-1.3.1-20261110T000000Z");
+    await makeBackup("domeck-1.4.0-20261117T194500Z");
     await mkdir(join(root, "not-a-backup"));
 
-    await pruneBackups(root, 2, "offgrid-1.4.0-20261117T194500Z");
+    await pruneBackups(root, 2, "domeck-1.4.0-20261117T194500Z");
 
     expect(await remaining()).toEqual([
+      "domeck-1.3.1-20261110T000000Z",
+      "domeck-1.4.0-20261117T194500Z",
       "not-a-backup",
-      "offgrid-1.3.1-20261110T000000Z",
-      "offgrid-1.4.0-20261117T194500Z",
     ]);
   });
 
   it("does nothing when the backup root does not exist yet", async () => {
-    await pruneBackups(join(root, "missing"), 3, "offgrid-1.4.0-20261117T194500Z");
+    await pruneBackups(join(root, "missing"), 3, "domeck-1.4.0-20261117T194500Z");
 
     expect(await readdir(root)).toEqual([]);
   });

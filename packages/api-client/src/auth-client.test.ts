@@ -29,7 +29,7 @@ describe("createAuthClient", () => {
 
     expect(transport).toHaveBeenCalledWith("http://localhost:3000/api/auth/refresh", {
       method: "POST",
-      headers: { accept: "application/json", "x-offgrid-request": "1" },
+      headers: { accept: "application/json", "x-domeck-request": "1" },
       body: undefined,
     });
   });
@@ -43,7 +43,7 @@ describe("createAuthClient", () => {
       "http://localhost:3000/api/auth/sign-out",
       expect.objectContaining({
         method: "POST",
-        headers: { accept: "application/json", "x-offgrid-request": "1" },
+        headers: { accept: "application/json", "x-domeck-request": "1" },
       }),
     );
   });

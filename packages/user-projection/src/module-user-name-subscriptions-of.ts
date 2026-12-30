@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase, type ModuleTransaction } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase, type ModuleTransaction } from "@domeck/db";
 import { applyUserNameChange } from "./apply-user-name-change.js";
 import { userNameSubscriptionsOf } from "./user-name-subscriptions-of.js";
 import type { UserNameTableAccess } from "./types.js";

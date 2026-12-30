@@ -1,5 +1,5 @@
 {
-  "name": "@offgrid/system",
+  "name": "@domeck/system",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,14 +13,14 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@offgrid/contracts": "workspace:*",
-    "@offgrid/db": "workspace:*",
-    "@offgrid/http": "workspace:*",
+    "@domeck/contracts": "workspace:*",
+    "@domeck/db": "workspace:*",
+    "@domeck/http": "workspace:*",
     "fastify": "5.12.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@offgrid/test-db": "workspace:*",
+    "@domeck/test-db": "workspace:*",
     "@types/node": "^24.19.2",
     "@types/pg": "^8.23.1",
     "pg": "8.23.1"

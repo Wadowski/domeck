@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { tokens } from "@offgrid/ui";
+import { tokens } from "@domeck/ui";
 
 export const folderEmptyPadding = `${tokens.space[6]} ${tokens.space[4]}`;

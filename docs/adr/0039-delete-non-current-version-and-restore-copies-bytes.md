@@ -4,7 +4,7 @@
 
 ## Context
 
-[0034](0034-files-access-model-trash-and-versions.md) section 7 makes versions immutable and keeps them until their file is purged. It says that a restore creates a new version that "refers to the same bytes as the old one". [0037](0037-cross-owner-move-copy-and-removal.md) already copies bytes when a file changes owner. [OG-118](https://linear.app/offgridos/issue/OG-118) adds the version routes: upload a new version, list versions, restore an older version and delete a version. Two of these change the decision in 0034 section 7.
+[0034](0034-files-access-model-trash-and-versions.md) section 7 makes versions immutable and keeps them until their file is purged. It says that a restore creates a new version that "refers to the same bytes as the old one". [0037](0037-cross-owner-move-copy-and-removal.md) already copies bytes when a file changes owner. [OG-118](https://linear.app/domeck/issue/OG-118) adds the version routes: upload a new version, list versions, restore an older version and delete a version. Two of these change the decision in 0034 section 7.
 
 Sharing one storage key between two version rows means that deleting either version would delete bytes that the other still refers to. Sharing would need reference counting before a delete could be safe. The integrity sweep and purge are simpler when each storage key belongs to one version row.
 

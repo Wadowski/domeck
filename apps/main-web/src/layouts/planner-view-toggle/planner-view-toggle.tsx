@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl } from "@offgrid/ui";
+import { SegmentedControl } from "@domeck/ui";
 import { useNavigate } from "react-router-dom";
 import { NUTRITION_PATH, PLANNER_PATH } from "../../food/constants.js";
 import { plannerViewToggleStyle } from "./styles.js";

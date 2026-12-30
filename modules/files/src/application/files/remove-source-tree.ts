@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { publishFileRemoved } from "../../events/files/publish-file-removed.js";
 import { deleteFileRows } from "../../infrastructure/files/delete-file-rows.js";
 import { deleteFileVersions } from "../../infrastructure/files/delete-file-versions.js";

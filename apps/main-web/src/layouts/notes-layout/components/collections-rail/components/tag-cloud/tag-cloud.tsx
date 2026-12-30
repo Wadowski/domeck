@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { TagCloud as SharedTagCloud, type TagCloudEntry } from "@offgrid/ui";
+import { TagCloud as SharedTagCloud, type TagCloudEntry } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { TAG_CLOUD_LIMIT } from "../../../../../../notes/constants.js";
 import { toNotesPath } from "../../../../../../notes/to-notes-path.js";

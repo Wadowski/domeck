@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { findOwnFamilyIds } from "../../infrastructure/shares/find-own-family-ids.js";
 import type { ListFolderRecord, ListOwner, ListsActor } from "../../types.js";
 import { runAsActor } from "../run-as-actor.js";

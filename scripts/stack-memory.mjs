@@ -43,7 +43,7 @@ function parseBudgetMiB(value) {
   }
   const budget = Number(value);
   if (!Number.isFinite(budget) || budget <= 0) {
-    throw new Error(`OFFGRID_MEMORY_BUDGET_MB must be a positive number, got "${value}"`);
+    throw new Error(`DOMECK_MEMORY_BUDGET_MB must be a positive number, got "${value}"`);
   }
   return budget;
 }
@@ -77,7 +77,7 @@ function main() {
   if (services.length === 0) {
     throw new Error("no running containers reported by docker stats");
   }
-  const budgetMiB = parseBudgetMiB(process.env.OFFGRID_MEMORY_BUDGET_MB ?? "");
+  const budgetMiB = parseBudgetMiB(process.env.DOMECK_MEMORY_BUDGET_MB ?? "");
   process.stdout.write(renderMemoryReport(services, budgetMiB));
   if (budgetMiB !== undefined && totalMiB(services) > budgetMiB) {
     process.exitCode = 1;

@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { migrateDeploy } from "@offgrid/db";
+import { migrateDeploy } from "@domeck/db";
 import { startTestDatabase } from "../../test/start-test-database.js";
 import type { TestDatabase } from "../../test/types.js";
 import { modulesFor } from "../module-wiring/modules-for.js";
@@ -41,7 +41,7 @@ const configFor = (db: TestDatabase): ServerConfig => ({
 
 beforeAll(async () => {
   database = await startTestDatabase();
-  filesDirectory = mkdtempSync(join(tmpdir(), "offgrid-files-"));
+  filesDirectory = mkdtempSync(join(tmpdir(), "domeck-files-"));
 }, 120_000);
 
 afterAll(async () => {
@@ -93,7 +93,7 @@ describe("startServer", () => {
       notes: { trashRetentionDays: DEFAULT_NOTES_TRASH_RETENTION_DAYS },
     };
 
-    await expect(startServer(missingDirectory, [])).rejects.toThrow(/OFFGRID_FILES_DIRECTORY/);
+    await expect(startServer(missingDirectory, [])).rejects.toThrow(/DOMECK_FILES_DIRECTORY/);
   });
 
   it("refuses to boot when the database cannot be reached", async () => {

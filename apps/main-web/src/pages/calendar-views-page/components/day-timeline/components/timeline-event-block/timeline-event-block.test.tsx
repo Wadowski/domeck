@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarEventIdSchema, calendarIdSchema } from "@offgrid/contracts";
+import { calendarEventIdSchema, calendarIdSchema } from "@domeck/contracts";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CalendarViewEvent } from "../../../../../../calendar-views/use-calendar-view.js";

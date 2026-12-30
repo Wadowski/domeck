@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { PageColumn } from "../../layouts/page-column/page-column.js";
 import { useIsCompact } from "../../media/use-is-compact.js";
 import { CalendarsPanel } from "./components/calendars-panel/calendars-panel.js";

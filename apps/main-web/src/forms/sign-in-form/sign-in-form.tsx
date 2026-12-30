@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Checkbox, MaterialIcon, Text, TextField } from "@offgrid/ui";
+import { Button, Checkbox, MaterialIcon, Text, TextField } from "@domeck/ui";
 import type { FormEvent, KeyboardEvent } from "react";
 import { useRef, useState } from "react";
 import { signIn } from "../../session/sign-in.js";

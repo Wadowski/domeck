@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyIdSchema } from "@offgrid/contracts";
-import type { LinkedItemsMode } from "@offgrid/ui";
+import { familyIdSchema } from "@domeck/contracts";
+import type { LinkedItemsMode } from "@domeck/ui";
 import { subscribeEventsChanged } from "../../calendar-events/subscribe-events-changed.js";
 import { toLinkedIdsByType } from "../../relations/to-linked-ids-by-type.js";
 import { useEntityLinkItems } from "../../relations/use-entity-link-items.js";

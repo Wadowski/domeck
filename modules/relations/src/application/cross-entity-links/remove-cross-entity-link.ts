@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { deleteCrossEntityLink } from "../../infrastructure/cross-entity-links/delete-cross-entity-link.js";
 import { findCrossEntityLinkById } from "../../infrastructure/cross-entity-links/find-cross-entity-link-by-id.js";
 import { setLinkContext } from "../../infrastructure/cross-entity-links/set-link-context.js";

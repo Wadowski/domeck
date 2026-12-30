@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Checkbox, Text } from "@offgrid/ui";
+import { Checkbox, Text } from "@domeck/ui";
 import { GuestName } from "../../../guest-name/guest-name.js";
 import { groupCandidatesByFamily } from "../../../group-candidates-by-family.js";
 import { guestFamilyNameStyle, guestOptionsStyle } from "./styles.js";

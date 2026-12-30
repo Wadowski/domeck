@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { notificationTypeSchema } from "@offgrid/contracts";
+import { notificationTypeSchema } from "@domeck/contracts";
 import { toListedNotification } from "../inbox/to-listed-notification.js";
 import type { InboxNotice, ListedNotification } from "../../types.js";
 

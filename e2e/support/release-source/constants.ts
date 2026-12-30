@@ -20,7 +20,7 @@ export const RELEASE_REPOSITORY_PATH = "[^/]+/[^/]+";
 
 export const ASSET_ID_STRIDE = 10;
 
-export const FAKE_RELEASE_REPOSITORY = "offgrid-e2e/offgrid";
+export const FAKE_RELEASE_REPOSITORY = "domeck-e2e/domeck";
 
 export const FAKE_RELEASE_HOST_NAME = "host.docker.internal";
 
@@ -38,16 +38,16 @@ export const FAILING_RELEASE_VERSION = "1.9.0";
 
 export const CANDIDATE_RELEASE_VERSION = "2.0.0-rc.1";
 
-export const FAKE_IMAGE_OWNER = "offgrid-e2e";
+export const FAKE_IMAGE_OWNER = "domeck-e2e";
 
 export const MANIFEST_IMAGE_HOST = "ghcr.io";
 
 export const RELEASE_SERVICES = ["server", "web", "updater"] as const;
 
 export const IMAGE_NAMES = {
-  server: "offgrid-main-server",
-  web: "offgrid-main-web",
-  updater: "offgrid-updater",
+  server: "domeck-main-server",
+  web: "domeck-main-web",
+  updater: "domeck-updater",
 } as const;
 
 export const FAKE_COMMIT = "0123456789abcdef0123456789abcdef01234567";

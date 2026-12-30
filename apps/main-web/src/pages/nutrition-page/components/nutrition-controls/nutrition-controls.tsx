@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl } from "@offgrid/ui";
+import { SegmentedControl } from "@domeck/ui";
 import { WeekArrows } from "../../../../layouts/week-arrows/week-arrows.js";
 import { MemberSwitcher } from "../member-switcher/member-switcher.js";
 import { centeredArrowsStyle, controlsRowStyle, controlsStackStyle } from "./styles.js";

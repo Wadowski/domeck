@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
-import type { FileStorage } from "@offgrid/file-storage";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
+import type { FileStorage } from "@domeck/file-storage";
 import { TRASH_PURGE_TRANSACTION_TIMEOUT_MS } from "../../constants.js";
 import type { TrashedRootPurgeOutcome } from "../../types.js";
 import { deleteStoredBytes } from "../files/delete-stored-bytes.js";

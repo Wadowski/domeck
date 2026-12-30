@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-const SIGNED_IN_KEY = "offgrid.signedIn";
+const SIGNED_IN_KEY = "domeck.signedIn";
 const SIGNED_IN_VALUE = "1";
 
 export const markSignedIn = (): void => {

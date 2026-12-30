@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { systemRoutes } from "@offgrid/contracts";
-import { withUser } from "@offgrid/http";
+import { systemRoutes } from "@domeck/contracts";
+import { withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { startUpdate } from "../../application/update/start-update.js";
 import type { SystemUpdateRouteContext } from "../../types.js";

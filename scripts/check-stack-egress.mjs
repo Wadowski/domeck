@@ -54,7 +54,7 @@ async function assertEgressBlocked(project) {
 }
 
 async function checkStackEgress() {
-  const project = `offgrid-egress-${randomBytes(4).toString("hex")}`;
+  const project = `domeck-egress-${randomBytes(4).toString("hex")}`;
   try {
     await compose(project, ["up", "--detach", "--wait", ...STACK_SERVICES]);
     await assertReady(project);

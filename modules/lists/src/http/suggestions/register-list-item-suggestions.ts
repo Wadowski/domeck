@@ -6,8 +6,8 @@ import {
   listItemSuggestionPageSchema,
   listParamsSchema,
   listsRoutes,
-} from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listItemSuggestions } from "../../application/suggestions/list-item-suggestions.js";
 import { INVALID_CURSOR_MESSAGE } from "../../constants.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListPaneEmpty } from "@offgrid/ui";
+import { ListPaneEmpty } from "@domeck/ui";
 import { LISTS_LIST_EMPTY_COPY } from "./constants.js";
 import type { ListsListEmptyProps } from "./types.js";
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListType } from "@offgrid/contracts";
+import type { ListType } from "@domeck/contracts";
 import type { ListItem, ListItemAssigneeOption } from "../../../../../../lists/items/types.js";
 import type { ListItemGroups } from "../../../../../../lists/items/types.js";
 

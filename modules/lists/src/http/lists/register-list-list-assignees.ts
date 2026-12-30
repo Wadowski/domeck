@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listAssigneeListSchema, listParamsSchema, listsRoutes } from "@offgrid/contracts";
-import { sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { listAssigneeListSchema, listParamsSchema, listsRoutes } from "@domeck/contracts";
+import { sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listListAssignees } from "../../application/items/list-list-assignees.js";
 import type { ListsRouteContext } from "../../types.js";

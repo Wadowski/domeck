@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl } from "@offgrid/ui";
+import { SegmentedControl } from "@domeck/ui";
 import { LINK_PICKER_TYPE_TEXT_IDS } from "../../constants.js";
 import type { LinkPickerTypeSwitcherProps } from "./types.js";
 

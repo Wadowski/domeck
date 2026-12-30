@@ -4,7 +4,7 @@
 
 ## Context
 
-[0037](0037-cross-owner-move-copy-and-removal.md) makes a move to a drive of another owner a copy of the subtree, followed by the removal of the source, and the server answers with `crossOwnerNotice: true`. [0034](0034-files-access-model-trash-and-versions.md) section 8 allows the same move with a notice. [OG-136](https://linear.app/offgridos/issue/OG-136) adds the move dialog to the web app, so the UI must decide how to present that move.
+[0037](0037-cross-owner-move-copy-and-removal.md) makes a move to a drive of another owner a copy of the subtree, followed by the removal of the source, and the server answers with `crossOwnerNotice: true`. [0034](0034-files-access-model-trash-and-versions.md) section 8 allows the same move with a notice. [OG-136](https://linear.app/domeck/issue/OG-136) adds the move dialog to the web app, so the UI must decide how to present that move.
 
 A person choosing another owner's drive may not expect that the file is copied, that the new copy has new ids, and that the original is removed without going to trash. A silent move would surprise them, and refusing the move in the UI would force a manual download and upload that the server can do in one step.
 

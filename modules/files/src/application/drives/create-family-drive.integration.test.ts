@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext } from "@offgrid/db";
+import { withUserContext } from "@domeck/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { readAllDrives, readDriveCreatedEvents } from "../../../test/drives.js";
 import { startFilesTestDatabase } from "../../../test/start-files-test-database.js";

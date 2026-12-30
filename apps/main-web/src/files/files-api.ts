@@ -7,8 +7,8 @@ import type {
   FileSearchOptions,
   UploadFileInput,
   UploadFileVersionInput,
-} from "@offgrid/api-client";
-import type { CreateFolderRequest, MoveFileRequest, RenameFileRequest } from "@offgrid/contracts";
+} from "@domeck/api-client";
+import type { CreateFolderRequest, MoveFileRequest, RenameFileRequest } from "@domeck/contracts";
 import { webCalendarClient, webFilesClient, webRelationsClient } from "../api/web-api-client.js";
 import type {
   Drive,

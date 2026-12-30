@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, Text, cssVar } from "@offgrid/ui";
+import { MaterialIcon, Text, cssVar } from "@domeck/ui";
 import { uploadQueueRowStatusStyle } from "./styles.js";
 import type { UploadQueueRowStatusProps } from "./types.js";
 

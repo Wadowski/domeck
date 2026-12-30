@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 export const en = {
-  appName: "Offgrid",
+  appName: "Domeck",
   navLabel: "Main navigation",
   button: {
     saving: "Saving…",
@@ -457,7 +457,7 @@ export const en = {
     familyLabel: "Family & Spaces",
     familyDescription: "Your spaces and your role in each",
     signOut: "Sign out",
-    versionLabel: "Offgrid version {{version}}",
+    versionLabel: "Domeck version {{version}}",
     versionUnavailable: "Version unavailable",
     back: "Back to settings",
     save: "Save",
@@ -503,13 +503,13 @@ export const en = {
     signedOut: "You were signed out",
   },
   authLayout: {
-    footer: "Offgrid runs on your own network.",
+    footer: "Domeck runs on your own network.",
     language: "English (US)",
   },
   signIn: {
     heading: "Sign in",
     pill: "Local account • Your own server",
-    welcome: "Welcome back. Sign in to reach your Offgrid server.",
+    welcome: "Welcome back. Sign in to reach your Domeck server.",
     emailLabel: "Email",
     passwordLabel: "Password",
     capsLock: "Caps Lock is on.",
@@ -522,14 +522,14 @@ export const en = {
     emailInvalid: "Enter a valid email address.",
     passwordRequired: "Enter your password.",
     invalidCredentials: "Email or password is incorrect",
-    unreachable: "The Offgrid server cannot be reached. Check the connection and try again.",
+    unreachable: "The Domeck server cannot be reached. Check the connection and try again.",
     failed: "You could not be signed in. Try again.",
   },
   createAccount: {
     heading: "Create your account",
-    body: "This account signs you in to this Offgrid server. You can create and join family spaces anytime after setup.",
-    firstRunHeading: "Set up your Offgrid",
-    firstRunBody: "This account will manage this Offgrid server.",
+    body: "This account signs you in to this Domeck server. You can create and join family spaces anytime after setup.",
+    firstRunHeading: "Set up your Domeck",
+    firstRunBody: "This account will manage this Domeck server.",
     pill: {
       account: "Local account • Your own server",
       closed: "Local server • Sign-up closed",
@@ -564,7 +564,7 @@ export const en = {
     },
     closed: {
       heading: "Registration is closed",
-      body: "New accounts are not accepted on this Offgrid. Ask an admin for an account.",
+      body: "New accounts are not accepted on this Domeck. Ask an admin for an account.",
     },
     recovery: {
       heading: "Save your recovery code",
@@ -577,7 +577,7 @@ export const en = {
       savedCheckbox: "I saved my recovery code",
       continue: "Continue",
       continueFailed: "You could not be signed in. Try again.",
-      fileHeading: "Offgrid recovery code",
+      fileHeading: "Domeck recovery code",
     },
   },
   forgotPassword: {
@@ -593,7 +593,7 @@ export const en = {
     submit: "Continue",
     submitting: "Sending…",
     cancel: "Cancel and return to sign in",
-    help: "Still stuck? Ask the person who runs your Offgrid.",
+    help: "Still stuck? Ask the person who runs your Domeck.",
     emailNotConfigured: "Email is not set up on this server. Use your recovery code instead.",
     failed: "We could not continue. Try again.",
   },
@@ -729,7 +729,7 @@ export const en = {
           "The release source could not be reached. Check the network and try again.",
         currentVersionUnknown: "The running version is unknown, so the update cannot start.",
         updaterOutdated:
-          "The updater is too old for release candidates. Run the install script again with OFFGRID_VERSION set to the running version.",
+          "The updater is too old for release candidates. Run the install script again with DOMECK_VERSION set to the running version.",
         generic: "The update could not start. Try again.",
       },
     },

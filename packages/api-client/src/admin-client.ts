@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { InstanceSettingsUpdate, MailSettingsRequest } from "@offgrid/contracts";
+import type { InstanceSettingsUpdate, MailSettingsRequest } from "@domeck/contracts";
 import {
   adminRoutes,
   adminUserListSchema,
@@ -9,7 +9,7 @@ import {
   instanceSettingsUpdateSchema,
   mailSettingsSchema,
   passwordResetIssuedSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { ApiClient } from "./types.js";
 
 const withUserId = (path: string, userId: string): string =>

@@ -4,8 +4,8 @@
 import {
   createFoodIngredientCategoryRequestSchema,
   foodIngredientCategorySchema,
-} from "@offgrid/contracts";
-import { sendError, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendError, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { createFoodIngredientCategory } from "../application/create-food-ingredient-category.js";
 import type { FoodRouteContext } from "../types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, IconTile, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, IconTile, MaterialIcon, Text } from "@domeck/ui";
 import {
   FAMILY_ACCENT_COLORS,
   FAMILY_PURPOSE_ICON_NAMES,

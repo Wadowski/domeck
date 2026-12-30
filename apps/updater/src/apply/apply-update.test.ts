@@ -11,7 +11,7 @@ import type {
   HealthMode,
   BackupFailures,
 } from "../../test/types.js";
-import { FORWARD_STEP_NAMES, ROLLBACK_STEP_NAMES } from "@offgrid/contracts";
+import { FORWARD_STEP_NAMES, ROLLBACK_STEP_NAMES } from "@domeck/contracts";
 import type {
   ApplyDependencies,
   BackupService,
@@ -23,16 +23,16 @@ import type {
 import { applyUpdate } from "./apply-update.js";
 import { UpdateRefusedError } from "./errors/update-refused-error.js";
 
-const BACKUP_NAME = "offgrid-1.4.0-20261117T194500Z";
+const BACKUP_NAME = "domeck-1.4.0-20261117T194500Z";
 
 const RUNNING_IMAGES: ImageReferences = {
-  server: `ghcr.io/offgrid/offgrid-main-server@sha256:${"c".repeat(64)}`,
-  web: `ghcr.io/offgrid/offgrid-main-web@sha256:${"d".repeat(64)}`,
+  server: `ghcr.io/domeck/domeck-main-server@sha256:${"c".repeat(64)}`,
+  web: `ghcr.io/domeck/domeck-main-web@sha256:${"d".repeat(64)}`,
 };
 
 const NEW_IMAGES: ImageReferences = {
-  server: `ghcr.io/offgrid/offgrid-main-server@sha256:${"a".repeat(64)}`,
-  web: `ghcr.io/offgrid/offgrid-main-web@sha256:${"b".repeat(64)}`,
+  server: `ghcr.io/domeck/domeck-main-server@sha256:${"a".repeat(64)}`,
+  web: `ghcr.io/domeck/domeck-main-web@sha256:${"b".repeat(64)}`,
 };
 
 const buildManifest = (version: string, minimumPreviousVersion = "1.0.0") => ({

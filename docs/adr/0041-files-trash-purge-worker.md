@@ -4,7 +4,7 @@
 
 ## Context
 
-[OG-117](https://linear.app/offgridos/issue/OG-117) adds the trash routes, restore, permanent delete and the worker that removes trash older than the retention period. [0034](0034-files-access-model-trash-and-versions.md) sets the model: trash is `deleted_at` on a row, and a trashed folder hides its children. [0039](0039-delete-non-current-version-and-restore-copies-bytes.md) makes every version key unique, so a purged key is never shared.
+[OG-117](https://linear.app/domeck/issue/OG-117) adds the trash routes, restore, permanent delete and the worker that removes trash older than the retention period. [0034](0034-files-access-model-trash-and-versions.md) sets the model: trash is `deleted_at` on a row, and a trashed folder hides its children. [0039](0039-delete-non-current-version-and-restore-copies-bytes.md) makes every version key unique, so a purged key is never shared.
 
 ## Decision
 
@@ -46,6 +46,6 @@ A family drive with no current member is skipped and counted. It stays in trash 
 
 ## Consequences
 
-- Trashed data stays on disk and in the database for `OFFGRID_FILES_TRASH_RETENTION_DAYS` days (default 30, range 1 to 3650).
+- Trashed data stays on disk and in the database for `DOMECK_FILES_TRASH_RETENTION_DAYS` days (default 30, range 1 to 3650).
 - Purge is destructive and has no undo. The web view, and any permanent-delete prompt in it, is out of scope here.
 - The `file-removed-v1` `sourceVersion` changed for moves that already emitted events. No consumer exists yet.

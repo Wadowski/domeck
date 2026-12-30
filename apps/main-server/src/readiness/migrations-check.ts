@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ServerRuntime, CheckStatus, AppliedMigrationRow } from "../types.js";
-import type { Migration } from "@offgrid/db";
+import type { Migration } from "@domeck/db";
 import { logCheckFailure } from "./log-check-failure.js";
 
 export const migrationsCheck = async (

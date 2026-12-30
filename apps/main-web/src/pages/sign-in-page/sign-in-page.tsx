@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useLocation } from "react-router-dom";
 import { SignInForm } from "../../forms/sign-in-form/sign-in-form.js";
 import { CreateAccountLink } from "../../session/components/create-account-link/create-account-link.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { zonedLocalToInstant, zonedParts } from "@offgrid/contracts";
+import { zonedLocalToInstant, zonedParts } from "@domeck/contracts";
 
 const parseDay = (date: string): { year: number; month: number; day: number } => {
   const [year, month, day] = date.split("-").map(Number);

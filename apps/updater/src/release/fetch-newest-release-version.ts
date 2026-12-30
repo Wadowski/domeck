@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { compareReleaseVersions, RELEASE_VERSION_PATTERN } from "@offgrid/contracts";
+import { compareReleaseVersions, RELEASE_VERSION_PATTERN } from "@domeck/contracts";
 import { GITHUB_API_HEADERS, RELEASE_LIST_PAGE_SIZE } from "../constants.js";
 import type { HttpFetch } from "../types.js";
 import { ReleaseSourceError } from "./errors/release-source-error.js";

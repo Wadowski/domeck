@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, FilePickerButton, MaterialIcon, Text, cssVar } from "@offgrid/ui";
+import { Button, FilePickerButton, MaterialIcon, Text, cssVar } from "@domeck/ui";
 import { filesHeaderActionsStyle, filesHeaderStyle } from "./styles.js";
 import type { FilesHeaderProps } from "./types.js";
 

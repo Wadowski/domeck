@@ -22,7 +22,7 @@ const RECOVERY_REQUEST_PATTERN = /\/auth\/password-(recovery|reset)/;
 
 const MAIL_CATCHER_SETTINGS = {
   provider: "other",
-  email: "offgrid@example.com",
+  email: "domeck@example.com",
   password: "not-checked-by-the-catcher",
   smtpHost: "mail",
   smtpPort: 1025,

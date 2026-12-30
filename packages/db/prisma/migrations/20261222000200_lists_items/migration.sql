@@ -10,7 +10,7 @@ CREATE TABLE lists.item_status (
   sort_order integer NOT NULL,
   PRIMARY KEY (list_type, status)
 );
-SELECT public.offgrid_declare_scope('lists', 'item_status', 'shared');
+SELECT public.domeck_declare_scope('lists', 'item_status', 'shared');
 CREATE UNIQUE INDEX item_status_one_done_idx ON lists.item_status (list_type) WHERE is_done;
 
 INSERT INTO lists.item_status (list_type, status, is_done, sort_order) VALUES
@@ -43,7 +43,7 @@ CREATE TABLE lists.item (
   FOREIGN KEY (list_id, list_type) REFERENCES lists.list (list_id, list_type) ON DELETE CASCADE,
   FOREIGN KEY (list_type, status) REFERENCES lists.item_status (list_type, status)
 );
-SELECT public.offgrid_declare_scope('lists', 'item', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'item', 'family-or-user');
 
 CREATE INDEX item_list_position_idx ON lists.item (list_id, position) WHERE deleted_at IS NULL;
 CREATE INDEX item_deleted_at_idx ON lists.item (deleted_at) WHERE deleted_at IS NOT NULL;

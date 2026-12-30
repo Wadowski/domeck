@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useCallback, useState } from "react";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import type { CreateFolderStatus, FilesErrorTextId } from "../files/types.js";
 import { useToast } from "../toasts/use-toast.js";
 import { notifyNotesChanged } from "./notify-notes-changed.js";

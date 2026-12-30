@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import { listShareSchema } from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound } from "@offgrid/http";
+import { listShareSchema } from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound } from "@domeck/http";
 import type { FastifyReply } from "fastify";
 import type { ShareChangeOutcome } from "../../types.js";
 import { toListShare } from "./to-list-share.js";

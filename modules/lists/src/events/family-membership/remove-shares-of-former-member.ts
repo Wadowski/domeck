@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { familyMemberRemovedV1 } from "@offgrid/contracts";
-import { withListsFormerMemberCleanupContext, type ModuleDatabase } from "@offgrid/db";
-import type { EventOf } from "@offgrid/event-bus";
+import type { familyMemberRemovedV1 } from "@domeck/contracts";
+import { withListsFormerMemberCleanupContext, type ModuleDatabase } from "@domeck/db";
+import type { EventOf } from "@domeck/event-bus";
 import { removeFamilySharesMadeBy } from "./remove-family-shares-made-by.js";
 
 export const removeSharesOfFormerMember = async (

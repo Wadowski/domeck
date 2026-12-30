@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Avatar, FilterChip, Text } from "@offgrid/ui";
+import { Avatar, FilterChip, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { memberChipLabelStyle, memberSwitcherStyle } from "./styles.js";
 import type { MemberSwitcherProps } from "./types.js";

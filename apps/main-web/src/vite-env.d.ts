@@ -5,7 +5,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_ORIGIN?: string;
-  readonly VITE_OFFGRID_DEV_USER_ID?: string;
+  readonly VITE_DOMECK_DEV_USER_ID?: string;
 }
 
 interface ImportMeta {

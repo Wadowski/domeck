@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
 import { loadOwnerFolderRows } from "../../infrastructure/folders/load-owner-folder-rows.js";
 import { updateFolderRow } from "../../infrastructure/folders/update-folder-row.js";
@@ -11,7 +11,7 @@ import { applyFolderVisibility } from "./apply-folder-visibility.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
 import { lockFolderChains } from "./lock-folder-chains.js";
-import { isFolderVisible } from "@offgrid/contracts";
+import { isFolderVisible } from "@domeck/contracts";
 
 export const trashListFolder = (
   db: ModuleDatabase,

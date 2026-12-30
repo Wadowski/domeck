@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FamilyRole, ReadOutcome } from "@offgrid/access-control";
-import type { FamilyAccent, FamilyPurpose, InvitationPreview } from "@offgrid/contracts";
-import type { CurrentUserId } from "@offgrid/http";
+import type { FamilyRole, ReadOutcome } from "@domeck/access-control";
+import type { FamilyAccent, FamilyPurpose, InvitationPreview } from "@domeck/contracts";
+import type { CurrentUserId } from "@domeck/http";
 import type { FastifyRequest } from "fastify";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { HandlerContext } from "@offgrid/event-bus";
+import type { ModuleDatabase } from "@domeck/db";
+import type { HandlerContext } from "@domeck/event-bus";
 
 export interface Family {
   readonly id: string;

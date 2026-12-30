@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { LinkedItems } from "@offgrid/ui";
+import { LinkedItems } from "@domeck/ui";
 import {
   NOTE_LINKS_HEADING_ID,
   NOTE_LINKS_SECTION_ID,

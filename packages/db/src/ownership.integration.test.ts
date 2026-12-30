@@ -38,7 +38,7 @@ describe("assertOwnershipScopes", () => {
 
     await expect(
       db.migrator.query(
-        "SELECT public.offgrid_declare_scope('family', 'owned_instance', 'instance')",
+        "SELECT public.domeck_declare_scope('family', 'owned_instance', 'instance')",
       ),
     ).rejects.toThrow(/must not have an owner column/);
   });

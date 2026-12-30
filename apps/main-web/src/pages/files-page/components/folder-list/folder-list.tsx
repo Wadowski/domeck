@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, FileRow, ListItem, Text, useEnteringIds } from "@offgrid/ui";
+import { Button, FileRow, ListItem, Text, useEnteringIds } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { toFileRowValues } from "../../../../files/to-file-row-values.js";
 import { toEntryPath } from "../../../../files/to-entry-path.js";

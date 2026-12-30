@@ -9,8 +9,8 @@ import {
   systemUpdateNightlySchema,
   systemUpdateSchema,
   systemVersionSchema,
-} from "@offgrid/contracts";
-import type { ReleaseChannel } from "@offgrid/contracts";
+} from "@domeck/contracts";
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { ApiClient } from "./types.js";
 
 export const createSystemClient = (client: ApiClient) => ({

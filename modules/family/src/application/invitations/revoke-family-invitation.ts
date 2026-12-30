@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ReadOutcome } from "@offgrid/access-control";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ReadOutcome } from "@domeck/access-control";
+import type { ModuleDatabase } from "@domeck/db";
 import { revokeInvitation } from "../../infrastructure/invitations/revoke-invitation.js";
 import type { FamilyInvitationRef } from "../../types.js";
 import { requireFamilyAdmin } from "../require-family-admin.js";

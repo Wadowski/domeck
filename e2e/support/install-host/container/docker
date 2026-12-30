@@ -10,7 +10,7 @@ while [ "$count" -gt 0 ]; do
   argument=$1
   shift
   replaced=$argument
-  if [ "$previous" = --project-name ] && [ "$argument" = offgrid ]; then
+  if [ "$previous" = --project-name ] && [ "$argument" = domeck ]; then
     replaced=$E2E_INSTALL_PROJECT
   fi
   previous=$argument

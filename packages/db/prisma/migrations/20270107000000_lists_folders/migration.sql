@@ -19,7 +19,7 @@ CREATE TABLE lists.folder (
   UNIQUE (folder_id, owner_id),
   FOREIGN KEY (parent_id, owner_id) REFERENCES lists.folder (folder_id, owner_id)
 );
-SELECT public.offgrid_declare_scope('lists', 'folder', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'folder', 'family-or-user');
 CREATE UNIQUE INDEX folder_name_per_parent_idx
   ON lists.folder (owner_id, COALESCE(parent_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(name))
   WHERE deleted_at IS NULL;

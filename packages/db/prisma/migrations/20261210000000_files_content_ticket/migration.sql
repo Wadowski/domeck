@@ -16,10 +16,10 @@ CREATE TABLE files.content_ticket (
   FOREIGN KEY (version_id, file_id) REFERENCES files.file_version (version_id, file_id) ON DELETE CASCADE
 );
 
-SELECT public.offgrid_declare_scope('files', 'content_ticket', 'user');
+SELECT public.domeck_declare_scope('files', 'content_ticket', 'user');
 
-REVOKE UPDATE ON files.content_ticket FROM offgrid_app;
-GRANT UPDATE (used_at) ON files.content_ticket TO offgrid_app;
+REVOKE UPDATE ON files.content_ticket FROM domeck_app;
+GRANT UPDATE (used_at) ON files.content_ticket TO domeck_app;
 
 CREATE INDEX content_ticket_expires_at_idx ON files.content_ticket (expires_at);
 

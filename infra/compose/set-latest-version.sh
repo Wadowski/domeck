@@ -4,7 +4,7 @@
 
 set -eu
 
-DEFAULT_REPOSITORY=Wadowski/off-grid
+DEFAULT_REPOSITORY=Wadowski/domeck
 DEFAULT_IMAGE_OWNER=wadowski
 REPOSITORY_PATTERN='^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'
 OWNER_PATTERN='^[A-Za-z0-9._-]+$'
@@ -34,12 +34,12 @@ parse_arguments() {
 }
 
 configured_repository() {
-  repository=$(sed -n 's/^OFFGRID_RELEASE_REPOSITORY=//p' "$env_file" | tail -n 1)
+  repository=$(sed -n 's/^DOMECK_RELEASE_REPOSITORY=//p' "$env_file" | tail -n 1)
   printf '%s\n' "${repository:-$DEFAULT_REPOSITORY}"
 }
 
 configured_image_owner() {
-  owner=$(sed -n 's/^OFFGRID_IMAGE_OWNER=//p' "$env_file" | tail -n 1)
+  owner=$(sed -n 's/^DOMECK_IMAGE_OWNER=//p' "$env_file" | tail -n 1)
   printf '%s\n' "${owner:-$DEFAULT_IMAGE_OWNER}"
 }
 
@@ -68,11 +68,11 @@ write_version() {
   version=$1
   temporary=$(mktemp "$env_file.XXXXXX")
   trap 'rm -f "$temporary"' EXIT
-  if grep -q '^OFFGRID_VERSION=' "$env_file"; then
-    sed "s/^OFFGRID_VERSION=.*/OFFGRID_VERSION=$version/" "$env_file" > "$temporary"
+  if grep -q '^DOMECK_VERSION=' "$env_file"; then
+    sed "s/^DOMECK_VERSION=.*/DOMECK_VERSION=$version/" "$env_file" > "$temporary"
   else
     cat "$env_file" > "$temporary"
-    printf 'OFFGRID_VERSION=%s\n' "$version" >> "$temporary"
+    printf 'DOMECK_VERSION=%s\n' "$version" >> "$temporary"
   fi
   mv "$temporary" "$env_file"
 }

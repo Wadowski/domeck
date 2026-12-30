@@ -1,19 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { mealCreatedV1, mealVersionPublishedV1 } from "@offgrid/contracts";
+import type { mealCreatedV1, mealVersionPublishedV1 } from "@domeck/contracts";
 import type { Readable } from "node:stream";
-import type { FileStorage, StoredObject } from "@offgrid/file-storage";
-import type { BackgroundWorker } from "@offgrid/background-worker";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
-import type { CurrentUserId } from "@offgrid/http";
-import type { Logger } from "@offgrid/observability";
+import type { FileStorage, StoredObject } from "@domeck/file-storage";
+import type { BackgroundWorker } from "@domeck/background-worker";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventBus } from "@domeck/event-bus";
+import type { CurrentUserId } from "@domeck/http";
+import type { Logger } from "@domeck/observability";
 import type {
   fileContentQuerySchema,
   fileListDirectionSchema,
   fileListSortSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { z } from "zod";
 
 export interface StorageIntegrityReport {

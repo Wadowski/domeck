@@ -16,7 +16,7 @@ Two things in the notes design do not carry over unchanged:
 
 ### 1. One SECURITY DEFINER function for the list share insert check
 
-- `lists.can_insert_list_share(list_id uuid, target_user_id uuid)` returns a boolean. It is `SECURITY DEFINER`, owned by `offgrid_migrator`, has a pinned `search_path`, is `STABLE`, takes ids in and returns a boolean out. Its `EXECUTE` privilege is granted only to `offgrid_app`.
+- `lists.can_insert_list_share(list_id uuid, target_user_id uuid)` returns a boolean. It is `SECURITY DEFINER`, owned by `domeck_migrator`, has a pinned `search_path`, is `STABLE`, takes ids in and returns a boolean out. Its `EXECUTE` privilege is granted only to `domeck_app`.
 - It answers whether the current user may share the list with the target: the owner of a personal list, or any family member of a family list, and the target is not the owner and not a member of the owning family.
 - It reads `lists.list` and `lists.family_membership`, the same as the policies would, but without the policies that read `lists.list_access`, so the policies do not recurse.
 - It exposes nothing beyond the boolean. It does not return titles, owners or membership lists.

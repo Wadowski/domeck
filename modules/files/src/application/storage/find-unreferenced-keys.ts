@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFilesStorageSweepContext, type ModuleDatabase } from "@offgrid/db";
+import { withFilesStorageSweepContext, type ModuleDatabase } from "@domeck/db";
 
 export const findUnreferencedKeys = (
   db: ModuleDatabase,

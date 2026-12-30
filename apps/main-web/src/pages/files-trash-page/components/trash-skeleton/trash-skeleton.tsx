@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SkeletonGroup } from "@offgrid/ui";
+import { SkeletonGroup } from "@domeck/ui";
 import { TRASH_SKELETON_ROW_COUNT } from "./constants.js";
 import { TrashPhoneRowSkeleton } from "./trash-phone-row-skeleton.js";
 import { TrashTableRowSkeleton } from "./trash-table-row-skeleton.js";

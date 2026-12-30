@@ -185,7 +185,7 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:packages/contracts
       '@prisma/client':
@@ -233,49 +233,49 @@ importers:
       '@fastify/rate-limit':
         specifier: 11.2.1
         version: 11.2.1
-      '@offgrid/calendar':
+      '@domeck/calendar':
         specifier: workspace:*
         version: link:../../modules/calendar
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/family':
+      '@domeck/family':
         specifier: workspace:*
         version: link:../../modules/family
-      '@offgrid/files':
+      '@domeck/files':
         specifier: workspace:*
         version: link:../../modules/files
-      '@offgrid/food':
+      '@domeck/food':
         specifier: workspace:*
         version: link:../../modules/food
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/identity':
+      '@domeck/identity':
         specifier: workspace:*
         version: link:../../modules/identity
-      '@offgrid/lists':
+      '@domeck/lists':
         specifier: workspace:*
         version: link:../../modules/lists
-      '@offgrid/notes':
+      '@domeck/notes':
         specifier: workspace:*
         version: link:../../modules/notes
-      '@offgrid/notifications':
+      '@domeck/notifications':
         specifier: workspace:*
         version: link:../../modules/notifications
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@offgrid/relations':
+      '@domeck/relations':
         specifier: workspace:*
         version: link:../../modules/relations
-      '@offgrid/system':
+      '@domeck/system':
         specifier: workspace:*
         version: link:../../modules/system
       fastify:
@@ -291,7 +291,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -312,16 +312,16 @@ importers:
       '@fontsource-variable/plus-jakarta-sans':
         specifier: ^5.3.0
         version: 5.3.0
-      '@offgrid/api-client':
+      '@domeck/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/ui':
+      '@domeck/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@offgrid/units':
+      '@domeck/units':
         specifier: workspace:*
         version: link:../../packages/units
       i18next:
@@ -385,13 +385,13 @@ importers:
 
   apps/updater:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
       fastify:
@@ -404,7 +404,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -419,10 +419,10 @@ importers:
 
   e2e:
     dependencies:
-      '@offgrid/api-client':
+      '@domeck/api-client':
         specifier: workspace:*
         version: link:../packages/api-client
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../packages/contracts
     devDependencies:
@@ -446,22 +446,22 @@ importers:
 
   modules/calendar:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/family-projection':
+      '@domeck/family-projection':
         specifier: workspace:*
         version: link:../../packages/family-projection
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
       fastify:
@@ -471,7 +471,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -488,25 +488,25 @@ importers:
 
   modules/family:
     dependencies:
-      '@offgrid/access-control':
+      '@domeck/access-control':
         specifier: workspace:*
         version: link:../../packages/access-control
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@offgrid/user-projection':
+      '@domeck/user-projection':
         specifier: workspace:*
         version: link:../../packages/user-projection
       fastify:
@@ -519,7 +519,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -528,28 +528,28 @@ importers:
 
   modules/files:
     dependencies:
-      '@offgrid/background-worker':
+      '@domeck/background-worker':
         specifier: workspace:*
         version: link:../../packages/background-worker
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/family-projection':
+      '@domeck/family-projection':
         specifier: workspace:*
         version: link:../../packages/family-projection
-      '@offgrid/file-storage':
+      '@domeck/file-storage':
         specifier: workspace:*
         version: link:../../packages/file-storage
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
       fastify:
@@ -559,7 +559,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -574,22 +574,22 @@ importers:
 
   modules/food:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/family-projection':
+      '@domeck/family-projection':
         specifier: workspace:*
         version: link:../../packages/family-projection
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/user-projection':
+      '@domeck/user-projection':
         specifier: workspace:*
         version: link:../../packages/user-projection
       fastify:
@@ -599,10 +599,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -620,19 +620,19 @@ importers:
       '@node-rs/argon2':
         specifier: 2.2.2
         version: 2.2.2
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
       fastify:
@@ -645,7 +645,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -657,34 +657,34 @@ importers:
 
   modules/lists:
     dependencies:
-      '@offgrid/access-control':
+      '@domeck/access-control':
         specifier: workspace:*
         version: link:../../packages/access-control
-      '@offgrid/background-worker':
+      '@domeck/background-worker':
         specifier: workspace:*
         version: link:../../packages/background-worker
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/family-projection':
+      '@domeck/family-projection':
         specifier: workspace:*
         version: link:../../packages/family-projection
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/mentions':
+      '@domeck/mentions':
         specifier: workspace:*
         version: link:../../packages/mentions
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@offgrid/user-projection':
+      '@domeck/user-projection':
         specifier: workspace:*
         version: link:../../packages/user-projection
       fastify:
@@ -694,7 +694,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -709,34 +709,34 @@ importers:
 
   modules/notes:
     dependencies:
-      '@offgrid/access-control':
+      '@domeck/access-control':
         specifier: workspace:*
         version: link:../../packages/access-control
-      '@offgrid/background-worker':
+      '@domeck/background-worker':
         specifier: workspace:*
         version: link:../../packages/background-worker
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/family-projection':
+      '@domeck/family-projection':
         specifier: workspace:*
         version: link:../../packages/family-projection
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/mentions':
+      '@domeck/mentions':
         specifier: workspace:*
         version: link:../../packages/mentions
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@offgrid/user-projection':
+      '@domeck/user-projection':
         specifier: workspace:*
         version: link:../../packages/user-projection
       fastify:
@@ -746,7 +746,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -761,22 +761,22 @@ importers:
 
   modules/notifications:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
-      '@offgrid/user-projection':
+      '@domeck/user-projection':
         specifier: workspace:*
         version: link:../../packages/user-projection
       fastify:
@@ -786,7 +786,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -798,19 +798,19 @@ importers:
 
   modules/relations:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../../packages/event-bus
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../../packages/observability
       fastify:
@@ -820,7 +820,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -835,13 +835,13 @@ importers:
 
   modules/system:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@offgrid/http':
+      '@domeck/http':
         specifier: workspace:*
         version: link:../../packages/http
       fastify:
@@ -851,7 +851,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../../packages/test-db
       '@types/node':
@@ -868,7 +868,7 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:
@@ -910,7 +910,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../test-db
       '@types/pg':
@@ -922,10 +922,10 @@ importers:
 
   packages/event-bus:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@offgrid/observability':
+      '@domeck/observability':
         specifier: workspace:*
         version: link:../observability
       pg:
@@ -935,10 +935,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../db
-      '@offgrid/test-db':
+      '@domeck/test-db':
         specifier: workspace:*
         version: link:../test-db
       '@types/node':
@@ -950,13 +950,13 @@ importers:
 
   packages/family-projection:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../event-bus
 
@@ -968,7 +968,7 @@ importers:
 
   packages/http:
     dependencies:
-      '@offgrid/access-control':
+      '@domeck/access-control':
         specifier: workspace:*
         version: link:../access-control
       fastify:
@@ -1061,13 +1061,13 @@ importers:
 
   packages/user-projection:
     dependencies:
-      '@offgrid/contracts':
+      '@domeck/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@offgrid/db':
+      '@domeck/db':
         specifier: workspace:*
         version: link:../db
-      '@offgrid/event-bus':
+      '@domeck/event-bus':
         specifier: workspace:*
         version: link:../event-bus
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { useEffect } from "react";
-import { driveSchema } from "@offgrid/contracts";
+import { driveSchema } from "@domeck/contracts";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useOutletContext } from "react-router-dom";
 import { UploadQueueProvider } from "../../uploads/index.js";

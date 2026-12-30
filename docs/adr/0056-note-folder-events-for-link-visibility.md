@@ -12,7 +12,7 @@ The files module solves the same problem with one tree and one event per row ([A
 
 This ADR adds three folder events to the notes module, and a projection of folders in relations. It does not change [ADR 0053](0053-notes-module.md). [ADR 0053](0053-notes-module.md) is Accepted and immutable except for its status, so this ADR extends its section 6 as a new decision. The three events are new event types at version 1. No released event version is edited.
 
-The folder events are published by the notes module, and their payload is fixed here. The schemas in `packages/contracts`, the publishing code and the projection are not part of this ADR. They belong to a follow-up under the contracts work of [OG-227](https://linear.app/offgridos/issue/OG-227), and to [OG-239](https://linear.app/offgridos/issue/OG-239).
+The folder events are published by the notes module, and their payload is fixed here. The schemas in `packages/contracts`, the publishing code and the projection are not part of this ADR. They belong to a follow-up under the contracts work of [OG-227](https://linear.app/domeck/issue/OG-227), and to [OG-239](https://linear.app/domeck/issue/OG-239).
 
 ## Decision
 
@@ -48,7 +48,7 @@ No name, count or flag is stored.
 
 Ordering follows [ADR 0049](0049-files-as-linkable-entities.md) section 1. A row that does not exist accepts version 1 and halts on a higher version. An existing row ignores a duplicate or a lower version, and halts on a gap. A removal of a folder that has no row is a normal return and writes nothing. A removal keeps a tombstone: `deleted_at` is set from `occurredAt` and `source_version` from the removal version, so a late create or update with a lower version is ignored.
 
-The projection is written only by relations subscribers ([ADR 0013](0013-projections-for-other-modules-only.md)). Its migration belongs to [OG-239](https://linear.app/offgridos/issue/OG-239), which uses the `new-migration` skill.
+The projection is written only by relations subscribers ([ADR 0013](0013-projections-for-other-modules-only.md)). Its migration belongs to [OG-239](https://linear.app/domeck/issue/OG-239), which uses the `new-migration` skill.
 
 We chose a separate folder projection rather than reusing `relations.linkable_note`, because a folder has a parent, no title and no note id, and the two would share columns that stay empty for one of them.
 
@@ -89,7 +89,7 @@ This is a bounded write for each purged folder's live notes. It is done once, by
 
 This ADR does not decide:
 
-- the publishing code, the contract schemas for the three events, and the projection migration ([OG-239](https://linear.app/offgridos/issue/OG-239) and the follow-up under [OG-227](https://linear.app/offgridos/issue/OG-227));
+- the publishing code, the contract schemas for the three events, and the projection migration ([OG-239](https://linear.app/domeck/issue/OG-239) and the follow-up under [OG-227](https://linear.app/domeck/issue/OG-227));
 - the rename case, which no link depends on;
 - the folder payloads of a future change, which need their own ADR and version.
 
@@ -100,8 +100,8 @@ This ADR does not decide:
 - Harder: the notes module publishes three more events and writes one `note-updated-v1` per live note of a purged folder. The notes implementation must do this, or the notes stay hidden.
 - Harder: sharees can see the folder structure of a sharer's tree (ids, parents and trash state, not names). This is the privacy tradeoff of Decision 4. A reviewer must accept it or ask for a SECURITY DEFINER with its own ADR.
 - Consequence: a folder event carries the folder's version, so folder events and the trash of its notes are ordered by the same counter rule as the other events ([ADR 0028](0028-calendar-event-time-and-versions.md)).
-- Follow-up (contracts, under [OG-227](https://linear.app/offgridos/issue/OG-227)): the three folder event schemas in `packages/contracts`, the publishing in the notes module, and the purge update of Decision 5. A `new-event` task, to be created.
-- Follow-up ([OG-239](https://linear.app/offgridos/issue/OG-239)): the folder projection table and its migration, its RLS policy (Decision 4), the chain walk and tests for these cases: folder trash hides a link; folder restore shows it; a nested chain; purge publishes `note-updated-v1` for each live note; a cross-owner folder move; a missing parent hides the link; a late event after a tombstone is ignored; a sharee in a trashed folder does not see the link; replay and idempotency by source version.
+- Follow-up (contracts, under [OG-227](https://linear.app/domeck/issue/OG-227)): the three folder event schemas in `packages/contracts`, the publishing in the notes module, and the purge update of Decision 5. A `new-event` task, to be created.
+- Follow-up ([OG-239](https://linear.app/domeck/issue/OG-239)): the folder projection table and its migration, its RLS policy (Decision 4), the chain walk and tests for these cases: folder trash hides a link; folder restore shows it; a nested chain; purge publishes `note-updated-v1` for each live note; a cross-owner folder move; a missing parent hides the link; a late event after a tombstone is ignored; a sharee in a trashed folder does not see the link; replay and idempotency by source version.
 
 ## Links
 

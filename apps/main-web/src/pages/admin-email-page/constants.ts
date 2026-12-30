@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MailProvider, MailSecurity } from "@offgrid/contracts";
+import type { MailProvider, MailSecurity } from "@domeck/contracts";
 import type { TranslationKey } from "./types.js";
 
 export const MAIL_PROVIDER_OPTIONS: readonly {

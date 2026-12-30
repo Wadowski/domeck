@@ -45,7 +45,7 @@ export const TODO_LIST_PAGE_SIZE = 50;
 
 export const NOTES_LIST_FILTER_DEBOUNCE_MS = 250;
 
-export const NOTES_LIST_SORT_PREFERENCE_KEY = "offgrid.notes.listSortPreference";
+export const NOTES_LIST_SORT_PREFERENCE_KEY = "domeck.notes.listSortPreference";
 
 export const DEFAULT_NOTES_LIST_SORT = "updated";
 
@@ -82,7 +82,7 @@ export const EMPTY_NOTES_LIST_SNAPSHOT: NotesListSnapshot = {
 export const NOTES_PAGE_SIZE = 50;
 export const NOTES_SEARCH_DEBOUNCE_MS = 300;
 export const NOTES_SEARCH_MAX_LENGTH = 200;
-export const NOTES_VIEW_PREFERENCE_KEY = "offgrid.notes.view-mode";
+export const NOTES_VIEW_PREFERENCE_KEY = "domeck.notes.view-mode";
 
 export const NOTE_SORT_OPTIONS = [
   { sort: "updated", direction: "desc", labelTextId: "notes.mobile.sortUpdatedDesc" },

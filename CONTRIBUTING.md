@@ -1,6 +1,6 @@
-# Contributing to Offgrid
+# Contributing to Domeck
 
-Thank you for your interest. Offgrid is **source-available** under the [Functional Source License](LICENSE) (FSL-1.1-ALv2). It is not open source. You may run, modify and redistribute it for any purpose except offering a competing commercial product or service. Two years after each release, that release becomes available under Apache-2.0. See [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md).
+Thank you for your interest. Domeck is **source-available** under the [Functional Source License](LICENSE) (FSL-1.1-ALv2). It is not open source. You may run, modify and redistribute it for any purpose except offering a competing commercial product or service. Two years after each release, that release becomes available under Apache-2.0. See [NOTICE](NOTICE) and [TRADEMARK.md](TRADEMARK.md).
 
 ## Before you start
 
@@ -15,7 +15,7 @@ Every commit must be signed off. The sign-off certifies that you wrote the chang
 Add the sign-off with the `-s` flag:
 
 ```bash
-git commit -s -m "Describe the change (OG-18)"
+git commit -s -m "Describe the change (D-18)"
 ```
 
 This adds a trailer that names you as the author:
@@ -69,7 +69,7 @@ pnpm reuse:lint
 
 ## Secrets and dependencies
 
-Offgrid is a public repository. Never commit real credentials, tokens or keys, including in examples. `.env.example` holds placeholders only.
+Domeck is a public repository. Never commit real credentials, tokens or keys, including in examples. `.env.example` holds placeholders only.
 
 Secrets are caught in three places:
 
@@ -107,7 +107,7 @@ Use `pnpm format` to fix formatting. Use `pnpm changeset` when a published packa
 ## Pull requests
 
 - Keep each pull request focused on one issue.
-- Reference the Linear issue in the commit subject, for example `(OG-18)`.
+- Reference the Linear issue in the commit subject, for example `(D-18)`.
 - Describe what changed, why, and how you tested it.
 - The owner reviews every change, as set out in [.github/CODEOWNERS](.github/CODEOWNERS).
 
@@ -134,18 +134,18 @@ A stable release is a `vX.Y.Z` tag on a commit of `main`. A release candidate or
 3. Tag the commit with a signed tag and push the tag. A GPG key or an SSH signing key is accepted. With GPG:
 
    ```bash
-   git tag -s v1.2.3 -m "OffGrid 1.2.3"
+   git tag -s v1.2.3 -m "Domeck 1.2.3"
    git push origin v1.2.3
    ```
 
    With an SSH key (`gpg.format=ssh`):
 
    ```bash
-   git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519.pub tag -s v1.2.3 -m "OffGrid 1.2.3"
+   git -c gpg.format=ssh -c user.signingkey=~/.ssh/id_ed25519.pub tag -s v1.2.3 -m "Domeck 1.2.3"
    git push origin v1.2.3
    ```
 
-4. The workflow refuses a stable tag that is not on `main` and a pre-release tag that is not on `next`. It also refuses it if the version is below `MINIMUM_UPDATE_FROM`, or if a release for the tag already exists. Otherwise it builds `offgrid-main-server`, `offgrid-main-web` and `offgrid-updater` for `linux/amd64` and `linux/arm64`, pushes them to `ghcr.io/<owner>/offgrid-main-server`, `ghcr.io/<owner>/offgrid-main-web` and `ghcr.io/<owner>/offgrid-updater` with the tags `1.2.3` and `1.2` (a pre-release gets only its full version, and its GitHub Release is marked as a pre-release), and creates a GitHub Release with `release-manifest.json`, `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` attached. The last three are the install script's files; `SHA256SUMS` holds their SHA-256 checksums, which the install script checks before it uses them.
+4. The workflow refuses a stable tag that is not on `main` and a pre-release tag that is not on `next`. It also refuses it if the version is below `MINIMUM_UPDATE_FROM`, or if a release for the tag already exists. Otherwise it builds `domeck-main-server`, `domeck-main-web` and `domeck-updater` for `linux/amd64` and `linux/arm64`, pushes them to `ghcr.io/<owner>/domeck-main-server`, `ghcr.io/<owner>/domeck-main-web` and `ghcr.io/<owner>/domeck-updater` with the tags `1.2.3` and `1.2` (a pre-release gets only its full version, and its GitHub Release is marked as a pre-release), and creates a GitHub Release with `release-manifest.json`, `docker-compose.production.yml`, `production.env.example` and `SHA256SUMS` attached. The last three are the install script's files; `SHA256SUMS` holds their SHA-256 checksums, which the install script checks before it uses them.
 5. On the first push GitHub creates the three packages as private. Set each package to public in the repository's package settings, or the updater cannot pull the images without credentials.
 
 ### Who gets a pre-release
@@ -153,10 +153,10 @@ A stable release is a `vX.Y.Z` tag on a commit of `main`. A release candidate or
 Only an installation whose admin turned on **Get release candidates** under **Settings, Software update**, or whose owner installed it by name:
 
 ```bash
-sudo OFFGRID_VERSION=1.3.0-rc.1 sh install.sh
+sudo DOMECK_VERSION=1.3.0-rc.1 sh install.sh
 ```
 
-Use the `install.sh` attached to the release you install. An installation set up before release candidates existed has an updater that does not know the channel: run the new `install.sh` once with `OFFGRID_VERSION` set to the version it runs. Its nightly update keeps installing stable releases until then.
+Use the `install.sh` attached to the release you install. An installation set up before release candidates existed has an updater that does not know the channel: run the new `install.sh` once with `DOMECK_VERSION` set to the version it runs. Its nightly update keeps installing stable releases until then.
 
 The workflow never pushes a `latest` tag. Images are referenced by digest in the manifest, and the manifest is not signed yet; see [ADR 0032](docs/adr/0032-outbound-update-check-and-image-pull.md).
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { LinkedItem } from "@offgrid/ui";
+import type { LinkedItem } from "@domeck/ui";
 import type { LinkPickerPick } from "../../link-picker/types.js";
 
 export const toPendingLinkItems = (

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListCardLabels } from "@offgrid/ui";
+import type { ListCardLabels } from "@domeck/ui";
 
 export const NOTE_ROW_LABELS: ListCardLabels = {
   fallbackLabel: "notes.rail.personal",

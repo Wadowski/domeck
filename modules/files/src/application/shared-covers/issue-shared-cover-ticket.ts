@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFilesSharedCoverContext, type ModuleDatabase } from "@offgrid/db";
+import { withFilesSharedCoverContext, type ModuleDatabase } from "@domeck/db";
 import { findSharesOfFile } from "../../infrastructure/shared-covers/find-shares-of-file.js";
 import type { IssueSharedCoverTicketOutcome } from "../../types.js";
 import { issueContentTicket } from "../content-tickets/issue-content-ticket.js";

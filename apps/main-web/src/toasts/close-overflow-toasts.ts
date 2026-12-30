@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ToastRegionEntry } from "@offgrid/ui";
+import type { ToastRegionEntry } from "@domeck/ui";
 import { TOAST_STACK_LIMIT } from "./constants.js";
 
 export const closeOverflowToasts = (

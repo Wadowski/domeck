@@ -6,7 +6,7 @@ import {
   PARENT_ID_HEADER,
   fileIdSchema,
   fileNameSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { z } from "zod";
 import { contentLengthSchema } from "./content-length-schema.js";
 import { declaredMediaTypeSchema } from "./declared-media-type-schema.js";

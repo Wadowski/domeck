@@ -1,4 +1,4 @@
-# @offgrid/notifications
+# @domeck/notifications
 
 Purpose: the one place that owns every notice to a person. It stores the inbox and delivers each notice through the channels that are registered. See [ADR 0025](../../docs/adr/0025-one-module-owns-notifications.md).
 

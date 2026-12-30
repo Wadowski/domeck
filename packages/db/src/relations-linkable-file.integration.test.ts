@@ -70,7 +70,7 @@ describe("relations linkable file migration", { timeout: 120_000 }, () => {
          FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE n.nspname = 'relations' AND c.relname = 'linkable_file'`,
     );
-    expect(rows[0]?.comment).toBe("offgrid:scope=family-or-user");
+    expect(rows[0]?.comment).toBe("domeck:scope=family-or-user");
   });
 
   it("rejects a file that has both an owning family and an owning user", async () => {

@@ -6,7 +6,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable } from "node:stream";
-import { createDiskFileStorage } from "@offgrid/file-storage";
+import { createDiskFileStorage } from "@domeck/file-storage";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { uploadFile } from "../src/application/files/upload-file.js";
 import { startFilesTestDatabase } from "./start-files-test-database.js";
@@ -60,7 +60,7 @@ describe("streamed upload memory budget", { timeout: TEST_TIMEOUT_MS }, () => {
   });
 
   it("keeps the heap growth of a 512 MiB upload under the budget and stores every byte", async () => {
-    directory = await mkdtemp(join(tmpdir(), "offgrid-upload-budget-"));
+    directory = await mkdtemp(join(tmpdir(), "domeck-upload-budget-"));
     const storage = createDiskFileStorage(directory);
     const driveId = await seedDrive(db.admin, {
       owner: { userId: anna, familyId: null },

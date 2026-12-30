@@ -173,7 +173,7 @@ describe("files init migration", () => {
     ).rejects.toThrow(/file_version_one_owner/);
   });
 
-  it("isolates owners under row level security for offgrid_app", async () => {
+  it("isolates owners under row level security for domeck_app", async () => {
     const setupClient = db.admin;
     const driveA = await insertDrive(setupClient, { userId: userA }, "personal", "A");
     const privateFileA = await insertFile(setupClient, {
@@ -438,7 +438,7 @@ describe("files init migration", () => {
     expect(rolledBack.rows).toEqual([]);
   });
 
-  it("lets offgrid_app insert and delete file versions but not update them", async () => {
+  it("lets domeck_app insert and delete file versions but not update them", async () => {
     const userG = randomUUID();
     const driveG = await insertDrive(db.admin, { userId: userG }, "personal");
     const fileG = await insertFile(db.admin, {

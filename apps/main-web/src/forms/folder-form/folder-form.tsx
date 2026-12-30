@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { FolderNameField } from "./components/folder-name-field/folder-name-field.js";

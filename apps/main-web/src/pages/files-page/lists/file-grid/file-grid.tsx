@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text, type ExitingItem } from "@offgrid/ui";
+import { Button, Text, type ExitingItem } from "@domeck/ui";
 import { splitFoldersAndFiles } from "../../../../files/split-folders-and-files.js";
 import { toFolderPath } from "../../../../files/to-folder-path.js";
 import type { FileListItem } from "../../../../files/types.js";

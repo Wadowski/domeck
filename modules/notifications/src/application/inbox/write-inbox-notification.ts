@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { insertInboxNotification } from "../../infrastructure/inbox/insert-inbox-notification.js";
 import type { InboxNotice } from "../../types.js";
 

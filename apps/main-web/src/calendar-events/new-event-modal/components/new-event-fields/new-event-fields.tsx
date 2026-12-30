@@ -9,7 +9,7 @@ import {
   Textarea,
   TextField,
   VisuallyHidden,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { ReminderGroup } from "../../../reminder-group/reminder-group.js";
 import { DateTimeBlock } from "../date-time-block/date-time-block.js";

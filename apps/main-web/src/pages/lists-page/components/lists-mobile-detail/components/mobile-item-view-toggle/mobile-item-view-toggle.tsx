@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl } from "@offgrid/ui";
+import { SegmentedControl } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { toListTabTextIds } from "../../../../../../lists/items/to-list-tab-text-ids.js";
 import type { MobileItemViewToggleProps } from "./types.js";

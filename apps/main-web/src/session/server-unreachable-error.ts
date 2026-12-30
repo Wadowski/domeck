@@ -3,7 +3,7 @@
 
 export class ServerUnreachableError extends Error {
   constructor() {
-    super("The Offgrid server cannot be reached");
+    super("The Domeck server cannot be reached");
     this.name = "ServerUnreachableError";
   }
 }

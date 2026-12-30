@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MentionPickerAnchor, MentionPickerPlacement } from "@offgrid/ui";
+import type { MentionPickerAnchor, MentionPickerPlacement } from "@domeck/ui";
 import type { MentionPickerView } from "../../types.js";
 
 export type ListMentionPickerProps = {

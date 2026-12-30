@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyIdSchema } from "@offgrid/contracts";
-import { Card, LinkedItems } from "@offgrid/ui";
+import { familyIdSchema } from "@domeck/contracts";
+import { Card, LinkedItems } from "@domeck/ui";
 import { subscribeEventsChanged } from "../../../../calendar-events/subscribe-events-changed.js";
 import { RemoveLinkConfirmation } from "../../../../files/components/remove-link-confirmation/remove-link-confirmation.js";
 import { LinkAction } from "../../../../link-picker/components/link-action/link-action.js";

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ParseKeys } from "i18next";
-import type { ShareEntry, ShareLevel, ShareTarget } from "@offgrid/ui";
+import type { ShareEntry, ShareLevel, ShareTarget } from "@domeck/ui";
 
 export type ShareErrorTextIds = {
   readonly refused: ParseKeys;

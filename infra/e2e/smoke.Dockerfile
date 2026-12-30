@@ -34,8 +34,8 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
 COPY . .
-RUN pnpm --filter @offgrid/db generate \
- && VITE_API_ORIGIN=http://127.0.0.1:3000 pnpm --filter @offgrid/main-web build
+RUN pnpm --filter @domeck/db generate \
+ && VITE_API_ORIGIN=http://127.0.0.1:3000 pnpm --filter @domeck/main-web build
 
 ENV NODE_ENV=production
 ENTRYPOINT ["sh", "/repo/infra/e2e/smoke-entrypoint.sh"]

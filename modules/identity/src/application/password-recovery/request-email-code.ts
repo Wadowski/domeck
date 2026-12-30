@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext } from "@offgrid/db";
+import { withUserContext } from "@domeck/db";
 import { EMAIL_CODE_LIFETIME_MS, EMAIL_CODE_REQUEST_COOLDOWN_MS } from "../../constants.js";
 import { buildRecoveryCodeMessage } from "../../domain/mail/build-recovery-code-message.js";
 import { normalizeEmail } from "../../domain/email/normalize-email.js";

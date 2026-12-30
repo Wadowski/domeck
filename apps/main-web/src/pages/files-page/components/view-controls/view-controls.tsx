@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, SegmentedControl, cssVar } from "@offgrid/ui";
+import { MaterialIcon, SegmentedControl, cssVar } from "@domeck/ui";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { FILES_SORT_FIELDS } from "../../../../files/constants.js";

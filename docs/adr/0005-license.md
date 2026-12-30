@@ -4,7 +4,7 @@
 
 ## Context
 
-Offgrid is meant to be inspected, run and modified by the households and developers who use it. It also must not be turned into a competing commercial service by others. Fully open licenses allow that. Closed licenses block the trust that self-hosting needs.
+Domeck is meant to be inspected, run and modified by the households and developers who use it. It also must not be turned into a competing commercial service by others. Fully open licenses allow that. Closed licenses block the trust that self-hosting needs.
 
 ## Decision
 

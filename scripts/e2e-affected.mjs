@@ -99,7 +99,7 @@ export const changedFiles = (base) => [
   ...git(["ls-files", "--others", "--exclude-standard"]),
 ];
 
-const PLAYWRIGHT = ["--filter", "@offgrid/e2e", "exec"];
+const PLAYWRIGHT = ["--filter", "@domeck/e2e", "exec"];
 
 const generateSpecs = () =>
   spawnSync("pnpm", [...PLAYWRIGHT, "bddgen"], { stdio: "inherit" }).status ?? 1;

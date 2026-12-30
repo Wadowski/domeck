@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MenuAction } from "@offgrid/ui";
+import type { MenuAction } from "@domeck/ui";
 import { NOTE_MENU_ACTION_META } from "./constants.js";
 import type { NoteMenuActionId, NoteMenuHandlers } from "./types.js";
 

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { familyCreatedV1, userCreatedV1 } from "@offgrid/contracts";
-import { createEventBus, publishOwnedEvent, withTransaction } from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
+import { familyCreatedV1, userCreatedV1 } from "@domeck/contracts";
+import { createEventBus, publishOwnedEvent, withTransaction } from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { readAllDrives, readDriveCreatedEvents } from "../../../test/drives.js";
 import { startFilesTestDatabase } from "../../../test/start-files-test-database.js";

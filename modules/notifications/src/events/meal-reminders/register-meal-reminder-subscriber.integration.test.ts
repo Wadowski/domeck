@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { calendarMealReminderDueV1, calendarMealReminderWithdrawnV1 } from "@offgrid/contracts";
-import type { AnyEventDefinition } from "@offgrid/contracts";
-import { rawSqlExecutor, withUserContext } from "@offgrid/db";
-import { createEventBus, publish, replayEvents } from "@offgrid/event-bus";
-import { createMemoryErrorSink, currentTraceId, resolveTraceId } from "@offgrid/observability";
-import type { Logger } from "@offgrid/observability";
+import { calendarMealReminderDueV1, calendarMealReminderWithdrawnV1 } from "@domeck/contracts";
+import type { AnyEventDefinition } from "@domeck/contracts";
+import { rawSqlExecutor, withUserContext } from "@domeck/db";
+import { createEventBus, publish, replayEvents } from "@domeck/event-bus";
+import { createMemoryErrorSink, currentTraceId, resolveTraceId } from "@domeck/observability";
+import type { Logger } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { startNotificationsTestDatabase } from "../../../test/start-notifications-test-database.js";
 import type { NotificationsTestDatabase } from "../../../test/types.js";

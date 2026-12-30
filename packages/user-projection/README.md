@@ -1,4 +1,4 @@
-# @offgrid/user-projection
+# @domeck/user-projection
 
 Purpose: the shared part of each module's local copy of account display names. It holds the version check, the mapping from `user-created-v1` and `user-profile-updated-v1` to a name change, and the two subscription definitions.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.

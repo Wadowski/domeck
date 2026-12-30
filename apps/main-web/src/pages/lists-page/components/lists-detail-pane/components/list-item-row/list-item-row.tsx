@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Checkbox, Text } from "@offgrid/ui";
+import { Checkbox, Text } from "@domeck/ui";
 import { useState } from "react";
 import { ListItemActionsMenu } from "../list-item-actions-menu/list-item-actions-menu.js";
 import { ListItemAssigneeMenu } from "../list-item-assignee-menu/list-item-assignee-menu.js";

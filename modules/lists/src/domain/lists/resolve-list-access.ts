@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { buildSharedResource, highestAccess } from "@offgrid/access-control";
-import type { AccessType, GrantableAccess } from "@offgrid/access-control";
+import { buildSharedResource, highestAccess } from "@domeck/access-control";
+import type { AccessType, GrantableAccess } from "@domeck/access-control";
 import type { ListOwner } from "../../types.js";
 import { listOwnerGroup } from "./list-owner-group.js";
 import { subjectGroupsOf } from "./subject-groups-of.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileSchema, filesRoutes, FILE_NAME_HEADER, PARENT_ID_HEADER } from "@offgrid/contracts";
+import { fileSchema, filesRoutes, FILE_NAME_HEADER, PARENT_ID_HEADER } from "@domeck/contracts";
 import { fillRoute } from "./fill-route.js";
 import type { ApiClient, UploadFileInput } from "./types.js";
 

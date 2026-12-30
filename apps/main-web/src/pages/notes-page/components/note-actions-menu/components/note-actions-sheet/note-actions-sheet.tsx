@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ActionSheet, Button, cssVar, MaterialIcon } from "@offgrid/ui";
+import { ActionSheet, Button, cssVar, MaterialIcon } from "@domeck/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { NoteActionsSheetProps } from "./types.js";

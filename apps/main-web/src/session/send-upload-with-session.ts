@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { UploadTransport } from "@offgrid/api-client";
+import type { UploadTransport } from "@domeck/api-client";
 import { retryAfterRenewal } from "./retry-after-renewal.js";
 import { sendUploadOnce } from "./send-upload-once.js";
 

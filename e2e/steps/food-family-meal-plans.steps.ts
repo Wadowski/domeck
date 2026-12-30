@@ -101,7 +101,7 @@ Then(
     const response = await world.api.get(`${PLANS_PATH}?from=${date}&to=${date}&scope=all`, {
       headers: {
         ...planBearer(personOf(world, "food")),
-        "x-offgrid-family-id": familyIdOf(world),
+        "x-domeck-family-id": familyIdOf(world),
       },
     });
     const { plans } = (await response.json()) as FoodPlanListBody;

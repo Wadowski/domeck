@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
-import { filesErrorCodeSchema } from "@offgrid/contracts";
+import { ApiError } from "@domeck/api-client";
+import { filesErrorCodeSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { toFilesErrorTextId } from "./to-files-error-text-id.js";
 

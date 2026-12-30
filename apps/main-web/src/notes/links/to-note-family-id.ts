@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyIdSchema } from "@offgrid/contracts";
+import { familyIdSchema } from "@domeck/contracts";
 import type { Drive } from "../../files/types.js";
 import { toOwnerScope } from "../to-owner-scope.js";
 import type { NoteOwner } from "../types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { DisplayUnitCode } from "@offgrid/units";
+import type { DisplayUnitCode } from "@domeck/units";
 
 export const FOOD_PAGE_SIZE = 25;
 

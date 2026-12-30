@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { buildSharedResource, highestAccess } from "@offgrid/access-control";
+import { buildSharedResource, highestAccess } from "@domeck/access-control";
 import type { NoteAccess, NoteOwner } from "../../types.js";
 import { noteOwnerGroup } from "./note-owner-group.js";
 

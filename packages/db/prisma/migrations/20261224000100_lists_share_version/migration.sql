@@ -11,7 +11,7 @@ CREATE TABLE lists.list_share_counter (
   PRIMARY KEY (list_id, shared_with_user_id),
   FOREIGN KEY (list_id, owner_id) REFERENCES lists.list (list_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('lists', 'list_share_counter', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'list_share_counter', 'family-or-user');
 
 CREATE POLICY list_share_counter_family_member_access ON lists.list_share_counter
   FOR ALL

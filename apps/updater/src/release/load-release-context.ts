@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { loadChannelManifest } from "./load-channel-manifest.js";
-import type { ReleaseChannel } from "@offgrid/contracts";
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { ReleaseContext, ReleaseContextFailure, UpdaterServices } from "../types.js";
 
 export const loadReleaseContext = async (

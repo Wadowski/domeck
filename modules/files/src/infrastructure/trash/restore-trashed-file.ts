@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import type { FileRecord, RestoreTrashedFileInput } from "../../types.js";
 import { toFileRecord } from "../files/to-file-record.js";
 

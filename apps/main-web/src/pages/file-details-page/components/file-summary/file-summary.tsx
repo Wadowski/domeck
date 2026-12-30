@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Card, FileTypeIcon, Text } from "@offgrid/ui";
+import { Card, FileTypeIcon, Text } from "@domeck/ui";
 import { fileSummaryNameStyle, fileSummaryStyle } from "./styles.js";
 import type { FileSummaryProps } from "./types.js";
 

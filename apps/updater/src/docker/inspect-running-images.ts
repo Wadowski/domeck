@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SERVER_IMAGE_REFERENCE_PATTERN, WEB_IMAGE_REFERENCE_PATTERN } from "@offgrid/contracts";
+import { SERVER_IMAGE_REFERENCE_PATTERN, WEB_IMAGE_REFERENCE_PATTERN } from "@domeck/contracts";
 import type { DockerContext, ImageReferences } from "../types.js";
 import { DockerStateError } from "./errors/docker-state-error.js";
 import { findCurrentContainer } from "./find-current-container.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListPaneHeader } from "@offgrid/ui";
+import { ListPaneHeader } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { NOTES_LIST_SORT_OPTIONS } from "../../../../../../notes/constants.js";
 import { notesListSortValueSchema } from "../../../../../../notes/notes-list-sort-preference-schema.js";

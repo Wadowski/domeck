@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListListQuery, ListType } from "@offgrid/contracts";
+import type { ListListQuery, ListType } from "@domeck/contracts";
 import type { webListsClient } from "../api/web-api-client.js";
 import type { ListDetail } from "./items/types.js";
 import type { ListFolderDialogTarget } from "./folders/types.js";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import { withFilesTrashPurgeContext } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
+import { withFilesTrashPurgeContext } from "@domeck/db";
 import { findActingMember } from "../../infrastructure/trash/find-acting-member.js";
 import type { ExpiredRoot } from "../../types.js";
 

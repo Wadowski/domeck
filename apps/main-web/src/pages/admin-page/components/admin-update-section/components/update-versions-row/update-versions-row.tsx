@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { IconTile, MaterialIcon, Text } from "@offgrid/ui";
+import { IconTile, MaterialIcon, Text } from "@domeck/ui";
 import { settingsIconColors } from "../../../../../settings-page/components/settings-link-row/styles.js";
 import { adminRowMainStyle, adminRowStyle, adminRowTextStyle } from "../../../../styles.js";
 import { formatUpdateTime } from "../../format-update-time.js";

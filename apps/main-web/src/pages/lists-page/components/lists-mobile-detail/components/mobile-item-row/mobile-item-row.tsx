@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Checkbox, MaterialIcon, Text, VisuallyHidden, cssVar } from "@offgrid/ui";
+import { Button, Checkbox, MaterialIcon, Text, VisuallyHidden, cssVar } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { ListItemAssigneeBadge } from "../../../lists-detail-pane/components/list-item-assignee-badge/list-item-assignee-badge.js";
 import { ListItemAssigneeStatus } from "../../../lists-detail-pane/components/list-item-assignee-status/list-item-assignee-status.js";

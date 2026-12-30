@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, CrossFade, cssVar, MaterialIcon, Tag, Text, VisuallyHidden } from "@offgrid/ui";
+import { Button, CrossFade, cssVar, MaterialIcon, Tag, Text, VisuallyHidden } from "@domeck/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GuestName } from "../guest-name/guest-name.js";

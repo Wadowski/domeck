@@ -3,8 +3,8 @@
 
 import { eventually } from "./eventually.js";
 
-const MAIL_CATCHER_BASE_URL = `http://127.0.0.1:${process.env.OFFGRID_MAIL_UI_PORT ?? "8025"}`;
-const TEST_MAIL_SUBJECT = "Offgrid test email";
+const MAIL_CATCHER_BASE_URL = `http://127.0.0.1:${process.env.DOMECK_MAIL_UI_PORT ?? "8025"}`;
+const TEST_MAIL_SUBJECT = "Domeck test email";
 const RECOVERY_CODE_PATTERN = /reset code is (\d+)/;
 const MAIL_TIMEOUT_MS = 15_000;
 const MAIL_POLL_INTERVAL_MS = 250;

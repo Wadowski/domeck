@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cssVar, IconTile, MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
+import { cssVar, IconTile, MaterialIcon, Text, VisuallyHidden } from "@domeck/ui";
 import { noticeCopy } from "./notice-copy.js";
 import { noticeCardText } from "./notice-card-text.js";
 import { useNoticeEvent } from "./use-notice-event.js";

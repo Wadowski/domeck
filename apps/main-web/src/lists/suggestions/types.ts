@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListItemSuggestion, ListType } from "@offgrid/contracts";
-import type { SuggestionPickerViewModel } from "@offgrid/ui";
+import type { ListItemSuggestion, ListType } from "@domeck/contracts";
+import type { SuggestionPickerViewModel } from "@domeck/ui";
 import type { KeyboardEvent } from "react";
 
 export type ItemSuggestionResult = {

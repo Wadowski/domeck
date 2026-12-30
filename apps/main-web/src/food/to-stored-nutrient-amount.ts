@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { convertQuantity, findDisplayUnit } from "@offgrid/units";
+import { convertQuantity, findDisplayUnit } from "@domeck/units";
 import type { FoodNutrientUnit, NutrientDisplayUnit } from "./types.js";
 
 export const toStoredNutrientAmount = (

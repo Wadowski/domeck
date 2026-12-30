@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withListsMentionsContext, type ModuleDatabase } from "@offgrid/db";
-import type { MentionCandidate } from "@offgrid/mentions";
+import { withListsMentionsContext, type ModuleDatabase } from "@domeck/db";
+import type { MentionCandidate } from "@domeck/mentions";
 import { findActiveDisplayNames } from "../../infrastructure/mentions/find-active-display-names.js";
 import { findAssignedUserIds } from "../../infrastructure/items/find-assigned-user-ids.js";
 import { findListRow } from "../../infrastructure/lists/find-list-row.js";

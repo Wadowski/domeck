@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { writeReleaseChannel } from "../../infrastructure/update-settings/write-release-channel.js";
-import type { ReleaseChannel } from "@offgrid/contracts";
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { SystemChannelSetting, UpdateDependencies } from "../../types.js";
 import { assertInstanceAdmin } from "./assert-instance-admin.js";
 

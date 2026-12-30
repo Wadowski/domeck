@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import { listShareAccessSchema, listTypeSchema } from "@offgrid/contracts";
-import type { MentionCandidate } from "@offgrid/mentions";
+import { listShareAccessSchema, listTypeSchema } from "@domeck/contracts";
+import type { MentionCandidate } from "@domeck/mentions";
 import type { DirectoryEntry, ListRow, ListShareFullRow, SharedListEntry } from "../../types.js";
 import { displayNameOf } from "./display-name-of.js";
 

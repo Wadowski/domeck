@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, TextField } from "@offgrid/ui";
+import { Text, TextField } from "@domeck/ui";
 import { useState, type KeyboardEvent } from "react";
 import { useListMentionables } from "../../../../../../lists/mentions/use-list-mentionables.js";
 import { ListMentionPicker } from "../../../../../../mentions/components/list-mention-picker/list-mention-picker.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { accountRoutes, calendarRoutes, filesRoutes } from "@offgrid/contracts";
+import { accountRoutes, calendarRoutes, filesRoutes } from "@domeck/contracts";
 import { vi } from "vitest";
 import { isGetOf } from "./is-get-of.js";
 import { jsonResponse } from "./json-response.js";

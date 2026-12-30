@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyInstance } from "fastify";
-import { migrateDeploy } from "@offgrid/db";
+import { migrateDeploy } from "@domeck/db";
 import { Pool } from "pg";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startTestDatabase } from "../../test/start-test-database.js";

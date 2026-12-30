@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { VersionHistoryEntry } from "@offgrid/ui";
+import type { VersionHistoryEntry } from "@domeck/ui";
 import { getMealVersion } from "../food/food-api.js";
 import { toVersionDateLabel } from "./to-version-date-label.js";
 

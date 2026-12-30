@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { findVersionsIncludingMeal } from "../../infrastructure/meals/find-versions-including-meal.js";
 import { findItemRefreshActor } from "./find-item-refresh-actor.js";
 import { findPlannedItemsOfVersion } from "./find-planned-items-of-version.js";

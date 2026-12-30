@@ -7,12 +7,12 @@ import { join } from "node:path";
 import { Readable } from "node:stream";
 import type { Client } from "pg";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createDiskFileStorage, type FileStorage } from "@offgrid/file-storage";
+import { createDiskFileStorage, type FileStorage } from "@domeck/file-storage";
 import {
   createStorageRoot,
   createTemporaryDirectory,
   removeDirectory,
-} from "@offgrid/file-storage/testing";
+} from "@domeck/file-storage/testing";
 import { startFilesTestDatabase } from "../../../test/start-files-test-database.js";
 import type { FilesTestDatabase, SeedScope } from "../../../test/types.js";
 import { checkStorageIntegrity } from "./check-storage-integrity.js";

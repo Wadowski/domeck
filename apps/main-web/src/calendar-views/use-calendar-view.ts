@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarViewKind, calendarViewSchema } from "@offgrid/contracts";
+import type { CalendarViewKind, calendarViewSchema } from "@domeck/contracts";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { webCalendarClient } from "../api/web-api-client.js";
 import { subscribeEventsChanged } from "../calendar-events/subscribe-events-changed.js";

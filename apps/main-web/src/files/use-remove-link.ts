@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { useRef, useState } from "react";
 import { REMOVE_LINK_ALREADY_GONE_STATUS, REMOVE_LINK_FAILED_TEXT_ID } from "./constants.js";
 import { removeLink } from "./files-api.js";

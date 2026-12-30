@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Avatar, Text } from "@offgrid/ui";
+import { Avatar, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { initialsOf } from "../../../../../../session/initials-of.js";
 import { ACCESS_ROLE_TEXT_IDS } from "./constants.js";

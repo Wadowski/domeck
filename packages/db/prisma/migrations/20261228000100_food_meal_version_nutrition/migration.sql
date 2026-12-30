@@ -10,5 +10,5 @@ CREATE TABLE food.meal_version_nutrition (
   payload         jsonb       NOT NULL,
   computed_at     timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('food', 'meal_version_nutrition', 'shared');
-GRANT INSERT, UPDATE ON food.meal_version_nutrition TO offgrid_app;
+SELECT public.domeck_declare_scope('food', 'meal_version_nutrition', 'shared');
+GRANT INSERT, UPDATE ON food.meal_version_nutrition TO domeck_app;

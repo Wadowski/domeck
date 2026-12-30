@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { noteListQuerySchema } from "@offgrid/contracts";
+import { noteListQuerySchema } from "@domeck/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startNotesTestDatabase } from "../../../test/start-notes-test-database.js";
 import type { NotesTestDatabase } from "../../../test/types.js";

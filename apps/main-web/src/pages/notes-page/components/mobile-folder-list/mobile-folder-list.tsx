@@ -14,7 +14,7 @@ import {
   FolderRow,
   FolderSection,
   Text,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useOutletContext, useSearchParams } from "react-router-dom";

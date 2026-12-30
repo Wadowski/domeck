@@ -5,7 +5,7 @@ paths:
 
 # Security and privacy rules
 
-Offgrid is local-first and privacy-first ([CLAUDE.md](../../CLAUDE.md) non-negotiables).
+Domeck is local-first and privacy-first ([CLAUDE.md](../../CLAUDE.md) non-negotiables).
 
 - DO validate all input with zod, at every boundary.
 - DO hash passwords with Argon2id.

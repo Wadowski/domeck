@@ -5,8 +5,8 @@ import {
   foodMealParamsSchema,
   foodMealSchema,
   setFoodMealTypesRequestSchema,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { setFoodMealTypes } from "../../application/meals/set-food-meal-types.js";
 import type { FoodRouteContext } from "../../types.js";

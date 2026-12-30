@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { CSSProperties } from "react";
-import { cssVar } from "@offgrid/ui";
+import { cssVar } from "@domeck/ui";
 import type { NotificationCardDensity } from "./types.js";
 
 export const notificationCardRootStyle = (density: NotificationCardDensity): CSSProperties => ({

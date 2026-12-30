@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { updaterCheckSchema } from "@offgrid/contracts";
-import type { ReleaseChannel } from "@offgrid/contracts";
+import { updaterCheckSchema } from "@domeck/contracts";
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { Fetcher, UpdaterCheck, UpdaterSettings } from "../../types.js";
 import { callUpdater } from "./call-updater.js";
 

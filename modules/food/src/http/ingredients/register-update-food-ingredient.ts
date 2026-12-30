@@ -5,8 +5,8 @@ import {
   foodIngredientParamsSchema,
   foodIngredientSchema,
   updateFoodIngredientRequestSchema,
-} from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { updateFoodIngredient } from "../../application/ingredients/update-food-ingredient.js";
 import type { FoodRouteContext } from "../../types.js";

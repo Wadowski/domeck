@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { familyCreatedV1 } from "@offgrid/contracts";
+import { familyCreatedV1 } from "@domeck/contracts";
 import {
   createEventBus,
   publishOwnedEvent,
   replayEvents,
   withTransaction,
-} from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
+} from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startCalendarTestDatabase } from "../../../test/start-calendar-test-database.js";
 import type { CalendarTestDatabase } from "../../../test/types.js";

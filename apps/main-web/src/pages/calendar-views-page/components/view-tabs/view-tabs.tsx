@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl } from "@offgrid/ui";
-import type { CalendarViewKind } from "@offgrid/contracts";
+import { SegmentedControl } from "@domeck/ui";
+import type { CalendarViewKind } from "@domeck/contracts";
 import { useTranslation } from "react-i18next";
 import type { ViewTabsProps } from "./types.js";
 

@@ -19,4 +19,4 @@ AS $$
   LIMIT p_batch
 $$;
 
-GRANT EXECUTE ON FUNCTION calendar.source_link_users(text, uuid, integer) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.source_link_users(text, uuid, integer) TO domeck_app;

@@ -15,9 +15,9 @@ The lists module keeps lists of items for one person or one family. A list has a
 - Deletion is soft, with the same retention as notes trash.
 - Lists can link to notes, files and calendar events.
 
-The schema, contracts, API, access and UI issues depend on one set of rules, so this ADR fixes them first: [OG-267](https://linear.app/offgridos/issue/OG-267) (Gherkin scenarios), [OG-268](https://linear.app/offgridos/issue/OG-268) (lists API), [OG-269](https://linear.app/offgridos/issue/OG-269) (items API), [OG-270](https://linear.app/offgridos/issue/OG-270) (access), [OG-272](https://linear.app/offgridos/issue/OG-272) (suggestions API), [OG-283](https://linear.app/offgridos/issue/OG-283) (mentions), [OG-285](https://linear.app/offgridos/issue/OG-285) (links) and the web issues, including the designs in [OG-271](https://linear.app/offgridos/issue/OG-271).
+The schema, contracts, API, access and UI issues depend on one set of rules, so this ADR fixes them first: [OG-267](https://linear.app/domeck/issue/OG-267) (Gherkin scenarios), [OG-268](https://linear.app/domeck/issue/OG-268) (lists API), [OG-269](https://linear.app/domeck/issue/OG-269) (items API), [OG-270](https://linear.app/domeck/issue/OG-270) (access), [OG-272](https://linear.app/domeck/issue/OG-272) (suggestions API), [OG-283](https://linear.app/domeck/issue/OG-283) (mentions), [OG-285](https://linear.app/domeck/issue/OG-285) (links) and the web issues, including the designs in [OG-271](https://linear.app/domeck/issue/OG-271).
 
-This ADR does not decide the Stitch designs, the global search source ([OG-273](https://linear.app/offgridos/issue/OG-273)) or the shopping calendar event ([OG-274](https://linear.app/offgridos/issue/OG-274)).
+This ADR does not decide the Stitch designs, the global search source ([OG-273](https://linear.app/domeck/issue/OG-273)) or the shopping calendar event ([OG-274](https://linear.app/domeck/issue/OG-274)).
 
 ## Decision
 
@@ -91,7 +91,7 @@ Rejected alternative: several assignees per item. The owner asked for one person
 - Trashing a list sets `deleted_at` on the list only. Its items are hidden, because readers check that the list is live, as for note folders ([ADR 0053](0053-notes-module.md) section 4). This writes one row, not one per item.
 - Restoring a list clears `deleted_at`, and its items show again. An item that was trashed on its own keeps its own `deleted_at`, so it stays in trash.
 - Trashing an item sets `deleted_at` on that item.
-- Trashed lists and items stay for `OFFGRID_LISTS_TRASH_RETENTION_DAYS`, default 30, range 1 to 3650, validated with zod at startup. This setting has the same default as notes, and it is set separately so the modules stay independent.
+- Trashed lists and items stay for `DOMECK_LISTS_TRASH_RETENTION_DAYS`, default 30, range 1 to 3650, validated with zod at startup. This setting has the same default as notes, and it is set separately so the modules stay independent.
 - A purge worker in `src/workers/` hard-deletes lists trashed longer than the retention. The items go with them through the foreign key, as in [ADR 0041](0041-files-trash-purge-worker.md).
 - Trash and restore publish `list-updated-v1` or `item-updated-v1` with the `deletedAt` field. The notes pattern applies. Permanent delete publishes `list-removed-v1` or `item-removed-v1`.
 

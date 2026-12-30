@@ -26,7 +26,7 @@ function runSecretsInit(secretsDir) {
 }
 
 function withSecretsDir(run) {
-  const root = mkdtempSync(join(tmpdir(), "offgrid-secrets-"));
+  const root = mkdtempSync(join(tmpdir(), "domeck-secrets-"));
   try {
     return run(join(root, "secrets"));
   } finally {

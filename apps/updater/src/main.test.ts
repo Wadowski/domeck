@@ -10,7 +10,7 @@ import { afterAll, describe, expect, it } from "vitest";
 
 const UPDATER_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PROCESS_TIMEOUT_MILLISECONDS = 30000;
-const directory = mkdtempSync(join(tmpdir(), "offgrid-updater-main-"));
+const directory = mkdtempSync(join(tmpdir(), "domeck-updater-main-"));
 const passwordFile = join(directory, "migrator-password");
 writeFileSync(passwordFile, "migrator-test-value\n");
 
@@ -28,16 +28,16 @@ describe("updater process start", () => {
   });
 
   it(
-    "exits non-zero and names OFFGRID_UPDATER_TOKEN_FILE when the token file is not configured",
+    "exits non-zero and names DOMECK_UPDATER_TOKEN_FILE when the token file is not configured",
     () => {
       const result = runMain({
-        OFFGRID_UPDATER_DATABASE_HOST: "db.internal",
-        OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE: passwordFile,
-        OFFGRID_UPDATER_RELEASE_REPOSITORY: "owner/offgrid",
+        DOMECK_UPDATER_DATABASE_HOST: "db.internal",
+        DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE: passwordFile,
+        DOMECK_UPDATER_RELEASE_REPOSITORY: "owner/domeck",
       });
 
       expect(result.status).not.toBe(0);
-      expect(result.stderr).toContain("OFFGRID_UPDATER_TOKEN_FILE");
+      expect(result.stderr).toContain("DOMECK_UPDATER_TOKEN_FILE");
     },
     PROCESS_TIMEOUT_MILLISECONDS,
   );

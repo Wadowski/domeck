@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SharedWithMeSection as SharedWithMeSectionView } from "@offgrid/ui";
+import { SharedWithMeSection as SharedWithMeSectionView } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { SHARED_OWNER } from "../../../../../../notes/constants.js";
 import { toSharedNoteCount } from "../../../../../../notes/to-shared-note-count.js";

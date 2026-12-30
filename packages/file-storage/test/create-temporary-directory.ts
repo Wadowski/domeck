@@ -6,4 +6,4 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 export const createTemporaryDirectory = (): Promise<string> =>
-  mkdtemp(join(tmpdir(), "offgrid-files-"));
+  mkdtemp(join(tmpdir(), "domeck-files-"));

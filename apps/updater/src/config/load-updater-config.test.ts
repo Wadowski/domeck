@@ -8,10 +8,10 @@ const PASSWORD_PATH = "/run/secrets/migrator-password";
 const TOKEN_PATH = "/run/secrets/updater-token";
 
 const requiredEnv: NodeJS.ProcessEnv = {
-  OFFGRID_UPDATER_DATABASE_HOST: "db.internal",
-  OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE: PASSWORD_PATH,
-  OFFGRID_UPDATER_TOKEN_FILE: TOKEN_PATH,
-  OFFGRID_UPDATER_RELEASE_REPOSITORY: "owner/offgrid",
+  DOMECK_UPDATER_DATABASE_HOST: "db.internal",
+  DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE: PASSWORD_PATH,
+  DOMECK_UPDATER_TOKEN_FILE: TOKEN_PATH,
+  DOMECK_UPDATER_RELEASE_REPOSITORY: "owner/domeck",
 };
 
 const secretFiles = (contents: string) => (path: string) => {
@@ -29,8 +29,8 @@ describe("loadUpdaterConfig", () => {
       database: {
         host: "db.internal",
         port: 5432,
-        database: "offgrid",
-        user: "offgrid_migrator",
+        database: "domeck",
+        user: "domeck_migrator",
         password: "m1gr4tor",
       },
       secretsDirectory: "data/secrets",
@@ -43,11 +43,11 @@ describe("loadUpdaterConfig", () => {
       httpHost: "127.0.0.1",
       httpPort: 3100,
       apiToken: "m1gr4tor",
-      releaseRepository: "owner/offgrid",
+      releaseRepository: "owner/domeck",
       releaseApiBaseUrl: "https://api.github.com",
       imageRegistry: null,
       dockerSocket: "/var/run/docker.sock",
-      composeProject: "offgrid",
+      composeProject: "domeck",
       serverUrl: "http://127.0.0.1:3000",
       nightlyTime: { hour: 3, minute: 30 },
     });
@@ -57,13 +57,13 @@ describe("loadUpdaterConfig", () => {
     const config = loadUpdaterConfig(
       {
         ...requiredEnv,
-        OFFGRID_UPDATER_BACKUP_RETENTION: "5",
-        OFFGRID_UPDATER_BACKUP_ROOT: "/backups",
-        OFFGRID_UPDATER_SECRETS_DIRECTORY: "/run/secrets",
-        OFFGRID_UPDATER_HEALTH_URL: "https://server.internal/health",
-        OFFGRID_UPDATER_WEB_HEALTH_URL: "https://web.internal/",
-        OFFGRID_UPDATER_HEALTH_TIMEOUT_SECONDS: "30",
-        OFFGRID_UPDATER_STATUS_FILE: "/backups/status.json",
+        DOMECK_UPDATER_BACKUP_RETENTION: "5",
+        DOMECK_UPDATER_BACKUP_ROOT: "/backups",
+        DOMECK_UPDATER_SECRETS_DIRECTORY: "/run/secrets",
+        DOMECK_UPDATER_HEALTH_URL: "https://server.internal/health",
+        DOMECK_UPDATER_WEB_HEALTH_URL: "https://web.internal/",
+        DOMECK_UPDATER_HEALTH_TIMEOUT_SECONDS: "30",
+        DOMECK_UPDATER_STATUS_FILE: "/backups/status.json",
       },
       secretFiles("x"),
     );
@@ -83,8 +83,8 @@ describe("loadUpdaterConfig", () => {
     const config = loadUpdaterConfig(
       {
         ...requiredEnv,
-        OFFGRID_UPDATER_NIGHTLY_TIME: "23:05",
-        OFFGRID_UPDATER_SERVER_URL: "http://server:3000",
+        DOMECK_UPDATER_NIGHTLY_TIME: "23:05",
+        DOMECK_UPDATER_SERVER_URL: "http://server:3000",
       },
       secretFiles("x"),
     );
@@ -99,10 +99,10 @@ describe("loadUpdaterConfig", () => {
     const config = loadUpdaterConfig(
       {
         ...requiredEnv,
-        OFFGRID_UPDATER_HTTP_HOST: "127.0.0.1",
-        OFFGRID_UPDATER_HTTP_PORT: "3200",
-        OFFGRID_UPDATER_DOCKER_SOCKET: "/run/docker.sock",
-        OFFGRID_UPDATER_COMPOSE_PROJECT: "offgrid-test",
+        DOMECK_UPDATER_HTTP_HOST: "127.0.0.1",
+        DOMECK_UPDATER_HTTP_PORT: "3200",
+        DOMECK_UPDATER_DOCKER_SOCKET: "/run/docker.sock",
+        DOMECK_UPDATER_COMPOSE_PROJECT: "domeck-test",
       },
       (path) => (path === TOKEN_PATH ? "token-value\n" : "x"),
     );
@@ -112,25 +112,25 @@ describe("loadUpdaterConfig", () => {
       httpHost: "127.0.0.1",
       httpPort: 3200,
       dockerSocket: "/run/docker.sock",
-      composeProject: "offgrid-test",
+      composeProject: "domeck-test",
     });
   });
 
   it("names the missing token file variable", () => {
     const withoutToken: NodeJS.ProcessEnv = {
       ...requiredEnv,
-      OFFGRID_UPDATER_TOKEN_FILE: undefined,
+      DOMECK_UPDATER_TOKEN_FILE: undefined,
     };
 
     expect(() => loadUpdaterConfig(withoutToken, secretFiles("x"))).toThrow(
-      /OFFGRID_UPDATER_TOKEN_FILE/,
+      /DOMECK_UPDATER_TOKEN_FILE/,
     );
   });
 
   it("rejects an empty token file without echoing its content", () => {
     expect(() =>
       loadUpdaterConfig(requiredEnv, (path) => (path === TOKEN_PATH ? "  \n" : "x")),
-    ).toThrow("secret file named by OFFGRID_UPDATER_TOKEN_FILE is empty");
+    ).toThrow("secret file named by DOMECK_UPDATER_TOKEN_FILE is empty");
   });
 
   it("reports an unreadable token file by variable name only", () => {
@@ -142,24 +142,24 @@ describe("loadUpdaterConfig", () => {
     };
 
     expect(() => loadUpdaterConfig(requiredEnv, failingRead)).toThrow(
-      "secret file named by OFFGRID_UPDATER_TOKEN_FILE cannot be read",
+      "secret file named by DOMECK_UPDATER_TOKEN_FILE cannot be read",
     );
   });
 
   it("names the missing password file variable", () => {
     const withoutPassword: NodeJS.ProcessEnv = {
       ...requiredEnv,
-      OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE: undefined,
+      DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE: undefined,
     };
 
     expect(() => loadUpdaterConfig(withoutPassword, secretFiles("x"))).toThrow(
-      /OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE/,
+      /DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE/,
     );
   });
 
   it("rejects an empty password file without echoing its content", () => {
     expect(() => loadUpdaterConfig(requiredEnv, () => "  \n")).toThrow(
-      "secret file named by OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE is empty",
+      "secret file named by DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE is empty",
     );
   });
 
@@ -169,32 +169,32 @@ describe("loadUpdaterConfig", () => {
     };
 
     expect(() => loadUpdaterConfig(requiredEnv, failingRead)).toThrow(
-      "secret file named by OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE cannot be read",
+      "secret file named by DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE cannot be read",
     );
   });
 
   it.each([
-    ["OFFGRID_UPDATER_BACKUP_RETENTION", "0"],
-    ["OFFGRID_UPDATER_BACKUP_RETENTION", "1.5"],
-    ["OFFGRID_UPDATER_BACKUP_RETENTION", "abc"],
-    ["OFFGRID_UPDATER_HEALTH_URL", "ftp://server.internal/health"],
-    ["OFFGRID_UPDATER_HEALTH_URL", "not a url"],
-    ["OFFGRID_UPDATER_WEB_HEALTH_URL", "ftp://web.internal/"],
-    ["OFFGRID_UPDATER_STATUS_FILE", ""],
-    ["OFFGRID_UPDATER_HEALTH_TIMEOUT_SECONDS", "0"],
-    ["OFFGRID_UPDATER_DATABASE_PORT", "70000"],
-    ["OFFGRID_UPDATER_DATABASE_USER", "Migrator-Role"],
-    ["OFFGRID_UPDATER_HTTP_PORT", "0"],
-    ["OFFGRID_UPDATER_HTTP_PORT", "not-a-port"],
-    ["OFFGRID_UPDATER_RELEASE_REPOSITORY", ""],
-    ["OFFGRID_UPDATER_RELEASE_REPOSITORY", "just-a-name"],
-    ["OFFGRID_UPDATER_RELEASE_REPOSITORY", "owner/name/extra"],
-    ["OFFGRID_UPDATER_NIGHTLY_TIME", "24:00"],
-    ["OFFGRID_UPDATER_NIGHTLY_TIME", "3:30"],
-    ["OFFGRID_UPDATER_NIGHTLY_TIME", "03:60"],
-    ["OFFGRID_UPDATER_NIGHTLY_TIME", ""],
-    ["OFFGRID_UPDATER_SERVER_URL", "ftp://server.internal:3000"],
-    ["OFFGRID_UPDATER_SERVER_URL", "not a url"],
+    ["DOMECK_UPDATER_BACKUP_RETENTION", "0"],
+    ["DOMECK_UPDATER_BACKUP_RETENTION", "1.5"],
+    ["DOMECK_UPDATER_BACKUP_RETENTION", "abc"],
+    ["DOMECK_UPDATER_HEALTH_URL", "ftp://server.internal/health"],
+    ["DOMECK_UPDATER_HEALTH_URL", "not a url"],
+    ["DOMECK_UPDATER_WEB_HEALTH_URL", "ftp://web.internal/"],
+    ["DOMECK_UPDATER_STATUS_FILE", ""],
+    ["DOMECK_UPDATER_HEALTH_TIMEOUT_SECONDS", "0"],
+    ["DOMECK_UPDATER_DATABASE_PORT", "70000"],
+    ["DOMECK_UPDATER_DATABASE_USER", "Migrator-Role"],
+    ["DOMECK_UPDATER_HTTP_PORT", "0"],
+    ["DOMECK_UPDATER_HTTP_PORT", "not-a-port"],
+    ["DOMECK_UPDATER_RELEASE_REPOSITORY", ""],
+    ["DOMECK_UPDATER_RELEASE_REPOSITORY", "just-a-name"],
+    ["DOMECK_UPDATER_RELEASE_REPOSITORY", "owner/name/extra"],
+    ["DOMECK_UPDATER_NIGHTLY_TIME", "24:00"],
+    ["DOMECK_UPDATER_NIGHTLY_TIME", "3:30"],
+    ["DOMECK_UPDATER_NIGHTLY_TIME", "03:60"],
+    ["DOMECK_UPDATER_NIGHTLY_TIME", ""],
+    ["DOMECK_UPDATER_SERVER_URL", "ftp://server.internal:3000"],
+    ["DOMECK_UPDATER_SERVER_URL", "not a url"],
   ])("rejects an invalid %s value and names the variable", (variable, value) => {
     expect(() =>
       loadUpdaterConfig({ ...requiredEnv, [variable]: value }, secretFiles("x")),
@@ -203,7 +203,7 @@ describe("loadUpdaterConfig", () => {
 
   it("reads an https release API base URL and drops trailing slashes", () => {
     const config = loadUpdaterConfig(
-      { ...requiredEnv, OFFGRID_UPDATER_RELEASE_API_BASE_URL: "https://releases.test:8443/" },
+      { ...requiredEnv, DOMECK_UPDATER_RELEASE_API_BASE_URL: "https://releases.test:8443/" },
       secretFiles("x"),
     );
 
@@ -213,24 +213,24 @@ describe("loadUpdaterConfig", () => {
   it("rejects a release API base URL that is not https", () => {
     expect(() =>
       loadUpdaterConfig(
-        { ...requiredEnv, OFFGRID_UPDATER_RELEASE_API_BASE_URL: "http://releases.test" },
+        { ...requiredEnv, DOMECK_UPDATER_RELEASE_API_BASE_URL: "http://releases.test" },
         secretFiles("x"),
       ),
-    ).toThrow("OFFGRID_UPDATER_RELEASE_API_BASE_URL");
+    ).toThrow("DOMECK_UPDATER_RELEASE_API_BASE_URL");
   });
 
   it("reads an optional image registry and rejects a value with a scheme", () => {
     const config = loadUpdaterConfig(
-      { ...requiredEnv, OFFGRID_UPDATER_IMAGE_REGISTRY: "127.0.0.1:5000" },
+      { ...requiredEnv, DOMECK_UPDATER_IMAGE_REGISTRY: "127.0.0.1:5000" },
       secretFiles("x"),
     );
 
     expect(config.imageRegistry).toBe("127.0.0.1:5000");
     expect(() =>
       loadUpdaterConfig(
-        { ...requiredEnv, OFFGRID_UPDATER_IMAGE_REGISTRY: "http://127.0.0.1:5000" },
+        { ...requiredEnv, DOMECK_UPDATER_IMAGE_REGISTRY: "http://127.0.0.1:5000" },
         secretFiles("x"),
       ),
-    ).toThrow("OFFGRID_UPDATER_IMAGE_REGISTRY");
+    ).toThrow("DOMECK_UPDATER_IMAGE_REGISTRY");
   });
 });

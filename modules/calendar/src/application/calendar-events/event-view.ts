@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarColor } from "@offgrid/contracts";
+import type { CalendarColor } from "@domeck/contracts";
 import { lastDayOf, localDate } from "../../domain/all-day-bounds.js";
 import type { CalendarEventRecord, PlannedMeal } from "../../types.js";
 

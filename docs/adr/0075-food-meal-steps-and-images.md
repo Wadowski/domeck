@@ -8,7 +8,7 @@
 
 ## Decision
 
-- We will store steps and images as content of the meal version, in `meal_version_step` and `meal_version_image`. They are written in the same transaction as the version and the application role `offgrid_app` has no `UPDATE` and no `DELETE` on them.
+- We will store steps and images as content of the meal version, in `meal_version_step` and `meal_version_image`. They are written in the same transaction as the version and the application role `domeck_app` has no `UPDATE` and no `DELETE` on them.
 - We will keep the order as `sort_order`. The API has no position field; the order of the array is the order.
 - We will give a step an instruction, an optional duration in minutes, and an optional early-prep lead time in whole minutes with a label. The lead time and the label are both set or both absent. The lead time is 1 to 20160 minutes (14 days).
 - We will send no reminder offset. The lead time is the only timing.

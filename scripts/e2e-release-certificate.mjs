@@ -35,7 +35,7 @@ export const ensureReleaseCertificate = (directory) => {
       "-days",
       VALID_DAYS,
       "-subj",
-      "/CN=offgrid-e2e-release-source",
+      "/CN=domeck-e2e-release-source",
       "-addext",
       `subjectAltName=${SUBJECT_ALTERNATIVE_NAMES}`,
       "-addext",

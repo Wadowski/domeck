@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { RELEASE_VERSION_PATTERN } from "@offgrid/contracts";
+import { RELEASE_VERSION_PATTERN } from "@domeck/contracts";
 import { SERVER_VERSION_LABEL } from "../constants.js";
 import type { DockerContext } from "../types.js";
 import { DockerStateError } from "./errors/docker-state-error.js";

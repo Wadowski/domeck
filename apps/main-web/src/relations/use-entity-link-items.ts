@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { LinkedItemsMode } from "@offgrid/ui";
+import type { LinkedItemsMode } from "@domeck/ui";
 import { useMemo, useState } from "react";
 import { useOpenMealRoute } from "../food/use-open-meal-route.js";
 import { useNavigate } from "react-router-dom";

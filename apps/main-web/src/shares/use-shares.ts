@@ -4,7 +4,7 @@
 import type { ParseKeys } from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AsyncStatus } from "../async-resource/types.js";
-import type { ShareEntry, ShareLevel, SharesState } from "@offgrid/ui";
+import type { ShareEntry, ShareLevel, SharesState } from "@domeck/ui";
 import { toShareErrorTextId } from "./to-share-error-text-id.js";
 import type { ShareErrorTextIds, ShareLoaders } from "./types.js";
 

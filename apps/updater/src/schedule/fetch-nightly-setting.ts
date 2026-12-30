@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { systemRoutes, updaterNightlyQuerySchema, updaterNightlySchema } from "@offgrid/contracts";
+import { systemRoutes, updaterNightlyQuerySchema, updaterNightlySchema } from "@domeck/contracts";
 import { NIGHTLY_SETTING_TIMEOUT_MILLISECONDS } from "../constants.js";
 import type { HttpFetch, NightlySetting } from "../types.js";
 

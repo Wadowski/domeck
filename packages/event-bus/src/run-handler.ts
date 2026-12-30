@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { Pool } from "pg";
-import type { AnyEventDefinition } from "@offgrid/contracts";
-import { resolveTraceId, runWithTrace } from "@offgrid/observability";
+import type { AnyEventDefinition } from "@domeck/contracts";
+import { resolveTraceId, runWithTrace } from "@domeck/observability";
 import type { Delivery, EventOf } from "./types.js";
 import { withTransaction } from "./with-transaction.js";
 

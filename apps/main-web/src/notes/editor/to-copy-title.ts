@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NOTE_TITLE_MAX_LENGTH } from "@offgrid/contracts";
+import { NOTE_TITLE_MAX_LENGTH } from "@domeck/contracts";
 
 export const toCopyTitle = (
   title: string,

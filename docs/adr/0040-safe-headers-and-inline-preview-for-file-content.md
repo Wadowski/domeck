@@ -4,7 +4,7 @@
 
 ## Context
 
-[OG-116](https://linear.app/offgridos/issue/OG-116) adds the routes that send the bytes of a file or of one of its versions: `GET /files/:id/content` and `GET /files/:id/versions/:versionId/content`. The bytes come from a person's upload, so the stored media type is untrusted. A stored `text/html` or an SVG rendered by the browser on the server's origin would run script. [0033](0033-file-bytes-on-a-disk-volume.md) keeps the bytes on a disk volume, and [0034](0034-files-access-model-trash-and-versions.md) keeps the access check in the database through row-level security.
+[OG-116](https://linear.app/domeck/issue/OG-116) adds the routes that send the bytes of a file or of one of its versions: `GET /files/:id/content` and `GET /files/:id/versions/:versionId/content`. The bytes come from a person's upload, so the stored media type is untrusted. A stored `text/html` or an SVG rendered by the browser on the server's origin would run script. [0033](0033-file-bytes-on-a-disk-volume.md) keeps the bytes on a disk volume, and [0034](0034-files-access-model-trash-and-versions.md) keeps the access check in the database through row-level security.
 
 The web app will show images and PDFs in an `<img>` or a viewer, so a download must also be able to render inline. Browsers only trust what the response headers say.
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
 import { countListsByFolder } from "../../infrastructure/folders/count-lists-by-folder.js";
 import { findSiblingNameTaken } from "../../infrastructure/folders/find-sibling-name-taken.js";
@@ -14,7 +14,7 @@ import { applyFolderVisibility } from "./apply-folder-visibility.js";
 import { loadOwnedFolder } from "./load-owned-folder.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
 import { lockFolderChains } from "./lock-folder-chains.js";
-import { isFolderHiddenByAncestor } from "@offgrid/contracts";
+import { isFolderHiddenByAncestor } from "@domeck/contracts";
 
 export const restoreListFolder = (
   db: ModuleDatabase,

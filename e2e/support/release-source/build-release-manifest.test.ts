@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { releaseManifestSchema } from "@offgrid/contracts";
+import { releaseManifestSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { buildReleaseManifest } from "./build-release-manifest.js";
 
@@ -21,10 +21,8 @@ describe("buildReleaseManifest", () => {
 
     expect(manifest.version).toBe("1.1.0");
     expect(manifest.images.server.reference).toBe(
-      `ghcr.io/offgrid-e2e/offgrid-main-server@${digest("a")}`,
+      `ghcr.io/domeck-e2e/domeck-main-server@${digest("a")}`,
     );
-    expect(manifest.images.web.reference).toBe(
-      `ghcr.io/offgrid-e2e/offgrid-main-web@${digest("b")}`,
-    );
+    expect(manifest.images.web.reference).toBe(`ghcr.io/domeck-e2e/domeck-main-web@${digest("b")}`);
   });
 });

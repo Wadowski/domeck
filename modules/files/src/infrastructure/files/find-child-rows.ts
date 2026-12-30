@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import type { ChildRowsRequest, FileRecord } from "../../types.js";
 import { toSortKeyField } from "../../domain/files/to-sort-key-field.js";
 import { afterSortCursorCondition } from "./after-sort-cursor-condition.js";

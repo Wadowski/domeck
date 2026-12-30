@@ -13,9 +13,9 @@ CREATE TABLE files.shared_cover (
   FOREIGN KEY (version_id, file_id) REFERENCES files.file_version (version_id, file_id) ON DELETE CASCADE
 );
 
-SELECT public.offgrid_declare_scope('files', 'shared_cover', 'user');
+SELECT public.domeck_declare_scope('files', 'shared_cover', 'user');
 
-REVOKE UPDATE ON files.shared_cover FROM offgrid_app;
+REVOKE UPDATE ON files.shared_cover FROM domeck_app;
 
 CREATE INDEX shared_cover_file_id_idx ON files.shared_cover (file_id, shared_at DESC);
 

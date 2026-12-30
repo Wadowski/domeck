@@ -1,4 +1,4 @@
-# @offgrid/calendar
+# @domeck/calendar
 
 Purpose: shared and personal calendars and events. Calendars can be listed, created, renamed, recolored and deleted. Events can be listed, created, read, updated, moved between calendars of the same owner, and deleted. Events can also be read by view (agenda, day, week, month). Recurrence comes in later issues.
 Public API: only what `src/index.ts` exports (`calendarModule`); never import from `src/` internals.
@@ -6,7 +6,7 @@ Owner: module team (calendar)
 
 ## Schema and role
 
-- Schema `calendar`, owned by the migration role `offgrid_migrator`. The runtime role `offgrid_app` has DML on its tables ([ADR 0017](../../docs/adr/0017-shared-database-roles-and-prisma-migrate.md)). The schema is created by the init scripts in `infra/init/sql`.
+- Schema `calendar`, owned by the migration role `domeck_migrator`. The runtime role `domeck_app` has DML on its tables ([ADR 0017](../../docs/adr/0017-shared-database-roles-and-prisma-migrate.md)). The schema is created by the init scripts in `infra/init/sql`.
 - Every table uses the `family-or-user` scope ([ADR 0009](../../docs/adr/0009-table-ownership-scopes.md)): each row has exactly one of `family_id` or `user_id`, and RLS keys on `app.family_id` or `app.user_id`.
 - `calendar.calendar`: named calendars with a `color` from the palette in `src/domain/calendar-colors.ts`. Each user has one personal default calendar (`is_default`, created when the user is created and never deleted). Each family has one family default calendar (`is_default` with `family_id` set, created when the family is created, named after the family and never deleted). Families that existed before the family default migration got one named `Family`, which a member can rename. A default calendar is unique per user and per family. Users created before this change have no default calendar.
 - Family calendars can be created, renamed, recolored and deleted by any family member, as ADR 0021 gives members rights over family-shared entities. Policies on `calendar.calendar`, `calendar.calendar_event` and `calendar.event_guest` check `calendar.family_membership`. `calendar.event_reminder` is private to its creator instead ([ADR 0030](../../docs/adr/0030-calendar-reminder-dispatch.md)).
@@ -99,13 +99,13 @@ All plan item events go to one subscription, `calendar-meal-plan-events-from-ite
 
 ## Events
 
-`calendar-event-created-v1` and `calendar-event-updated-v1` carry the full state of the event after the change, so a projection can upsert it. Their payload holds `title`, `location` and `description`. Their envelope `sourceVersion` is the row's `version`. `calendar-event-removed-v1` carries only `eventId` and `calendarId`, and its `sourceVersion` is the deleted row's `version + 1`. `calendar-event-guest-invited-v1` carries `eventId`, `guestUserId` and `calendarId`, and no title or other personal data. `calendar-reminder-due-v1` carries `eventId` and `userId` only, and no offset or time. `calendar-meal-reminder-due-v1` carries `eventId`, `userId`, `itemId`, the planned `date`, `kind` (`meal` or `prep`) and `title`, the meal plan's current title of the event. `calendar-meal-reminder-withdrawn-v1` carries `eventId` and `userId`; it is published when a meal or prep event is removed, or its start or planned date changes, so its delivered notices can be removed. Outbox rows keep these copies for the retention period, 7 days by default (`OFFGRID_OUTBOX_RETENTION_DAYS`). The server's prune job deletes an outbox row only after it is older than that period and every registered subscriber has passed it. It does not touch the calendar tables ([privacy statement](../../docs/privacy.md)).
+`calendar-event-created-v1` and `calendar-event-updated-v1` carry the full state of the event after the change, so a projection can upsert it. Their payload holds `title`, `location` and `description`. Their envelope `sourceVersion` is the row's `version`. `calendar-event-removed-v1` carries only `eventId` and `calendarId`, and its `sourceVersion` is the deleted row's `version + 1`. `calendar-event-guest-invited-v1` carries `eventId`, `guestUserId` and `calendarId`, and no title or other personal data. `calendar-reminder-due-v1` carries `eventId` and `userId` only, and no offset or time. `calendar-meal-reminder-due-v1` carries `eventId`, `userId`, `itemId`, the planned `date`, `kind` (`meal` or `prep`) and `title`, the meal plan's current title of the event. `calendar-meal-reminder-withdrawn-v1` carries `eventId` and `userId`; it is published when a meal or prep event is removed, or its start or planned date changes, so its delivered notices can be removed. Outbox rows keep these copies for the retention period, 7 days by default (`DOMECK_OUTBOX_RETENTION_DAYS`). The server's prune job deletes an outbox row only after it is older than that period and every registered subscriber has passed it. It does not touch the calendar tables ([privacy statement](../../docs/privacy.md)).
 
 `user-time-zone-updated-v1` is published by every successful `PUT /calendar/time-zone`, in the same transaction, with `userId` and `timeZone` and the row's `version` as `sourceVersion`. It is the full state, so a consumer applies any newer version, also after a gap. A time zone saved before this event existed has no event.
 
 `src/events/default-calendar` subscribes to `user-created-v1` (from identity) and creates the user's default calendar. The insert is idempotent, so a repeated event creates nothing. The same directory subscribes to `family-created-v1` and creates the family's default calendar, with the family name, through the same kind of idempotent insert. The subscriber does not read the family membership projection, because the creator's membership event follows the creation event.
 
-`src/events/family-membership` subscribes to `family-member-added-v1` and `family-member-removed-v1` and keeps `calendar.family_membership` in step. The version check, the event mapping and the subscriber wiring come from `@offgrid/family-projection`, and this module supplies only its table accessor. That table is how the calendar module knows which family calendars a person may manage. Each family creator also gets a `family-member-added-v1` event, so the creator appears in the table too.
+`src/events/family-membership` subscribes to `family-member-added-v1` and `family-member-removed-v1` and keeps `calendar.family_membership` in step. The version check, the event mapping and the subscriber wiring come from `@domeck/family-projection`, and this module supplies only its table accessor. That table is how the calendar module knows which family calendars a person may manage. Each family creator also gets a `family-member-added-v1` event, so the creator appears in the table too.
 
 Each change is applied in the order the family made it. A change that was already applied is ignored. A change that arrives before an earlier change it depends on halts the subscriber until that change arrives. The projection starts after the events that existed at migration time, so those old events are never replayed.
 
@@ -138,7 +138,7 @@ Decision record: [ADR 0030](../../docs/adr/0030-calendar-reminder-dispatch.md).
 
 `src/infrastructure/isolation.integration.test.ts` runs against a real Postgres. It checks that calendar rows are visible only inside their own family or user context, and that a row with both owners is refused.
 
-Cross-schema reads are not blocked by the database, since `offgrid_app` can use every schema. The module boundary is enforced by `pnpm check:boundaries` and by code review.
+Cross-schema reads are not blocked by the database, since `domeck_app` can use every schema. The module boundary is enforced by `pnpm check:boundaries` and by code review.
 
 ## Layout
 

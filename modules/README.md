@@ -1,6 +1,6 @@
 # Modules
 
-Each folder here is one module of the modular monolith (`@offgrid/<name>`), running in the single server process and owning one Postgres schema.
+Each folder here is one module of the modular monolith (`@domeck/<name>`), running in the single server process and owning one Postgres schema.
 
 Standard layout (reference implementation: `modules/family`; the other modules stay stubs until they are built):
 
@@ -28,4 +28,4 @@ A layer folder stays flat while it holds up to about 8 files. Past that, group t
 
 `modules/identity` is the reference for this grouping.
 
-Rules: other packages import only from `@offgrid/<name>` (never from `src/` internals), and modules never read another module's schema.
+Rules: other packages import only from `@domeck/<name>` (never from `src/` internals), and modules never read another module's schema.

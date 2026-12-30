@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FolderSection, Text } from "@offgrid/ui";
+import { FolderSection, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router-dom";
 import { toOwnerFolders } from "../../../../../../lists/folders/to-owner-folders.js";

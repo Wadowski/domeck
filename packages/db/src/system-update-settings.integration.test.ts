@@ -29,7 +29,7 @@ describe("system update settings migration", { timeout: 120_000 }, () => {
       "SELECT pg_get_userbyid(nspowner) AS owner FROM pg_namespace WHERE nspname = 'system'",
     );
 
-    expect(rows).toEqual([{ owner: "offgrid_migrator" }]);
+    expect(rows).toEqual([{ owner: "domeck_migrator" }]);
   });
 
   it("seeds exactly one instance row with nightly updates off and no check yet", async () => {
@@ -52,11 +52,11 @@ describe("system update settings migration", { timeout: 120_000 }, () => {
       "SELECT obj_description('system.update_settings'::regclass, 'pg_class') AS comment",
     );
 
-    expect(rows).toEqual([{ comment: "offgrid:scope=instance" }]);
+    expect(rows).toEqual([{ comment: "domeck:scope=instance" }]);
     await expect(assertOwnershipScopes(db.migrator, DATABASE_SCHEMAS)).resolves.toBeUndefined();
   });
 
-  it("lets offgrid_app read and update the instance row", async () => {
+  it("lets domeck_app read and update the instance row", async () => {
     await app.query(
       "UPDATE system.update_settings SET nightly_enabled = true WHERE setting_key = 'instance'",
     );

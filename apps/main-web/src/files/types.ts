@@ -17,9 +17,9 @@ import type {
   crossEntityLinkWithTitleSchema,
   calendarEventSearchResultSchema,
   fileSearchResultSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { DragEvent } from "react";
-import type { FileKind } from "@offgrid/ui";
+import type { FileKind } from "@domeck/ui";
 import type { SessionUser } from "../types.js";
 import type { filesViewSchema } from "./files-view-preference-schema.js";
 import type { AsyncStatus } from "../async-resource/types.js";

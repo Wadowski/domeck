@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { joinedFamilySchema } from "@offgrid/contracts";
+import { joinedFamilySchema } from "@domeck/contracts";
 import { webApiClient } from "../api/web-api-client.js";
 
 export const joinFamily = async (code: string) => {

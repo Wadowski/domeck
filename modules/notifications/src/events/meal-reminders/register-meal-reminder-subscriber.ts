@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarMealReminderDueV1, calendarMealReminderWithdrawnV1 } from "@offgrid/contracts";
+import { calendarMealReminderDueV1, calendarMealReminderWithdrawnV1 } from "@domeck/contracts";
 import {
   INBOX_SUBSCRIBER_PREFIX,
   MEAL_REMINDER_SUBSCRIPTION,

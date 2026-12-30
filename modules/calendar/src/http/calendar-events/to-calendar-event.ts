@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarEventResponse } from "@offgrid/contracts";
+import type { CalendarEventResponse } from "@domeck/contracts";
 import type { CalendarEventView } from "../../application/calendar-events/event-view.js";
 
 export const toCalendarEvent = (view: CalendarEventView): CalendarEventResponse => ({

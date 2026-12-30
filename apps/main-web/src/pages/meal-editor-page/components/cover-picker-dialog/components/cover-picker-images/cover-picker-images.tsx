@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { CoverThumbnail } from "../cover-thumbnail/cover-thumbnail.js";
 import { pickerGridStyle } from "./styles.js";
 import type { CoverPickerImagesProps } from "./types.js";

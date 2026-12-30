@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { systemUpdateSchema } from "@offgrid/contracts";
+import { systemUpdateSchema } from "@domeck/contracts";
 import { createBdd } from "playwright-bdd";
 import { ensureRunAdmin, signInWith } from "../support/factories/instance-admin.js";
 import { expect, test, type ScenarioWorld } from "../support/fixtures.js";

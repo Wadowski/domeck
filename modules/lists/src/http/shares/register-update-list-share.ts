@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import { listShareParamsSchema, updateListShareRequestSchema } from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+import { listShareParamsSchema, updateListShareRequestSchema } from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { updateListShare } from "../../application/shares/update-list-share.js";
 import type { ListsRouteContext } from "../../types.js";

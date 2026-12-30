@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { sendError, sendValidationFailed } from "@offgrid/http";
+import { sendError, sendValidationFailed } from "@domeck/http";
 import type { FastifyReply } from "fastify";
 import { z } from "zod";
 import { InvalidResetCodeError } from "../../application/errors/invalid-reset-code-error.js";

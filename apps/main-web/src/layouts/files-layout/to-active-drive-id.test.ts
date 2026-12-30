@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { driveIdSchema, driveSchema } from "@offgrid/contracts";
+import { driveIdSchema, driveSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { toActiveDriveId } from "./to-active-drive-id.js";
 

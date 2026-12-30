@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { FileStorage } from "@offgrid/file-storage";
+import type { ModuleDatabase } from "@domeck/db";
+import type { FileStorage } from "@domeck/file-storage";
 import { readAsUser } from "../read-as-user.js";
 import { writeAsUser } from "../write-as-user.js";
 import type { FilesOutcome, MoveFileInput, MoveOutcome } from "../../types.js";

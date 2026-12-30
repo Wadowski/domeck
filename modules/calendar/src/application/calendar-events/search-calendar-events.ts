@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarColorSchema } from "@offgrid/contracts";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { calendarColorSchema } from "@domeck/contracts";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { localDate, localMidnight } from "../../domain/all-day-bounds.js";
 import { encodeEventSearchCursor } from "../../domain/encode-event-search-cursor.js";
 import { DEFAULT_TIME_ZONE } from "../../domain/time-zone.js";

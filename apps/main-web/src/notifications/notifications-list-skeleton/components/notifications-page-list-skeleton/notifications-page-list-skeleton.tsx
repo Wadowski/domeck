@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cssVar, Skeleton } from "@offgrid/ui";
+import { cssVar, Skeleton } from "@domeck/ui";
 import { NotificationRowSkeleton } from "../../../notification-row-skeleton/notification-row-skeleton.js";
 import {
   NOTIFICATIONS_PAGE_HEADING_META_WIDTH,

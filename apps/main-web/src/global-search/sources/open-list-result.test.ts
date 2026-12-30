@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listIdSchema } from "@offgrid/contracts";
+import { listIdSchema } from "@domeck/contracts";
 import { describe, expect, it, vi } from "vitest";
 import type { SearchNavigation, SearchResultItem } from "../types.js";
 import { openListResult } from "./open-list-result.js";

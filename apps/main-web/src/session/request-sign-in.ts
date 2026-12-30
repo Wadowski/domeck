@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { SignInInput } from "@offgrid/api-client";
+import type { SignInInput } from "@domeck/api-client";
 import { anonymousAuthClient } from "../api/anonymous-api-client.js";
 import { ServerUnreachableError } from "./server-unreachable-error.js";
 

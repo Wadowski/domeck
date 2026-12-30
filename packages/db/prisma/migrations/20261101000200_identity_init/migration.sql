@@ -9,7 +9,7 @@ CREATE TABLE identity.user_account (
   status       text        NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'disabled')),
   created_at   timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('identity', 'user_account', 'user');
+SELECT public.domeck_declare_scope('identity', 'user_account', 'user');
 
 CREATE UNIQUE INDEX user_account_email_key ON identity.user_account (lower(email));
 
@@ -18,13 +18,13 @@ CREATE TABLE identity.credential (
   password_hash text        NOT NULL CHECK (password_hash LIKE '$argon2id$v=19$m=%'),
   changed_at    timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('identity', 'credential', 'user');
+SELECT public.domeck_declare_scope('identity', 'credential', 'user');
 
 CREATE TABLE identity.first_admin_claim (
   claim_key  text        PRIMARY KEY CHECK (claim_key = 'instance'),
   claimed_at timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('identity', 'first_admin_claim', 'instance');
+SELECT public.domeck_declare_scope('identity', 'first_admin_claim', 'instance');
 
 CREATE TABLE identity.session (
   session_id    uuid        PRIMARY KEY,
@@ -35,7 +35,7 @@ CREATE TABLE identity.session (
   expires_at    timestamptz NOT NULL,
   revoked       boolean     NOT NULL DEFAULT false
 );
-SELECT public.offgrid_declare_scope('identity', 'session', 'user');
+SELECT public.domeck_declare_scope('identity', 'session', 'user');
 
 CREATE INDEX session_user_id_key ON identity.session (user_id);
 
@@ -47,7 +47,7 @@ CREATE TABLE identity.recovery_code (
   used_at          timestamptz,
   retired_at       timestamptz
 );
-SELECT public.offgrid_declare_scope('identity', 'recovery_code', 'user');
+SELECT public.domeck_declare_scope('identity', 'recovery_code', 'user');
 
 CREATE INDEX recovery_code_user_id_key ON identity.recovery_code (user_id);
 
@@ -58,7 +58,7 @@ CREATE TABLE identity.instance_settings (
   setting_key     text    PRIMARY KEY CHECK (setting_key = 'instance'),
   registration_open boolean NOT NULL
 );
-SELECT public.offgrid_declare_scope('identity', 'instance_settings', 'instance');
+SELECT public.domeck_declare_scope('identity', 'instance_settings', 'instance');
 
 INSERT INTO identity.instance_settings (setting_key, registration_open) VALUES ('instance', true);
 
@@ -72,4 +72,4 @@ AS $fn$
 $fn$;
 
 REVOKE ALL ON FUNCTION identity.user_count() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION identity.user_count() TO offgrid_app;
+GRANT EXECUTE ON FUNCTION identity.user_count() TO domeck_app;

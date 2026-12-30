@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { authRoutes, emailCodeRequestSchema } from "@offgrid/contracts";
-import { sendValidationFailed } from "@offgrid/http";
+import { authRoutes, emailCodeRequestSchema } from "@domeck/contracts";
+import { sendValidationFailed } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { requestEmailCode } from "../../application/password-recovery/request-email-code.js";
 import { EMAIL_CODE_RATE_LIMIT_PER_MINUTE, RATE_WINDOW_MS } from "../../constants.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { formatDayHeading } from "../../../../../../calendar-views/time-format.js";
 import { weekDayNumber } from "../../../../../../calendar-views/week-days.js";
 import { MonthEventChip } from "../month-event-chip/month-event-chip.js";

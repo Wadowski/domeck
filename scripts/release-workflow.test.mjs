@@ -91,7 +91,7 @@ describe("release workflow", () => {
     );
     assert.match(
       updaterJob,
-      /images: ghcr\.io\/\$\{\{ needs\.verify-tag\.outputs\.owner \}\}\/offgrid-updater/,
+      /images: ghcr\.io\/\$\{\{ needs\.verify-tag\.outputs\.owner \}\}\/domeck-updater/,
     );
     assert.match(updaterJob, /file: apps\/updater\/Dockerfile/);
     assert.match(updaterJob, /type=semver,pattern=\{\{version\}\}/);

@@ -8,10 +8,10 @@ import type {
   noteListSortSchema,
   noteSchema,
   noteTagCountListSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { AsyncStatus } from "../async-resource/types.js";
 import type { webNotesClient } from "../api/web-api-client.js";
-import type { TreeNode } from "@offgrid/ui";
+import type { TreeNode } from "@domeck/ui";
 import type { CreateFolderStatus, FilesErrorTextId } from "../files/types.js";
 
 export type NoteFolder = ReturnType<typeof noteFolderSchema.parse>;

@@ -11,7 +11,7 @@ import { postgresTools } from "./backup/postgres-tools.js";
 import { probeHealthUrl } from "./backup/probe-health-url.js";
 import { systemClock } from "./backup/system-clock.js";
 import type { ApplyDependencies, UpdaterConfig, UpdaterServices } from "./types.js";
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 
 export const createUpdaterServices = (config: UpdaterConfig, logger: Logger): UpdaterServices => {
   const dockerContext = {

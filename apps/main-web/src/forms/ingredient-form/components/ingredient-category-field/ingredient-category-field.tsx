@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Select, Text } from "@offgrid/ui";
+import { Select, Text } from "@domeck/ui";
 import { categoryFieldStyle } from "./styles.js";
 import type { IngredientCategoryFieldProps } from "./types.js";
 

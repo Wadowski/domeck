@@ -6,9 +6,9 @@ import {
   familyMemberRemovedV1,
   mealPlanItemRemovedV1,
   mealPlanItemRemovedV2,
-} from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
-import { membershipChangeOf } from "@offgrid/family-projection";
+} from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
+import { membershipChangeOf } from "@domeck/family-projection";
 import { applySourceMemberChange } from "../../application/meal-plan-events/apply-source-member-change.js";
 import type { MealPlanSubscriptionEvent } from "../../types.js";
 import { applyMealPlanItemChange } from "./apply-meal-plan-item-change.js";

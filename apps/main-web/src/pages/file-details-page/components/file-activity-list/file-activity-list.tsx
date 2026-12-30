@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Card, Text } from "@offgrid/ui";
+import { Button, Card, Text } from "@domeck/ui";
 import { ActivityRow } from "./components/activity-row/activity-row.js";
 import { FileActivitySkeleton } from "./components/file-activity-skeleton/file-activity-skeleton.js";
 import { activityListStyle, activitySectionStyle, activityStatusStyle } from "./styles.js";

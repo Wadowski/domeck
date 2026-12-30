@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { foodMemberNutritionSchema } from "@offgrid/contracts";
+import { foodMemberNutritionSchema } from "@domeck/contracts";
 import type { FastifyInstance } from "fastify";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createFoodTestApp } from "../../../test/create-food-test-app.js";

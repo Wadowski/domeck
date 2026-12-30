@@ -17,7 +17,7 @@ describe("requestEngineJson", () => {
   let reply: CannedReply;
 
   beforeEach(async () => {
-    directory = mkdtempSync(join(tmpdir(), "offgrid-engine-json-"));
+    directory = mkdtempSync(join(tmpdir(), "domeck-engine-json-"));
     socketPath = join(directory, "engine.sock");
     reply = { status: 200, body: "{}" };
     server = createServer((_request, response) => {

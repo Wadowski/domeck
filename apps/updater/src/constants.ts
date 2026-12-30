@@ -9,9 +9,9 @@ export const DEFAULT_SECRETS_DIRECTORY = "data/secrets";
 
 export const DEFAULT_DATABASE_PORT = 5432;
 
-export const DEFAULT_DATABASE_NAME = "offgrid";
+export const DEFAULT_DATABASE_NAME = "domeck";
 
-export const DEFAULT_DATABASE_USER = "offgrid_migrator";
+export const DEFAULT_DATABASE_USER = "domeck_migrator";
 
 export const DEFAULT_HEALTH_URL = "http://127.0.0.1:3000/api/health";
 
@@ -31,7 +31,7 @@ export const DEFAULT_HTTP_PORT = 3100;
 
 export const DEFAULT_DOCKER_SOCKET = "/var/run/docker.sock";
 
-export const DEFAULT_COMPOSE_PROJECT = "offgrid";
+export const DEFAULT_COMPOSE_PROJECT = "domeck";
 
 export const DEFAULT_HEALTH_TIMEOUT_SECONDS = 120;
 
@@ -47,7 +47,7 @@ export const DUMP_FILE_NAME = "database.dump";
 
 export const SECRETS_FOLDER_NAME = "secrets";
 
-export const BACKUP_NAME_PATTERN = /^offgrid-(?<version>[0-9A-Za-z.+_-]+)-(?<stamp>\d{8}T\d{6}Z)$/;
+export const BACKUP_NAME_PATTERN = /^domeck-(?<version>[0-9A-Za-z.+_-]+)-(?<stamp>\d{8}T\d{6}Z)$/;
 
 export const MILLISECONDS_PER_SECOND = 1000;
 
@@ -114,5 +114,5 @@ export const RELEASE_LIST_PAGE_SIZE = 100;
 
 export const GITHUB_API_HEADERS = {
   accept: "application/vnd.github+json",
-  "user-agent": "offgrid-updater",
+  "user-agent": "domeck-updater",
 } as const;

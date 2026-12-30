@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { AccessType } from "@offgrid/access-control";
+import type { AccessType } from "@domeck/access-control";
 
 const ACCESS_ORDER: Readonly<Record<AccessType, number>> = { view: 1, edit: 2, manage: 3 };
 

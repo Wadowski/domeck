@@ -5,7 +5,7 @@ export const CALENDAR_NAME_MAX_LENGTH = 100;
 
 export const PERSONAL_SECTION_KEY = "personal";
 
-export const COLLAPSED_SECTIONS_KEY = "offgrid.calendar.collapsedSections";
+export const COLLAPSED_SECTIONS_KEY = "domeck.calendar.collapsedSections";
 
 export const MAX_COLLAPSED_SECTIONS = 500;
 

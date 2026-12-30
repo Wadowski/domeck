@@ -10,15 +10,11 @@ export const readMailEncryptionKey = (
   secretPath: string,
   readSecretFile: ReadSecretFile,
 ): Buffer => {
-  const encoded = readRequiredSecret(
-    "OFFGRID_MAIL_ENCRYPTION_KEY_FILE",
-    secretPath,
-    readSecretFile,
-  );
+  const encoded = readRequiredSecret("DOMECK_MAIL_ENCRYPTION_KEY_FILE", secretPath, readSecretFile);
   const key = Buffer.from(encoded, "base64");
   if (key.length !== MAIL_ENCRYPTION_KEY_BYTES) {
     throw new ConfigError(
-      `secret file named by OFFGRID_MAIL_ENCRYPTION_KEY_FILE must hold a base64-encoded ${MAIL_ENCRYPTION_KEY_BYTES}-byte key`,
+      `secret file named by DOMECK_MAIL_ENCRYPTION_KEY_FILE must hold a base64-encoded ${MAIL_ENCRYPTION_KEY_BYTES}-byte key`,
     );
   }
   return key;

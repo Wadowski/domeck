@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { familyMemberAddedV1 } from "@offgrid/contracts";
-import { withFamilyContext, type ModuleDatabase } from "@offgrid/db";
+import { familyMemberAddedV1 } from "@domeck/contracts";
+import { withFamilyContext, type ModuleDatabase } from "@domeck/db";
 import { publishFamilyEvent } from "../events/publish-family-event.js";
 import { publishFamilyCreated } from "../events/publish-family-created.js";
 import { insertFamily } from "../infrastructure/insert-family.js";

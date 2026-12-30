@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listShareAddedV1, listShareRemovedV1 } from "@offgrid/contracts";
+import { listShareAddedV1, listShareRemovedV1 } from "@domeck/contracts";
 import { LIST_SHARE_SUBSCRIBER } from "../../constants.js";
 import type { RelationsSubscriberContext } from "../../types.js";
 import { listShareHandler } from "./list-share-handler.js";

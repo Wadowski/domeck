@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { webNotificationsClient } from "../api/web-api-client.js";
-import type { components, NotificationListOptions } from "@offgrid/api-client";
+import type { components, NotificationListOptions } from "@domeck/api-client";
 
 export const listNotifications = (
   options: NotificationListOptions,

@@ -1,5 +1,5 @@
 {
-  "name": "@offgrid/db",
+  "name": "@domeck/db",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -21,7 +21,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@offgrid/test-db": "workspace:*",
+    "@domeck/test-db": "workspace:*",
     "@types/pg": "^8.23.1",
     "prisma": "7.10.1"
   }

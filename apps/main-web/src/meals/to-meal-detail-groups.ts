@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FoodMealComposition } from "@offgrid/contracts";
+import type { FoodMealComposition } from "@domeck/contracts";
 import type { FoodIngredient } from "../food/types.js";
 import { toMealDetailIngredient } from "./to-meal-detail-ingredient.js";
 import { toMealDetailStep } from "./to-meal-detail-step.js";

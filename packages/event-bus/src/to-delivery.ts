@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { AnyEventDefinition } from "@offgrid/contracts";
+import type { AnyEventDefinition } from "@domeck/contracts";
 import type { Delivery, EventOf, MultiEventSubscription, Subscription } from "./types.js";
 
 export const singleDelivery = <D extends AnyEventDefinition>(

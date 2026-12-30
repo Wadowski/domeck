@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { useFileContent } from "../../../../../../use-file-content.js";
 import { PreviewSkeleton } from "./components/preview-skeleton/preview-skeleton.js";
 import { filePreviewBodyStyle, filePreviewStatusStyle } from "./styles.js";

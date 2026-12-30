@@ -60,11 +60,11 @@ const inspectOf = (container: FakeEngineContainerRecord, images: FakeEngineImage
   Image: images.find((image) => image.reference === container.config.Image)?.id ?? "",
   Config: { ...container.config, Env: container.env, Labels: container.labels },
   HostConfig: { PortBindings: {} },
-  NetworkSettings: { Networks: { offgrid_default: { Aliases: container.aliases } } },
+  NetworkSettings: { Networks: { domeck_default: { Aliases: container.aliases } } },
 });
 
 export const startFakeDockerEngine = async (options: FakeEngineOptions): Promise<FakeEngine> => {
-  const directory = mkdtempSync(join(tmpdir(), "offgrid-engine-"));
+  const directory = mkdtempSync(join(tmpdir(), "domeck-engine-"));
   const socketPath = join(directory, "engine.sock");
   const requests: FakeEngineRequest[] = [];
   const images: FakeEngineImageRecord[] = options.images.map((image) => ({
@@ -80,7 +80,7 @@ export const startFakeDockerEngine = async (options: FakeEngineOptions): Promise
     config: { Image: container.image, Cmd: ["node", "--import", "tsx", "src/migrate.ts"] },
     env: [...container.env],
     labels: {
-      "com.docker.compose.project": "offgrid",
+      "com.docker.compose.project": "domeck",
       "com.docker.compose.service": container.service,
     },
     running: container.running,
@@ -107,7 +107,7 @@ export const startFakeDockerEngine = async (options: FakeEngineOptions): Promise
           id: `sha256:pulled-${images.length}`,
           reference,
           repoDigests: [reference],
-          env: ["NODE_ENV=production", "OFFGRID_VERSION=2.0.0"],
+          env: ["NODE_ENV=production", "DOMECK_VERSION=2.0.0"],
         });
       }
       return { status: 200, text: '{"status":"Downloaded"}\n' };

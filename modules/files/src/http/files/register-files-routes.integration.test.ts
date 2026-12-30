@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { driveListSchema, fileDetailsSchema, fileListSchema } from "@offgrid/contracts";
+import { driveListSchema, fileDetailsSchema, fileListSchema } from "@domeck/contracts";
 import type { FastifyInstance } from "fastify";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createFilesTestApp } from "../../../test/create-files-test-app.js";

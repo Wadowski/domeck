@@ -10,7 +10,7 @@ import {
   ProgressBar,
   Tag,
   Text,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { formatNoteTimestamp } from "../../../../../../notes/format-note-timestamp.js";

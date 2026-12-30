@@ -60,7 +60,7 @@ describe("useEntityLinks", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain(`entityType=note&entityId=${NOTE_ID}`);
-    expect(new Headers(init.headers).get("x-offgrid-family-id")).toBe(FAMILY_ID);
+    expect(new Headers(init.headers).get("x-domeck-family-id")).toBe(FAMILY_ID);
   });
 
   it("does not request anything while the entity id is unknown", () => {

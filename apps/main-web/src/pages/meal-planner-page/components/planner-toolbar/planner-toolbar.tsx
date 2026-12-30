@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { WeekArrows } from "../../../../layouts/week-arrows/week-arrows.js";
 import { PlanScopeFilter } from "../plan-scope-filter/plan-scope-filter.js";
 import { toolbarRowStyle, toolbarStackStyle, totalsNoteStyle } from "./styles.js";

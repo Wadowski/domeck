@@ -12,7 +12,7 @@ import {
   mealPlanItemUpdatedV1,
   mealPlanItemUpdatedV2,
   mealPlanItemUpdatedV3,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { MEAL_PLAN_SUBSCRIBER } from "../../constants.js";
 import type { CalendarSubscriberContext } from "../../types.js";
 import { applyMealPlanSubscriptionEvent } from "./apply-meal-plan-subscription-event.js";

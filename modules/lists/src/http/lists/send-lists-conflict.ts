@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listVersionConflictSchema } from "@offgrid/contracts";
+import { listVersionConflictSchema } from "@domeck/contracts";
 import type { FastifyReply } from "fastify";
 import { LIST_VERSION_CONFLICT_MESSAGE } from "../../constants.js";
 

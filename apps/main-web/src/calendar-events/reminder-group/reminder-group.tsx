@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MAX_REMINDERS_PER_EVENT } from "@offgrid/contracts";
+import { MAX_REMINDERS_PER_EVENT } from "@domeck/contracts";
 import {
   Button,
   cssVar,
@@ -10,7 +10,7 @@ import {
   useEnteringIds,
   useExitingItems,
   VisuallyHidden,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsNarrow } from "../../media/use-is-narrow.js";

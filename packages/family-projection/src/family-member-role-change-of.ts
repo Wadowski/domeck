@@ -5,7 +5,7 @@ import {
   familyMemberAddedV1,
   familyMemberRemovedV1,
   familyMemberUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { requireFamilyId } from "./require-family-id.js";
 import type { FamilyMemberRoleChange, FamilyMemberRoleEvent } from "./types.js";
 

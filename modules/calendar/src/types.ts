@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
-import type { CurrentUserId } from "@offgrid/http";
+import type { ModuleDatabase } from "@domeck/db";
+import type { CurrentUserId } from "@domeck/http";
 import type {
   CALENDAR_COLORS,
   CalendarEventResponse,
@@ -19,10 +19,10 @@ import type {
   mealPlanItemUpdatedV1,
   mealPlanItemUpdatedV2,
   mealPlanItemUpdatedV3,
-} from "@offgrid/contracts";
-import type { EventBus, EventOf } from "@offgrid/event-bus";
-import type { MembershipChange } from "@offgrid/family-projection";
-import type { Logger } from "@offgrid/observability";
+} from "@domeck/contracts";
+import type { EventBus, EventOf } from "@domeck/event-bus";
+import type { MembershipChange } from "@domeck/family-projection";
+import type { Logger } from "@domeck/observability";
 import type {
   SourceLinkKey,
   SourceLinkRecord,

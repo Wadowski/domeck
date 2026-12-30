@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { crossEntityLinkSchema, relationsRoutes } from "@offgrid/contracts";
-import type { LinkPortOutcome } from "@offgrid/lists";
+import { crossEntityLinkSchema, relationsRoutes } from "@domeck/contracts";
+import type { LinkPortOutcome } from "@domeck/lists";
 import type { FastifyRequest } from "fastify";
 import { callApiInProcess } from "./call-api-in-process.js";
 

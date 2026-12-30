@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ShareDialog, type ShareDialogLabels } from "@offgrid/ui";
+import { ShareDialog, type ShareDialogLabels } from "@domeck/ui";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { DiscardChangesDialog } from "../../../../../../forms/discard-changes-dialog/discard-changes-dialog.js";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Menu } from "@offgrid/ui";
-import type { MenuAction } from "@offgrid/ui";
+import { Menu } from "@domeck/ui";
+import type { MenuAction } from "@domeck/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NewFolderDialog } from "../new-folder-dialog/new-folder-dialog.js";

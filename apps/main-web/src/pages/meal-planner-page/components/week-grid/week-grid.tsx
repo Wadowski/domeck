@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_PLAN_DEFAULT_START_TIMES } from "@offgrid/contracts";
-import { Text } from "@offgrid/ui";
+import { FOOD_PLAN_DEFAULT_START_TIMES } from "@domeck/contracts";
+import { Text } from "@domeck/ui";
 import { toDayEnergy } from "../../../../food/to-day-energy.js";
 import { PLANNER_FOOD_TYPES } from "../../../../food/constants.js";
 import type { PlannerViewProps } from "../../types.js";

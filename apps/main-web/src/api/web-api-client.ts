@@ -14,7 +14,7 @@ import {
   createNotificationsClient,
   createRelationsClient,
   createSystemClient,
-} from "@offgrid/api-client";
+} from "@domeck/api-client";
 import { API_PATH } from "../constants.js";
 import { sendUploadWithSession } from "../session/send-upload-with-session.js";
 import { sendWithSession } from "../session/send-with-session.js";

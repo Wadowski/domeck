@@ -9,8 +9,8 @@ import {
   passwordChangedV1,
   recoveryCodeRegeneratedV1,
   type EventDefinition,
-} from "@offgrid/contracts";
-import type { NotificationCategory, NotificationType, StreamSignal } from "@offgrid/contracts";
+} from "@domeck/contracts";
+import type { NotificationCategory, NotificationType, StreamSignal } from "@domeck/contracts";
 import type { z } from "zod";
 
 export const NOTIFICATIONS_MODULE_NAME = "notifications";

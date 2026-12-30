@@ -50,7 +50,7 @@ describe("createRelationsClient", () => {
       `${BASE_URL}/links?entityType=calendar-event&entityId=${EVENT_ID}`,
     );
     expect(transport.mock.calls[0]?.[1]?.headers).toMatchObject({
-      "x-offgrid-family-id": FAMILY_ID,
+      "x-domeck-family-id": FAMILY_ID,
     });
   });
 

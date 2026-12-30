@@ -5,7 +5,7 @@ import {
   createCalendarEventRequestSchema,
   END_BEFORE_START_REASON,
   zonedLocalToInstant,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { zonedMomentOf } from "../calendar-views/time-format.js";
 import { toIsoDate } from "../calendar-views/week-days.js";
 import { optionalText } from "./optional-text.js";

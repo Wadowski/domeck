@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Skeleton, SkeletonGroup, Text } from "@offgrid/ui";
+import { Button, Skeleton, SkeletonGroup, Text } from "@domeck/ui";
 import { LINK_PICKER_SKELETON_ROWS } from "../../constants.js";
 import type { LinkPickerStatusProps } from "../../types.js";
 import { linkPickerSkeletonStyle, linkPickerStatusStyle } from "./styles.js";

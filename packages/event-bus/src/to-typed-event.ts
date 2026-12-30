@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { type AnyEventDefinition, parseEvent } from "@offgrid/contracts";
+import { type AnyEventDefinition, parseEvent } from "@domeck/contracts";
 import type { StoredEvent, EventOf } from "./types.js";
 
 export const toTypedEvent = <D extends AnyEventDefinition>(

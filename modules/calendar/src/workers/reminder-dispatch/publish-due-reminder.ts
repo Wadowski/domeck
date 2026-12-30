@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { MEAL_PLAN_MEAL_SUB_KEY, MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { publishCalendarReminderDue } from "../../events/event-reminders/publish-calendar-reminder-due.js";
 import { publishMealReminderDue } from "../../events/event-reminders/publish-meal-reminder-due.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { NotificationListOptions } from "@offgrid/api-client";
+import type { NotificationListOptions } from "@domeck/api-client";
 import { INBOX_PAGE_SIZE } from "./constants.js";
 import type { InboxFilters } from "./types.js";
 

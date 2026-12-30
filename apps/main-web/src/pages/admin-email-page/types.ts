@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MailProvider, MailSecurity } from "@offgrid/contracts";
+import type { MailProvider, MailSecurity } from "@domeck/contracts";
 import type { ParseKeys } from "i18next";
 
 export type MailFormState = {

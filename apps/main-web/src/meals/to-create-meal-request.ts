@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CreateFoodMealRequest } from "@offgrid/contracts";
+import type { CreateFoodMealRequest } from "@domeck/contracts";
 import { toCreateMealStep } from "./to-create-meal-step.js";
 import { toMealIngredientInput } from "./to-meal-ingredient-input.js";
 import { toMealPartInput } from "./to-meal-part-input.js";

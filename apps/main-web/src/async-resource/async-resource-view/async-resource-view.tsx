@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { CrossFade } from "@offgrid/ui";
+import { CrossFade } from "@domeck/ui";
 import type { ReactNode } from "react";
 import { AsyncResourceFailed } from "../async-resource-failed/async-resource-failed.js";
 import type { AsyncResourceViewProps } from "./types.js";

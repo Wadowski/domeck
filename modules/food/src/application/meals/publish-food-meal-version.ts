@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { LONG_TRANSACTION_TIMEOUT_MS } from "../../constants.js";
 import { nextVersionNumber } from "../../domain/meals/next-version-number.js";
 import { normalizeName } from "../../domain/names/normalize-name.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { toToggledExpandedIds } from "@offgrid/ui";
+import { toToggledExpandedIds } from "@domeck/ui";
 import { useCallback, useRef, useState } from "react";
 import { DEFAULT_FILES_SORT_ORDER } from "./constants.js";
 import { fetchFolderPage } from "./fetch-folder-page.js";

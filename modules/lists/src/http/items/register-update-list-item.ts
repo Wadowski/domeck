@@ -5,8 +5,8 @@ import {
   listItemSchema,
   listItemParamsSchema,
   updateListItemRequestSchema,
-} from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { updateListItem } from "../../application/update-list-item.js";
 import { VersionConflictError } from "../../application/errors/version-conflict-error.js";

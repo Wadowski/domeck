@@ -9,7 +9,7 @@ const EXPIRES_AT = new Date("2026-11-02T12:00:00.000Z");
 describe("refreshCookieHeader", () => {
   it("sets an HttpOnly, SameSite=Strict cookie limited to the auth path", () => {
     expect(refreshCookieHeader("token-value", EXPIRES_AT, false)).toBe(
-      "offgrid_refresh=token-value; Path=/api/auth; Expires=Mon, 02 Nov 2026 12:00:00 GMT; HttpOnly; SameSite=Strict",
+      "domeck_refresh=token-value; Path=/api/auth; Expires=Mon, 02 Nov 2026 12:00:00 GMT; HttpOnly; SameSite=Strict",
     );
   });
 

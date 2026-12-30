@@ -12,4 +12,4 @@ CREATE TABLE identity.mail_settings (
   password_sealed text        NOT NULL,
   updated_at      timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('identity', 'mail_settings', 'instance');
+SELECT public.domeck_declare_scope('identity', 'mail_settings', 'instance');

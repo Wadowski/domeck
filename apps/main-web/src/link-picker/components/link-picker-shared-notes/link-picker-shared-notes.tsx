@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { LinkPickerNoteRow } from "../link-picker-note-list/components/link-picker-note-row/link-picker-note-row.js";
 import { linkPickerSharedGroupStyle } from "./styles.js";
 import type { LinkPickerSharedNotesProps } from "./types.js";

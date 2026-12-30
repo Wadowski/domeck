@@ -8,7 +8,7 @@ import { createNotesTestApp } from "../../../test/create-notes-test-app.js";
 import { seedUserDirectory } from "../../../test/seed-user-directory.js";
 import { startNotesTestDatabase } from "../../../test/start-notes-test-database.js";
 import type { NotesTestDatabase } from "../../../test/types.js";
-import { noteShareTargetListSchema } from "@offgrid/contracts";
+import { noteShareTargetListSchema } from "@domeck/contracts";
 
 describe("GET /notes/share-targets", { timeout: 60_000 }, () => {
   let db: NotesTestDatabase;

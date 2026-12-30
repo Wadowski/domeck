@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
 import { isSameOwner } from "../../domain/notes/is-same-owner.js";
 import { ownerForScope } from "../../domain/notes/owner-for-scope.js";
@@ -16,7 +16,7 @@ import type {
 import { writeAsUser } from "../write-as-user.js";
 import { moveNoteFolderAcrossOwners } from "./move-note-folder-across-owners.js";
 import { moveNoteFolderWithinOwner } from "./move-note-folder-within-owner.js";
-import { isFolderVisible, toFolderIndex } from "@offgrid/contracts";
+import { isFolderVisible, toFolderIndex } from "@domeck/contracts";
 
 export const moveNoteFolder = (
   db: ModuleDatabase,

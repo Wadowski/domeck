@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { CALENDAR_VIEWS, type CalendarViewKind } from "@offgrid/contracts";
+import { CALENDAR_VIEWS, type CalendarViewKind } from "@domeck/contracts";
 import { addDays, addMonths, mondayOf } from "./week-days.js";
 
 export const DEFAULT_CALENDAR_VIEW: CalendarViewKind = "agenda";

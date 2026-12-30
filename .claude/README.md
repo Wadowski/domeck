@@ -41,7 +41,7 @@ The hook blocks edits to these, because they guard licensing, secret scanning, m
 Protected files are protected, not frozen. When the user has explicitly asked for a change to one of them, start the session with the override:
 
 ```bash
-OFFGRID_ALLOW_PROTECTED_EDITS=1 claude
+DOMECK_ALLOW_PROTECTED_EDITS=1 claude
 ```
 
 Do not set the override to get past a block you were not asked to cross. If a guardrail itself needs to change, edit the hook or `settings.json` in a reviewed PR, and say why in the description.

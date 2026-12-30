@@ -31,12 +31,12 @@ function bodyOf(registration: RegistrationResult): Record<string, unknown> {
   return registration.body as Record<string, unknown>;
 }
 
-Given("Offgrid is running", async ({ world }) => {
+Given("Domeck is running", async ({ world }) => {
   const response = await world.api.get("/api/health");
   expect(response.status()).toBe(200);
 });
 
-Given("a fresh Offgrid server with no accounts", async ({ world }) => {
+Given("a fresh Domeck server with no accounts", async ({ world }) => {
   const status = (await registrationStatus(world.api)) as { freshServer: boolean };
   expect(status.freshServer, "the server already has accounts").toBe(true);
 });
@@ -125,7 +125,7 @@ Then("the account is not created", async ({ world }) => {
 Then("the new user has an active session", async ({ world }) => {
   const registration = registrationOf(world);
   expect(registration.status).toBe(201);
-  expect(registration.setCookie).toMatch(/offgrid_refresh=.+HttpOnly/);
+  expect(registration.setCookie).toMatch(/domeck_refresh=.+HttpOnly/);
 });
 
 Then("it is told that the server is fresh and registration is open", async ({ world }) => {

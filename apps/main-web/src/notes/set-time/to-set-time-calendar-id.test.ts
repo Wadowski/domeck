@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarSchema } from "@offgrid/contracts";
+import { calendarSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { PERSONAL_OWNER, SHARED_OWNER } from "../constants.js";
 import { toSetTimeCalendarId } from "./to-set-time-calendar-id.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUser } from "@offgrid/http";
+import { withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listFoodUnits } from "../application/list-food-units.js";
 import type { FoodRouteContext } from "../types.js";

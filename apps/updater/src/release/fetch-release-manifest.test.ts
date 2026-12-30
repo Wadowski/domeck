@@ -6,11 +6,11 @@ import type { HttpFetch } from "../types.js";
 import { ReleaseSourceError } from "./errors/release-source-error.js";
 import { fetchReleaseManifest } from "./fetch-release-manifest.js";
 
-const REPOSITORY = "owner/offgrid";
+const REPOSITORY = "owner/domeck";
 const API_BASE_URL = "https://api.github.com";
-const LATEST_URL = "https://api.github.com/repos/owner/offgrid/releases/latest";
-const TAGGED_URL = "https://api.github.com/repos/owner/offgrid/releases/tags/v1.2.3";
-const ASSET_URL = "https://api.github.com/repos/owner/offgrid/releases/assets/7";
+const LATEST_URL = "https://api.github.com/repos/owner/domeck/releases/latest";
+const TAGGED_URL = "https://api.github.com/repos/owner/domeck/releases/tags/v1.2.3";
+const ASSET_URL = "https://api.github.com/repos/owner/domeck/releases/assets/7";
 const ASSET_REDIRECT_URL = "https://release-assets.githubusercontent.com/asset/7?sig=abc";
 
 const digest = (character: string): string => character.repeat(64);
@@ -21,11 +21,11 @@ const manifest = {
   commit: "b".repeat(40),
   images: {
     server: {
-      reference: `ghcr.io/owner/offgrid-main-server@sha256:${digest("a")}`,
+      reference: `ghcr.io/owner/domeck-main-server@sha256:${digest("a")}`,
       platforms: ["linux/amd64"],
     },
     web: {
-      reference: `ghcr.io/owner/offgrid-main-web@sha256:${digest("c")}`,
+      reference: `ghcr.io/owner/domeck-main-web@sha256:${digest("c")}`,
       platforms: ["linux/amd64"],
     },
   },
@@ -92,7 +92,7 @@ describe("fetchReleaseManifest", () => {
 
   it("rejects a manifest whose version differs from the requested one", async () => {
     const routes = happyRoutes();
-    routes["https://api.github.com/repos/owner/offgrid/releases/tags/v1.2.4"] = () =>
+    routes["https://api.github.com/repos/owner/domeck/releases/tags/v1.2.4"] = () =>
       jsonResponse(releaseBody);
 
     await expect(
@@ -131,8 +131,8 @@ describe("fetchReleaseManifest", () => {
   it("reads the release and the manifest from a configured release API base URL", async () => {
     const base = "https://releases.test:8443";
     const routes: Record<string, () => Response> = {
-      [`${base}/repos/owner/offgrid/releases/tags/v1.2.3`]: () => jsonResponse(releaseBody),
-      [`${base}/repos/owner/offgrid/releases/assets/7`]: () => jsonResponse(manifest),
+      [`${base}/repos/owner/domeck/releases/tags/v1.2.3`]: () => jsonResponse(releaseBody),
+      [`${base}/repos/owner/domeck/releases/assets/7`]: () => jsonResponse(manifest),
     };
 
     const result = await fetchReleaseManifest(fakeFetch(routes), REPOSITORY, base, "1.2.3");
@@ -143,8 +143,8 @@ describe("fetchReleaseManifest", () => {
   it("refuses an asset redirect to a host other than the configured one", async () => {
     const base = "https://releases.test:8443";
     const routes: Record<string, () => Response> = {
-      [`${base}/repos/owner/offgrid/releases/tags/v1.2.3`]: () => jsonResponse(releaseBody),
-      [`${base}/repos/owner/offgrid/releases/assets/7`]: () =>
+      [`${base}/repos/owner/domeck/releases/tags/v1.2.3`]: () => jsonResponse(releaseBody),
+      [`${base}/repos/owner/domeck/releases/assets/7`]: () =>
         new Response(null, { status: 302, headers: { location: ASSET_REDIRECT_URL } }),
     };
 

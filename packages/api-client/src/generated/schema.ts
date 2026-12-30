@@ -4070,8 +4070,8 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "x-offgrid-file-name": string;
-                "x-offgrid-parent-id"?: string;
+                "x-domeck-file-name": string;
+                "x-domeck-parent-id"?: string;
             };
             path: {
                 id: string;

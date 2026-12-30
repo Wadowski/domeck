@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { NotificationsMarkAllReadButton } from "../../../../../../../../notifications/index.js";
 import { NOTIFICATIONS_MODAL_TITLE_ID } from "../../constants.js";

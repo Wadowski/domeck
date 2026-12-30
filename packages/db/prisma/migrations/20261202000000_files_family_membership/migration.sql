@@ -8,7 +8,7 @@ CREATE TABLE files.family_membership (
   is_member      boolean NOT NULL,
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('files', 'family_membership', 'family');
+SELECT public.domeck_declare_scope('files', 'family_membership', 'family');
 
 CREATE POLICY family_membership_own_rows ON files.family_membership
   FOR SELECT
@@ -25,7 +25,7 @@ CREATE FUNCTION files.is_family_member(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION files.is_family_member(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION files.is_family_member(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION files.is_family_member(uuid) TO domeck_app;
 
 CREATE POLICY drive_family_member_access ON files.drive
   FOR ALL

@@ -1,4 +1,4 @@
-# @offgrid/access
+# @domeck/access
 
 Purpose: access groups and sharing rules between members.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.

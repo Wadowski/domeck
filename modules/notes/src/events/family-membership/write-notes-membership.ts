@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
-import type { MembershipChange } from "@offgrid/family-projection";
+import type { ModuleTransaction } from "@domeck/db";
+import type { MembershipChange } from "@domeck/family-projection";
 
 export const writeNotesMembership = async (
   tx: ModuleTransaction,

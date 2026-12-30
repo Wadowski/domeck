@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarEventParamsSchema, inviteEventGuestRequestSchema } from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { calendarEventParamsSchema, inviteEventGuestRequestSchema } from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import {
   inviteEventGuest,

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { isActiveInstanceAdmin } from "@offgrid/identity";
+import { isActiveInstanceAdmin } from "@domeck/identity";
 import type { ServerRuntime, ModuleContext } from "../types.js";
 import { requestIdentityFromBearer } from "../request-identity/request-identity-from-bearer.js";
 import { moduleDatabaseFor } from "./module-database-for.js";

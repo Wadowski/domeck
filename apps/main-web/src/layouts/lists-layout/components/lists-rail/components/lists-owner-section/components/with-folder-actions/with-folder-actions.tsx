@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { TreeNode } from "@offgrid/ui";
+import type { TreeNode } from "@domeck/ui";
 import { ListFolderActionsMenu } from "../../../../../../../../lists/folders/components/list-folder-actions-menu/list-folder-actions-menu.js";
 import { canAddSubfolder } from "../../../../../../../../lists/folders/can-add-subfolder.js";
 import type { ListFolder } from "../../../../../../../../lists/types.js";

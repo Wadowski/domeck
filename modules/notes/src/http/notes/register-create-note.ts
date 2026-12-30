@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createNoteRequestSchema, noteSchema } from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { createNoteRequestSchema, noteSchema } from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { NO_FAMILY_MESSAGE } from "../../constants.js";
 import { createNote } from "../../application/notes/create-note.js";

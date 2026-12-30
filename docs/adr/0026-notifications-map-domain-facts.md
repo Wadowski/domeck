@@ -23,4 +23,4 @@ A generic CRUD event such as `user-updated-v1` does not carry the meaning that a
 - Easier: notice text and recipients can change without a new event version.
 - Harder: each new notice needs its own fact event, with a contract, a test and a README entry.
 - Harder: the notifications module depends on the fact contracts of other modules. A change to a fact is a new version, as with any event.
-- Follow-up: calendar and list facts (for example `calendar-reminder-due-v1` for [OG-90](https://linear.app/offgridos/issue/OG-90)) use the same pattern.
+- Follow-up: calendar and list facts (for example `calendar-reminder-due-v1` for [OG-90](https://linear.app/domeck/issue/OG-90)) use the same pattern.

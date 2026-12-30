@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleTransaction } from "@offgrid/db";
-import type { StoredObject } from "@offgrid/file-storage";
+import type { ModuleTransaction } from "@domeck/db";
+import type { StoredObject } from "@domeck/file-storage";
 import { planCopyTree } from "../../domain/files/plan-copy-tree.js";
 import { publishFileCreated } from "../../events/files/publish-file-created.js";
 import { insertFileCopy } from "../../infrastructure/files/insert-file-copy.js";

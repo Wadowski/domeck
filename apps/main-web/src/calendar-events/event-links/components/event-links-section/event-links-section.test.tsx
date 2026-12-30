@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as filesApi from "../../../../files/files-api.js";
-import type { LinkedItem } from "@offgrid/ui";
+import type { LinkedItem } from "@domeck/ui";
 import type {
   EventLinkAction,
   EventLinksSectionEditProps,

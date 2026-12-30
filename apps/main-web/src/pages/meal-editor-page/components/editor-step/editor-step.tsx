@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Checkbox, MaterialIcon, Text, Textarea } from "@offgrid/ui";
+import { Button, Checkbox, MaterialIcon, Text, Textarea } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import type { EditorStepProps } from "../../types.js";
 import { EarlyPrepFields } from "./components/early-prep-fields/early-prep-fields.js";

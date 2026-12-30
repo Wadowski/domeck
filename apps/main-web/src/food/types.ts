@@ -6,9 +6,9 @@ import type { AsyncStatus } from "../async-resource/types.js";
 import type { PLANNER_FOOD_TYPES, UNIT_CHOICE_TO_STORED_UNIT } from "./constants.js";
 import type { MealCard } from "../meals/types.js";
 
-import type { components } from "@offgrid/api-client";
-import type { AddFoodMealPlanItemRequest, FoodMealPlanScopeFilter } from "@offgrid/contracts";
-import type { DisplayUnitCode } from "@offgrid/units";
+import type { components } from "@domeck/api-client";
+import type { AddFoodMealPlanItemRequest, FoodMealPlanScopeFilter } from "@domeck/contracts";
+import type { DisplayUnitCode } from "@domeck/units";
 
 export type FoodIngredient = components["schemas"]["FoodIngredient"];
 

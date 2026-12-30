@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarIdSchema, type CalendarEventUpdateInput } from "@offgrid/contracts";
+import { calendarIdSchema, type CalendarEventUpdateInput } from "@domeck/contracts";
 import { optionalText } from "./optional-text.js";
 import { toCreateEventRequest } from "./event-form.js";
 import { sameReminderOffsets } from "./same-reminder-offsets.js";

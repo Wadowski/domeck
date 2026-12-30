@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { Client } from "pg";
-import { startTestDatabase as startSharedTestDatabase } from "@offgrid/test-db";
+import { startTestDatabase as startSharedTestDatabase } from "@domeck/test-db";
 import { migrateDeploy } from "../src/index.js";
 import type { TestDatabase } from "./types.js";
 

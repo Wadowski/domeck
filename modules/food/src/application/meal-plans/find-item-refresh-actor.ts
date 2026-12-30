@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import type { MealPlanActor, PlannedMealItemRef } from "../../types.js";
 import { findFamilyRefreshActor } from "./find-family-refresh-actor.js";
 

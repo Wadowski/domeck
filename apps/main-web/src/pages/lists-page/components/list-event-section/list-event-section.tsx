@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { LinkedItemList, LinkedItemsSkeleton, Text } from "@offgrid/ui";
+import { LinkedItemList, LinkedItemsSkeleton, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { AsyncResourceFailed } from "../../../../async-resource/async-resource-failed/async-resource-failed.js";
 import { CALENDAR_PROBLEM_TEXT_IDS } from "../../../../lists/constants.js";

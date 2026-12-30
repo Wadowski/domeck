@@ -27,11 +27,11 @@ const READY_PATH = "/api/health/ready";
 const READY_TIMEOUT_MS = 180_000;
 const READY_INTERVAL_MS = 500;
 
-const RUN_PROJECT = /^offgrid-e2e-[0-9a-f]{8}$/;
+const RUN_PROJECT = /^domeck-e2e-[0-9a-f]{8}$/;
 const COMPOSE_WORKING_DIR = dirname(COMPOSE_FILE);
 
 export function newComposeProjectName(): string {
-  return `offgrid-e2e-${randomBytes(4).toString("hex")}`;
+  return `domeck-e2e-${randomBytes(4).toString("hex")}`;
 }
 
 export function isRunProject(project: string): boolean {
@@ -62,9 +62,9 @@ export async function compose(project: string, args: readonly string[]): Promise
   const { stdout } = await execFileAsync("docker", composeArgs(project, args), {
     env: {
       ...process.env,
-      OFFGRID_SERVER_PORT: serverPort(),
-      OFFGRID_WEB_PORT: webPort(),
-      OFFGRID_API_ORIGIN: targetBaseUrl(),
+      DOMECK_SERVER_PORT: serverPort(),
+      DOMECK_WEB_PORT: webPort(),
+      DOMECK_API_ORIGIN: targetBaseUrl(),
       ...stackEnvironment(project),
     },
     maxBuffer: 64 * 1024 * 1024,
@@ -125,8 +125,8 @@ export function e2ePortChecks(): PortCheck[] {
     { name: "release source", port: releaseSourcePort(), envVar: "E2E_RELEASE_SOURCE_PORT" },
     {
       name: "mail UI",
-      port: process.env.OFFGRID_MAIL_UI_PORT ?? "8025",
-      envVar: "OFFGRID_MAIL_UI_PORT",
+      port: process.env.DOMECK_MAIL_UI_PORT ?? "8025",
+      envVar: "DOMECK_MAIL_UI_PORT",
     },
   ];
 }

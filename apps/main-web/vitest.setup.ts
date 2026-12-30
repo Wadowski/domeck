@@ -4,7 +4,7 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
 import "./src/i18n/i18n.js";
-import { installPopoverPolyfill } from "@offgrid/ui/test/popover-polyfill";
+import { installPopoverPolyfill } from "@domeck/ui/test/popover-polyfill";
 
 configure({ asyncUtilTimeout: 5_000 });
 

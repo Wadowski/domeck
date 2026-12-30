@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { cssVar, MaterialIcon, Text } from "@offgrid/ui";
+import { cssVar, MaterialIcon, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { formatNoteTimestamp } from "../../../../../../notes/format-note-timestamp.js";
 import { noteMetaLineStyle, noteMetaDotStyle } from "./styles.js";

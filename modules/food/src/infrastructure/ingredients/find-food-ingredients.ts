@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { escapeLikePattern, type ModuleDatabase } from "@offgrid/db";
+import { escapeLikePattern, type ModuleDatabase } from "@domeck/db";
 import type { IngredientRow, IngredientSearchInput } from "../../types.js";
 
 const nameMatches = (q: string) => {

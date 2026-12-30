@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { zonedParts } from "@offgrid/contracts";
+import { zonedParts } from "@domeck/contracts";
 
 export const localTimeOf = (instant: Date, timeZone: string): string => {
   const { hour, minute } = zonedParts(instant, timeZone);

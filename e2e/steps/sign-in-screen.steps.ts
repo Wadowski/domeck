@@ -13,7 +13,7 @@ const { Given, When, Then } = createBdd(test);
 const FEATURE = "Sign in screen";
 const WRONG_PASSWORD = "not the right password";
 const INVALID_EMAIL = "not-an-email";
-const REFRESH_COOKIE_NAME = "offgrid_refresh";
+const REFRESH_COOKIE_NAME = "domeck_refresh";
 const ONE_MINUTE_MS = 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 

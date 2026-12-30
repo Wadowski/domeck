@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFamilyContext, type ModuleTransaction } from "@offgrid/db";
+import { withFamilyContext, type ModuleTransaction } from "@domeck/db";
 import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { findSourceAudience } from "../../infrastructure/source-audiences/find-source-audience.js";
 import { writeSourceAudience } from "../../infrastructure/source-audiences/write-source-audience.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ShareDialogTextLabels } from "@offgrid/ui";
+import type { ShareDialogTextLabels } from "@domeck/ui";
 
 export const LIST_SHARE_DIALOG_TEXT_LABELS: ShareDialogTextLabels = {
   title: "lists.share.title",

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_PLAN_DEFAULT_START_TIMES } from "@offgrid/contracts";
+import { FOOD_PLAN_DEFAULT_START_TIMES } from "@domeck/contracts";
 
 export const FOOD_LOCALES = ["en", "pl"] as const;
 

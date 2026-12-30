@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { OwnerSection } from "@offgrid/ui";
-import type { RailSectionLink } from "@offgrid/ui";
+import { OwnerSection } from "@domeck/ui";
+import type { RailSectionLink } from "@domeck/ui";
 import { SectionNewFolderButton } from "../../../../../notes-layout/components/section-new-folder-button/section-new-folder-button.js";
 import { Link, useNavigate } from "react-router-dom";
 import { LISTS_FOLDER_VIEW_PREFIX } from "../../../../../../lists/constants.js";

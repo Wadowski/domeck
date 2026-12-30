@@ -14,7 +14,7 @@ import type {
   SetFoodMealPlanAccessRequest,
   SetFoodMealPlanItemAssigneesRequest,
   UpdateFoodIngredientRequest,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   createFoodMealRequestSchema,
   foodMealCompositionSchema,
@@ -48,7 +48,7 @@ import {
   setFoodMealPlanAccessRequestSchema,
   setFoodMealPlanItemAssigneesRequestSchema,
   updateFoodIngredientRequestSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { fillRoute } from "./fill-route.js";
 import { withNoteListQuery } from "./with-note-list-query.js";
 import type { ApiClient } from "./types.js";

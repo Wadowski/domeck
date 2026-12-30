@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { sortMentionCandidates, type MentionCandidate } from "@offgrid/mentions";
+import { sortMentionCandidates, type MentionCandidate } from "@domeck/mentions";
 
 export const groupMentionsByOwner = (
   rows: readonly { readonly ownerId: string; readonly mentionedUserId: string }[],

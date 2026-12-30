@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ExitingItem } from "@offgrid/ui";
+import type { ExitingItem } from "@domeck/ui";
 import type { Dispatch, ReactNode } from "react";
 import type { Drive, FileEntry, FilesErrorTextId } from "../files/types.js";
 

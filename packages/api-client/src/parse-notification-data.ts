@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { notificationSchema } from "@offgrid/contracts";
+import { notificationSchema } from "@domeck/contracts";
 import { parseJsonOrUndefined } from "./parse-json-or-undefined.js";
 import type { Notification } from "./types.js";
 

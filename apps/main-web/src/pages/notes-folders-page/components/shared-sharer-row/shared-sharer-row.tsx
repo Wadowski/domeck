@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Avatar, cssVar, MaterialIcon, Text } from "@offgrid/ui";
+import { Avatar, cssVar, MaterialIcon, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { initialsOf } from "../../../../session/initials-of.js";
 import { toSharedSharerPath } from "../../../../notes/to-shared-sharer-path.js";

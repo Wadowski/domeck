@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { accountRoutes } from "@offgrid/contracts";
+import { accountRoutes } from "@domeck/contracts";
 import { MISSING_STREAM_BODY_MESSAGE } from "./constants.js";
 import { handleStreamFrame } from "./handle-stream-frame.js";
 import { readStreamFrames } from "./read-stream-frames.js";

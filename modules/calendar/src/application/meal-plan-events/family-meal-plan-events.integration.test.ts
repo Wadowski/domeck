@@ -8,9 +8,9 @@ import {
   mealPlanItemCreatedV3,
   mealPlanItemRemovedV2,
   mealPlanItemUpdatedV3,
-} from "@offgrid/contracts";
-import { createEventBus, publishOwnedEvent, withTransaction } from "@offgrid/event-bus";
-import { createMemoryErrorSink } from "@offgrid/observability";
+} from "@domeck/contracts";
+import { createEventBus, publishOwnedEvent, withTransaction } from "@domeck/event-bus";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startCalendarTestDatabase } from "../../../test/start-calendar-test-database.js";
 import type { CalendarTestDatabase } from "../../../test/types.js";

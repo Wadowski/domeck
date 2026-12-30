@@ -78,10 +78,10 @@ describe("relations cross-entity link migration", () => {
     );
     const scopes = Object.fromEntries(rows.map((row) => [row.table_name, row.comment]));
     expect(scopes).toEqual({
-      linkable_entity: "offgrid:scope=family-or-user",
-      linkable_entity_guest: "offgrid:scope=user",
-      family_member: "offgrid:scope=family",
-      cross_entity_link: "offgrid:scope=family-or-user",
+      linkable_entity: "domeck:scope=family-or-user",
+      linkable_entity_guest: "domeck:scope=user",
+      family_member: "domeck:scope=family",
+      cross_entity_link: "domeck:scope=family-or-user",
     });
   });
 

@@ -13,11 +13,11 @@ const releaseManifest = (version: string, minimumPreviousVersion: string): Relea
   commit: "b".repeat(40),
   images: {
     server: {
-      reference: `ghcr.io/owner/offgrid-main-server@sha256:${digest("a")}`,
+      reference: `ghcr.io/owner/domeck-main-server@sha256:${digest("a")}`,
       platforms: ["linux/amd64"],
     },
     web: {
-      reference: `ghcr.io/owner/offgrid-main-web@sha256:${digest("c")}`,
+      reference: `ghcr.io/owner/domeck-main-web@sha256:${digest("c")}`,
       platforms: ["linux/amd64"],
     },
   },

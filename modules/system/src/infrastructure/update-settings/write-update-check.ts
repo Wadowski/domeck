@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ReleaseChannel } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ReleaseChannel } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import { UPDATE_SETTINGS_KEY } from "../../constants.js";
 import type { UpdateCheckRecord } from "../../types.js";
 

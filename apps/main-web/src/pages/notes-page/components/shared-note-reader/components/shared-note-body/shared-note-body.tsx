@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { useNoteLinkItems } from "../../../../../../notes/links/use-note-link-items.js";
 import { AccessLabel } from "../../../access-label/access-label.js";
 import { NoteLinksSection } from "../../../note-editor-pane/components/note-links-section/note-links-section.js";

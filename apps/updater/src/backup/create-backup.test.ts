@@ -23,13 +23,13 @@ vi.mock("./prune-backups.js", async (importOriginal) => {
 const TARGET = {
   host: "db.internal",
   port: 5432,
-  database: "offgrid",
-  user: "offgrid_migrator",
+  database: "domeck",
+  user: "domeck_migrator",
   password: "migrator-secret-value",
 };
 
 const CREATED_AT = new Date("2026-11-17T19:45:00.000Z");
-const NAME = "offgrid-1.4.0-20261117T194500Z";
+const NAME = "domeck-1.4.0-20261117T194500Z";
 
 let root: string;
 let secretsDirectory: string;
@@ -53,7 +53,7 @@ const settings = (retention = 3): BackupSettings => ({
 const modeOf = async (path: string): Promise<number> => (await stat(path)).mode & 0o777;
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "offgrid-backup-"));
+  root = await mkdtemp(join(tmpdir(), "domeck-backup-"));
   secretsDirectory = join(root, "secrets");
   backupRoot = join(root, "backups");
   await mkdir(secretsDirectory);
@@ -107,8 +107,8 @@ describe("createBackup", () => {
 
   it("removes the partial folder and prunes nothing when the dump fails", async () => {
     await mkdir(backupRoot, { recursive: true });
-    await mkdir(join(backupRoot, "offgrid-1.3.0-20261101T000000Z"));
-    await mkdir(join(backupRoot, "offgrid-1.3.1-20261110T000000Z"));
+    await mkdir(join(backupRoot, "domeck-1.3.0-20261101T000000Z"));
+    await mkdir(join(backupRoot, "domeck-1.3.1-20261110T000000Z"));
     const failingTools: DatabaseTools = {
       ...workingTools(),
       dump: async (_target, dumpFile) => {
@@ -126,8 +126,8 @@ describe("createBackup", () => {
     expect((failure as BackupFailedError).step).toBe("dump");
     expect((failure as Error).message).not.toContain("migrator-secret-value");
     expect(await readdir(backupRoot)).toEqual([
-      "offgrid-1.3.0-20261101T000000Z",
-      "offgrid-1.3.1-20261110T000000Z",
+      "domeck-1.3.0-20261101T000000Z",
+      "domeck-1.3.1-20261110T000000Z",
     ]);
   });
 
@@ -226,11 +226,11 @@ describe("createBackup", () => {
   });
 
   it("prunes older backups beyond the retention after a successful backup", async () => {
-    await mkdir(join(backupRoot, "offgrid-1.3.0-20261101T000000Z"), { recursive: true });
-    await mkdir(join(backupRoot, "offgrid-1.3.1-20261110T000000Z"), { recursive: true });
+    await mkdir(join(backupRoot, "domeck-1.3.0-20261101T000000Z"), { recursive: true });
+    await mkdir(join(backupRoot, "domeck-1.3.1-20261110T000000Z"), { recursive: true });
 
     await createBackup(workingTools(), settings(2), { version: "1.4.0", createdAt: CREATED_AT });
 
-    expect(await readdir(backupRoot)).toEqual(["offgrid-1.3.1-20261110T000000Z", NAME]);
+    expect(await readdir(backupRoot)).toEqual(["domeck-1.3.1-20261110T000000Z", NAME]);
   });
 });

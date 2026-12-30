@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Select, Text, TextField } from "@offgrid/ui";
+import { Button, MaterialIcon, Select, Text, TextField } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { PHONE_CHROME_MEDIA_QUERY } from "../../../../constants.js";
 import { DISPLAY_UNIT_LABELS } from "../../../../food/constants.js";

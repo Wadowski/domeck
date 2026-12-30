@@ -12,7 +12,7 @@ const sendUploadXhr = vi.hoisted(() =>
 );
 const renewSession = vi.hoisted(() => vi.fn<() => Promise<void>>());
 
-vi.mock("@offgrid/api-client", () => ({ sendUploadXhr }));
+vi.mock("@domeck/api-client", () => ({ sendUploadXhr }));
 vi.mock("./renew-session.js", () => ({ renewSession }));
 
 const UPLOAD_URL = "http://localhost/api/drives/1/files";
@@ -44,10 +44,10 @@ describe("sendUploadWithSession", () => {
   it("sends the upload with the bearer token and keeps the caller headers", async () => {
     sendUploadXhr.mockResolvedValue(new Response("{}", { status: 201 }));
 
-    await sendUploadWithSession(UPLOAD_URL, uploadInit({ "x-offgrid-file-name": "a.txt" }));
+    await sendUploadWithSession(UPLOAD_URL, uploadInit({ "x-domeck-file-name": "a.txt" }));
 
     expect(authorizationSentAt(0)).toBe("Bearer old-token");
-    expect(sendUploadXhr.mock.calls[0]?.[1].headers["x-offgrid-file-name"]).toBe("a.txt");
+    expect(sendUploadXhr.mock.calls[0]?.[1].headers["x-domeck-file-name"]).toBe("a.txt");
   });
 
   it("renews the session once after a 401 and sends the upload again with the new token", async () => {

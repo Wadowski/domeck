@@ -1,6 +1,6 @@
-# @offgrid/http
+# @domeck/http
 
-Purpose: HTTP helpers shared by every module route: the signed-in user check, the standard error bodies, validation failures and read outcomes from `@offgrid/access-control`.
+Purpose: HTTP helpers shared by every module route: the signed-in user check, the standard error bodies, validation failures and read outcomes from `@domeck/access-control`.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.
 Owner: platform team
 

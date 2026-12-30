@@ -5,4 +5,4 @@ CREATE TABLE family.family_summary (
   name           text   NOT NULL,
   source_version bigint NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('family', 'family_summary', 'family');
+SELECT public.domeck_declare_scope('family', 'family_summary', 'family');

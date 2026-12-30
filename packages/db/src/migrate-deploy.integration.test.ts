@@ -55,8 +55,6 @@ describe("migrateDeploy", () => {
       "SELECT schemaname, tableowner FROM pg_tables WHERE schemaname IN ('family', 'outbox') ORDER BY schemaname, tablename",
     );
     expect(owners.rows.length).toBeGreaterThan(0);
-    expect(new Set(owners.rows.map((row) => row.tableowner))).toEqual(
-      new Set(["offgrid_migrator"]),
-    );
+    expect(new Set(owners.rows.map((row) => row.tableowner))).toEqual(new Set(["domeck_migrator"]));
   });
 });

@@ -6,4 +6,4 @@ CREATE TABLE calendar.user_time_zone (
   time_zone  text        NOT NULL CHECK (char_length(time_zone) BETWEEN 1 AND 64),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('calendar', 'user_time_zone', 'user');
+SELECT public.domeck_declare_scope('calendar', 'user_time_zone', 'user');

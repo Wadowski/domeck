@@ -90,7 +90,7 @@ describe("generate compose production configs", () => {
 
   it("refuses a production file without a configs key", () => {
     const file = temporaryCopy();
-    writeFileSync(file, "name: offgrid\n");
+    writeFileSync(file, "name: domeck\n");
 
     const result = runGenerator(["--file", file]);
 

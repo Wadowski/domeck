@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createDiskFileStorage } from "@offgrid/file-storage";
+import { createDiskFileStorage } from "@domeck/file-storage";
 import type { FastifyInstance } from "fastify";
 import { createStorageIntegritySweepWorker } from "./workers/storage-integrity-sweep/create-storage-integrity-sweep-worker.js";
 import { registerFilesRoutes } from "./http/files/register-files-routes.js";

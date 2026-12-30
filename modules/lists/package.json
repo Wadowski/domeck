@@ -1,5 +1,5 @@
 {
-  "name": "@offgrid/lists",
+  "name": "@domeck/lists",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,22 +13,22 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@offgrid/test-db": "workspace:*",
+    "@domeck/test-db": "workspace:*",
     "@types/node": "^24.19.2",
     "@types/pg": "^8.23.1",
     "pg": "8.23.1"
   },
   "dependencies": {
-    "@offgrid/access-control": "workspace:*",
-    "@offgrid/background-worker": "workspace:*",
-    "@offgrid/contracts": "workspace:*",
-    "@offgrid/db": "workspace:*",
-    "@offgrid/event-bus": "workspace:*",
-    "@offgrid/family-projection": "workspace:*",
-    "@offgrid/http": "workspace:*",
-    "@offgrid/mentions": "workspace:*",
-    "@offgrid/observability": "workspace:*",
-    "@offgrid/user-projection": "workspace:*",
+    "@domeck/access-control": "workspace:*",
+    "@domeck/background-worker": "workspace:*",
+    "@domeck/contracts": "workspace:*",
+    "@domeck/db": "workspace:*",
+    "@domeck/event-bus": "workspace:*",
+    "@domeck/family-projection": "workspace:*",
+    "@domeck/http": "workspace:*",
+    "@domeck/mentions": "workspace:*",
+    "@domeck/observability": "workspace:*",
+    "@domeck/user-projection": "workspace:*",
     "fastify": "5.12.7",
     "zod": "^4.6.7"
   }

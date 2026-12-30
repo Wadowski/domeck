@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FamilyAccent, FamilyPurpose } from "@offgrid/contracts";
+import type { FamilyAccent, FamilyPurpose } from "@domeck/contracts";
 import type { HiddenCalendars } from "./calendar-views/events-by-calendar.js";
 import type { Calendar } from "./calendars/types.js";
 import type { AsyncStatus } from "./async-resource/types.js";

@@ -1,17 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CurrentUserId } from "@offgrid/http";
+import type { CurrentUserId } from "@domeck/http";
 import type { FastifyRequest } from "fastify";
 import type {
   MailProvider,
   MailSecurity,
   mailSettingsRequestSchema,
   mailSettingsSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { z } from "zod";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { Logger } from "@offgrid/observability";
+import type { ModuleDatabase } from "@domeck/db";
+import type { Logger } from "@domeck/observability";
 import type { ACCOUNT_STATUSES, INSTANCE_ROLES, MAIL_FAILURE_MESSAGES } from "./constants.js";
 
 export type InstanceRole = (typeof INSTANCE_ROLES)[number];

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyIdSchema } from "@offgrid/contracts";
+import { familyIdSchema } from "@domeck/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { webRelationsClient } from "../../api/web-api-client.js";
 import { notifyNotesChanged } from "../notify-notes-changed.js";

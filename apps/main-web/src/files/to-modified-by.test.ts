@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileVersionIdSchema, fileVersionSchema } from "@offgrid/contracts";
+import { fileVersionIdSchema, fileVersionSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { toModifiedBy } from "./to-modified-by.js";
 

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyIdSchema, type InvitationPreview } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import { familyIdSchema, type InvitationPreview } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import { listAccountNames } from "../account-names/list-account-names.js";
 
 export const findInvitationPreview = async (

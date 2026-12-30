@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FoodMealPlanScopeFilter } from "@offgrid/contracts";
-import { SegmentedControl } from "@offgrid/ui";
+import type { FoodMealPlanScopeFilter } from "@domeck/contracts";
+import { SegmentedControl } from "@domeck/ui";
 import type { PlanScopeFilterProps } from "./types.js";
 
 export const PlanScopeFilter = ({ value, onChange }: PlanScopeFilterProps) => (

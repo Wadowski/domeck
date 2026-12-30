@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 import { describe, expect, it, vi } from "vitest";
 import { createNotificationHubProvider } from "./create-notification-hub-provider.js";
 import { MAX_NOTIFICATION_STREAMS_PER_USER } from "../../constants.js";

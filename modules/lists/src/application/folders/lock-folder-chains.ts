@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { folderAncestorIds, toFolderIndex } from "@offgrid/contracts";
-import type { ModuleTransaction } from "@offgrid/db";
+import { folderAncestorIds, toFolderIndex } from "@domeck/contracts";
+import type { ModuleTransaction } from "@domeck/db";
 import { loadOwnerFolderRows } from "../../infrastructure/folders/load-owner-folder-rows.js";
 import { touchFolderRow } from "../../infrastructure/folders/touch-folder-row.js";
 import type { ListOwner } from "../../types.js";

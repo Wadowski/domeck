@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { DAY_MS } from "@offgrid/background-worker";
+import { DAY_MS } from "@domeck/background-worker";
 import { z } from "zod";
 
 export const UNKNOWN_PERSON_NAME = "Unknown person";

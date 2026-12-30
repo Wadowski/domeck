@@ -26,4 +26,4 @@ CREATE TABLE calendar.source_link (
 CREATE INDEX source_link_event_idx ON calendar.source_link (event_id);
 
 -- The 'user' scope enables row level security and creates the policy on user_id.
-SELECT public.offgrid_declare_scope('calendar', 'source_link', 'user');
+SELECT public.domeck_declare_scope('calendar', 'source_link', 'user');

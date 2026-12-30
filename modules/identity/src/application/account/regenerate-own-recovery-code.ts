@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { RECOVERY_CODE_BYTES } from "../../constants.js";
 import { recoveryCodeHashSchema } from "../../domain/accounts/recovery-code-hash-schema.js";
 import { insertRecoveryCode } from "../../infrastructure/recovery-codes/insert-recovery-code.js";
@@ -10,7 +10,7 @@ import { retireActiveRecoveryCodes } from "../../infrastructure/recovery-codes/r
 import { digestToken } from "../../infrastructure/tokens/digest-token.js";
 import { generateSecretToken } from "../../infrastructure/tokens/generate-secret-token.js";
 import type { RegeneratedRecoveryCode } from "../../types.js";
-import { recoveryCodeRegeneratedV1 } from "@offgrid/contracts";
+import { recoveryCodeRegeneratedV1 } from "@domeck/contracts";
 import { publishUserFact } from "../../events/publish-user-fact.js";
 import { PasswordIncorrectError } from "../errors/password-incorrect-error.js";
 import { passwordMatches } from "./password-matches.js";

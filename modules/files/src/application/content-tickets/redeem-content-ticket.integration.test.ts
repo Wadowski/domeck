@@ -3,7 +3,7 @@
 
 import { randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
-import { createInMemoryFileStorage } from "@offgrid/file-storage";
+import { createInMemoryFileStorage } from "@domeck/file-storage";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startFilesTestDatabase } from "../../../test/start-files-test-database.js";
 import type { FilesTestDatabase } from "../../../test/types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, TrashListBody } from "@offgrid/ui";
+import { Text, TrashListBody } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { useRestoreListFolder } from "../../../../lists/folders/use-restore-list-folder.js";
 import { toTrashFolderTitle } from "../../../../lists/folders/to-trash-folder-title.js";

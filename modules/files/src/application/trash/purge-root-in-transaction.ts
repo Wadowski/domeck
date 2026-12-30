@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { TRASH_PURGE_BATCH_SIZE } from "../../constants.js";
 import { planPurgeBatches } from "../../domain/trash/plan-purge-batches.js";
 import { findDrive } from "../../infrastructure/drives/find-drive.js";

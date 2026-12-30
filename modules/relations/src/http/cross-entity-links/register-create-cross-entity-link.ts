@@ -5,8 +5,8 @@ import {
   createCrossEntityLinkRequestSchema,
   crossEntityLinkSchema,
   relationsRoutes,
-} from "@offgrid/contracts";
-import { sendError, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendError, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { createCrossEntityLink } from "../../application/cross-entity-links/create-cross-entity-link.js";
 import type { RelationsRouteContext } from "../../types.js";

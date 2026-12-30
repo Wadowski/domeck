@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { isSameOwner } from "../../domain/notes/is-same-owner.js";
 import { findLiveFolderOwner } from "../../infrastructure/notes/find-live-folder-owner.js";
 import type { NoteOwner } from "../../types.js";

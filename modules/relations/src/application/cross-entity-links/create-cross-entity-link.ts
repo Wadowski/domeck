@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { isSelfLink } from "../../domain/is-self-link.js";
 import { ownerOf } from "../../domain/link-owner.js";
 import { findCrossEntityLinkByPair } from "../../infrastructure/cross-entity-links/find-cross-entity-link-by-pair.js";

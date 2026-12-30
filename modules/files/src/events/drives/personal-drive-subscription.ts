@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { userCreatedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import { userCreatedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import { createPersonalDrive } from "../../application/drives/create-personal-drive.js";
 
 export const personalDriveSubscription = (db: ModuleDatabase) => ({

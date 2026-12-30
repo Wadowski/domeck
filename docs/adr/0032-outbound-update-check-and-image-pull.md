@@ -4,7 +4,7 @@
 
 ## Context
 
-Offgrid runs as Docker containers on the owner's host. Updating means pulling new images and restarting services. Today the system has no way to learn that a release exists, and no way to fetch one. [OG-162](https://linear.app/offgridos/issue/OG-162/adr-outbound-update-check-image-pull-updater-trust-and-owning-module) asks for the decisions that the system update work needs before code is written.
+Domeck runs as Docker containers on the owner's host. Updating means pulling new images and restarting services. Today the system has no way to learn that a release exists, and no way to fetch one. [OG-162](https://linear.app/domeck/issue/OG-162/adr-outbound-update-check-image-pull-updater-trust-and-owning-module) asks for the decisions that the system update work needs before code is written.
 
 This is the first outbound exception that is neither mail ([ADR 0018](0018-outgoing-mail-to-a-chosen-provider.md)) nor web push ([ADR 0024](0024-browser-notifications-web-push.md)). The no-outbound-calls rule in CLAUDE.md, [ADR 0003](0003-built-in-tunnel-deferred.md) and the privacy statement all forbid it today, so the exception must be recorded here first.
 
@@ -22,7 +22,7 @@ The forces are these:
 
 - We will allow the system to make outbound calls for updates in exactly two cases:
   1. when an admin clicks **Check for updates** or **Update**;
-  2. when the admin has turned on the **nightly automatic update**. This option is off by default. When it is on, the updater checks once a day at a fixed hour, 03:30 local time by default. The hour is set on the host with `OFFGRID_UPDATER_NIGHTLY_TIME`; the admin does not choose it in the UI in this version. The updater reads the on or off setting from the server on each run and keeps no copy of it.
+  2. when the admin has turned on the **nightly automatic update**. This option is off by default. When it is on, the updater checks once a day at a fixed hour, 03:30 local time by default. The hour is set on the host with `DOMECK_UPDATER_NIGHTLY_TIME`; the admin does not choose it in the UI in this version. The updater reads the on or off setting from the server on each run and keeps no copy of it.
 - No other outbound call is added. The update feature makes no call at any other time, and no call carries app data, user data or identifiers beyond what the HTTP request needs.
 - The updater reads the nightly setting from the server over the internal Compose network, with the updater bearer token. That call is not outbound and does not leave the host. The reply is one boolean.
 - The exact hosts are:
@@ -52,7 +52,7 @@ The forces are these:
 
 ### Release pipeline
 
-`.github/workflows/release.yml` runs when a `vX.Y.Z` tag is pushed. It refuses a tag that is not on `main`, a version below `MINIMUM_UPDATE_FROM`, and a tag that already has a release. It builds the `runtime` target of the server and web Dockerfiles for `linux/amd64` and `linux/arm64`, and pushes them to `ghcr.io/<owner>/offgrid-main-server` and `ghcr.io/<owner>/offgrid-main-web` with the tags `X.Y.Z` and `X.Y`. It never pushes `latest`. Provenance and SBOM attestations are off, so the digest that the manifest records is the digest of the multi-platform image index.
+`.github/workflows/release.yml` runs when a `vX.Y.Z` tag is pushed. It refuses a tag that is not on `main`, a version below `MINIMUM_UPDATE_FROM`, and a tag that already has a release. It builds the `runtime` target of the server and web Dockerfiles for `linux/amd64` and `linux/arm64`, and pushes them to `ghcr.io/<owner>/domeck-main-server` and `ghcr.io/<owner>/domeck-main-web` with the tags `X.Y.Z` and `X.Y`. It never pushes `latest`. Provenance and SBOM attestations are off, so the digest that the manifest records is the digest of the multi-platform image index.
 
 `scripts/release-manifest.mjs` writes `release-manifest.json` with the fields `schemaVersion`, `version`, `commit`, `images.server` and `images.web` (each with a digest `reference` and `platforms`), and `minimumPreviousVersion`. The generator reads `minimumPreviousVersion` from the root file `MINIMUM_UPDATE_FROM` and validates the result with `releaseManifestSchema` from `packages/contracts`, the same schema the updater uses. The workflow attaches the manifest to the GitHub Release. The manifest is not signed.
 
@@ -67,7 +67,7 @@ This record is an exception to the no-outbound-calls rule, so the following are 
 ## Consequences
 
 - Easier: the owner can see every outbound host and the two triggers for each. An update cannot run unless the admin asks for it or has turned on the nightly option.
-- Harder: the nightly hour is fixed on the host, not chosen in the UI. The admin can change it only by setting `OFFGRID_UPDATER_NIGHTLY_TIME` and restarting the updater. A settings screen for the hour is a later issue (OG-173).
+- Harder: the nightly hour is fixed on the host, not chosen in the UI. The admin can change it only by setting `DOMECK_UPDATER_NIGHTLY_TIME` and restarting the updater. A settings screen for the hour is a later issue (OG-173).
 - Easier: a compromised server does not hold the Docker socket, so it cannot start containers or read the host filesystem through Docker.
 - Harder: the updater is a second service to build, secure and test. It needs its own container, its own image and its own tests.
 - Harder: without manifest signing, a compromised GitHub account or a compromised release pipeline can publish an image and a matching manifest. Digest pinning protects against a moved tag and a tampered image, but not against a fully controlled release. The privacy statement and the admin's settings must not claim more than this.
@@ -94,9 +94,9 @@ The install-time calls are the owner's host setup, the same class as the Docker 
 
 The end-to-end suite must run the update and install flows without any outbound call. The updater and the install script therefore accept an optional release source. All three settings are empty by default, and an empty value keeps the hosts listed in this record.
 
-- `OFFGRID_UPDATER_RELEASE_API_BASE_URL`: an https URL that replaces `https://api.github.com`. The updater allows exactly the host of this URL for the release lookup, the manifest download and any redirect. The `release-assets.githubusercontent.com` entry applies only to the default.
-- `OFFGRID_UPDATER_IMAGE_REGISTRY`: a `host[:port]` that replaces `ghcr.io` when the updater pulls an image and creates a container from it. The manifest, the status file and the contracts keep the `ghcr.io` form of every reference. The updater maps a reference to the registry form only at the Docker boundary, and maps the registry digests of running images back to the `ghcr.io` form before it checks them. Docker cannot tag an image by digest, so a retag is not used.
-- `OFFGRID_RELEASE_DOWNLOAD_BASE_URL` for the install script: an https URL that replaces `https://github.com`.
+- `DOMECK_UPDATER_RELEASE_API_BASE_URL`: an https URL that replaces `https://api.github.com`. The updater allows exactly the host of this URL for the release lookup, the manifest download and any redirect. The `release-assets.githubusercontent.com` entry applies only to the default.
+- `DOMECK_UPDATER_IMAGE_REGISTRY`: a `host[:port]` that replaces `ghcr.io` when the updater pulls an image and creates a container from it. The manifest, the status file and the contracts keep the `ghcr.io` form of every reference. The updater maps a reference to the registry form only at the Docker boundary, and maps the registry digests of running images back to the `ghcr.io` form before it checks them. Docker cannot tag an image by digest, so a retag is not used.
+- `DOMECK_RELEASE_DOWNLOAD_BASE_URL` for the install script: an https URL that replaces `https://github.com`.
 
 The e2e Compose override sets them to a fake release source and a local registry on the test host, and trusts the fake source's per-run certificate authority there only. The production Compose file sets none of them. The https-only rule and the host allow-list stay in force, so the override cannot send a request to a host that the owner did not configure.
 

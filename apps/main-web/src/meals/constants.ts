@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { DisplayUnit, DisplayUnitCode } from "@offgrid/units";
+import type { DisplayUnit, DisplayUnitCode } from "@domeck/units";
 import type { MealDraft, StoredIngredientUnit } from "./types.js";
 
 export const MINUTES_PER_HOUR = 60;

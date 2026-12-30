@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import { canManageShare } from "@offgrid/access-control";
-import type { ModuleTransaction } from "@offgrid/db";
+import { canManageShare } from "@domeck/access-control";
+import type { ModuleTransaction } from "@domeck/db";
 import { canShareList } from "../../domain/shares/can-share-list.js";
 import { findFamilyAdminFlag } from "../../infrastructure/shares/find-family-admin-flag.js";
 import { findListShareRow } from "../../infrastructure/shares/find-list-share-row.js";

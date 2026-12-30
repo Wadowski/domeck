@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { userCreatedV1, userProfileUpdatedV1 } from "@offgrid/contracts";
+import { userCreatedV1, userProfileUpdatedV1 } from "@domeck/contracts";
 import { describe, expect, it, vi } from "vitest";
 import { userNameSubscriptionsOf } from "./user-name-subscriptions-of.js";
 import type { UserNameChange } from "./types.js";

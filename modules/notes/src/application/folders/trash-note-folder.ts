@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { folderOwner } from "../../domain/folders/folder-owner.js";
 import { publishNoteFolderUpdated } from "../../events/folders/publish-note-folder-updated.js";
 import { findFolderRow } from "../../infrastructure/folders/find-folder-row.js";
@@ -9,7 +9,7 @@ import { loadOwnerFolderRows } from "../../infrastructure/folders/load-owner-fol
 import { updateFolderRow } from "../../infrastructure/folders/update-folder-row.js";
 import type { NoteFolderOutcome, NotesActor } from "../../types.js";
 import { writeAsUser } from "../write-as-user.js";
-import { isFolderVisible, toFolderIndex } from "@offgrid/contracts";
+import { isFolderVisible, toFolderIndex } from "@domeck/contracts";
 
 export const trashNoteFolder = (
   db: ModuleDatabase,

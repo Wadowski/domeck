@@ -17,13 +17,13 @@ COPY --from=manifests /out /repo
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm --filter @offgrid/db generate
+RUN pnpm --filter @domeck/db generate
 
 FROM node:24.22.1-alpine AS runtime
-ARG OFFGRID_VERSION=dev
+ARG DOMECK_VERSION=dev
 ENV NODE_ENV=production
-ENV OFFGRID_VERSION=${OFFGRID_VERSION}
-LABEL org.opencontainers.image.version=${OFFGRID_VERSION}
+ENV DOMECK_VERSION=${DOMECK_VERSION}
+LABEL org.opencontainers.image.version=${DOMECK_VERSION}
 COPY --from=build --chown=node:node /repo /repo
 WORKDIR /repo/apps/main-server
 USER node

@@ -93,7 +93,7 @@ describe("relations reverse link exists migration", { timeout: 120_000 }, () => 
 
   it("is executable by the application role and not by PUBLIC", async () => {
     const privileges = await db.admin.query<{ app: boolean; public: boolean }>(
-      `SELECT has_function_privilege('offgrid_app', 'relations.reverse_link_exists(text, uuid, text, uuid)', 'EXECUTE') AS app,
+      `SELECT has_function_privilege('domeck_app', 'relations.reverse_link_exists(text, uuid, text, uuid)', 'EXECUTE') AS app,
               has_function_privilege('public', 'relations.reverse_link_exists(text, uuid, text, uuid)', 'EXECUTE') AS public`,
     );
     expect(privileges.rows).toEqual([{ app: true, public: false }]);

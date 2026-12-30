@@ -20,7 +20,7 @@ export const familyIdOf = (world: ScenarioWorld): string => {
 
 export const familyHeaders = (world: ScenarioWorld, key: FoodKey): Record<string, string> => ({
   ...planBearer(personOf(world, key)),
-  "x-offgrid-family-id": familyIdOf(world),
+  "x-domeck-family-id": familyIdOf(world),
 });
 
 export const waitForFamilyMembers = async (

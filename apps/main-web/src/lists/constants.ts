@@ -19,7 +19,7 @@ export const LISTS_LIST_PAGE_SIZE = 50;
 
 export const LISTS_LIST_FILTER_DEBOUNCE_MS = 250;
 
-export const LISTS_LIST_SORT_PREFERENCE_KEY = "offgrid.lists.listSortPreference";
+export const LISTS_LIST_SORT_PREFERENCE_KEY = "domeck.lists.listSortPreference";
 
 export const DEFAULT_LISTS_LIST_SORT: ListsSortValue = "updated";
 

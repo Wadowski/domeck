@@ -127,7 +127,7 @@ describe("Create account page", () => {
 
     render(<App />);
 
-    expect(await screen.findByRole("heading", { name: "Set up your Offgrid" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Set up your Domeck" })).toBeInTheDocument();
   });
 
   it("shows the regular heading when the server already has an admin", async () => {

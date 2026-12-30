@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { FileDetailsPanelSkeleton } from "../file-details-panel-skeleton/file-details-panel-skeleton.js";
 import { fileDetailsPanelStatusStyle } from "./styles.js";
 import type { FileDetailsPanelStatusProps } from "./types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, FileTypeIcon, formatFileSize, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, cssVar, FileTypeIcon, formatFileSize, MaterialIcon, Text } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { LINK_PICKER_ROW_ICON_SIZE } from "../../../../constants.js";
 import {

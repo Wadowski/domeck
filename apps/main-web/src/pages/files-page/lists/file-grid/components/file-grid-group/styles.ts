@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FILE_GRID_TEMPLATE_COLUMNS, tokens } from "@offgrid/ui";
+import { FILE_GRID_TEMPLATE_COLUMNS, tokens } from "@domeck/ui";
 import type { CSSProperties } from "react";
 
 export const fileGridGroupStyle: CSSProperties = {

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { defineEvent } from "@offgrid/contracts";
+import { defineEvent } from "@domeck/contracts";
 import type { Pool } from "pg";
 import { z } from "zod";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";

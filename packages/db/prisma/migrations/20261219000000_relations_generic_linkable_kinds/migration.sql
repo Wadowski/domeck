@@ -21,7 +21,7 @@ CREATE TABLE relations.linkable_container (
   PRIMARY KEY (entity_type, container_id),
   CHECK (parent_id IS NULL OR parent_id <> container_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_container', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_container', 'family-or-user');
 CREATE INDEX linkable_container_parent_idx ON relations.linkable_container (entity_type, parent_id);
 
 CREATE TABLE relations.linkable_entity_grant (
@@ -35,7 +35,7 @@ CREATE TABLE relations.linkable_entity_grant (
   source_version   integer     NOT NULL CHECK (source_version >= 1),
   PRIMARY KEY (entity_type, entity_id, grantee_user_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_entity_grant', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_entity_grant', 'family-or-user');
 CREATE INDEX linkable_entity_grant_grantee_idx ON relations.linkable_entity_grant (grantee_user_id);
 
 CREATE POLICY linkable_entity_grant_grantee_own_rows ON relations.linkable_entity_grant

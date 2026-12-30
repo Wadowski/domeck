@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ListPaneEndLabels, ListPaneEndTestIds } from "@offgrid/ui";
+import type { ListPaneEndLabels, ListPaneEndTestIds } from "@domeck/ui";
 
 export const LISTS_LIST_END_LABELS: ListPaneEndLabels = {
   loadingMore: "lists.list.loadingMore",

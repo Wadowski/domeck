@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileCreatedV1 } from "@offgrid/contracts";
-import { rawSqlExecutor, type ModuleTransaction } from "@offgrid/db";
-import { publishOwnedEvent } from "@offgrid/event-bus";
+import { fileCreatedV1 } from "@domeck/contracts";
+import { rawSqlExecutor, type ModuleTransaction } from "@domeck/db";
+import { publishOwnedEvent } from "@domeck/event-bus";
 import type { FileEventInput } from "../../types.js";
 import { toFileEventPayload } from "./to-file-event-payload.js";
 

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listTypeSchema } from "@offgrid/contracts";
-import type { MentionCandidate } from "@offgrid/mentions";
+import { listTypeSchema } from "@domeck/contracts";
+import type { MentionCandidate } from "@domeck/mentions";
 import type { ListRecord, ListRow } from "../../types.js";
 
 export const toListRecord = (row: ListRow, mentions: readonly MentionCandidate[]): ListRecord => ({

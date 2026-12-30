@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MentionPickerPlacement } from "@offgrid/ui";
+import type { MentionPickerPlacement } from "@domeck/ui";
 
 export type ListItemTextEditorProps = {
   readonly listId: string;

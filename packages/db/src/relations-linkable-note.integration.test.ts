@@ -94,9 +94,9 @@ describe("relations linkable note migration", { timeout: 120_000 }, () => {
     );
 
     expect(rows.map((row) => row.comment)).toEqual([
-      "offgrid:scope=family-or-user",
-      "offgrid:scope=family-or-user",
-      "offgrid:scope=family-or-user",
+      "domeck:scope=family-or-user",
+      "domeck:scope=family-or-user",
+      "domeck:scope=family-or-user",
     ]);
   });
 

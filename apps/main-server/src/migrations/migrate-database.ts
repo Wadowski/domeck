@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { assertOwnershipScopes, DATABASE_SCHEMAS, MIGRATOR_ROLE, migrateDeploy } from "@offgrid/db";
+import { assertOwnershipScopes, DATABASE_SCHEMAS, MIGRATOR_ROLE, migrateDeploy } from "@domeck/db";
 import { Client } from "pg";
 import { CONNECTION_TIMEOUT_MS } from "../constants.js";
 import { loadConfig } from "../config/load-config.js";

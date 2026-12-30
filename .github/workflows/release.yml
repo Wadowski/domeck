@@ -148,7 +148,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$TAG" -m "OffGrid $VERSION" "$GITHUB_SHA"
+          git tag -a "$TAG" -m "Domeck $VERSION" "$GITHUB_SHA"
           git push origin "refs/tags/$TAG"
 
   build-server:
@@ -171,7 +171,7 @@ jobs:
         name: image tags
         uses: docker/metadata-action@v5.7.0
         with:
-          images: ghcr.io/${{ needs.verify-tag.outputs.owner }}/offgrid-main-server
+          images: ghcr.io/${{ needs.verify-tag.outputs.owner }}/domeck-main-server
           flavor: |
             latest=false
           tags: |
@@ -189,7 +189,7 @@ jobs:
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
           build-args: |
-            OFFGRID_VERSION=${{ needs.verify-tag.outputs.version }}
+            DOMECK_VERSION=${{ needs.verify-tag.outputs.version }}
           provenance: false
           sbom: false
 
@@ -213,7 +213,7 @@ jobs:
         name: image tags
         uses: docker/metadata-action@v5.7.0
         with:
-          images: ghcr.io/${{ needs.verify-tag.outputs.owner }}/offgrid-main-web
+          images: ghcr.io/${{ needs.verify-tag.outputs.owner }}/domeck-main-web
           flavor: |
             latest=false
           tags: |
@@ -231,7 +231,7 @@ jobs:
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
           build-args: |
-            OFFGRID_VERSION=${{ needs.verify-tag.outputs.version }}
+            DOMECK_VERSION=${{ needs.verify-tag.outputs.version }}
           provenance: false
           sbom: false
 
@@ -253,7 +253,7 @@ jobs:
         name: image tags
         uses: docker/metadata-action@v5.7.0
         with:
-          images: ghcr.io/${{ needs.verify-tag.outputs.owner }}/offgrid-updater
+          images: ghcr.io/${{ needs.verify-tag.outputs.owner }}/domeck-updater
           flavor: |
             latest=false
           tags: |
@@ -271,7 +271,7 @@ jobs:
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
           build-args: |
-            OFFGRID_VERSION=${{ needs.verify-tag.outputs.version }}
+            DOMECK_VERSION=${{ needs.verify-tag.outputs.version }}
           provenance: false
           sbom: false
 
@@ -290,10 +290,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: write release manifest
         env:
-          OFFGRID_RELEASE_VERSION: ${{ needs.verify-tag.outputs.version }}
-          OFFGRID_RELEASE_COMMIT: ${{ github.sha }}
-          OFFGRID_SERVER_DIGEST: ${{ needs.build-server.outputs.digest }}
-          OFFGRID_WEB_DIGEST: ${{ needs.build-web.outputs.digest }}
+          DOMECK_RELEASE_VERSION: ${{ needs.verify-tag.outputs.version }}
+          DOMECK_RELEASE_COMMIT: ${{ github.sha }}
+          DOMECK_SERVER_DIGEST: ${{ needs.build-server.outputs.digest }}
+          DOMECK_WEB_DIGEST: ${{ needs.build-web.outputs.digest }}
         run: node --import tsx scripts/release-manifest.mjs --out release-manifest.json
       - name: write install script assets and checksums
         run: |
@@ -316,4 +316,4 @@ jobs:
               set -- --notes-start-tag "$previous"
             fi
           fi
-          gh release create "$TAG" release-manifest.json docker-compose.production.yml production.env.example install.sh SHA256SUMS --verify-tag --title "OffGrid $TAG" --generate-notes "$@"
+          gh release create "$TAG" release-manifest.json docker-compose.production.yml production.env.example install.sh SHA256SUMS --verify-tag --title "Domeck $TAG" --generate-notes "$@"

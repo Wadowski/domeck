@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { NOTE_TAG_MAX_LENGTH } from "@offgrid/contracts";
+import { NOTE_TAG_MAX_LENGTH } from "@domeck/contracts";
 import { continuesIntoLetter } from "./continues-into-letter.js";
 import { isTagCharacter } from "./is-tag-character.js";
 import { isTagStart } from "./is-tag-start.js";

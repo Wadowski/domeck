@@ -1,5 +1,5 @@
 {
-  "name": "@offgrid/user-projection",
+  "name": "@domeck/user-projection",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,8 +13,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@offgrid/contracts": "workspace:*",
-    "@offgrid/db": "workspace:*",
-    "@offgrid/event-bus": "workspace:*"
+    "@domeck/contracts": "workspace:*",
+    "@domeck/db": "workspace:*",
+    "@domeck/event-bus": "workspace:*"
   }
 }

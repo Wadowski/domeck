@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { DAY_MS } from "@offgrid/background-worker";
+import { DAY_MS } from "@domeck/background-worker";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedFamilyMember } from "../../../test/seed-family-member.js";
 import { startNotesTestDatabase } from "../../../test/start-notes-test-database.js";

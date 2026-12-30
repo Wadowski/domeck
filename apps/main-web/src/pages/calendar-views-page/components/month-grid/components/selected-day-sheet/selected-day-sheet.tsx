@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { EmptyState, Text } from "@offgrid/ui";
+import { EmptyState, Text } from "@domeck/ui";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { formatDayHeading } from "../../../../../../calendar-views/time-format.js";

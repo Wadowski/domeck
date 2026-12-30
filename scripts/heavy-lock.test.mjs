@@ -14,7 +14,7 @@ const SCRIPT = fileURLToPath(new URL("./heavy-lock.mjs", import.meta.url));
 const runWrapper = (args, lockFile) =>
   spawnSync(process.execPath, [SCRIPT, ...args], {
     encoding: "utf8",
-    env: { ...process.env, OFFGRID_HEAVY_LOCK_FILE: lockFile },
+    env: { ...process.env, DOMECK_HEAVY_LOCK_FILE: lockFile },
   });
 
 test("passes the wrapped command's exit status through", () => {

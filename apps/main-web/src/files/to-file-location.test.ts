@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { breadcrumbSchema } from "@offgrid/contracts";
+import { breadcrumbSchema } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { toFileLocation } from "./to-file-location.js";
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { findIncludingMealIds } from "../../infrastructure/meals/find-including-meal-ids.js";
 import { findPartMealSummaries } from "../../infrastructure/meals/find-part-meal-summaries.js";
 import type { ResolvedMealPart, ResolveMealPartsInput } from "../../types.js";

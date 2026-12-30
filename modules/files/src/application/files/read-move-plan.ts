@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { isSelfOrDescendantTarget } from "../../domain/files/is-self-or-descendant-target.js";
 import { findDrive } from "../../infrastructure/drives/find-drive.js";
 import { findAncestors } from "../../infrastructure/files/find-ancestors.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import type { KeyboardEvent } from "react";
 import { SEARCH_TAB_TEXT_IDS } from "../../../../../../../../global-search/constants.js";
 import { nextTabIndex } from "../../../../../../../../global-search/next-tab-index.js";

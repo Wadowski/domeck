@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { foodMealPlanAccessListSchema } from "@offgrid/contracts";
-import { withUser } from "@offgrid/http";
+import { foodMealPlanAccessListSchema } from "@domeck/contracts";
+import { withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listMealPlanAccess } from "../../application/meal-plan-access/list-meal-plan-access.js";
 import type { FoodRouteContext } from "../../types.js";

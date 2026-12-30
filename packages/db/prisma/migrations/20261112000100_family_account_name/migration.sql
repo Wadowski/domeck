@@ -8,7 +8,7 @@ CREATE TABLE family.account_name (
   display_name   text        NOT NULL CHECK (char_length(display_name) BETWEEN 1 AND 100),
   source_version integer     NOT NULL CHECK (source_version >= 1)
 );
-SELECT public.offgrid_declare_scope('family', 'account_name', 'user');
+SELECT public.domeck_declare_scope('family', 'account_name', 'user');
 
 -- Answers only whether the caller shares a family with the given person.
 -- It runs as the migration owner so that it can read membership rows that
@@ -30,7 +30,7 @@ AS $fn$
 $fn$;
 
 REVOKE ALL ON FUNCTION family.shares_family_with(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION family.shares_family_with(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION family.shares_family_with(uuid) TO domeck_app;
 
 DROP POLICY account_name_scope ON family.account_name;
 

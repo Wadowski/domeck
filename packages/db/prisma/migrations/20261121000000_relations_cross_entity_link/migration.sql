@@ -11,7 +11,7 @@ CREATE TABLE relations.linkable_entity (
   is_removed     boolean NOT NULL DEFAULT false,
   PRIMARY KEY (entity_type, entity_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_entity', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'linkable_entity', 'family-or-user');
 
 CREATE TABLE relations.linkable_entity_guest (
   entity_type  text        NOT NULL CHECK (entity_type IN ('calendar-event')),
@@ -21,7 +21,7 @@ CREATE TABLE relations.linkable_entity_guest (
   invited_at   timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (entity_type, entity_id, user_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'linkable_entity_guest', 'user');
+SELECT public.domeck_declare_scope('relations', 'linkable_entity_guest', 'user');
 
 CREATE TABLE relations.family_member (
   family_id      uuid    NOT NULL,
@@ -30,7 +30,7 @@ CREATE TABLE relations.family_member (
   is_member      boolean NOT NULL,
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('relations', 'family_member', 'family');
+SELECT public.domeck_declare_scope('relations', 'family_member', 'family');
 
 CREATE TABLE relations.cross_entity_link (
   link_id     uuid        PRIMARY KEY,
@@ -47,7 +47,7 @@ CREATE TABLE relations.cross_entity_link (
 );
 CREATE INDEX cross_entity_link_source_idx ON relations.cross_entity_link (source_type, source_id);
 CREATE INDEX cross_entity_link_target_idx ON relations.cross_entity_link (target_type, target_id);
-SELECT public.offgrid_declare_scope('relations', 'cross_entity_link', 'family-or-user');
+SELECT public.domeck_declare_scope('relations', 'cross_entity_link', 'family-or-user');
 
 -- Relations reads family membership of the host of a guest invitation. Row-level policies
 -- hide other people's membership rows, so this function reads relations.family_member
@@ -71,7 +71,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION relations.shares_family_with_caller(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION relations.shares_family_with_caller(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION relations.shares_family_with_caller(uuid) TO domeck_app;
 
 CREATE POLICY family_member_own_rows ON relations.family_member
   FOR SELECT

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { FastifyInstance } from "fastify";
-import { createNotificationsModule } from "@offgrid/notifications";
-import { migrateDeploy } from "@offgrid/db";
+import { createNotificationsModule } from "@domeck/notifications";
+import { migrateDeploy } from "@domeck/db";
 import { Pool } from "pg";
 import { z } from "zod";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";

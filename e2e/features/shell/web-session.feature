@@ -35,7 +35,7 @@ Feature: Web session handling
  
   @wip
   Scenario: Fresh server
-    Given a fresh Offgrid server with no accounts
+    Given a fresh Domeck server with no accounts
     When I open the app
     Then I am taken to the set-up page that creates the first admin account
 

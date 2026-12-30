@@ -5,8 +5,8 @@ import {
   crossEntityLinkListQuerySchema,
   crossEntityLinkListSchema,
   relationsRoutes,
-} from "@offgrid/contracts";
-import { sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+} from "@domeck/contracts";
+import { sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listCrossEntityLinks } from "../../application/cross-entity-links/list-cross-entity-links.js";
 import type { RelationsRouteContext } from "../../types.js";

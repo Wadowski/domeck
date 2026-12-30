@@ -28,7 +28,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION calendar.caller_can_see_event(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION calendar.caller_can_see_event(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.caller_can_see_event(uuid) TO domeck_app;
 
 CREATE FUNCTION calendar.caller_can_write_calendar(p_calendar_id uuid)
 RETURNS boolean
@@ -54,7 +54,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION calendar.caller_can_write_calendar(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION calendar.caller_can_write_calendar(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.caller_can_write_calendar(uuid) TO domeck_app;
 
 DROP POLICY calendar_event_scope ON calendar.calendar_event;
 
@@ -90,7 +90,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION calendar.shares_family_with_caller(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION calendar.shares_family_with_caller(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.shares_family_with_caller(uuid) TO domeck_app;
 
 -- A guest reads an event only while the guest still shares a family with the host
 -- who invited them. The host is the owner recorded on the event_guest row.

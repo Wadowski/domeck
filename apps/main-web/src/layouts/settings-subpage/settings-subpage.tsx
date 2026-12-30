@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, Text } from "@offgrid/ui";
+import { MaterialIcon, Text } from "@domeck/ui";
 import { RouteMotionLink } from "../../route-transitions/route-motion-link/route-motion-link.js";
 import { useIsCompact } from "../../media/use-is-compact.js";
 import { PageColumn } from "../page-column/page-column.js";

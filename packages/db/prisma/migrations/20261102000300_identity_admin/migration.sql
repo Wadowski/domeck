@@ -10,7 +10,7 @@ CREATE TABLE identity.password_reset (
   used_at           timestamptz,
   retired_at        timestamptz
 );
-SELECT public.offgrid_declare_scope('identity', 'password_reset', 'user');
+SELECT public.domeck_declare_scope('identity', 'password_reset', 'user');
 CREATE UNIQUE INDEX password_reset_code_hash_key ON identity.password_reset (code_hash);
 CREATE UNIQUE INDEX password_reset_one_active_key ON identity.password_reset (user_id)
   WHERE used_at IS NULL AND retired_at IS NULL;
@@ -32,7 +32,7 @@ AS $fn$
 $fn$;
 
 REVOKE ALL ON FUNCTION identity.is_active_admin() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION identity.is_active_admin() TO offgrid_app;
+GRANT EXECUTE ON FUNCTION identity.is_active_admin() TO domeck_app;
 
 CREATE POLICY user_account_admin_read ON identity.user_account
   FOR SELECT
@@ -77,4 +77,4 @@ AS $fn$
 $fn$;
 
 REVOKE ALL ON FUNCTION identity.active_admin_count() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION identity.active_admin_count() TO offgrid_app;
+GRANT EXECUTE ON FUNCTION identity.active_admin_count() TO domeck_app;

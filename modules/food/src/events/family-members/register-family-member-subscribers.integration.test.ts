@@ -9,15 +9,15 @@ import {
   userCreatedV1,
   userProfileUpdatedV1,
   userTimeZoneUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   createEventBus,
   publishOwnedEvent,
   replayEvents,
   withTransaction,
-} from "@offgrid/event-bus";
-import { familyMembershipSubscriptionOf } from "@offgrid/family-projection";
-import { createMemoryErrorSink } from "@offgrid/observability";
+} from "@domeck/event-bus";
+import { familyMembershipSubscriptionOf } from "@domeck/family-projection";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startFoodTestDatabase } from "../../../test/start-food-test-database.js";
 import type { FoodTestDatabase } from "../../../test/types.js";

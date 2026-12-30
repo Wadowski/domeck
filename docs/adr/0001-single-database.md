@@ -4,11 +4,11 @@
 
 ## Context
 
-Offgrid is a self-hosted app suite that runs on modest hardware, such as a Raspberry Pi. Each household runs its own instance. Data from different modules must stay separated, but operating several databases would add cost for a single household.
+Domeck is a self-hosted app suite that runs on modest hardware, such as a Raspberry Pi. Each household runs its own instance. Data from different modules must stay separated, but operating several databases would add cost for a single household.
 
 ## Decision
 
-- One Postgres instance holds one database, `offgrid`.
+- One Postgres instance holds one database, `domeck`.
 - Each module owns one schema, named after the module. A module reads and writes only its own schema.
 - Each module has two database roles. The owner role runs its migrations. The app role is used at runtime and has only the privileges it needs.
 - Every row carries a `family_id`. Row-level security policies use it to isolate families.

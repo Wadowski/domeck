@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton, SkeletonGroup } from "@offgrid/ui";
+import { Skeleton, SkeletonGroup } from "@domeck/ui";
 import { familyMemberListStyle } from "../../styles.js";
 import { familyMemberIdentityStyle, familyMemberRowStyle } from "../family-member-row/styles.js";
 import { FAMILY_MEMBER_SKELETON_ROWS } from "./constants.js";

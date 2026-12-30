@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton } from "@offgrid/ui";
+import { Skeleton } from "@domeck/ui";
 import { editorSkeletonStyle } from "./styles.js";
 
 const BODY_LINE_WIDTHS = ["100%", "96%", "88%", "100%", "72%", "60%"];

@@ -31,10 +31,10 @@ const makeDir = () => {
 const validEnv = (overrides = {}) => ({
   PATH: process.env.PATH,
   GITHUB_REPOSITORY_OWNER: "Wadowski",
-  OFFGRID_RELEASE_VERSION: "1.2.3",
-  OFFGRID_RELEASE_COMMIT: COMMIT,
-  OFFGRID_SERVER_DIGEST: SERVER_DIGEST,
-  OFFGRID_WEB_DIGEST: WEB_DIGEST,
+  DOMECK_RELEASE_VERSION: "1.2.3",
+  DOMECK_RELEASE_COMMIT: COMMIT,
+  DOMECK_SERVER_DIGEST: SERVER_DIGEST,
+  DOMECK_WEB_DIGEST: WEB_DIGEST,
   ...overrides,
 });
 
@@ -62,11 +62,11 @@ describe("release manifest generator", () => {
       commit: COMMIT,
       images: {
         server: {
-          reference: `ghcr.io/wadowski/offgrid-main-server@${SERVER_DIGEST}`,
+          reference: `ghcr.io/wadowski/domeck-main-server@${SERVER_DIGEST}`,
           platforms: ["linux/amd64", "linux/arm64"],
         },
         web: {
-          reference: `ghcr.io/wadowski/offgrid-main-web@${WEB_DIGEST}`,
+          reference: `ghcr.io/wadowski/domeck-main-web@${WEB_DIGEST}`,
           platforms: ["linux/amd64", "linux/arm64"],
         },
       },
@@ -86,7 +86,7 @@ describe("release manifest generator", () => {
 
   it("refuses a version with a v prefix and writes no file", () => {
     const { result, outPath } = runGenerator({
-      env: validEnv({ OFFGRID_RELEASE_VERSION: "v1.2.3" }),
+      env: validEnv({ DOMECK_RELEASE_VERSION: "v1.2.3" }),
     });
 
     assert.equal(result.status, 1);
@@ -96,7 +96,7 @@ describe("release manifest generator", () => {
 
   it("refuses a digest that is not a sha256 digest and writes no file", () => {
     const { result, outPath } = runGenerator({
-      env: validEnv({ OFFGRID_WEB_DIGEST: "sha256:not-a-digest" }),
+      env: validEnv({ DOMECK_WEB_DIGEST: "sha256:not-a-digest" }),
     });
 
     assert.equal(result.status, 1);
@@ -106,11 +106,11 @@ describe("release manifest generator", () => {
 
   it("refuses a missing digest and writes no file", () => {
     const env = validEnv();
-    delete env.OFFGRID_SERVER_DIGEST;
+    delete env.DOMECK_SERVER_DIGEST;
     const { result, outPath } = runGenerator({ env });
 
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /OFFGRID_SERVER_DIGEST is required/);
+    assert.match(result.stderr, /DOMECK_SERVER_DIGEST is required/);
     assert.equal(existsSync(outPath), false);
   });
 

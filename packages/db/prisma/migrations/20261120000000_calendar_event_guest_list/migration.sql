@@ -20,7 +20,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION calendar.caller_is_guest_of(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION calendar.caller_is_guest_of(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION calendar.caller_is_guest_of(uuid) TO domeck_app;
 
 CREATE POLICY event_guest_fellow_guest_read ON calendar.event_guest
   FOR SELECT

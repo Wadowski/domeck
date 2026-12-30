@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { passwordChangedV1 } from "@offgrid/contracts";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
-import { createEventBus, replayEvents, type EventBus, type Subscription } from "@offgrid/event-bus";
-import type { Logger } from "@offgrid/observability";
-import { createMemoryErrorSink } from "@offgrid/observability";
+import { passwordChangedV1 } from "@domeck/contracts";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
+import { createEventBus, replayEvents, type EventBus, type Subscription } from "@domeck/event-bus";
+import type { Logger } from "@domeck/observability";
+import { createMemoryErrorSink } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { publishFact } from "../../test/publish-fact.js";
 import { startNotificationsTestDatabase } from "../../test/start-notifications-test-database.js";

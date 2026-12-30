@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = join(ROOT, "infra", "compose", "set-latest-version.sh");
-const RELEASE_JSON = (tag) => `{\n  "tag_name": "${tag}",\n  "name": "OffGrid"\n}\n`;
+const RELEASE_JSON = (tag) => `{\n  "tag_name": "${tag}",\n  "name": "Domeck"\n}\n`;
 const FAKE_CURL = `#!/bin/sh
 printf '%s\\n' "$*" > "$FAKE_CURL_ARGS"
 if [ "\${FAKE_CURL_FAIL:-}" = 1 ]; then
@@ -61,7 +61,7 @@ const withEnvFile = (content) => {
 
 describe("set-latest-version", () => {
   it("writes the concrete version of the latest release tag without the v prefix", () => {
-    const state = withEnvFile("OFFGRID_WEB_PORT=8080\nOFFGRID_VERSION=\n");
+    const state = withEnvFile("DOMECK_WEB_PORT=8080\nDOMECK_VERSION=\n");
 
     const result = runScript(state);
 
@@ -69,46 +69,43 @@ describe("set-latest-version", () => {
     assert.equal(result.stdout, "1.2.3\n");
     assert.equal(
       readFileSync(state.envFile, "utf8"),
-      "OFFGRID_WEB_PORT=8080\nOFFGRID_VERSION=1.2.3\n",
+      "DOMECK_WEB_PORT=8080\nDOMECK_VERSION=1.2.3\n",
     );
   });
 
-  it("appends the version when the env file has no OFFGRID_VERSION line", () => {
-    const state = withEnvFile("OFFGRID_WEB_PORT=8080\n");
+  it("appends the version when the env file has no DOMECK_VERSION line", () => {
+    const state = withEnvFile("DOMECK_WEB_PORT=8080\n");
 
     assert.equal(runScript(state).status, 0);
     assert.equal(
       readFileSync(state.envFile, "utf8"),
-      "OFFGRID_WEB_PORT=8080\nOFFGRID_VERSION=1.2.3\n",
+      "DOMECK_WEB_PORT=8080\nDOMECK_VERSION=1.2.3\n",
     );
   });
 
   it("replaces an existing version and keeps the other lines", () => {
-    const state = withEnvFile("OFFGRID_VERSION=1.0.0\nTZ=UTC\n");
+    const state = withEnvFile("DOMECK_VERSION=1.0.0\nTZ=UTC\n");
 
     assert.equal(runScript(state, { body: RELEASE_JSON("v2.0.1") }).status, 0);
-    assert.equal(readFileSync(state.envFile, "utf8"), "OFFGRID_VERSION=2.0.1\nTZ=UTC\n");
+    assert.equal(readFileSync(state.envFile, "utf8"), "DOMECK_VERSION=2.0.1\nTZ=UTC\n");
   });
 
   it("reads the release repository from the env file", () => {
-    const state = withEnvFile("OFFGRID_RELEASE_REPOSITORY=example/fork\nOFFGRID_VERSION=\n");
+    const state = withEnvFile("DOMECK_RELEASE_REPOSITORY=example/fork\nDOMECK_VERSION=\n");
 
     assert.equal(runScript(state).status, 0);
     assert.match(readFileSync(state.argsFile, "utf8"), /repos\/example\/fork\/releases\/latest/);
   });
 
   it("falls back to the default release repository", () => {
-    const state = withEnvFile("OFFGRID_VERSION=\n");
+    const state = withEnvFile("DOMECK_VERSION=\n");
 
     assert.equal(runScript(state).status, 0);
-    assert.match(
-      readFileSync(state.argsFile, "utf8"),
-      /repos\/Wadowski\/off-grid\/releases\/latest/,
-    );
+    assert.match(readFileSync(state.argsFile, "utf8"), /repos\/Wadowski\/domeck\/releases\/latest/);
   });
 
   it("rejects the latest tag name and leaves the file unchanged", () => {
-    const content = "OFFGRID_VERSION=\n";
+    const content = "DOMECK_VERSION=\n";
     const state = withEnvFile(content);
 
     const result = runScript(state, { body: RELEASE_JSON("latest") });
@@ -119,7 +116,7 @@ describe("set-latest-version", () => {
   });
 
   it("rejects a release without a tag name", () => {
-    const content = "OFFGRID_VERSION=\n";
+    const content = "DOMECK_VERSION=\n";
     const state = withEnvFile(content);
 
     const result = runScript(state, { body: "{}" });
@@ -129,7 +126,7 @@ describe("set-latest-version", () => {
   });
 
   it("rejects a tag that is not a full version", () => {
-    const content = "OFFGRID_VERSION=\n";
+    const content = "DOMECK_VERSION=\n";
     const state = withEnvFile(content);
 
     assert.notEqual(runScript(state, { body: RELEASE_JSON("v1.2") }).status, 0);
@@ -137,19 +134,19 @@ describe("set-latest-version", () => {
   });
 
   it("fails without writing when the GitHub call fails", () => {
-    const content = "OFFGRID_VERSION=\n";
+    const content = "DOMECK_VERSION=\n";
     const state = withEnvFile(content);
 
     const result = runScript(state, { fail: true });
 
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /could not read the latest release of Wadowski\/off-grid/);
+    assert.match(result.stderr, /could not read the latest release of Wadowski\/domeck/);
     assert.equal(readFileSync(state.envFile, "utf8"), content);
   });
 
   it("rejects a release repository with extra path segments or a query without calling GitHub", () => {
-    for (const repository of ["Wadowski/off-grid/extra", "Wadowski/off-grid?per_page=1"]) {
-      const content = `OFFGRID_RELEASE_REPOSITORY=${repository}\nOFFGRID_VERSION=\n`;
+    for (const repository of ["Wadowski/domeck/extra", "Wadowski/domeck?per_page=1"]) {
+      const content = `DOMECK_RELEASE_REPOSITORY=${repository}\nDOMECK_VERSION=\n`;
       const state = withEnvFile(content);
 
       const result = runScript(state);
@@ -162,7 +159,7 @@ describe("set-latest-version", () => {
   });
 
   it("rejects an image owner that is not a single name without calling GitHub", () => {
-    const content = "OFFGRID_IMAGE_OWNER=wadowski/evil\nOFFGRID_VERSION=\n";
+    const content = "DOMECK_IMAGE_OWNER=wadowski/evil\nDOMECK_VERSION=\n";
     const state = withEnvFile(content);
 
     const result = runScript(state);
@@ -174,7 +171,7 @@ describe("set-latest-version", () => {
   });
 
   it("requires the --env-file argument", () => {
-    const state = withEnvFile("OFFGRID_VERSION=\n");
+    const state = withEnvFile("DOMECK_VERSION=\n");
 
     const result = runScript(state, { args: [] });
 

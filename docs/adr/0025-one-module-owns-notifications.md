@@ -8,7 +8,7 @@ Notices to a person were split across identity. Identity wrote the inbox row, ra
 
 [ADR 0002](0002-outbox-events-and-projections.md) and [ADR 0006](0006-modular-monolith.md) say modules talk only through versioned events, and one module owns each piece of data. A notice raised in a change must still be rolled back with that change.
 
-[OG-89](https://linear.app/offgridos/issue/OG-89/generic-notification-core-with-pluggable-channels) asks for a core that accepts a notice and delivers it through pluggable channels. Mobile and web push are planned.
+[OG-89](https://linear.app/domeck/issue/OG-89/generic-notification-core-with-pluggable-channels) asks for a core that accepts a notice and delivers it through pluggable channels. Mobile and web push are planned.
 
 ## Decision
 

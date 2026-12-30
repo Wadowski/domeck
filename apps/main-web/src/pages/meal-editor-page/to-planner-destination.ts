@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { foodMealSchema } from "@offgrid/contracts";
+import type { foodMealSchema } from "@domeck/contracts";
 import { PLANNER_PATH } from "../../food/constants.js";
 import type { PlannerAddWireState, PlannerMealPick } from "../../food/types.js";
 import type { EditorDestination } from "./types.js";

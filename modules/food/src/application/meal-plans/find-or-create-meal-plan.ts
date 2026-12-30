@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { isUniqueViolation } from "../../domain/is-unique-violation.js";
 import { findMealPlanByDate } from "../../infrastructure/meal-plans/find-meal-plan-by-date.js";
 import { insertMealPlan } from "../../infrastructure/meal-plans/insert-meal-plan.js";

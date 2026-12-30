@@ -1,6 +1,6 @@
 # Motion
 
-Motion in Offgrid is a set of design tokens in `packages/ui`, not a library. Every animated element reads its duration and easing from the tokens, and reduced motion is handled once, globally. Decision and trade-offs: [ADR 0045](adr/0045-motion-tokens-and-reduced-motion.md).
+Motion in Domeck is a set of design tokens in `packages/ui`, not a library. Every animated element reads its duration and easing from the tokens, and reduced motion is handled once, globally. Decision and trade-offs: [ADR 0045](adr/0045-motion-tokens-and-reduced-motion.md).
 
 ## Tokens
 

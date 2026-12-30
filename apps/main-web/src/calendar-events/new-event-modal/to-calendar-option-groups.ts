@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { SelectOptionGroup } from "@offgrid/ui";
+import type { SelectOptionGroup } from "@domeck/ui";
 import type { TitledCalendarSection } from "../../calendars/types.js";
 import type { FormatFamilyCalendar } from "./types.js";
 

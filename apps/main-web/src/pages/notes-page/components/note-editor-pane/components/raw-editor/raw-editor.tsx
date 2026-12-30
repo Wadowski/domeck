@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, Textarea, VisuallyHidden } from "@offgrid/ui";
-import { NOTE_CONTENT_MAX_LENGTH } from "@offgrid/contracts";
+import { Text, Textarea, VisuallyHidden } from "@domeck/ui";
+import { NOTE_CONTENT_MAX_LENGTH } from "@domeck/contracts";
 import type { RawEditorProps } from "./types.js";
 
 export const RawEditor = ({

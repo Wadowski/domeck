@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listItemCreatedV1, listItemRemovedV1, listItemUpdatedV1 } from "@offgrid/contracts";
-import { rawSqlExecutor, type ModuleTransaction } from "@offgrid/db";
-import { publishOwnedEvent } from "@offgrid/event-bus";
+import { listItemCreatedV1, listItemRemovedV1, listItemUpdatedV1 } from "@domeck/contracts";
+import { rawSqlExecutor, type ModuleTransaction } from "@domeck/db";
+import { publishOwnedEvent } from "@domeck/event-bus";
 import type { ListItemRecord } from "../types.js";
 
 const ownerOf = (item: ListItemRecord) => ({

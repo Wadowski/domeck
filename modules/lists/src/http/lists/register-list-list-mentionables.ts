@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listMentionableListSchema, listParamsSchema, listsRoutes } from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { listMentionableListSchema, listParamsSchema, listsRoutes } from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listListMentionables } from "../../application/mentions/list-list-mentionables.js";
 import type { ListsRouteContext } from "../../types.js";

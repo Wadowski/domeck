@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { TreeNode } from "@offgrid/ui";
+import type { TreeNode } from "@domeck/ui";
 import { FolderPickerCaption } from "./folder-picker-caption.js";
 import type { FolderPickerNode } from "../../../../types.js";
 

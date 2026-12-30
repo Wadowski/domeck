@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SegmentedControl, Text } from "@offgrid/ui";
+import { SegmentedControl, Text } from "@domeck/ui";
 import { listFormFieldStyle } from "../../styles.js";
 import type { ListTypeFieldProps } from "../../types.js";
 

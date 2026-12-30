@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Radio, Text, VisuallyHidden } from "@offgrid/ui";
+import { Radio, Text, VisuallyHidden } from "@domeck/ui";
 import { adminFieldsetStyle, adminOptionGridStyle } from "../../../admin-page/styles.js";
 import type { AdminRadioGroupProps } from "./types.js";
 

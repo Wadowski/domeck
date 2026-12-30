@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { groupSharedListsBySharer } from "../../domain/shares/group-shared-lists-by-sharer.js";
 import { findDirectoryEntries } from "../../infrastructure/shares/find-directory-entries.js";
 import { findLiveListsByIds } from "../../infrastructure/shares/find-live-lists-by-ids.js";

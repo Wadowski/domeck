@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { runAsActorContext } from "@offgrid/db";
-import type { ModuleDatabase } from "@offgrid/db";
+import { runAsActorContext } from "@domeck/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { parsePlanDate } from "../../domain/meal-plans/parse-plan-date.js";
 import { summarizeMemberNutrition } from "../../domain/nutrition/summarize-member-nutrition.js";
 import { findFoodNutrients } from "../../infrastructure/find-food-nutrients.js";

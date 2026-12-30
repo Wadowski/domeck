@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { fileListQuerySchema } from "@offgrid/contracts";
+import { fileListQuerySchema } from "@domeck/contracts";
 import { decodeCursor } from "../../domain/files/decode-cursor.js";
 import { isCursorForQuery } from "../../domain/files/is-cursor-for-query.js";
 

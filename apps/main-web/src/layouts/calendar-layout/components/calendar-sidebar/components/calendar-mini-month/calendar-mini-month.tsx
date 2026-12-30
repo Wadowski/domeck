@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text, VisuallyHidden } from "@offgrid/ui";
+import { Button, Text, VisuallyHidden } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import {
   addDays,

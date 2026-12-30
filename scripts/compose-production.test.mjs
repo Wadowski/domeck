@@ -13,18 +13,18 @@ const PRODUCTION = "infra/compose/docker-compose.production.yml";
 const DEV = "infra/compose/docker-compose.yml";
 const VERSION = "1.2.3";
 const NAMED_VOLUMES = [
-  "offgrid-db",
-  "offgrid-secrets",
-  "offgrid-files",
-  "offgrid-backups",
-  "offgrid-updater-state",
+  "domeck-db",
+  "domeck-secrets",
+  "domeck-files",
+  "domeck-backups",
+  "domeck-updater-state",
 ];
 const SOCKET = "/var/run/docker.sock";
 const IMAGE_SERVICES = ["server", "init", "web", "updater"];
 const SECRET_NAME = /(PASSWORD|SECRET|TOKEN|KEY)$/;
 
-const hostEnvironmentWithoutOffgrid = () =>
-  Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("OFFGRID_")));
+const hostEnvironmentWithoutDomeck = () =>
+  Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("DOMECK_")));
 
 const renderConfig = (file, environment) =>
   spawnSync("docker", ["compose", "-f", join(ROOT, file), "config", "--format", "json"], {
@@ -35,15 +35,15 @@ const renderConfig = (file, environment) =>
 
 const productionConfig = () => {
   const result = renderConfig(PRODUCTION, {
-    ...hostEnvironmentWithoutOffgrid(),
-    OFFGRID_VERSION: VERSION,
+    ...hostEnvironmentWithoutDomeck(),
+    DOMECK_VERSION: VERSION,
   });
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
 };
 
 const devConfig = () => {
-  const result = renderConfig(DEV, hostEnvironmentWithoutOffgrid());
+  const result = renderConfig(DEV, hostEnvironmentWithoutDomeck());
   assert.equal(result.status, 0, result.stderr);
   return JSON.parse(result.stdout);
 };
@@ -51,14 +51,14 @@ const devConfig = () => {
 const isSocketBind = (volume) => volume.type === "bind" && volume.target === SOCKET;
 
 describe("production compose file", () => {
-  it("fails fast when OFFGRID_VERSION is unset", () => {
-    const result = renderConfig(PRODUCTION, hostEnvironmentWithoutOffgrid());
+  it("fails fast when DOMECK_VERSION is unset", () => {
+    const result = renderConfig(PRODUCTION, hostEnvironmentWithoutDomeck());
 
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /OFFGRID_VERSION/);
+    assert.match(result.stderr, /DOMECK_VERSION/);
   });
 
-  it("renders with OFFGRID_VERSION set", () => {
+  it("renders with DOMECK_VERSION set", () => {
     assert.equal(typeof productionConfig().services, "object");
   });
 
@@ -85,7 +85,7 @@ describe("production compose file", () => {
     for (const name of IMAGE_SERVICES) {
       assert.match(
         services[name].image,
-        new RegExp(`^ghcr\\.io/wadowski/offgrid-[a-z-]+:${VERSION}$`),
+        new RegExp(`^ghcr\\.io/wadowski/domeck-[a-z-]+:${VERSION}$`),
       );
     }
     for (const service of Object.values(services)) {

@@ -5,7 +5,7 @@ import {
   mealPlanItemCreatedV1,
   mealPlanItemRemovedV1,
   mealPlanItemUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 
 export const SLEEP_WINDOW_STARTS_AT = "22:00";
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { normalizePassword } from "../../domain/password/normalize-password.js";
 import { findPasswordHash } from "../../infrastructure/credentials/find-password-hash.js";
 import { verifyPassword } from "../../infrastructure/credentials/verify-password.js";

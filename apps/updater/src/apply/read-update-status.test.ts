@@ -12,7 +12,7 @@ let folder: string;
 let statusFile: string;
 
 beforeEach(async () => {
-  folder = await mkdtemp(join(tmpdir(), "offgrid-read-status-"));
+  folder = await mkdtemp(join(tmpdir(), "domeck-read-status-"));
   statusFile = join(folder, "status.json");
 });
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton } from "@offgrid/ui";
+import { Skeleton } from "@domeck/ui";
 import { weekHeaderRowStyle } from "../../../week-grid/styles.js";
 import { WEEK_SKELETON_DAYS } from "../../constants.js";
 import { weekHeadCellStyle } from "./styles.js";

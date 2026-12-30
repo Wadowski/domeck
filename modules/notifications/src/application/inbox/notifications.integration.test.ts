@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { NotificationCategory } from "@offgrid/contracts";
+import type { NotificationCategory } from "@domeck/contracts";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { startNotificationsTestDatabase } from "../../../test/start-notifications-test-database.js";
 import type { NotificationsTestDatabase } from "../../../test/types.js";

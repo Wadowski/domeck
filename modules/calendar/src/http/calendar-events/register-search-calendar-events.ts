@@ -1,11 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import {
-  calendarEventSearchQuerySchema,
-  calendarEventSearchResultSchema,
-} from "@offgrid/contracts";
-import { sendError, sendValidationFailed, withUser } from "@offgrid/http";
+import { calendarEventSearchQuerySchema, calendarEventSearchResultSchema } from "@domeck/contracts";
+import { sendError, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { searchCalendarEvents } from "../../application/calendar-events/search-calendar-events.js";
 import { eventSearchCursorMatchesOrder } from "../../domain/event-search-cursor-matches-order.js";

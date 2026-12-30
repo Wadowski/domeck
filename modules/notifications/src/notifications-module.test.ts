@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { passwordChangedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventBus } from "@offgrid/event-bus";
-import type { Logger } from "@offgrid/observability";
+import { passwordChangedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventBus } from "@domeck/event-bus";
+import type { Logger } from "@domeck/observability";
 import { describe, expect, it, vi } from "vitest";
 import { REALTIME_WORKER_NAME } from "./constants.js";
 import { createNotificationsModule } from "./notifications-module.js";

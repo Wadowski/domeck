@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Select, Text, TextField } from "@offgrid/ui";
+import { Select, Text, TextField } from "@domeck/ui";
 import { formatPlanDate } from "../../../../food/format-plan-date.js";
 import { dayFieldStyle, fullRowDayFieldStyle } from "./styles.js";
 import { toFieldsStyle } from "./to-fields-style.js";

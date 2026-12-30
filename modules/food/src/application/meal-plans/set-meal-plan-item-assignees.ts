@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { runAsActorContext } from "@offgrid/db";
-import type { ModuleDatabase } from "@offgrid/db";
+import { runAsActorContext } from "@domeck/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { publishMealPlanItemUpdated } from "../../events/meal-plans/publish-meal-plan-item-updated.js";
 import { bumpMealPlanItemVersion } from "../../infrastructure/meal-plans/bump-meal-plan-item-version.js";
 import { replaceMealPlanItemAssignees } from "../../infrastructure/meal-plans/replace-meal-plan-item-assignees.js";

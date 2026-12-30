@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { linkableKinds, type LinkableEntityType } from "@offgrid/contracts";
+import { linkableKinds, type LinkableEntityType } from "@domeck/contracts";
 import { LINK_PICKER_TARGET_TYPE_ORDER } from "./constants.js";
 import type { LinkPickerTargetType } from "./types.js";
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
 import { MEAL_PLAN_MODULE } from "../../domain/meal-plan-calendar.js";
 import { MEAL_PLAN_SOURCE_TYPE } from "../../domain/meal-plan-source.js";
 import { insertEvent } from "../../infrastructure/calendar-events/insert-event.js";

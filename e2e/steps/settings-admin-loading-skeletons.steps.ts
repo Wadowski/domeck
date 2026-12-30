@@ -110,7 +110,7 @@ When("the version finishes loading", async ({ page }) => {
 });
 
 Then("the settings page shows the running version", async ({ page }) => {
-  await expect(page.getByTestId("settings-version")).toContainText("Offgrid version");
+  await expect(page.getByTestId("settings-version")).toContainText("Domeck version");
 });
 
 Then("the admin page shows the admin skeleton", async ({ page }) => {

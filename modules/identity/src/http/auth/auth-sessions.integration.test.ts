@@ -27,7 +27,7 @@ const CLIENT_HEADERS = { [CLIENT_REQUEST_HEADER]: "1" };
 
 const refreshCookieOf = (setCookie: string | string[] | undefined): string => {
   const header = Array.isArray(setCookie) ? setCookie.join(";") : (setCookie ?? "");
-  const match = /offgrid_refresh=([A-Za-z0-9_-]+)/.exec(header);
+  const match = /domeck_refresh=([A-Za-z0-9_-]+)/.exec(header);
   if (match?.[1] === undefined) {
     throw new Error("no refresh cookie in response");
   }
@@ -76,7 +76,7 @@ describe("sign-in, refresh and sign-out routes", { timeout: 60_000 }, () => {
     app.inject({
       method: "POST",
       url: "/api/auth/refresh",
-      headers: { ...CLIENT_HEADERS, cookie: `offgrid_refresh=${refreshToken}` },
+      headers: { ...CLIENT_HEADERS, cookie: `domeck_refresh=${refreshToken}` },
     });
 
   it("signs in with the right password and sets the refresh cookie", async () => {
@@ -87,7 +87,7 @@ describe("sign-in, refresh and sign-out routes", { timeout: 60_000 }, () => {
       user: { email: ANNA.email, instanceRole: "admin" },
       accessToken: expect.any(String),
     });
-    expect(response.headers["set-cookie"]).toMatch(/offgrid_refresh=.+; HttpOnly; SameSite=Strict/);
+    expect(response.headers["set-cookie"]).toMatch(/domeck_refresh=.+; HttpOnly; SameSite=Strict/);
   });
 
   it("gives the same generic error for a wrong password and an unknown email", async () => {
@@ -146,7 +146,7 @@ describe("sign-in, refresh and sign-out routes", { timeout: 60_000 }, () => {
     const response = await app.inject({
       method: "POST",
       url: "/api/auth/refresh",
-      headers: { cookie: `offgrid_refresh=${token}` },
+      headers: { cookie: `domeck_refresh=${token}` },
     });
 
     expect(response.statusCode).toBe(403);
@@ -159,12 +159,12 @@ describe("sign-in, refresh and sign-out routes", { timeout: 60_000 }, () => {
     const signOut = await app.inject({
       method: "POST",
       url: "/api/auth/sign-out",
-      headers: { ...CLIENT_HEADERS, cookie: `offgrid_refresh=${token}` },
+      headers: { ...CLIENT_HEADERS, cookie: `domeck_refresh=${token}` },
     });
     const refresh = await postRefresh(token);
 
     expect(signOut.statusCode).toBe(204);
-    expect(signOut.headers["set-cookie"]).toMatch(/^offgrid_refresh=;.*Expires=Thu, 01 Jan 1970/);
+    expect(signOut.headers["set-cookie"]).toMatch(/^domeck_refresh=;.*Expires=Thu, 01 Jan 1970/);
     expect(refresh.statusCode).toBe(401);
     expect(refresh.json()).toMatchObject({ code: "SESSION_ENDED" });
   });

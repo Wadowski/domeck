@@ -30,4 +30,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION relations.reverse_link_exists(text, uuid, text, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION relations.reverse_link_exists(text, uuid, text, uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION relations.reverse_link_exists(text, uuid, text, uuid) TO domeck_app;

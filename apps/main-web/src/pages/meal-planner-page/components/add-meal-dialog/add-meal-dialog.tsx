@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FOOD_PLAN_DEFAULT_START_TIMES } from "@offgrid/contracts";
-import { Button, Dialog, MaterialIcon, SegmentedControl, Text } from "@offgrid/ui";
+import { FOOD_PLAN_DEFAULT_START_TIMES } from "@domeck/contracts";
+import { Button, Dialog, MaterialIcon, SegmentedControl, Text } from "@domeck/ui";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { isPlanEntryComplete } from "../../../../food/is-plan-entry-complete.js";

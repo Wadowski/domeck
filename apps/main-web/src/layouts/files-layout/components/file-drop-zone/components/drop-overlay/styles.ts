@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { CSSProperties } from "react";
-import { cssVar, tokens } from "@offgrid/ui";
+import { cssVar, tokens } from "@domeck/ui";
 
 export const dropOverlayLayerStyle: CSSProperties = {
   position: "absolute",

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
-import { displayNameSchema } from "@offgrid/contracts";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
+import { displayNameSchema } from "@domeck/contracts";
 import { ACCESS_TOKEN_BYTES, USER_ACCOUNT_MODEL } from "../../constants.js";
 import { emailSchema } from "../../domain/email/email-schema.js";
 import { normalizeEmail } from "../../domain/email/normalize-email.js";

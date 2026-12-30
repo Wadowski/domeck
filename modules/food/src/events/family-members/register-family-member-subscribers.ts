@@ -5,12 +5,12 @@ import {
   familyMemberSyncedV1,
   userProfileSyncedV1,
   userTimeZoneUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   familyMemberRoleSubscriptionOf,
   familyMembershipSubscriptionOf,
-} from "@offgrid/family-projection";
-import { userNameSubscriptionsOf, userNameChangeOf } from "@offgrid/user-projection";
+} from "@domeck/family-projection";
+import { userNameSubscriptionsOf, userNameChangeOf } from "@domeck/user-projection";
 import type { FoodSubscriberContext } from "../../types.js";
 import { applyFoodUserNameChange } from "./apply-food-user-name-change.js";
 import { familyMemberRoleHandler } from "./family-member-role-handler.js";

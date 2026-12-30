@@ -8,7 +8,7 @@ CREATE TABLE lists.family_membership (
   is_member      boolean NOT NULL,
   PRIMARY KEY (family_id, user_id)
 );
-SELECT public.offgrid_declare_scope('lists', 'family_membership', 'family');
+SELECT public.domeck_declare_scope('lists', 'family_membership', 'family');
 
 CREATE POLICY family_membership_own_rows ON lists.family_membership
   FOR SELECT
@@ -25,7 +25,7 @@ CREATE FUNCTION lists.is_family_member(p_family_id uuid) RETURNS boolean
     );
   $fn$;
 REVOKE ALL ON FUNCTION lists.is_family_member(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION lists.is_family_member(uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION lists.is_family_member(uuid) TO domeck_app;
 
 CREATE TABLE lists.list (
   list_id    uuid        PRIMARY KEY,
@@ -40,7 +40,7 @@ CREATE TABLE lists.list (
   updated_at timestamptz NOT NULL DEFAULT now(),
   deleted_at timestamptz
 );
-SELECT public.offgrid_declare_scope('lists', 'list', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'list', 'family-or-user');
 CREATE INDEX list_list_idx ON lists.list (owner_id, archived, updated_at DESC)
   WHERE deleted_at IS NULL;
 CREATE INDEX list_deleted_at_idx ON lists.list (deleted_at) WHERE deleted_at IS NOT NULL;

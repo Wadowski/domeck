@@ -5,7 +5,7 @@ import type {
   EmailCodeRequest,
   PasswordRecoveryRequest,
   PasswordResetRequest,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import {
   accountCreatedSchema,
   accountProfileSchema,
@@ -17,7 +17,7 @@ import {
   sessionAccessSchema,
   sessionListSchema,
   signedInSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { CLIENT_REQUEST_HEADERS } from "./constants.js";
 import type {
   ApiClient,

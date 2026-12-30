@@ -1,4 +1,4 @@
-# @offgrid/contracts
+# @domeck/contracts
 
 Purpose: shared zod schemas, event definitions and OpenAPI.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.
@@ -28,7 +28,7 @@ pnpm gen:openapi      # regenerate openapi.json
 pnpm check:contracts  # fail on a changed or removed released event, or a stale openapi.json
 ```
 
-`check:contracts` allows new events. To record an event that was added since the snapshot, run `pnpm --filter @offgrid/contracts check:contracts -- --update` (the `--update` flag is passed through to the script). It never rewrites an existing entry.
+`check:contracts` allows new events. To record an event that was added since the snapshot, run `pnpm --filter @domeck/contracts check:contracts -- --update` (the `--update` flag is passed through to the script). It never rewrites an existing entry.
 
 ## Rules
 

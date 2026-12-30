@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { foodMealPlanAssigneeInputsSchema } from "@offgrid/contracts";
+import { foodMealPlanAssigneeInputsSchema } from "@domeck/contracts";
 import type { AssigneeRequest, AssigneeSelection } from "./types.js";
 
 export const toAssigneeRequests = (selection: AssigneeSelection): AssigneeRequest[] | undefined => {

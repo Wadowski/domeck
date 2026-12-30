@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MultiSelect } from "@offgrid/ui";
+import { MultiSelect } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { calendarAccentColor } from "../../../../calendars/calendar-accents.js";
 import { useCollapsibleCalendarSections } from "../../../../calendars/use-collapsible-calendar-sections.js";

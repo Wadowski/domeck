@@ -19,10 +19,10 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY . .
 ARG VITE_API_ORIGIN=""
 ENV VITE_API_ORIGIN=${VITE_API_ORIGIN}
-RUN pnpm --filter @offgrid/main-web build
+RUN pnpm --filter @domeck/main-web build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
-ARG OFFGRID_VERSION=dev
-LABEL org.opencontainers.image.version=${OFFGRID_VERSION}
+ARG DOMECK_VERSION=dev
+LABEL org.opencontainers.image.version=${DOMECK_VERSION}
 COPY apps/main-web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/apps/main-web/dist /usr/share/nginx/html

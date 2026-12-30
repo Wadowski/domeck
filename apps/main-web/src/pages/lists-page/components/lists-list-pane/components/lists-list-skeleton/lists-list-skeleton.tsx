@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ListPaneSkeleton } from "@offgrid/ui";
+import { ListPaneSkeleton } from "@domeck/ui";
 import { LISTS_LIST_SKELETON_COUNT } from "../../../../../../lists/constants.js";
 
 export const ListsListSkeleton = () => (

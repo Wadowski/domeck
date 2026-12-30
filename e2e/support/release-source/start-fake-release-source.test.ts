@@ -63,7 +63,7 @@ describe("startFakeReleaseSource", () => {
   });
 
   it("answers the latest release with the latest version and its manifest asset", async () => {
-    const reply = await request("/repos/offgrid-e2e/offgrid/releases/latest");
+    const reply = await request("/repos/domeck-e2e/domeck/releases/latest");
 
     expect(reply.status).toBe(200);
     expect(JSON.parse(reply.text)).toEqual({
@@ -73,9 +73,9 @@ describe("startFakeReleaseSource", () => {
   });
 
   it("answers a tagged release and serves its manifest through the asset id", async () => {
-    const release = await request("/repos/offgrid-e2e/offgrid/releases/tags/v1.1.0");
+    const release = await request("/repos/domeck-e2e/domeck/releases/tags/v1.1.0");
     const assetId = (JSON.parse(release.text) as { assets: { id: number }[] }).assets[0]?.id;
-    const asset = await request(`/repos/offgrid-e2e/offgrid/releases/assets/${assetId}`);
+    const asset = await request(`/repos/domeck-e2e/domeck/releases/assets/${assetId}`);
 
     expect(asset.text).toBe('{"version":"1.1.0"}');
   });
@@ -83,21 +83,21 @@ describe("startFakeReleaseSource", () => {
   it("follows a change of the latest version written to the folder", async () => {
     writeFileSync(join(directory, "latest-version"), "1.1.0");
 
-    const reply = await request("/offgrid-e2e/offgrid/releases/latest/download/SHA256SUMS");
+    const reply = await request("/domeck-e2e/domeck/releases/latest/download/SHA256SUMS");
 
     expect(reply.text).toBe("sums 1.1.0");
   });
 
   it("serves a file of a pinned version for the install script", async () => {
-    const reply = await request("/offgrid-e2e/offgrid/releases/download/v1.2.0/SHA256SUMS");
+    const reply = await request("/domeck-e2e/domeck/releases/download/v1.2.0/SHA256SUMS");
 
     expect(reply).toEqual({ status: 200, text: "sums 1.2.0" });
   });
 
   it("refuses every other path and file name", async () => {
     const unknownPath = await request("/anything/else");
-    const unknownFile = await request("/offgrid-e2e/offgrid/releases/latest/download/secret.txt");
-    const unknownVersion = await request("/repos/offgrid-e2e/offgrid/releases/tags/v9.9.9");
+    const unknownFile = await request("/domeck-e2e/domeck/releases/latest/download/secret.txt");
+    const unknownVersion = await request("/repos/domeck-e2e/domeck/releases/tags/v9.9.9");
 
     expect([unknownPath.status, unknownFile.status, unknownVersion.status]).toEqual([
       404, 404, 404,
@@ -105,13 +105,13 @@ describe("startFakeReleaseSource", () => {
   });
 
   it("logs every request with its host and status", async () => {
-    await request("/repos/offgrid-e2e/offgrid/releases/latest");
+    await request("/repos/domeck-e2e/domeck/releases/latest");
     await request("/anything/else");
 
     const log = await readReleaseRequestLog(directory);
 
     expect(log.map((entry) => [entry.path, entry.status])).toEqual([
-      ["/repos/offgrid-e2e/offgrid/releases/latest", 200],
+      ["/repos/domeck-e2e/domeck/releases/latest", 200],
       ["/anything/else", 404],
     ]);
     expect(log.every((entry) => entry.host === `127.0.0.1:${source?.port}`)).toBe(true);

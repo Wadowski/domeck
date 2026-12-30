@@ -7,7 +7,7 @@ import {
   FILE_TABLE_ACTIONS_WIDTH_BY_VARIANT,
   FILE_TABLE_COLUMNS_BY_VARIANT,
   tokens,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import type { CSSProperties } from "react";
 
 const trashWidthOf = (key: "modified" | "size"): string =>

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { restoredName } from "../../domain/trash/restored-name.js";
 import { splitFileName } from "../../domain/trash/split-file-name.js";
 import { findSiblingNamesWithStem } from "../../infrastructure/trash/find-sibling-names-with-stem.js";

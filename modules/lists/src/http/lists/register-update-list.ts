@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listParamsSchema, listSchema, updateListRequestSchema } from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { listParamsSchema, listSchema, updateListRequestSchema } from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { updateList } from "../../application/update-list.js";
 import { VersionConflictError } from "../../application/errors/version-conflict-error.js";

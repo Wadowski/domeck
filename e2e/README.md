@@ -21,16 +21,16 @@ Run from the repo root. Each run brings up its own compose stack and tears it do
 - `pnpm e2e` runs every scenario except `@wip`, against a fresh stack.
 - `pnpm e2e:smoke` runs the `@smoke` scenarios.
 - `pnpm e2e:wip` runs scenarios still being built.
-- `pnpm --filter @offgrid/e2e e2e:shuffle:calendar` runs the calendar scenarios in a shuffled order and prints the seed. Set `E2E_SHUFFLE_SEED=<seed>` to repeat an order. The `e2e-shuffle-calendar` CI job runs it on pushes to main and on pull requests that touch `e2e/`; it is not a required check.
+- `pnpm --filter @domeck/e2e e2e:shuffle:calendar` runs the calendar scenarios in a shuffled order and prints the seed. Set `E2E_SHUFFLE_SEED=<seed>` to repeat an order. The `e2e-shuffle-calendar` CI job runs it on pushes to main and on pull requests that touch `e2e/`; it is not a required check.
 - `pnpm lint:features` checks the feature files with gherkin-lint.
-- `pnpm --filter @offgrid/e2e test` runs the unit tests of the harness and factories.
+- `pnpm --filter @domeck/e2e test` runs the unit tests of the harness and factories.
 
 The stack is `infra/compose/docker-compose.yml`, limited to the `db`, `init` and `server` services. Each run uses a unique compose project name, so runs do not share containers or data.
 
 ### Environment
 
 - `E2E_SERVER_PORT` is the host port the stack publishes the server on (default `3000`). Set it when another stack already uses 3000, for example `E2E_SERVER_PORT=3100 pnpm e2e`.
-- `OFFGRID_FILES_MAX_UPLOAD_BYTES` sets the upload limit of the e2e server (default `1048576`, 1 MiB, set in `infra/compose/docker-compose.e2e.yml`). Set it to choose another limit for the upload scenarios.
+- `DOMECK_FILES_MAX_UPLOAD_BYTES` sets the upload limit of the e2e server (default `1048576`, 1 MiB, set in `infra/compose/docker-compose.e2e.yml`). Set it to choose another limit for the upload scenarios.
 - `BASE_URL` overrides the URL the tests target (default `http://127.0.0.1:<E2E_SERVER_PORT>`).
 - The e2e stack builds the server from the same `runtime` image as production. It has no test-only routes or switches.
 - `E2E_RELEASE_SOURCE_PORT` (default `18443`) and `E2E_REGISTRY_PORT` (default `5000`) are the host ports of the fake release source and the local image registry.
@@ -44,7 +44,7 @@ E2E_REUSE_STACK=1 pnpm e2e:smoke
 pnpm e2e:stack:down
 ```
 
-Manual commands use the project name `offgrid-e2e-local` and the `E2E_SERVER_PORT` port.
+Manual commands use the project name `domeck-e2e-local` and the `E2E_SERVER_PORT` port.
 
 ## Update and install scenarios
 

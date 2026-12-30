@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { AnyEventDefinition } from "@offgrid/contracts";
-import { currentTraceId, resolveTraceId } from "@offgrid/observability";
+import type { AnyEventDefinition } from "@domeck/contracts";
+import { currentTraceId, resolveTraceId } from "@domeck/observability";
 import { publish } from "./publish.js";
 import type { EventOwner, SqlExecutor } from "./types.js";
 

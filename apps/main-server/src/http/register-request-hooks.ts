@@ -3,7 +3,7 @@
 
 import type { FastifyInstance } from "fastify";
 import type { IdentityResolver, ServerRuntime } from "../types.js";
-import { resolveTraceId, runWithTrace } from "@offgrid/observability";
+import { resolveTraceId, runWithTrace } from "@domeck/observability";
 import { routeOf } from "./route-of.js";
 
 export const registerRequestHooks = (

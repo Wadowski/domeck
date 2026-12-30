@@ -11,11 +11,11 @@ The architecture handoff for the initial implementation asks for links from note
 
 Notes are owned by one user or one family ([ADR 0053](0053-notes-module.md)). A note can be trashed, restored, moved between owners and shared with one other user ([ADR 0054](0054-note-sharing.md)). A note can also be in a folder, and a folder can be trashed with its children hidden through the ancestor chain ([ADR 0053](0053-notes-module.md) sections 3 and 4). A link to a note has to follow all of those rules. The rule for folders is the hard part, and [ADR 0056](0056-note-folder-events-for-link-visibility.md) decides it.
 
-Notes publish events with no content, tags or folder name ([ADR 0053](0053-notes-module.md) section 6). This ADR relies on the target payloads of those events. [OG-227](https://linear.app/offgridos/issue/OG-227) fixes them in `packages/contracts`, so a later payload change needs its own ADR.
+Notes publish events with no content, tags or folder name ([ADR 0053](0053-notes-module.md) section 6). This ADR relies on the target payloads of those events. [OG-227](https://linear.app/domeck/issue/OG-227) fixes them in `packages/contracts`, so a later payload change needs its own ADR.
 
 This ADR decides the link rules for notes. It does not decide the notes events, the share events, or the folder events. Those are in [ADR 0053](0053-notes-module.md), [ADR 0054](0054-note-sharing.md) and [ADR 0056](0056-note-folder-events-for-link-visibility.md).
 
-Out of scope: any code, contract, migration or UI; the feature scenarios ([OG-226](https://linear.app/offgridos/issue/OG-226)); the projection and link API ([OG-239](https://linear.app/offgridos/issue/OG-239)); the web links UI ([OG-252](https://linear.app/offgridos/issue/OG-252)); the "Set a time" UI ([OG-254](https://linear.app/offgridos/issue/OG-254)); and mentions ([OG-234](https://linear.app/offgridos/issue/OG-234)).
+Out of scope: any code, contract, migration or UI; the feature scenarios ([OG-226](https://linear.app/domeck/issue/OG-226)); the projection and link API ([OG-239](https://linear.app/domeck/issue/OG-239)); the web links UI ([OG-252](https://linear.app/domeck/issue/OG-252)); the "Set a time" UI ([OG-254](https://linear.app/domeck/issue/OG-254)); and mentions ([OG-234](https://linear.app/domeck/issue/OG-234)).
 
 ## Decision
 
@@ -49,7 +49,7 @@ A second projection holds the shares, `relations.linkable_note_share`, one row p
 
 This replaces the "guest-style projection" that [ADR 0054](0054-note-sharing.md) section 6 names as a promise for relations. It is a separate table because a share has a second key, the sharee, and the note projection has one key.
 
-The projections are written only by the relations subscribers ([ADR 0013](0013-projections-for-other-modules-only.md)). Their tables are migrated by the work of [OG-239](https://linear.app/offgridos/issue/OG-239), which uses the `new-migration` skill. No new event and no contract change is made by this ADR.
+The projections are written only by the relations subscribers ([ADR 0013](0013-projections-for-other-modules-only.md)). Their tables are migrated by the work of [OG-239](https://linear.app/domeck/issue/OG-239), which uses the `new-migration` skill. No new event and no contract change is made by this ADR.
 
 We chose this because a note needs three fields that calendar does not have, `folder_id`, `deleted_at` and a sharee key. Widening `relations.linkable_entity` with nullable note-only columns would give every calendar row unused columns. Rejected alternatives: a copy of the whole note row, which would copy the content and the tags that a link does not need; a separate projection per link type, which is what the generic table avoids.
 
@@ -107,8 +107,8 @@ Anyone allowed to create a link with a note end may delete any link with that en
 
 Two known gaps follow from this rule:
 
-- A link that a sharee made to a file of their own is hidden from the note owner, because the owner cannot see the file end ([ADR 0049](0049-files-as-linkable-entities.md) section 3). The sharee still sees it. The owner cannot remove it, and [OG-239](https://linear.app/offgridos/issue/OG-239) decides how such rows are cleaned up.
-- A revoked share hides the sharee's links at once, and the rows stay. Their cleanup is part of [OG-239](https://linear.app/offgridos/issue/OG-239).
+- A link that a sharee made to a file of their own is hidden from the note owner, because the owner cannot see the file end ([ADR 0049](0049-files-as-linkable-entities.md) section 3). The sharee still sees it. The owner cannot remove it, and [OG-239](https://linear.app/domeck/issue/OG-239) decides how such rows are cleaned up.
+- A revoked share hides the sharee's links at once, and the rows stay. Their cleanup is part of [OG-239](https://linear.app/domeck/issue/OG-239).
 
 We chose "edit sharees may link" because a link changes the linked items of a note. A view sharee should not change that without write access. Rejected alternatives: view sharees may link, which lets a reader change the note's linked items; only the creator may delete, which leaves the owner unable to remove a sharee's link to their own note.
 
@@ -119,7 +119,7 @@ Links with a note end are allowed for two pairs:
 - note and file, including a folder end, under [ADR 0049](0049-files-as-linkable-entities.md);
 - note and calendar event.
 
-`linkableEntityTypeSchema` in `packages/contracts` gains `note`. That change is part of [OG-239](https://linear.app/offgridos/issue/OG-239) and the contracts work. Zod refuses a note-to-note link at the boundary. Note-to-note links, links to lists and mentions are out of scope. A folder of notes is not a link end: the folder appears only in the rules of Decision 2, never as the end of a link. Mentions are decided in [OG-234](https://linear.app/offgridos/issue/OG-234).
+`linkableEntityTypeSchema` in `packages/contracts` gains `note`. That change is part of [OG-239](https://linear.app/domeck/issue/OG-239) and the contracts work. Zod refuses a note-to-note link at the boundary. Note-to-note links, links to lists and mentions are out of scope. A folder of notes is not a link end: the folder appears only in the rules of Decision 2, never as the end of a link. Mentions are decided in [OG-234](https://linear.app/domeck/issue/OG-234).
 
 The "N backlinks" chip on a note is the count of visible links returned by the list API. It stores nothing extra.
 
@@ -127,7 +127,7 @@ The "N backlinks" chip on a note is the count of visible links returned by the l
 
 Setting a time for a note creates a calendar event and links it to the note. The owner of this step is the web app (`apps/main-web`), as the client that orchestrates it. It calls the calendar create-event API, then `POST /api/links` with the new event id and the note id.
 
-These two calls are not one database transaction. A module touches only its own schema and calls no other module ([CLAUDE.md](../../CLAUDE.md) non-negotiables), and main-server only wires modules. "One user action" means one save in the dialog. If the link step fails, the event stays, and the UI shows a retry ([OG-254](https://linear.app/offgridos/issue/OG-254)). A retry is safe, because `POST /api/links` returns `200` for a pair that already exists ([ADR 0031](0031-cross-entity-links.md)).
+These two calls are not one database transaction. A module touches only its own schema and calls no other module ([CLAUDE.md](../../CLAUDE.md) non-negotiables), and main-server only wires modules. "One user action" means one save in the dialog. If the link step fails, the event stays, and the UI shows a retry ([OG-254](https://linear.app/domeck/issue/OG-254)). A retry is safe, because `POST /api/links` returns `200` for a pair that already exists ([ADR 0031](0031-cross-entity-links.md)).
 
 The calendar that receives the event is the note owner's calendar for a personal or family note. For an `edit` sharee it is the sharee's own calendar, because the note owner's calendar is not theirs.
 
@@ -148,10 +148,10 @@ Titles are personal data. They are carried in the projection and in the link lis
 - Harder: sharee visibility is not exactly the owner's view. Decision 3b leaves two gaps (a sharee's file link hidden from the owner; revoked-share rows), recorded above.
 - Consequence: a permanent removal deletes the owner's links to the note. Links by other people stay hidden until their creator deletes them.
 - Consequence: the notes events need the payloads of [ADR 0053](0053-notes-module.md) section 6, and the share events need [ADR 0054](0054-note-sharing.md) section 6. A later payload change needs its own ADR.
-- Follow-up ([OG-226](https://linear.app/offgridos/issue/OG-226)): feature scenarios for a note link, trash and restore, sharee visibility and the 403 and 404 cases.
-- Follow-up ([OG-239](https://linear.app/offgridos/issue/OG-239)): the two note projections and the folder projection of [ADR 0056](0056-note-folder-events-for-link-visibility.md), their migrations, the `note` type in the link schema and the constraint on `cross_entity_link`, the chain walk, the RLS widening of Decision 3b, cleanup of rows left by a revoked share or a sharee's file link, and tests (trash hides and restore shows; a view sharee lists only; a share removal hides; a late create or update after a tombstone is ignored; replay and idempotency by source version; a cross-owner move deletes links).
-- Follow-up ([OG-252](https://linear.app/offgridos/issue/OG-252)): the web links UI and the backlinks chip. Follow-up ([OG-254](https://linear.app/offgridos/issue/OG-254)): "Set a time" in the web app.
-- Follow-up: the notes events and the share events must be published with the payloads named here, under [OG-227](https://linear.app/offgridos/issue/OG-227).
+- Follow-up ([OG-226](https://linear.app/domeck/issue/OG-226)): feature scenarios for a note link, trash and restore, sharee visibility and the 403 and 404 cases.
+- Follow-up ([OG-239](https://linear.app/domeck/issue/OG-239)): the two note projections and the folder projection of [ADR 0056](0056-note-folder-events-for-link-visibility.md), their migrations, the `note` type in the link schema and the constraint on `cross_entity_link`, the chain walk, the RLS widening of Decision 3b, cleanup of rows left by a revoked share or a sharee's file link, and tests (trash hides and restore shows; a view sharee lists only; a share removal hides; a late create or update after a tombstone is ignored; replay and idempotency by source version; a cross-owner move deletes links).
+- Follow-up ([OG-252](https://linear.app/domeck/issue/OG-252)): the web links UI and the backlinks chip. Follow-up ([OG-254](https://linear.app/domeck/issue/OG-254)): "Set a time" in the web app.
+- Follow-up: the notes events and the share events must be published with the payloads named here, under [OG-227](https://linear.app/domeck/issue/OG-227).
 
 ## Links
 

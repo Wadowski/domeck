@@ -20,7 +20,7 @@ describe("directoryKindOf", () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "offgrid-directory-kind-"));
+    root = mkdtempSync(join(tmpdir(), "domeck-directory-kind-"));
   });
 
   afterEach(() => {

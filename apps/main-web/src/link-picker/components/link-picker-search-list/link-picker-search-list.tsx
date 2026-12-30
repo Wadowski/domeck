@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, cssVar } from "@offgrid/ui";
+import { MaterialIcon, cssVar } from "@domeck/ui";
 import { LINK_PICKER_ROW_ICON_SIZE } from "../../constants.js";
 import { LinkPickerStatus } from "../link-picker-status/link-picker-status.js";
 import { LinkPickerRow } from "../link-picker-row/link-picker-row.js";

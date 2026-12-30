@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { StreamSignal } from "@offgrid/contracts";
-import type { Logger } from "@offgrid/observability";
+import type { StreamSignal } from "@domeck/contracts";
+import type { Logger } from "@domeck/observability";
 import type {
   ListedNotification,
   NoticeSubscriber,

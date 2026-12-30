@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
+import { Button, MaterialIcon, Text, VisuallyHidden } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useRouteMotionNavigate } from "../../route-transitions/use-route-motion-navigate.js";
@@ -22,7 +22,7 @@ import { useIsCompact } from "../../media/use-is-compact.js";
 import { useIsNarrow } from "../../media/use-is-narrow.js";
 import { useMediaQuery } from "../../media/use-media-query.js";
 import { useSession } from "../../session/use-session.js";
-import type { CalendarViewKind } from "@offgrid/contracts";
+import type { CalendarViewKind } from "@domeck/contracts";
 import { AgendaList } from "./components/agenda-list/agenda-list.js";
 import { CalendarMultiSelect } from "./components/calendar-multi-select/calendar-multi-select.js";
 import { CalendarViewSkeleton } from "./components/calendar-view-skeleton/calendar-view-skeleton.js";

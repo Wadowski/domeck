@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
+import { Button, cssVar, MaterialIcon, Text, VisuallyHidden } from "@domeck/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toPreviewKind } from "../../to-preview-kind.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { errorResponseSchema } from "@offgrid/contracts";
+import { errorResponseSchema } from "@domeck/contracts";
 import { ApiError } from "./api-error.js";
 
 export const toApiError = async (response: Response): Promise<ApiError> => {

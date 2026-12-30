@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
-import { listShareTargetListQuerySchema, listShareTargetListSchema } from "@offgrid/contracts";
-import { sendError, sendValidationFailed, withUser } from "@offgrid/http";
+import { listShareTargetListQuerySchema, listShareTargetListSchema } from "@domeck/contracts";
+import { sendError, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { listListShareTargets } from "../../application/shares/list-share-targets.js";
 import { INVALID_CURSOR_MESSAGE } from "../../constants.js";

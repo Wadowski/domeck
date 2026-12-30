@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, cssVar, MaterialIcon } from "@offgrid/ui";
+import { Button, cssVar, MaterialIcon } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import { versionRowActionsStyle } from "./styles.js";
 import type { VersionRowActionsProps } from "./types.js";

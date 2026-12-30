@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { findEvent } from "../../infrastructure/calendar-events/find-event.js";
 import { deleteEventGuest } from "../../infrastructure/event-guests/delete-event-guest.js";
 import { EventGuestWriteDeniedError } from "../errors/event-guest-write-denied-error.js";

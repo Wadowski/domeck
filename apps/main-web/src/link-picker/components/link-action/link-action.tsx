@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, Text } from "@offgrid/ui";
+import { Button, MaterialIcon, Text } from "@domeck/ui";
 import { useRef, useState } from "react";
 import { LinkPicker } from "../../link-picker.js";
 import { linkActionIconColor, linkActionTextStyle } from "./styles.js";

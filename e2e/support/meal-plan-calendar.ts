@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarEventListSchema } from "@offgrid/contracts";
+import { calendarEventListSchema } from "@domeck/contracts";
 import { listEventsOf } from "./factories/calendar-events.js";
 import { listCalendars } from "./factories/calendar.js";
 import { eventually } from "./eventually.js";

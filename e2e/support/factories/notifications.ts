@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarEventSchema } from "@offgrid/contracts";
+import { calendarEventSchema } from "@domeck/contracts";
 import { expect, type APIRequestContext, type APIResponse } from "@playwright/test";
 import { NEW_PASSWORD, signInWith, type Session } from "./instance-admin.js";
 import { registerAccount, STRONG_PASSWORD, uniqueEmail } from "./identity.js";

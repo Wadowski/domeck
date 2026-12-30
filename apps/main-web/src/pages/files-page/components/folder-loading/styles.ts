@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FILE_GRID_TEMPLATE_COLUMNS, FILE_TABLE_HEADER_HEIGHT, cssVar, tokens } from "@offgrid/ui";
+import { FILE_GRID_TEMPLATE_COLUMNS, FILE_TABLE_HEADER_HEIGHT, cssVar, tokens } from "@domeck/ui";
 import type { CSSProperties } from "react";
 import type { FolderLoadingLayout } from "./types.js";
 

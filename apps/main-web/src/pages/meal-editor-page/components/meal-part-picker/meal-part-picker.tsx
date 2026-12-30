@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text, TextField } from "@offgrid/ui";
+import { Text, TextField } from "@domeck/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMealPartSearch } from "../../../../food/use-meal-part-search.js";

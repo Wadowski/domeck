@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { RECOVERY_CODE_BYTES } from "../../constants.js";
 import { recoveryCodeHashSchema } from "../../domain/accounts/recovery-code-hash-schema.js";
 import { findPasswordProblems } from "../../domain/password/find-password-problems.js";
@@ -17,7 +17,7 @@ import { revokeAllSessions } from "../../infrastructure/sessions/revoke-all-sess
 import { digestToken } from "../../infrastructure/tokens/digest-token.js";
 import { generateSecretToken } from "../../infrastructure/tokens/generate-secret-token.js";
 import type { PasswordResetOutcome } from "../../types.js";
-import { passwordChangedV1 } from "@offgrid/contracts";
+import { passwordChangedV1 } from "@domeck/contracts";
 import { publishUserFact } from "../../events/publish-user-fact.js";
 import { AccountNotFoundError } from "../errors/account-not-found-error.js";
 import { PasswordRejectedError } from "../errors/password-rejected-error.js";

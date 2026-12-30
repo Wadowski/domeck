@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listParamsSchema, listSchema, moveListToFolderRequestSchema } from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@offgrid/http";
+import { listParamsSchema, listSchema, moveListToFolderRequestSchema } from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { moveListToFolder } from "../../application/move-list-to-folder.js";
 import type { ListsRouteContext } from "../../types.js";

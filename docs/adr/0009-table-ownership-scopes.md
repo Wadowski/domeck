@@ -17,7 +17,7 @@ Forcing a `family_id` on every row would hide private data inside a family, and 
 
 We keep the decisions of 0001 about the database, and replace the `family_id` clause with an ownership scope.
 
-- One Postgres instance holds one database, `offgrid`.
+- One Postgres instance holds one database, `domeck`.
 - Each module owns one schema, named after the module. A module reads and writes only its own schema.
 - Each module has two database roles. The owner role runs its migrations. The app role is used at runtime and has only the privileges it needs.
 - Every table declares exactly one ownership scope:

@@ -1,16 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ReleaseChannel } from "@offgrid/contracts";
+import type { ReleaseChannel } from "@domeck/contracts";
 import type { z } from "zod";
-import type { Logger } from "@offgrid/observability";
+import type { Logger } from "@domeck/observability";
 import type {
   releaseManifestSchema,
   updateStatusSchema,
   UPDATE_OUTCOMES,
   UPDATE_STEP_NAMES,
   UPDATE_STEP_STATES,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type {
   containerInspectSchema,
   containerSummarySchema,

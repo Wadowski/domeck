@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import type { ParseKeys } from "i18next";
 import { isNotFoundError } from "../notes/is-not-found-error.js";
 import { SHARE_FORBIDDEN_STATUS, SHARE_REFUSED_STATUS } from "./constants.js";

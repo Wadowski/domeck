@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ReleaseChannel } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ReleaseChannel } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
 import type {
   systemUpdateChannelSchema,
   updaterNightlySchema,
@@ -14,7 +14,7 @@ import type {
   UPDATE_RUN_STATES,
   updateStatusSchema,
   updaterCheckSchema,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import type { FastifyRequest } from "fastify";
 import type { z } from "zod";
 

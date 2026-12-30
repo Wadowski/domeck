@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Card, MealStepRow } from "@offgrid/ui";
+import { Card, MealStepRow } from "@domeck/ui";
 import { Fragment } from "react";
 import { MealCardHeading } from "../../../../layouts/meal-card-heading/meal-card-heading.js";
 import { MealGroupDivider } from "../meal-group-section/meal-group-divider.js";

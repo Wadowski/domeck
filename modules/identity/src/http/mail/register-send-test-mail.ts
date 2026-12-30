@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { adminRoutes, mailSettingsRequestSchema } from "@offgrid/contracts";
-import { sendValidationFailed, withUser } from "@offgrid/http";
+import { adminRoutes, mailSettingsRequestSchema } from "@domeck/contracts";
+import { sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { sendTestMail } from "../../application/mail/send-test-mail.js";
 import { sendMailWithSmtp } from "../../infrastructure/mail/send-mail-with-smtp.js";

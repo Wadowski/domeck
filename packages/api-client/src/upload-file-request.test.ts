@@ -65,8 +65,8 @@ describe("createFilesClient.uploadFile", () => {
     );
     expect(sentInit(sendUpload).headers).toEqual({
       accept: "application/json",
-      "x-offgrid-file-name": encodeURIComponent("Café notes.txt"),
-      "x-offgrid-parent-id": FOLDER_ID,
+      "x-domeck-file-name": encodeURIComponent("Café notes.txt"),
+      "x-domeck-parent-id": FOLDER_ID,
       "content-type": "text/plain",
     });
   });
@@ -77,9 +77,9 @@ describe("createFilesClient.uploadFile", () => {
     await files.uploadFile(DRIVE_ID, { file: new File(["x"], "Plain") });
 
     const headers = sentInit(sendUpload).headers;
-    expect(headers).not.toHaveProperty("x-offgrid-parent-id");
+    expect(headers).not.toHaveProperty("x-domeck-parent-id");
     expect(headers).not.toHaveProperty("content-type");
-    expect(headers["x-offgrid-file-name"]).toBe("Plain");
+    expect(headers["x-domeck-file-name"]).toBe("Plain");
   });
 
   it("forwards the progress handler and the abort signal to the transport", async () => {

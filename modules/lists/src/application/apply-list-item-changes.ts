@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
-import { normalizeListItemText } from "@offgrid/contracts";
+import type { ModuleTransaction } from "@domeck/db";
+import { normalizeListItemText } from "@domeck/contracts";
 import { publishListItemUpdated } from "../events/publish-list-item.js";
 import { findListItemStatus } from "../infrastructure/items/find-list-item-status.js";
 import { updateListItemFields } from "../infrastructure/items/update-list-item-fields.js";

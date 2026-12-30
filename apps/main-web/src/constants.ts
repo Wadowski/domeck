@@ -22,9 +22,9 @@ export const NOTES_CARD_GRID_TEMPLATE = "repeat(auto-fit, minmax(10rem, 1fr))";
 
 export const API_PATH = "/api";
 
-export const FAMILY_HEADER = "x-offgrid-family-id";
+export const FAMILY_HEADER = "x-domeck-family-id";
 
-export const SESSION_CHANNEL_NAME = "offgrid-session";
+export const SESSION_CHANNEL_NAME = "domeck-session";
 
 export const RENEW_BEFORE_EXPIRY_MS = 60_000;
 
@@ -34,7 +34,7 @@ export const DISPLAY_NAME_MAX_LENGTH = 100;
 
 export const PASSWORD_MIN_LENGTH = 12;
 
-export const RECOVERY_CODE_FILE_NAME = "offgrid-recovery-code.txt";
+export const RECOVERY_CODE_FILE_NAME = "domeck-recovery-code.txt";
 
 export const FIRST_FAMILY_PATH = "/welcome";
 export const JOIN_FAMILY_PATH = "/families/join";

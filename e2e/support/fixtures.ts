@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { expect, type APIRequestContext, type APIResponse } from "@playwright/test";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { test as base } from "playwright-bdd";
 import { targetBaseUrl } from "./stack.js";
 import {

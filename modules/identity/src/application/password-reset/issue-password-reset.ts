@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
 import { RESET_CODE_LIFETIME_MS } from "../../constants.js";
 import { normalizeResetCode } from "../../domain/password-reset/normalize-reset-code.js";
 import { digestToken } from "../../infrastructure/tokens/digest-token.js";

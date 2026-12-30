@@ -13,12 +13,12 @@ import type { DatabaseTools, RestoreSettings } from "../types.js";
 const TARGET = {
   host: "db.internal",
   port: 5432,
-  database: "offgrid",
-  user: "offgrid_migrator",
+  database: "domeck",
+  user: "domeck_migrator",
   password: "migrator-secret-value",
 };
 
-const NAME = "offgrid-1.4.0-20261117T194500Z";
+const NAME = "domeck-1.4.0-20261117T194500Z";
 
 let backupRoot: string;
 let restoredFiles: string[];
@@ -52,7 +52,7 @@ const failureOf = async (promise: Promise<unknown>): Promise<RestoreFailedError>
 };
 
 beforeEach(async () => {
-  backupRoot = await mkdtemp(join(tmpdir(), "offgrid-restore-"));
+  backupRoot = await mkdtemp(join(tmpdir(), "domeck-restore-"));
   restoredFiles = [];
   await mkdir(join(backupRoot, NAME));
   await writeFile(join(backupRoot, NAME, "database.dump"), "dump-bytes");
@@ -71,7 +71,7 @@ describe("restoreBackup", () => {
 
   it("throws before touching the database for an unknown backup name", async () => {
     const failure = await failureOf(
-      restoreBackup(recordingTools(), settings(true), "offgrid-9.9.9-20200101T000000Z"),
+      restoreBackup(recordingTools(), settings(true), "domeck-9.9.9-20200101T000000Z"),
     );
 
     expect(failure.step).toBe("lookup");
@@ -79,7 +79,7 @@ describe("restoreBackup", () => {
   });
 
   it("rejects a name that is not a backup folder name before any file access", async () => {
-    const failure = await failureOf(restoreBackup(recordingTools(), settings(true), "../offgrid"));
+    const failure = await failureOf(restoreBackup(recordingTools(), settings(true), "../domeck"));
 
     expect(failure.step).toBe("lookup");
     expect(restoredFiles).toEqual([]);

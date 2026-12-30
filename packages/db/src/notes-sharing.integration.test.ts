@@ -107,7 +107,7 @@ describe("notes sharing migration", { timeout: 120_000 }, () => {
       `SELECT p.proname, p.provolatile, pg_get_userbyid(p.proowner) AS owner, p.proconfig,
               p.proacl::text AS acl, pg_get_function_result(p.oid) AS result,
               pg_get_function_identity_arguments(p.oid) AS args,
-              has_function_privilege('offgrid_app', p.oid, 'EXECUTE') AS app_can_execute
+              has_function_privilege('domeck_app', p.oid, 'EXECUTE') AS app_can_execute
          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
         WHERE n.nspname = 'notes' AND p.prosecdef`,
     );
@@ -116,7 +116,7 @@ describe("notes sharing migration", { timeout: 120_000 }, () => {
     expect(rows[0]).toMatchObject({
       proname: "can_insert_note_share",
       provolatile: "s",
-      owner: "offgrid_migrator",
+      owner: "domeck_migrator",
       result: "boolean",
       args: "p_note_id uuid, p_shared_with_user_id uuid",
       app_can_execute: true,

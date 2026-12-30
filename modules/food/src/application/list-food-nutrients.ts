@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { findFoodNutrients } from "../infrastructure/find-food-nutrients.js";
 import { pickTranslatedName } from "../domain/pick-translated-name.js";
 import type { FoodLocale, NutrientRecord } from "../types.js";

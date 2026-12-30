@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { FileStorage } from "@offgrid/file-storage";
+import type { FileStorage } from "@domeck/file-storage";
 import { uploadFile } from "../src/application/files/upload-file.js";
 import { DEFAULT_TEST_MAX_UPLOAD_BYTES } from "./constants.js";
 import type { FilesTestDatabase, UploadTestFileInput } from "./types.js";

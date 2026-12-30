@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { TagCloudLabels, TagCloudTestIds } from "@offgrid/ui";
+import type { TagCloudLabels, TagCloudTestIds } from "@domeck/ui";
 
 export const TAG_CLOUD_LABELS: TagCloudLabels = {
   heading: "notes.rail.tags",

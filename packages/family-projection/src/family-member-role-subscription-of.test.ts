@@ -5,7 +5,7 @@ import {
   familyMemberAddedV1,
   familyMemberRemovedV1,
   familyMemberUpdatedV1,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { familyMemberRoleSubscriptionOf } from "./family-member-role-subscription-of.js";
 

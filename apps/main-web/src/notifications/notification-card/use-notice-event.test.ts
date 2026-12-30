@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
-import { calendarEventSchema } from "@offgrid/contracts";
+import { ApiError } from "@domeck/api-client";
+import { calendarEventSchema } from "@domeck/contracts";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { webCalendarClient } from "../../api/web-api-client.js";

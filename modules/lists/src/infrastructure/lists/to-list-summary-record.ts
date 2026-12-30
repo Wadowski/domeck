@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MentionCandidate } from "@offgrid/mentions";
+import type { MentionCandidate } from "@domeck/mentions";
 import type { ListItemStats, ListRow, ListSummaryRecord } from "../../types.js";
 import { toListRecord } from "./to-list-record.js";
 

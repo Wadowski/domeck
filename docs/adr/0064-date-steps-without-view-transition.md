@@ -4,7 +4,7 @@
 
 ## Context
 
-[ADR 0051](0051-in-page-view-transitions.md) made calendar date steps (Previous, Next, Today and the week strip) slide the view body with the route motion kinds `date-next` and `date-previous`. In use, a date step moves many things at once: the body slides, the timeline is swapped for the loading skeleton and back because the hook sets its status to loading on every date change, and the day timeline scrolls to the first event again. People see this as a twitch ([OG-320](https://linear.app/offgridos/issue/OG-320)). The View Transitions API also snapshots the page before the new day's events arrive, so the slide cannot carry the data swap well.
+[ADR 0051](0051-in-page-view-transitions.md) made calendar date steps (Previous, Next, Today and the week strip) slide the view body with the route motion kinds `date-next` and `date-previous`. In use, a date step moves many things at once: the body slides, the timeline is swapped for the loading skeleton and back because the hook sets its status to loading on every date change, and the day timeline scrolls to the first event again. People see this as a twitch ([OG-320](https://linear.app/domeck/issue/OG-320)). The View Transitions API also snapshots the page before the new day's events arrive, so the slide cannot carry the data swap well.
 
 ## Decision
 

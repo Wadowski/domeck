@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CreateFoodMealRequest, foodMealVersionNutritionSchema } from "@offgrid/contracts";
-import type { components } from "@offgrid/api-client";
-import type { MealStepPrep, VersionHistoryEntry } from "@offgrid/ui";
-import type { DisplayUnitCode } from "@offgrid/units";
+import type { CreateFoodMealRequest, foodMealVersionNutritionSchema } from "@domeck/contracts";
+import type { components } from "@domeck/api-client";
+import type { MealStepPrep, VersionHistoryEntry } from "@domeck/ui";
+import type { DisplayUnitCode } from "@domeck/units";
 import type { z } from "zod";
 
 export type FoodMealVersion = components["schemas"]["FoodMealVersion"];

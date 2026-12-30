@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listItemSuggestionListQuerySchema } from "@offgrid/contracts";
+import { listItemSuggestionListQuerySchema } from "@domeck/contracts";
 import { useEffect, useRef, useState } from "react";
 import { webListsClient } from "../../api/web-api-client.js";
 import { useDebouncedValue } from "../../files/use-debounced-value.js";

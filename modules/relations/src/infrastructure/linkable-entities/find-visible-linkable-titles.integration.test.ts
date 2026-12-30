@@ -3,7 +3,7 @@
 
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { startRelationsTestDatabase } from "../../../test/start-relations-test-database.js";
 import type { RelationsTestDatabase } from "../../../test/types.js";
 import type { ActingContext, LinkEndpoint } from "../../types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { IconTile, MaterialIcon, Text, cssVar } from "@offgrid/ui";
+import { IconTile, MaterialIcon, Text, cssVar } from "@domeck/ui";
 import { ListRenameButton } from "../../../list-rename-button/list-rename-button.js";
 import { ListDetailProgress } from "../list-detail-progress/list-detail-progress.js";
 import {

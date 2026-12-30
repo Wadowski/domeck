@@ -12,7 +12,7 @@ import {
   Text,
   useEnteringIds,
   useExitingItems,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useMemo, useState } from "react";
 import { detailsCardStyle } from "../../event-details/event-details-body/styles.js";
 import { initialsOf } from "../../../session/initials-of.js";

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { familyMemberAddedV1, familyMemberRemovedV1 } from "@offgrid/contracts";
+import { familyMemberAddedV1, familyMemberRemovedV1 } from "@domeck/contracts";
 import { describe, expect, it } from "vitest";
 import { membershipChangeOf } from "./membership-change-of.js";
 import type { FamilyMembershipEvent } from "./types.js";

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteSchema } from "@offgrid/contracts";
-import { sendAccessDenied, sendNotFound } from "@offgrid/http";
+import { noteSchema } from "@domeck/contracts";
+import { sendAccessDenied, sendNotFound } from "@domeck/http";
 import type { FastifyReply } from "fastify";
 import type { NoteWriteOutcome, NoteRecord } from "../../types.js";
 import { toNote } from "./to-note.js";

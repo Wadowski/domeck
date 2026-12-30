@@ -10,9 +10,9 @@ Feature: Create account screen
 
   @ui @wip
   Scenario: First person sets up the server
-    Given a fresh Offgrid server with no accounts
+    Given a fresh Domeck server with no accounts
     When I open the create account page
-    Then I see "Set up your Offgrid"
+    Then I see "Set up your Domeck"
     When I fill in my name, email, password and confirmation and press "Create account"
     Then I see my recovery code
     And after creating my account I am the admin

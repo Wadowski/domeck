@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FileRow, ListItem, useEnteringIds, useExitingItems, type ExitingItem } from "@offgrid/ui";
+import { FileRow, ListItem, useEnteringIds, useExitingItems, type ExitingItem } from "@domeck/ui";
 import { toTrashRowValues } from "../../../../files/to-trash-row-values.js";
 import type { FileListItem } from "../../../../files/types.js";
 import { trashCardStyle, trashRowActionsStyle } from "../../styles.js";

@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const PROBE_FILE_PREFIX = ".offgrid-write-probe-";
+const PROBE_FILE_PREFIX = ".domeck-write-probe-";
 
 export const probeDirectoryWritable = async (directory: string): Promise<boolean> => {
   const probePath = join(directory, `${PROBE_FILE_PREFIX}${randomUUID()}`);

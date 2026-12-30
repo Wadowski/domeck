@@ -1,4 +1,4 @@
-# @offgrid/ui
+# @domeck/ui
 
 Purpose: shared React components and design tokens.
 Public API: only what `src/index.ts` exports; never import from `src/` internals.
@@ -12,7 +12,7 @@ Owner: platform team
 - Reduced motion: one global `prefers-reduced-motion: reduce` rule in `tokensStylesheet` collapses every motion token to `0.01ms` and caps transitions and loops. Components do not handle it themselves.
 - `Button`, `TextField`, `Card`, `VisuallyHidden`: accessible components that style themselves only with tokens.
 - `Skeleton` and `SkeletonGroup`: decorative loading placeholders (`line`, `block`, `circle`, `avatar` variants). A group announces loading to assistive technology once. See [docs/motion.md](../../docs/motion.md#skeleton).
-- `MaterialIcon`: decorative Material Symbols glyph. Import `@offgrid/ui/material-icons.css` once at the app root; the font is bundled, nothing loads from the network.
+- `MaterialIcon`: decorative Material Symbols glyph. Import `@domeck/ui/material-icons.css` once at the app root; the font is bundled, nothing loads from the network.
 - `EmptyState`: the message for a list or view with nothing to show, with an icon tile, a title, an optional hint and an optional button. Its texts are catalog keys (`titleTextId`, `hintTextId`, `action.textId`); the icon, its tone and size, the layout, the padding and the `role` are props with defaults.
 - `FileTypeIcon`, `FileRow`, `FileCard`: a file or folder as an icon, a list row or a grid card, with selected state, an optional trailing slot and optional `onActivate`. `FileCard` takes an optional `media` slot.
 - `LinkedItems`: the linked items of one entity as quiet one-line rows (events, then files and folders, notes, lists) with the heading, count, empty, loading and failed states and a slot for the add control. In `edit` mode a row with `onRemove` has a remove button. It fetches nothing and navigates nowhere, the caller decides. `LinkedItemList` (rows only) and `LinkedItemsSkeleton` are for surfaces with their own states.

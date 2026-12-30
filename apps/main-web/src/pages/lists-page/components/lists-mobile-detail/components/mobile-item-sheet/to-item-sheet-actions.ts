@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { MenuAction } from "@offgrid/ui";
+import type { MenuAction } from "@domeck/ui";
 import { toMarkAsActions } from "../../../../../../lists/items/to-mark-as-actions.js";
 import type { ListItem } from "../../../../../../lists/items/types.js";
 import type { ListItemHandlers } from "../../../lists-detail-pane/components/list-item-rows/types.js";

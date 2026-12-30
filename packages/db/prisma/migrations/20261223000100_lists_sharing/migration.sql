@@ -16,7 +16,7 @@ CREATE TABLE lists.list_access (
   PRIMARY KEY (list_id, shared_with_user_id),
   FOREIGN KEY (list_id, owner_id) REFERENCES lists.list (list_id, owner_id) ON DELETE CASCADE
 );
-SELECT public.offgrid_declare_scope('lists', 'list_access', 'family-or-user');
+SELECT public.domeck_declare_scope('lists', 'list_access', 'family-or-user');
 CREATE INDEX list_access_shared_with_idx ON lists.list_access (shared_with_user_id);
 
 -- The only SECURITY DEFINER function of the lists module (ADR 0068 section 1). It reads
@@ -52,7 +52,7 @@ AS $fn$
 $fn$;
 
 REVOKE ALL ON FUNCTION lists.can_insert_list_share(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION lists.can_insert_list_share(uuid, uuid) TO offgrid_app;
+GRANT EXECUTE ON FUNCTION lists.can_insert_list_share(uuid, uuid) TO domeck_app;
 
 DROP POLICY list_access_scope ON lists.list_access;
 

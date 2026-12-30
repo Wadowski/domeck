@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, IconTile, MaterialIcon, ProgressBar, Tag, Text, cssVar } from "@offgrid/ui";
+import { Button, IconTile, MaterialIcon, ProgressBar, Tag, Text, cssVar } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import {
   uploadQueuePanelHeaderActionsStyle,

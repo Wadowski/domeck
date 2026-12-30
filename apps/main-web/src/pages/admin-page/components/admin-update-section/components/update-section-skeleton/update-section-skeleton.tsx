@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { SkeletonGroup } from "@offgrid/ui";
+import { SkeletonGroup } from "@domeck/ui";
 import { UpdateSectionSkeletonRows } from "./update-section-skeleton-rows.js";
 
 export const UpdateSectionSkeleton = () => (

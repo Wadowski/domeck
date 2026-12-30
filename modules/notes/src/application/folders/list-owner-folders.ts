@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { countLiveNotesByFolder } from "../../infrastructure/folders/count-live-notes-by-folder.js";
 import { loadOwnerFolderRows } from "../../infrastructure/folders/load-owner-folder-rows.js";
 import { toNoteFolderRecord } from "../../infrastructure/folders/to-note-folder-record.js";
 import type { NoteFolderRecord, NoteOwner } from "../../types.js";
-import { isFolderHiddenByAncestor, toFolderIndex } from "@offgrid/contracts";
+import { isFolderHiddenByAncestor, toFolderIndex } from "@domeck/contracts";
 
 export const listOwnerFolders = async (
   tx: ModuleTransaction,

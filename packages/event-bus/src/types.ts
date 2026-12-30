@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { AnyEventDefinition } from "@offgrid/contracts";
-import type { ErrorSink } from "@offgrid/observability";
+import type { AnyEventDefinition } from "@domeck/contracts";
+import type { ErrorSink } from "@domeck/observability";
 import type { Client, ClientBase, Pool } from "pg";
 
 export type EventOf<D extends AnyEventDefinition> = ReturnType<D["envelope"]["parse"]> & {

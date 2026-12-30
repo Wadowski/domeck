@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { NoteGridCard } from "../note-grid-card/note-grid-card.js";
 import { NoteRow } from "../note-row/note-row.js";
 import { folderNotesGridStyle, folderNotesListStyle, folderNotesSectionStyle } from "./styles.js";

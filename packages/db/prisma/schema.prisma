@@ -399,7 +399,7 @@ model Location {
 
 generator client {
   provider            = "prisma-client"
-  output              = "../../../node_modules/.prisma/offgrid-db"
+  output              = "../../../node_modules/.prisma/domeck-db"
   importFileExtension = "js"
 }
 

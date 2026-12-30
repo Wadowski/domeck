@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { cleanup, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ServerUnreachableError } from "../../session/server-unreachable-error.js";
@@ -76,7 +76,7 @@ describe("SignInForm", () => {
     submitForm();
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "The Offgrid server cannot be reached.",
+      "The Domeck server cannot be reached.",
     );
   });
 

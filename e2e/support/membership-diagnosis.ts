@@ -35,7 +35,7 @@ export async function membershipDiagnosis(familyId: string): Promise<string> {
     "-U",
     "postgres",
     "-d",
-    "offgrid",
+    "domeck",
     "-At",
     "-F",
     " | ",

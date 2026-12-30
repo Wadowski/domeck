@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleTransaction } from "@offgrid/db";
-import { classifySourceVersion } from "@offgrid/event-bus";
-import type { UserNameChange } from "@offgrid/user-projection";
+import { withUserContext, type ModuleTransaction } from "@domeck/db";
+import { classifySourceVersion } from "@domeck/event-bus";
+import type { UserNameChange } from "@domeck/user-projection";
 import { findUserDirectorySourceVersion } from "./find-user-directory-source-version.js";
 import { writeUserDirectoryEntry } from "./write-user-directory-entry.js";
 

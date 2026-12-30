@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { OwnerSection as SharedOwnerSection } from "@offgrid/ui";
+import { OwnerSection as SharedOwnerSection } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { toFolderTreeNodes } from "../../../../../../notes/to-folder-tree-nodes.js";
 import { withFolderActions } from "../owner-folder-tree/with-folder-actions.js";

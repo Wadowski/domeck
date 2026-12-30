@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { DisclosureSection } from "@offgrid/ui";
+import { DisclosureSection } from "@domeck/ui";
 import { useCollapsibleCalendarSections } from "../../../../../../calendars/use-collapsible-calendar-sections.js";
 import { CalendarSidebarToggleRow } from "../calendar-sidebar-toggle-row/calendar-sidebar-toggle-row.js";
 import type { CalendarSidebarListProps } from "./types.js";

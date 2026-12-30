@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { uuidSchema } from "@offgrid/contracts";
+import { uuidSchema } from "@domeck/contracts";
 import { z } from "zod";
 import type { NotificationCursor } from "../../types.js";
 import { InvalidNotificationCursorError } from "../errors/invalid-notification-cursor-error.js";

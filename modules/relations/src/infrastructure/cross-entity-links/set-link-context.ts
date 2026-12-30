@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withFamilyContext, withUserContext, type ModuleTransaction } from "@offgrid/db";
+import { withFamilyContext, withUserContext, type ModuleTransaction } from "@domeck/db";
 import type { ActingContext } from "../../types.js";
 
 export const setLinkContext = async (

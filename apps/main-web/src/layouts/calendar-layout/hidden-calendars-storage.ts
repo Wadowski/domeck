@@ -9,7 +9,7 @@ import {
 import { readLocalStorageJson } from "../../local-storage/read-local-storage-json.js";
 import { writeLocalStorageJson } from "../../local-storage/write-local-storage-json.js";
 
-export const HIDDEN_CALENDARS_KEY = "offgrid.calendar.hiddenCalendars";
+export const HIDDEN_CALENDARS_KEY = "domeck.calendar.hiddenCalendars";
 
 const MAX_HIDDEN_CALENDARS = 500;
 const MAX_CALENDAR_ID_LENGTH = 100;

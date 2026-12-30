@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { emailSchema } from "../../domain/email/email-schema.js";
 import { normalizeEmail } from "../../domain/email/normalize-email.js";
 import { findAccountForSignIn } from "../../infrastructure/accounts/find-account-for-sign-in.js";

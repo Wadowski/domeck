@@ -9,6 +9,6 @@ CREATE TABLE identity.notification (
   created_at      timestamptz NOT NULL DEFAULT now(),
   read_at         timestamptz
 );
-SELECT public.offgrid_declare_scope('identity', 'notification', 'user');
+SELECT public.domeck_declare_scope('identity', 'notification', 'user');
 
 CREATE INDEX notification_user_created_key ON identity.notification (user_id, created_at);

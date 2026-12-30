@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FolderRow, FolderSection, Text } from "@offgrid/ui";
+import { FolderRow, FolderSection, Text } from "@domeck/ui";
 import { SectionNewFolderButton } from "../../../../layouts/notes-layout/components/section-new-folder-button/section-new-folder-button.js";
 import { renderMobileListLink } from "../../../notes-page/render-mobile-list-link.js";
 import { canAddSubfolder } from "../../../../lists/folders/can-add-subfolder.js";

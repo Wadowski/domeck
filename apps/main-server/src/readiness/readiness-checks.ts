@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import type { ServerRuntime, ReadinessChecks } from "../types.js";
-import type { Migration } from "@offgrid/db";
+import type { Migration } from "@domeck/db";
 import { databaseCheck } from "./database-check.js";
 import { migrationsCheck } from "./migrations-check.js";
 

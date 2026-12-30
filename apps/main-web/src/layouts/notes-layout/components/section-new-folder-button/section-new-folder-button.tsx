@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, MaterialIcon, cssVar } from "@offgrid/ui";
+import { Button, MaterialIcon, cssVar } from "@domeck/ui";
 import { useTranslation } from "react-i18next";
 import type { SectionNewFolderButtonProps } from "./types.js";
 

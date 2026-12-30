@@ -9,12 +9,12 @@ import {
   calendarReminderDueV1,
   passwordChangedV1,
   recoveryCodeRegeneratedV1,
-} from "@offgrid/contracts";
-import { createEventBus, publish, replayEvents } from "@offgrid/event-bus";
-import type { EventBus, Subscription } from "@offgrid/event-bus";
-import type { Logger } from "@offgrid/observability";
-import { createMemoryErrorSink, currentTraceId, resolveTraceId } from "@offgrid/observability";
-import { rawSqlExecutor, withUserContext, type ModuleTransaction } from "@offgrid/db";
+} from "@domeck/contracts";
+import { createEventBus, publish, replayEvents } from "@domeck/event-bus";
+import type { EventBus, Subscription } from "@domeck/event-bus";
+import type { Logger } from "@domeck/observability";
+import { createMemoryErrorSink, currentTraceId, resolveTraceId } from "@domeck/observability";
+import { rawSqlExecutor, withUserContext, type ModuleTransaction } from "@domeck/db";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { publishFact } from "../../test/publish-fact.js";
 import { startNotificationsTestDatabase } from "../../test/start-notifications-test-database.js";

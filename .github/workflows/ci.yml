@@ -213,7 +213,7 @@ jobs:
         shard: ${{ fromJSON(needs.e2e-plan.outputs.shards) }}
         total: ${{ fromJSON(format('[{0}]', needs.e2e-plan.outputs.total)) }}
     env:
-      E2E_COMPOSE_PROJECT: offgrid-e2e-local
+      E2E_COMPOSE_PROJECT: domeck-e2e-local
       E2E_REUSE_STACK: "1"
     steps:
       - uses: actions/checkout@v4
@@ -226,7 +226,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build server image
-        run: docker compose -p offgrid-e2e-local -f infra/compose/docker-compose.yml build server
+        run: docker compose -p domeck-e2e-local -f infra/compose/docker-compose.yml build server
       - uses: actions/cache@v4
         id: playwright-cache
         with:
@@ -234,19 +234,19 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install --with-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install --with-deps chromium
       - name: Install Chromium system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install-deps chromium
       - name: Bring up the compose stack
-        run: pnpm --filter @offgrid/e2e e2e:stack:up
+        run: pnpm --filter @domeck/e2e e2e:stack:up
       - name: Run this shard of the smoke and affected scenarios
         env:
           BASE_REF: origin/${{ github.base_ref }}
         run: node scripts/e2e-affected.mjs --run --with-smoke --shard=${{ matrix.shard }}/${{ matrix.total }}
       - name: Tear down the compose stack
         if: always()
-        run: pnpm --filter @offgrid/e2e e2e:stack:down
+        run: pnpm --filter @domeck/e2e e2e:stack:down
       - name: Add service logs to the job summary
         if: failure()
         run: |
@@ -301,7 +301,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      E2E_COMPOSE_PROJECT: offgrid-e2e-local
+      E2E_COMPOSE_PROJECT: domeck-e2e-local
       E2E_REUSE_STACK: "1"
     outputs:
       run: ${{ steps.scope.outputs.run }}
@@ -334,7 +334,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build server image
         if: steps.scope.outputs.run == 'true'
-        run: docker compose -p offgrid-e2e-local -f infra/compose/docker-compose.yml build server
+        run: docker compose -p domeck-e2e-local -f infra/compose/docker-compose.yml build server
       - uses: actions/cache@v4
         if: steps.scope.outputs.run == 'true'
         id: playwright-cache
@@ -343,22 +343,22 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Chromium
         if: steps.scope.outputs.run == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install --with-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install --with-deps chromium
       - name: Install Chromium system dependencies
         if: steps.scope.outputs.run == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install-deps chromium
       - name: Bring up the compose stack
         if: steps.scope.outputs.run == 'true'
-        run: pnpm --filter @offgrid/e2e e2e:stack:up
+        run: pnpm --filter @domeck/e2e e2e:stack:up
       - name: Capture the @ui screens
         if: steps.scope.outputs.run == 'true'
         env:
           E2E_SCREENSHOTS: "1"
           SPECS: ${{ steps.scope.outputs.specs }}
-        run: pnpm --filter @offgrid/e2e exec bddgen && pnpm --filter @offgrid/e2e exec playwright test $SPECS --grep @ui --grep-invert @wip --trace off
+        run: pnpm --filter @domeck/e2e exec bddgen && pnpm --filter @domeck/e2e exec playwright test $SPECS --grep @ui --grep-invert @wip --trace off
       - name: Tear down the compose stack
         if: always() && steps.scope.outputs.run == 'true'
-        run: pnpm --filter @offgrid/e2e e2e:stack:down
+        run: pnpm --filter @domeck/e2e e2e:stack:down
       - name: Build one contact sheet per captured screen
         if: steps.scope.outputs.run == 'true'
         run: node scripts/ui-sheets.mjs
@@ -418,7 +418,7 @@ jobs:
       - name: Find the Linear issue named in the branch or title
         id: issue
         run: |
-          key=$(printf '%s\n%s\n' "$HEAD_REF" "$PR_TITLE" | grep -oiE '\bOG-[0-9]+\b' | head -n 1 | tr '[:lower:]' '[:upper:]')
+          key=$(printf '%s\n%s\n' "$HEAD_REF" "$PR_TITLE" | grep -oiE '\bD-[0-9]+\b' | head -n 1 | tr '[:lower:]' '[:upper:]')
           echo "key=$key" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         if: steps.issue.outputs.key != ''
@@ -443,7 +443,7 @@ jobs:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     env:
-      E2E_COMPOSE_PROJECT: offgrid-e2e-local
+      E2E_COMPOSE_PROJECT: domeck-e2e-local
       E2E_REUSE_STACK: "1"
     steps:
       - uses: actions/checkout@v4
@@ -471,7 +471,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build server image
         if: steps.scope.outputs.run == 'true'
-        run: docker compose -p offgrid-e2e-local -f infra/compose/docker-compose.yml build server
+        run: docker compose -p domeck-e2e-local -f infra/compose/docker-compose.yml build server
       - uses: actions/cache@v4
         if: steps.scope.outputs.run == 'true'
         id: playwright-cache
@@ -480,19 +480,19 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Chromium
         if: steps.scope.outputs.run == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install --with-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install --with-deps chromium
       - name: Install Chromium system dependencies
         if: steps.scope.outputs.run == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install-deps chromium
       - name: Bring up the compose stack
         if: steps.scope.outputs.run == 'true'
-        run: pnpm --filter @offgrid/e2e e2e:stack:up
+        run: pnpm --filter @domeck/e2e e2e:stack:up
       - name: Run the calendar scenarios in shuffled order
         if: steps.scope.outputs.run == 'true'
-        run: pnpm --filter @offgrid/e2e e2e:shuffle:calendar
+        run: pnpm --filter @domeck/e2e e2e:shuffle:calendar
       - name: Tear down the compose stack
         if: always() && steps.scope.outputs.run == 'true'
-        run: pnpm --filter @offgrid/e2e e2e:stack:down
+        run: pnpm --filter @domeck/e2e e2e:stack:down
       - name: Upload traces and service logs
         if: failure()
         uses: actions/upload-artifact@v4
@@ -535,9 +535,9 @@ jobs:
         shard: ${{ fromJSON(needs.e2e-full-plan.outputs.shards) }}
         total: ${{ fromJSON(format('[{0}]', needs.e2e-full-plan.outputs.total)) }}
     env:
-      E2E_COMPOSE_PROJECT: offgrid-e2e-local
+      E2E_COMPOSE_PROJECT: domeck-e2e-local
       E2E_REUSE_STACK: "1"
-      OFFGRID_MEMORY_BUDGET_MB: ${{ vars.OFFGRID_MEMORY_BUDGET_MB }}
+      DOMECK_MEMORY_BUDGET_MB: ${{ vars.DOMECK_MEMORY_BUDGET_MB }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -547,7 +547,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build server image
-        run: docker compose -p offgrid-e2e-local -f infra/compose/docker-compose.yml build server
+        run: docker compose -p domeck-e2e-local -f infra/compose/docker-compose.yml build server
       - uses: actions/cache@v4
         id: playwright-cache
         with:
@@ -555,12 +555,12 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install --with-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install --with-deps chromium
       - name: Install Chromium system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install-deps chromium
       - name: Bring up the compose stack
-        run: pnpm --filter @offgrid/e2e e2e:stack:up
+        run: pnpm --filter @domeck/e2e e2e:stack:up
       - name: Start suite timer
         run: echo "SUITE_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run this shard of the chromium project
@@ -575,7 +575,7 @@ jobs:
         run: docker stats --no-stream --format '{{.Name}}|{{.MemUsage}}' | node scripts/stack-memory.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Tear down the compose stack
         if: always()
-        run: pnpm --filter @offgrid/e2e e2e:stack:down
+        run: pnpm --filter @domeck/e2e e2e:stack:down
       - name: Add service logs to the job summary
         if: failure()
         run: |
@@ -601,9 +601,9 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     env:
-      E2E_COMPOSE_PROJECT: offgrid-e2e-local
+      E2E_COMPOSE_PROJECT: domeck-e2e-local
       E2E_REUSE_STACK: "1"
-      OFFGRID_MEMORY_BUDGET_MB: ${{ vars.OFFGRID_MEMORY_BUDGET_MB }}
+      DOMECK_MEMORY_BUDGET_MB: ${{ vars.DOMECK_MEMORY_BUDGET_MB }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -613,7 +613,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build server image
-        run: docker compose -p offgrid-e2e-local -f infra/compose/docker-compose.yml build server
+        run: docker compose -p domeck-e2e-local -f infra/compose/docker-compose.yml build server
       - uses: actions/cache@v4
         id: playwright-cache
         with:
@@ -621,18 +621,18 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install --with-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install --with-deps chromium
       - name: Install Chromium system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @offgrid/e2e exec playwright install-deps chromium
+        run: pnpm --filter @domeck/e2e exec playwright install-deps chromium
       - name: Bring up the compose stack
-        run: pnpm --filter @offgrid/e2e e2e:stack:up
+        run: pnpm --filter @domeck/e2e e2e:stack:up
       - name: Start suite timer
         run: echo "SUITE_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
       - name: Run system-update project
         run: |
-          pnpm --filter @offgrid/e2e exec bddgen
-          pnpm --filter @offgrid/e2e exec playwright test --grep-invert @wip --project=system-update
+          pnpm --filter @domeck/e2e exec bddgen
+          pnpm --filter @domeck/e2e exec playwright test --grep-invert @wip --project=system-update
       - name: Report suite run time
         if: always()
         run: |
@@ -643,7 +643,7 @@ jobs:
         run: docker stats --no-stream --format '{{.Name}}|{{.MemUsage}}' | node scripts/stack-memory.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Tear down the compose stack
         if: always()
-        run: pnpm --filter @offgrid/e2e e2e:stack:down
+        run: pnpm --filter @domeck/e2e e2e:stack:down
       - name: Add service logs to the job summary
         if: failure()
         run: |

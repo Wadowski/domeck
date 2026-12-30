@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FILE_TYPE_ICON_SIZES } from "@offgrid/ui";
+import { FILE_TYPE_ICON_SIZES } from "@domeck/ui";
 
 export const FILE_DETAILS_SKELETON_PROPERTY_ROW_COUNT = 6;
 

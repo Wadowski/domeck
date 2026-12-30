@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { familyParamsSchema } from "@offgrid/contracts";
-import { sendReadOutcome, sendValidationFailed, withUser } from "@offgrid/http";
+import { familyParamsSchema } from "@domeck/contracts";
+import { sendReadOutcome, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { getFamily } from "../application/get-family.js";
 import type { FamilyRouteContext } from "../types.js";

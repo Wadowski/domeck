@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { EmptyState } from "@offgrid/ui";
+import { EmptyState } from "@domeck/ui";
 import { notificationsEmptyStateLayouts } from "./styles.js";
 import type { NotificationsEmptyStateProps } from "./types.js";
 

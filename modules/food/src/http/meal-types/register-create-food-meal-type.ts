@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { createFoodMealTypeRequestSchema, foodMealTypeSchema } from "@offgrid/contracts";
-import { sendError, sendValidationFailed, withUser } from "@offgrid/http";
+import { createFoodMealTypeRequestSchema, foodMealTypeSchema } from "@domeck/contracts";
+import { sendError, sendValidationFailed, withUser } from "@domeck/http";
 import type { FastifyInstance } from "fastify";
 import { createFoodMealType } from "../../application/meal-types/create-food-meal-type.js";
 import type { FoodRouteContext } from "../../types.js";

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { FileTypeIcon, MaterialIcon, Text } from "@offgrid/ui";
+import { FileTypeIcon, MaterialIcon, Text } from "@domeck/ui";
 import {
   SEARCH_LIST_IN_TEXT_IDS,
   SEARCH_LIST_TYPE_TEXT_IDS,

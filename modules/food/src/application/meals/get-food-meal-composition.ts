@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleDatabase } from "@offgrid/db";
+import type { ModuleDatabase } from "@domeck/db";
 import { toMealComposition } from "../../domain/meals/to-meal-composition.js";
 import { loadMealGraph } from "../../infrastructure/meals/load-meal-graph.js";
 import type { FoodLocale, MealCompositionGroup } from "../../types.js";

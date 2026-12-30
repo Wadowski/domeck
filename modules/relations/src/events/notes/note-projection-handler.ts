@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { noteCreatedV1, noteRemovedV1, noteUpdatedV1 } from "@offgrid/contracts";
-import type { ModuleDatabase } from "@offgrid/db";
-import type { EventOf } from "@offgrid/event-bus";
+import { noteCreatedV1, noteRemovedV1, noteUpdatedV1 } from "@domeck/contracts";
+import type { ModuleDatabase } from "@domeck/db";
+import type { EventOf } from "@domeck/event-bus";
 import { setOwnerContext } from "../../infrastructure/linkable-entities/set-owner-context.js";
 import { requireOwner } from "../require-owner.js";
 import { applyLinkableEntityRemoval } from "../apply-linkable-entity-removal.js";

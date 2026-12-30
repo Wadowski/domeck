@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, FilePickerButton, MaterialIcon, Text } from "@offgrid/ui";
-import { COVER_MEDIA_TYPES } from "@offgrid/contracts";
+import { Button, FilePickerButton, MaterialIcon, Text } from "@domeck/ui";
+import { COVER_MEDIA_TYPES } from "@domeck/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getInlineFileUrl } from "../../../../files/files-api.js";

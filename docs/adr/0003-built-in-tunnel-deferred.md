@@ -4,7 +4,7 @@
 
 ## Context
 
-Households may want to reach their server from outside the home network. Third-party VPN products add a dependency, an account and a trust relationship that Offgrid does not want to require.
+Households may want to reach their server from outside the home network. Third-party VPN products add a dependency, an account and a trust relationship that Domeck does not want to require.
 
 ## Decision
 

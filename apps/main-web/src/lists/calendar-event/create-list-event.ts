@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { NewCalendarEventInput } from "@offgrid/contracts";
+import type { NewCalendarEventInput } from "@domeck/contracts";
 import { webListsClient } from "../../api/web-api-client.js";
 import type { Calendar } from "../../calendars/types.js";
 import { toListEventFamilyId } from "./to-list-event-family-id.js";

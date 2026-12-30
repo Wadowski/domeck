@@ -9,7 +9,7 @@ import {
   TextField,
   VisuallyHidden,
   useListItemMotion,
-} from "@offgrid/ui";
+} from "@domeck/ui";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsNarrow } from "../../../../media/use-is-narrow.js";

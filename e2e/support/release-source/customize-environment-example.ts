@@ -6,11 +6,11 @@ import { FAKE_IMAGE_OWNER, FAKE_RELEASE_REPOSITORY, INSTALL_WEB_PORT } from "./c
 
 export const customizeEnvironmentExample = (example: string): string => {
   const values: Record<string, string> = {
-    OFFGRID_IMAGE_OWNER: FAKE_IMAGE_OWNER,
-    OFFGRID_RELEASE_REPOSITORY: FAKE_RELEASE_REPOSITORY,
-    OFFGRID_WEB_PORT: INSTALL_WEB_PORT,
-    OFFGRID_CORS_ORIGINS: `http://127.0.0.1:${INSTALL_WEB_PORT}`,
-    OFFGRID_DOCKER_GID: dockerGroupId(),
+    DOMECK_IMAGE_OWNER: FAKE_IMAGE_OWNER,
+    DOMECK_RELEASE_REPOSITORY: FAKE_RELEASE_REPOSITORY,
+    DOMECK_WEB_PORT: INSTALL_WEB_PORT,
+    DOMECK_CORS_ORIGINS: `http://127.0.0.1:${INSTALL_WEB_PORT}`,
+    DOMECK_DOCKER_GID: dockerGroupId(),
   };
   return example
     .split("\n")

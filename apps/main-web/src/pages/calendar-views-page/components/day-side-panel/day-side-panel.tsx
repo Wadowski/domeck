@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Text } from "@offgrid/ui";
+import { Button, Text } from "@domeck/ui";
 import { filterByCalendar } from "../../../../calendar-views/events-by-calendar.js";
 import { orderAllDayFirst } from "../../../../calendar-views/order-all-day-first.js";
 import { formatDayHeading } from "../../../../calendar-views/time-format.js";

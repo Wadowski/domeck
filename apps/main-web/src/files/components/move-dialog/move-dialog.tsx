@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Button, Dialog, Text } from "@offgrid/ui";
+import { Button, Dialog, Text } from "@domeck/ui";
 import { useEffect, useRef } from "react";
 import { useMoveDialog } from "../../use-move-dialog.js";
 import { FolderPicker } from "./components/folder-picker/folder-picker.js";

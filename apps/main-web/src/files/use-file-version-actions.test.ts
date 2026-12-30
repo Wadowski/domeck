@@ -3,7 +3,7 @@
 
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { downloadFileVersion } from "./download-file-version.js";
 import { deleteFileVersion, restoreFileVersion } from "./files-api.js";
 import { useFileVersionActions } from "./use-file-version-actions.js";

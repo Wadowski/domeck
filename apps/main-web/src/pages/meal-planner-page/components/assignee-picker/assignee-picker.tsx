@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { MembersFailed } from "../members-failed/members-failed.js";
 import { AssigneeRow } from "./components/assignee-row/assignee-row.js";
 import { sortPickerMembers } from "./sort-picker-members.js";

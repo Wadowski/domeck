@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AsyncStatus } from "../async-resource/types.js";
 import { useDebouncedValue } from "../files/use-debounced-value.js";
-import type { ShareTarget, ShareTargetsState } from "@offgrid/ui";
+import type { ShareTarget, ShareTargetsState } from "@domeck/ui";
 import { SHARE_TARGET_PAGE_SIZE } from "./constants.js";
 import { toTargetQuery } from "./to-target-query.js";
 import type { ShareTargetLoader, ShareTargetPage } from "./types.js";

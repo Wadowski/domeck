@@ -13,7 +13,7 @@ CREATE TABLE family.invitation (
   revoked_at    timestamptz,
   CHECK (used_at IS NULL OR used_by IS NOT NULL)
 );
-SELECT public.offgrid_declare_scope('family', 'invitation', 'family');
+SELECT public.domeck_declare_scope('family', 'invitation', 'family');
 
 DROP POLICY invitation_scope ON family.invitation;
 
@@ -55,8 +55,8 @@ CREATE POLICY invitation_redeem_update ON family.invitation
     AND revoked_at IS NULL
   );
 
-REVOKE UPDATE ON family.invitation FROM offgrid_app;
-GRANT UPDATE (used_by, used_at, revoked_at) ON family.invitation TO offgrid_app;
+REVOKE UPDATE ON family.invitation FROM domeck_app;
+GRANT UPDATE (used_by, used_at, revoked_at) ON family.invitation TO domeck_app;
 
 CREATE TABLE family.invitation_attempt (
   user_id      uuid        PRIMARY KEY,
@@ -64,4 +64,4 @@ CREATE TABLE family.invitation_attempt (
   locked_until timestamptz,
   updated_at   timestamptz NOT NULL DEFAULT now()
 );
-SELECT public.offgrid_declare_scope('family', 'invitation_attempt', 'user');
+SELECT public.domeck_declare_scope('family', 'invitation_attempt', 'user');

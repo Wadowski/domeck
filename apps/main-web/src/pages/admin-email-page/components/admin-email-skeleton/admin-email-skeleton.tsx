@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Skeleton, SkeletonGroup, Text } from "@offgrid/ui";
+import { Skeleton, SkeletonGroup, Text } from "@domeck/ui";
 import { actionRowStyle } from "../../../../forms/shared/styles.js";
 import {
   adminFieldsStyle,

@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import {
   collectFolderSubtree,
   folderDepth,
   isFolderVisible,
   isWithinFolderDepthLimit,
-} from "@offgrid/contracts";
+} from "@domeck/contracts";
 import { folderSubtreeHeight } from "../../domain/folders/folder-subtree-height.js";
 import { isWithinEntryLimit } from "../../domain/folders/is-within-entry-limit.js";
 import { countLiveNotesByFolder } from "../../infrastructure/folders/count-live-notes-by-folder.js";

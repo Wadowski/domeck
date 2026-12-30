@@ -4,7 +4,7 @@
 
 ## Context
 
-Offgrid needs clear module boundaries so each feature can evolve on its own. Its target hosts are small, and a household should not have to operate a distributed system to run it.
+Domeck needs clear module boundaries so each feature can evolve on its own. Its target hosts are small, and a household should not have to operate a distributed system to run it.
 
 ## Decision
 

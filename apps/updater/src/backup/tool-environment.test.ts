@@ -11,7 +11,7 @@ afterEach(() => {
 describe("toolEnvironment", () => {
   it("passes PATH and PGPASSWORD and nothing else from the updater environment", () => {
     vi.stubEnv("PATH", "/usr/bin");
-    vi.stubEnv("OFFGRID_UPDATER_MIGRATOR_PASSWORD_FILE", "/run/secrets/migrator-password");
+    vi.stubEnv("DOMECK_UPDATER_MIGRATOR_PASSWORD_FILE", "/run/secrets/migrator-password");
     vi.stubEnv("UNRELATED_TOKEN", "token-value");
 
     expect(toolEnvironment("migrator-secret-value")).toEqual({

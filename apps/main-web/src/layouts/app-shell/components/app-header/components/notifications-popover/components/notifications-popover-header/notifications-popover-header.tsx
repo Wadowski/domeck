@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { NotificationsMarkAllReadButton } from "../../../../../../../../notifications/index.js";
 import { NOTIFICATIONS_POPOVER_TITLE_ID } from "../../constants.js";
 import { notificationsPopoverHeaderStyle } from "./styles.js";

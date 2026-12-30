@@ -8,7 +8,7 @@ paths:
 - DO use the standard layout: `src/domain/`, `src/application/`, `src/infrastructure/`, `src/http/`, `src/events/`, `src/workers/`, `src/index.ts`. See [modules/README.md](../../modules/README.md).
 - DO group files inside a layer into feature subfolders once the layer folder passes about 8 files, for example `application/sessions/`, `infrastructure/credentials/`, `http/admin/`. Group by feature, not by kind. DO put all error classes in `application/errors/`, each `send-*-error` mapper in its feature's `http/` folder, shared low-level primitives in a folder named for them (`infrastructure/tokens/`), and HTTP-only helpers (cookies, headers) in `http/`, never `infrastructure/`. Keep tests beside the file they test. See "Folders inside a layer" in [modules/README.md](../../modules/README.md); `modules/identity` is the reference.
 - DON'T flatten a feature folder back into the layer root, and DON'T create a new top-level layer folder.
-- DO make `src/index.ts` the only public entry point. Other code imports `@offgrid/<name>`, never `src/` internals.
+- DO make `src/index.ts` the only public entry point. Other code imports `@domeck/<name>`, never `src/` internals.
 - DO keep `src/domain/` pure: no Prisma, Fastify, `pg`, `fs`, `http` or other I/O imports. Enforced by `pnpm check:boundaries` ([boundaries.md](../../docs/architecture/boundaries.md)).
 - DO keep domain code free of imports from `infrastructure/`, `http/`, `events/` and `workers/`. Adapters depend on the domain, never the reverse.
 - DO read and write data through the Prisma client, in functions that take the client as a parameter. DON'T add a SQL function for a read or a write, since it hides the query from the code and from debugging.
@@ -25,6 +25,6 @@ paths:
 - DON'T add a SQL join across module schemas ([ADR 0009](../../docs/adr/0009-table-ownership-scopes.md)).
 - DO read the caller from `request.requestContext` (through `currentUserId` in the module context). The server middleware sets it from the bearer access token; a module never parses the `Authorization` header itself.
 - DO treat the request context as the only source of identity. Its shape is `RequestContext` in [apps/main-server/src/types.ts](../../apps/main-server/src/types.ts): `userId`, `familyId` and `accessGroupIds`.
-- DO read `familyId` only from the context. The client names the family it acts in with the `x-offgrid-family-id` header, and the middleware accepts it only when the caller is a current member. Without that header, `familyId` is `null` and the request has user-level context only. A route that needs a family refuses when `familyId` is `null`.
+- DO read `familyId` only from the context. The client names the family it acts in with the `x-domeck-family-id` header, and the middleware accepts it only when the caller is a current member. Without that header, `familyId` is `null` and the request has user-level context only. A route that needs a family refuses when `familyId` is `null`.
 - DON'T accept a family id from a path, body or query as the acting family without a membership check. The middleware does the check for the header only.
 - DON'T put access-control or export logic behind a feature flag ([CLAUDE.md](../../CLAUDE.md)).

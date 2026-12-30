@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { publishNoteFolderCreated } from "../../events/folders/publish-note-folder-created.js";
 import { toDueOnDay } from "../../domain/notes/to-due-on-day.js";
 import { insertFolderRow } from "../../infrastructure/folders/insert-folder-row.js";

@@ -19,13 +19,13 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY . .
 
 FROM node:24.22.1-alpine AS runtime
-ARG OFFGRID_VERSION=dev
+ARG DOMECK_VERSION=dev
 ENV NODE_ENV=production
-ENV OFFGRID_VERSION=${OFFGRID_VERSION}
-LABEL org.opencontainers.image.version=${OFFGRID_VERSION}
+ENV DOMECK_VERSION=${DOMECK_VERSION}
+LABEL org.opencontainers.image.version=${DOMECK_VERSION}
 RUN apk add --no-cache postgresql17-client
-RUN mkdir -p /backups /var/lib/offgrid-updater \
- && chown node:node /backups /var/lib/offgrid-updater
+RUN mkdir -p /backups /var/lib/domeck-updater \
+ && chown node:node /backups /var/lib/domeck-updater
 COPY --from=build --chown=node:node /repo /repo
 WORKDIR /repo/apps/updater
 USER node

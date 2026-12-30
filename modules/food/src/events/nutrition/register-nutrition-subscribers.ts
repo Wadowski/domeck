@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ingredientUpdatedV1 } from "@offgrid/contracts";
+import { ingredientUpdatedV1 } from "@domeck/contracts";
 import { LONG_TRANSACTION_TIMEOUT_MS } from "../../constants.js";
 import { recomputeNutritionForIngredient } from "../../application/nutrition/recompute-nutrition-for-ingredient.js";
 import type { FoodSubscriberContext } from "../../types.js";

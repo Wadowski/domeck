@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { ModuleTransaction } from "@offgrid/db";
+import type { ModuleTransaction } from "@domeck/db";
 import { findSearchRows } from "../../infrastructure/files/find-search-rows.js";
 import type { FileSearchCursor, FileSearchHit, FileSearchQuery } from "../../types.js";
 import { keepReachableSearchHits } from "./keep-reachable-search-hits.js";

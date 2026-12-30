@@ -50,7 +50,7 @@ describe("notes user directory migration", { timeout: 120_000 }, () => {
       `SELECT obj_description('notes.user_directory'::regclass, 'pg_class') AS comment`,
     );
 
-    expect(rows).toEqual([{ comment: "offgrid:scope=user" }]);
+    expect(rows).toEqual([{ comment: "domeck:scope=user" }]);
     await expect(assertOwnershipScopes(db.migrator, DATABASE_SCHEMAS)).resolves.toBeUndefined();
   });
 

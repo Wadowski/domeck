@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { CalendarViewKind } from "@offgrid/contracts";
+import type { CalendarViewKind } from "@domeck/contracts";
 import { addDays, localMidnight } from "./all-day-bounds.js";
 
 export interface ViewRange {

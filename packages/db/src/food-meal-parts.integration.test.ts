@@ -65,8 +65,8 @@ describe("food meal parts migration", { timeout: 120_000 }, () => {
         ORDER BY c.relname`,
     );
     expect(rows).toEqual([
-      { name: "meal_link_lock", comment: "offgrid:scope=instance" },
-      { name: "meal_version_part", comment: "offgrid:scope=shared" },
+      { name: "meal_link_lock", comment: "domeck:scope=instance" },
+      { name: "meal_version_part", comment: "domeck:scope=shared" },
     ]);
   });
 

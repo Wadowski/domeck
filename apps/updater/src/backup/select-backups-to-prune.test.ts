@@ -6,7 +6,7 @@ import { selectBackupsToPrune } from "./select-backups-to-prune.js";
 import type { ParsedBackupName } from "../types.js";
 
 const backup = (version: string, stamp: string): ParsedBackupName => ({
-  name: `offgrid-${version}-${stamp}`,
+  name: `domeck-${version}-${stamp}`,
   version,
   stamp,
 });

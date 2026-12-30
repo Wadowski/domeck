@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { errorResponseSchema } from "@offgrid/contracts";
+import { errorResponseSchema } from "@domeck/contracts";
 import { expect } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
 import { eventually } from "../support/eventually.js";

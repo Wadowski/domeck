@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
 import { randomUUID } from "node:crypto";
-import { DAY_MS } from "@offgrid/background-worker";
-import type { Logger } from "@offgrid/observability";
+import { DAY_MS } from "@domeck/background-worker";
+import type { Logger } from "@domeck/observability";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { startListsTestDatabase } from "../../test/start-lists-test-database.js";
 import type { ListsTestDatabase } from "../../test/types.js";

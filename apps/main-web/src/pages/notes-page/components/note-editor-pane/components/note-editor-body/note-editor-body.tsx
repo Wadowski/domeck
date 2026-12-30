@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Text } from "@offgrid/ui";
+import { Text } from "@domeck/ui";
 import { type KeyboardEvent, useState } from "react";
 import { useHidePhoneTabBar } from "../../../../../../layouts/app-shell/phone-chrome/use-hide-phone-tab-bar.js";
 import { handleRawBlur } from "../../../../../../notes/editor/handle-raw-blur.js";

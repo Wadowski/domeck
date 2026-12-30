@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { withUserContext, type ModuleDatabase } from "@offgrid/db";
+import { withUserContext, type ModuleDatabase } from "@domeck/db";
 import { RECOVERY_ATTEMPT_POLICY } from "../../constants.js";
 import { normalizeEmail } from "../../domain/email/normalize-email.js";
 import { isUsablePasswordReset } from "../../domain/password-reset/is-usable-password-reset.js";

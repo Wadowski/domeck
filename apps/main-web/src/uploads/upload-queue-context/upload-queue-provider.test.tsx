@@ -4,7 +4,7 @@
 import { act, render, renderHook } from "@testing-library/react";
 import { Activity, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiError } from "@offgrid/api-client";
+import { ApiError } from "@domeck/api-client";
 import { uploadFile, uploadFileVersion } from "../../files/files-api.js";
 import { getUploadLimit } from "../../files/get-upload-limit.js";
 import { setSessionState } from "../../session/set-session-state.js";

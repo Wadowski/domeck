@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Card, cssVar, MaterialIcon, Text } from "@offgrid/ui";
+import { Card, cssVar, MaterialIcon, Text } from "@domeck/ui";
 import { Link } from "react-router-dom";
 import { PLANNER_PATH } from "../../../../food/constants.js";
 import { noMealsContentStyle, noMealsLinkStyle } from "./styles.js";

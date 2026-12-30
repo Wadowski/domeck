@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { listItemStatusOptionsByType } from "@offgrid/contracts";
-import type { MenuAction } from "@offgrid/ui";
+import { listItemStatusOptionsByType } from "@domeck/contracts";
+import type { MenuAction } from "@domeck/ui";
 import { LIST_ITEM_MARK_AS_TEXT_IDS } from "./constants.js";
 import type { ListItem } from "./types.js";
 

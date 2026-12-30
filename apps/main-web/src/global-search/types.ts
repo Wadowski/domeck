@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import type { FileKind } from "@offgrid/ui";
+import type { FileKind } from "@domeck/ui";
 import type { searchFiles, searchLinkableEvents } from "../files/files-api.js";
 import type { Drive } from "../files/types.js";
 import type { searchFoodMeals } from "../food/food-api.js";

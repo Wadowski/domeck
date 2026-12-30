@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { calendarColorSchema, type CalendarColor } from "@offgrid/contracts";
+import { calendarColorSchema, type CalendarColor } from "@domeck/contracts";
 import type { CalendarRecord } from "../../types.js";
 
 export interface GuestCalendarFields {

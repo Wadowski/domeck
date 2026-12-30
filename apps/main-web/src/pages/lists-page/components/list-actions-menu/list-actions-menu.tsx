@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { ActionSheet, Button, cssVar, MaterialIcon, Menu, type MenuAction } from "@offgrid/ui";
+import { ActionSheet, Button, cssVar, MaterialIcon, Menu, type MenuAction } from "@domeck/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ListActionsMenuProps } from "./types.js";

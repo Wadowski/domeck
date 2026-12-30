@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { Dialog, fileKindFromMimeType, Text } from "@offgrid/ui";
+import { Dialog, fileKindFromMimeType, Text } from "@domeck/ui";
 import { useEffect, useId, useRef } from "react";
 import { FilePreviewBody } from "./components/file-preview-body/file-preview-body.js";
 import { FilePreviewHeader } from "./components/file-preview-header/file-preview-header.js";

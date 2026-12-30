@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dominik Wadowski
 // SPDX-License-Identifier: FSL-1.1-ALv2
 
-import { MaterialIcon, Text, VisuallyHidden } from "@offgrid/ui";
+import { MaterialIcon, Text, VisuallyHidden } from "@domeck/ui";
 import { renderMobileListLink } from "../../../../../notes-page/render-mobile-list-link.js";
 import { LISTS_MOBILE_HEADER_TEST_IDS } from "../../../lists-mobile-screen/constants.js";
 import {
