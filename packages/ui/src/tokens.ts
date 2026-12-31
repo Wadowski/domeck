@@ -73,8 +73,8 @@ export const tokens = {
   elevation: {
     1: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
     2: "0 24px 64px -12px rgba(27, 27, 30, 0.12), 0 4px 16px rgba(27, 27, 30, 0.04)",
-    3: "0 4px 14px rgba(0, 102, 255, 0.35)",
-    focus: "0 0 0 2px rgba(0, 102, 255, 0.25)",
+    3: "0 4px 14px rgba(133, 82, 83, 0.35)",
+    focus: "0 0 0 2px rgba(133, 82, 83, 0.25)",
   },
   focusRing: { width: "3px", offset: "2px" },
   selectedRow: { barWidth: "3px" },
