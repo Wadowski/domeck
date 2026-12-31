@@ -27,12 +27,16 @@ services:
     configs:
       - source: init-00-login-roles.sh
         target: /docker-entrypoint-initdb.d/00-login-roles.sh
+        mode: 0444
       - source: init-01-roles-and-schemas.sql
         target: /docker-entrypoint-initdb.d/01-roles-and-schemas.sql
+        mode: 0444
       - source: init-02-scope-helpers.sql
         target: /docker-entrypoint-initdb.d/02-scope-helpers.sql
+        mode: 0444
       - source: init-03-migrator-ownership.sql
         target: /docker-entrypoint-initdb.d/03-migrator-ownership.sql
+        mode: 0444
     volumes:
       - domeck-db:/var/lib/postgresql/data
       - domeck-secrets:/run/secrets:ro
