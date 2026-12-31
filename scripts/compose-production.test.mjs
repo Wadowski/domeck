@@ -93,6 +93,15 @@ describe("production compose file", () => {
     }
   });
 
+  it("lets the postgres user read every database init script", () => {
+    const { configs } = productionConfig().services.db;
+
+    assert.equal(configs.length, 4);
+    for (const config of configs) {
+      assert.equal(config.mode, "0444", `${config.source} is not world readable`);
+    }
+  });
+
   it("mounts only named volumes plus the Docker socket on the updater", () => {
     const { services } = productionConfig();
 
