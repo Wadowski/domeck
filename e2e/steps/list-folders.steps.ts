@@ -564,8 +564,11 @@ Then(
     const folder = await listFolderNamed(world, name);
     const subfolder = await listFolderNamed(world, subfolderName);
     await selectRailFolder(page, folder);
-    await expandRailFolder(page, folder.id);
-    await expect(railFolderOf(page, subfolder.id)).toBeVisible({ timeout: EXPECT_TIMEOUT_MS });
+    // The subfolder can arrive after the folder, and a folder with no children yet cannot expand.
+    await expect(async () => {
+      await expandRailFolder(page, folder.id);
+      await expect(railFolderOf(page, subfolder.id)).toBeVisible({ timeout: 1_000 });
+    }).toPass({ timeout: EXPECT_TIMEOUT_MS });
     await captureTaggedScreen(page, $tags);
   },
 );

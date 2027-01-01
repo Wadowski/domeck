@@ -36,6 +36,8 @@ Feature: Mention picker in list titles and item text
     Given I am signed in as "Anna Kowalska", a regular member
     And Anna and Ben are both members of the family "Kowalski"
     And Anna and Cara are both members of the family "Nowak"
+    And the family "Kowalski" names "Ben" among its members
+    And the family "Nowak" names "Cara" among its members
     When Anna opens the lists page on a desktop screen
     And Anna starts a new list
     And Anna puts the new list in the space "Kowalski"

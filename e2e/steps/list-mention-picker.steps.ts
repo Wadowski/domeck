@@ -3,7 +3,7 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 import { createBdd } from "playwright-bdd";
-import { sessionOf } from "../support/factories/calendar-events.js";
+import { familyIdNamed, sessionOf } from "../support/factories/calendar-events.js";
 import { bearer } from "../support/family-sessions.js";
 import { test } from "../support/fixtures.js";
 import { addFieldOf, listCardTitled, listTitleField } from "../support/list-screens.js";
@@ -40,6 +40,30 @@ Given(
           }
           const body = (await response.json()) as { users: { displayName: string }[] };
           return body.users.some((user) => user.displayName === name);
+        },
+        { timeout: MEMBER_READY_TIMEOUT_MS, intervals: [MEMBER_READY_INTERVAL_MS] },
+      )
+      .toBe(true);
+  },
+);
+
+// The new list picker loads the members once, so their names must have arrived before it opens.
+Given(
+  /^the family "([^"]*)" names "([^"]*)" among its members$/,
+  async ({ world }, family: string, name: string) => {
+    const session = await sessionOf(world, "Anna");
+    await expect
+      .poll(
+        async () => {
+          const response = await world.api.get(
+            `/api/families/${familyIdNamed(world, family)}/members`,
+            { headers: bearer(session), failOnStatusCode: false },
+          );
+          if (response.status() !== 200) {
+            return `status ${response.status()}`;
+          }
+          const body = (await response.json()) as { members: { displayName: string | null }[] };
+          return body.members.some((member) => member.displayName === name);
         },
         { timeout: MEMBER_READY_TIMEOUT_MS, intervals: [MEMBER_READY_INTERVAL_MS] },
       )
