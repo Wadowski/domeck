@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import { createEventBus } from "@domeck/event-bus";
 import { createMemoryErrorSink } from "@domeck/observability";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildMealContent } from "../../../test/build-meal-content.js";
 import { createTestIngredient } from "../../../test/create-test-ingredient.js";
 import { seedFamilyMember } from "../../../test/seed-family-member.js";
@@ -17,6 +17,8 @@ import type { MealStep, MealPlanActor, MealRecord } from "../../types.js";
 import { registerPlannedMealRefreshSubscriber } from "./register-planned-meal-refresh-subscriber.js";
 
 const UPDATED_EVENT = "meal-plan-item-updated-v3";
+// Refresh skips plan items dated before yesterday, so the clock stays ahead of the fixture dates.
+const TEST_NOW = new Date("2026-12-20T12:00:00Z");
 
 const prepStep = (label: string, leadTimeMinutes: number): MealStep => ({
   instruction: `Do ${label}`,
@@ -89,7 +91,12 @@ describe("planned meals follow a published included meal", { timeout: 60_000 }, 
     return events[events.length - 1]?.payload.prepSteps.map((step) => step.label) ?? [];
   };
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: TEST_NOW });
     await db.reset();
     ingredientId = await createTestIngredient(db, "Oats", owner);
     await seedFamilyMember(db, { familyId, userId: owner, displayName: "Owner", isAdmin: true });
